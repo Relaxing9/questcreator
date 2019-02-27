@@ -1,0 +1,71 @@
+package be.pyrrh4.questcreator.commands;
+
+import java.util.List;
+
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+import be.pyrrh4.pyrcore.lib.command.CommandArgument;
+import be.pyrrh4.pyrcore.lib.command.CommandCall;
+import be.pyrrh4.pyrcore.lib.messenger.MessageSpecial;
+import be.pyrrh4.pyrcore.lib.messenger.Messenger;
+import be.pyrrh4.pyrcore.lib.messenger.Messenger.Level;
+import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.QCPerm;
+import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.model.Model;
+
+public class ArgList extends CommandArgument {
+
+	public ArgList() {
+		super(QuestCreator.inst(), Utils.asList("list", "l"), "shows a list of quests", QCPerm.QUESTCREATOR_COMMAND_LIST, false);
+	}
+
+	@Override
+	public void perform(CommandCall call) {
+		// TODO : locale for this
+		// player
+		CommandSender sender = call.getSender();
+		if (sender instanceof Player) {
+			Player player = (Player) sender;
+			Messenger.send(player, Level.NORMAL_TITLE, "Quests", "Available quests :");
+			// no quests
+			if (QuestCreator.inst().getModelManager().getModels().isEmpty()) {
+				Messenger.send(player, Level.NORMAL_INFO, "  ", "No available quests.");
+			}
+			// has quests
+			else {
+				for (Model model : QuestCreator.inst().getModelManager().getModels().values()) {
+					MessageSpecial special = new MessageSpecial();
+					special.newJComp("§2  >> §a" + model.getName(player) + " ").build(special);
+					List<String> description = model.getDescription(player);
+					if (description != null && !description.isEmpty()) {
+						String[] desc = new String[description.size()];
+						for (int i = 0; i < description.size(); i++) {
+							desc[i] = "§7" + description.get(i);
+						}
+						special.newJComp("§7[description]").addHoverText(desc).build(special);
+					}
+					special.newJComp(" ").build(special);
+					special.newJComp("§7§l[start]").addCommandExecutor("/questcreator start -quest:" + model.getId()).addHoverText("§aStart the quest").build(special);
+					special.send(player);
+				}
+			}
+		}
+		// not a player
+		else {
+			Messenger.send(sender, Level.NORMAL_TITLE, "Quests", "Available quests :");
+			// no quests
+			if (QuestCreator.inst().getModelManager().getModels().isEmpty()) {
+				Messenger.send(sender, Level.NORMAL_INFO, "  ", "No available quests.");
+			}
+			// has quests
+			else {
+				for (Model model : QuestCreator.inst().getModelManager().getModels().values()) {
+					sender.sendMessage("§2  >> §7" + model.getName(null) + " §a(/quests start " + model.getId() + ")");
+				}
+			}
+		}
+	}
+
+}

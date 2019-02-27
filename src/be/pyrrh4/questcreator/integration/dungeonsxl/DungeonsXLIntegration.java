@@ -1,0 +1,51 @@
+package be.pyrrh4.questcreator.integration.dungeonsxl;
+
+import org.bukkit.Bukkit;
+import org.bukkit.event.HandlerList;
+
+import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
+import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+
+public class DungeonsXLIntegration extends PluginIntegration {
+
+	// base
+	public QObjectType OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = null;
+	public QObjectType OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = null;
+	public QObjectType OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = null;
+	public QObjectType OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = null;
+	private EventsDungeonsXL listeners = null;
+
+	public DungeonsXLIntegration(String pluginName) {
+		super(pluginName);
+	}
+
+	// methods
+	@Override
+	public void enable() {
+		// object types
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = QObjectType.registerType("OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH", ObjectPlayerDungeonsXLDungeonFinish.class, Category.PLAYER, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_START", ObjectPlayerDungeonsXLDungeonStart.class, Category.PLAYER, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = QObjectType.registerType("PLAYER_DUNGEONSXL_FLOOR_START", ObjectPlayerDungeonsXLFloorStart.class, Category.PLAYER, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = QObjectType.registerType("PLAYER_DUNGEONSXL_MOB_KILL", ObjectPlayerDungeonsXLMobKill.class, Category.PLAYER, "DungeonsXL");
+		// events
+		Bukkit.getPluginManager().registerEvents(listeners = new EventsDungeonsXL(), QuestCreator.inst());
+		// register
+		QuestCreator.inst().setIntegrationDungeonsXL(this);
+	}
+
+	@Override
+	public void disable() {
+		// object types
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START.unregister();
+		OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = OBJECT_PLAYER_DUNGEONSXL_FLOOR_START.unregister();
+		OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = OBJECT_PLAYER_DUNGEONSXL_MOB_KILL.unregister();
+		// events
+		HandlerList.unregisterAll(listeners);
+		listeners = null;
+		// unregister
+		QuestCreator.inst().setIntegrationDungeonsXL(null);
+	}
+
+}

@@ -1,0 +1,30 @@
+package be.pyrrh4.questcreator.integration.skillapi;
+
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+
+import com.sucy.skill.api.event.PlayerCastSkillEvent;
+import com.sucy.skill.api.event.PlayerExperienceGainEvent;
+import com.sucy.skill.api.event.PlayerSkillUpgradeEvent;
+
+import be.pyrrh4.questcreator.QuestCreator;
+
+public class EventsSkillAPI implements Listener {
+
+	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+	public void event(PlayerExperienceGainEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+	public void event(PlayerCastSkillEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+	public void event(PlayerSkillUpgradeEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+}

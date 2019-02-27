@@ -1,0 +1,53 @@
+#----------------------------------------------------------------------------------------------------
+# Quest categories configuration file for QuestCreator
+#----------------------------------------------------------------------------------------------------
+
+# Register all your quests here
+
+categories:
+  
+  # Our example category
+  example:
+    # Activator (check the wiki for activators and their settings)
+    activator:
+      type: ENABLED
+    # Max concurrent quests (for one player)
+    max_concurrent: 100
+    # Is the quest list below in the order of execution ?
+    execution_order: false
+    # ... if yes, should we required the previous quest to be completed to start one ?
+    previous_quest_required: false
+    # Quest list
+    quest_list:
+      - example
+    # GUI name for the category
+    gui_name: 'Example Quest'
+    # Will right-clicking the quest in a quest GUI start it ?
+    gui_right_click_start: true
+  
+  # Our default farm category
+  example_farm:
+    activator:
+      type: ENABLED
+    max_concurrent: 1
+    execution_order: true
+    previous_quest_required: true
+    quest_list:
+      - example_farm_1
+      - example_farm_2
+    gui_name: 'Example Farm Quests'
+    gui_right_click_start: true
+
+# Compact NPC categories
+# Here you can have a less heavy config to define quests for NPCs, and a category named 'npc_[id]' will automatically be created
+compact_npc_categories:
+  0:
+    quest_list:
+      - my_quest
+    selection_gui_when_one_quest: false
+    start_click_type: RIGHT_CLICK
+    sneak_click_cancel: false
+    particle_available: VILLAGER_HAPPY
+    particle_progress: FIREWORKS_SPARK
+    particle_cooldown: CLOUD
+    particle_completed: CLOUD

@@ -1,0 +1,88 @@
+# Display
+name: QuestCreator
+description: 'Create unlimited custom quests. The only limit is your imagination !'
+author: PYRRH4
+website: www.pyrrh4.be
+# Techy
+version: 4.9.0
+api-version: 1.13
+main: be.pyrrh4.questcreator.QuestCreator
+depend: [PyrCore]
+softdepend: [Citizens,PlaceholderAPI,dynmap,WorldEdit,MythicMobs,mcMMO,SkillAPI,Heroes,PhatLoots,GPS,QuantumRPG,RacesOfThana,Magic]
+# Commands
+commands:
+  qc:
+    description: Quests creator commands
+    aliases: [quest,quests,questcreator]
+# Permissions
+permissions:
+  questcreator.*:
+    default: op
+  questcreator.admin:
+    default: op
+  questcreator.gui.*:
+    default: op
+  questcreator.gui.see.*:
+    default: true
+  questcreator.gui.see.available:
+    default: true
+  questcreator.gui.see.progress:
+    default: true
+  questcreator.gui.see.cooldown:
+    default: true
+  questcreator.gui.see.completed:
+    default: true
+  questcreator.gui.see.unavailable:
+    default: true
+  questcreator.gui.start:
+    default: true
+  questcreator.command.*:
+    default: op
+  questcreator.command.edit:
+    default: op
+  questcreator.command.list:
+    default: op
+  questcreator.command.stop:
+    default: op
+  questcreator.command.stopothers:
+    default: op
+  questcreator.command.stopall:
+    default: op
+  questcreator.command.reset:
+    default: op
+  questcreator.command.reset.others:
+    default: op
+  questcreator.command.reset.all:
+    default: op
+  questcreator.command.goto:
+    default: op
+  questcreator.command.goto.others:
+    default: op
+  questcreator.command.progress:
+    default: true
+  questcreator.command.progress.admin:
+    default: op
+  questcreator.command.progress.others:
+    default: op
+  questcreator.command.scoreboard:
+    default: true
+  questcreator.command.journal:
+    default: true
+  questcreator.command.journal.reset:
+    default: op
+  questcreator.command.journal.resetothers:
+    default: op
+  questcreator.command.menu:
+    default: true
+  questcreator.command.menu.others:
+    default: op
+  questcreator.command.menu.specific:
+    default: op
+  questcreator.command.stats:
+    default: true
+  questcreator.command.stats.others:
+    default: op
+  questcreator.command.start:
+    default: op
+  questcreator.command.start.others:
+    default: op
