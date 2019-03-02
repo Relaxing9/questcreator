@@ -39,7 +39,7 @@ public class ObjectPlayerFish extends AbstractEventQuestObject<PlayerFishEvent> 
 		MobSetting mob = getLoadSetting("mob");
 		ItemSetting item = getLoadSetting("item");
 		Player leader = quest.getLeader().getPlayer();
-		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && (mob.isValid(event.getCaught(), leader) || (event.getCaught() instanceof Item && item.isValid(((Item) event.getCaught()).getItemStack(), false, leader))) && loc.isValid(player, event.getCaught().getLocation())) {
+		if ((event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && mob.isValid(event.getCaught(), player)) || (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && (mob.isValid(event.getCaught(), leader) || (event.getCaught() instanceof Item && item.isValid(((Item) event.getCaught()).getItemStack(), false, leader))) && loc.isValid(player, event.getCaught().getLocation()))) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
