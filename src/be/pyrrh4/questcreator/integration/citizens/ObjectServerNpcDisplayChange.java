@@ -23,7 +23,7 @@ public class ObjectServerNpcDisplayChange extends AbstractTimerQuestObject {
 	public ObjectServerNpcDisplayChange(Loadable<?> parent, String id) {
 		super(parent, id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_DISPLAY_CHANGE);
 		registerSetting(new SettingInteger("npc", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "WALK_TO", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+		registerSetting(new SettingEnum<Operation>("operation", "SHOW", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 	}
 
 	// methods
