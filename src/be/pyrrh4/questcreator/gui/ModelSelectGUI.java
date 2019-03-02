@@ -23,7 +23,7 @@ public abstract class ModelSelectGUI extends GUI {
 		// add models
 		for (final Model model : models) {
 			QCUser user = QCUser.get(player);
-			ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, player, user, startCause, -1, false, true);
+			ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, player, user, startCause, -1, false, true, true, true);
 			if (item != null) {
 				item.setSlot(-1);
 				setRegularItem(new ClickeableItem(item) {

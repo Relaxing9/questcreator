@@ -1,6 +1,5 @@
 package be.pyrrh4.questcreator.listeners;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -70,7 +69,6 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.gui.ConfirmGUI;
-import be.pyrrh4.questcreator.model.Model;
 import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.category.PlayerStatus;
 import be.pyrrh4.questcreator.model.category.activator.Activator;
@@ -332,17 +330,17 @@ public class EventsObjects implements Listener {
 					}
 					// start quest
 					PlayerStatus status = category.getStatusFor(player, StartCause.ENTITY_INTERACT);
-					if (status.getAvailable().isEmpty()) {
-						if (!status.getInCooldown().isEmpty()) {
-							Model model = status.getInCooldown().keySet().iterator().next();
-							QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWN.send(player, "{time}", Utils.formatDurationMillis(status.getInCooldown().get(model)), "{quest}", model.getName(player));
-							return;
-						}
-					} else if (status.getAvailable().size() == 1 && !entityActivator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
-						QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, new ArrayList<Player>());
+					if (status.getAvailable().size() == 1 && !entityActivator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
+						QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
 						return;
 					} else {
-						QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.ENTITY_INTERACT).open(player);
+						GUI gui = QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.ENTITY_INTERACT);
+						if (gui == null) {
+							QuestCreator.inst().messageError(player, "Couldn't create GUI with id <category_" + category.getId() + ">.");
+						} else {
+							gui.open(player);
+						}
+						return;
 					}
 				}
 			}
@@ -399,14 +397,8 @@ public class EventsObjects implements Listener {
 						}
 						// start quest
 						PlayerStatus status = category.getStatusFor(player, StartCause.BLOCK_INTERACT);
-						if (status.getAvailable().isEmpty()) {
-							if (!status.getInCooldown().isEmpty()) {
-								Model model = status.getInCooldown().keySet().iterator().next();
-								QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWN.send(player, "{time}", Utils.formatDurationMillis(status.getInCooldown().get(model)), "{quest}", model.getName(player));
-								return;
-							}
-						} else if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, new ArrayList<Player>());
+						if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
+							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, null);
 							return;
 						} else {
 							GUI gui = QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.BLOCK_INTERACT);
@@ -415,6 +407,7 @@ public class EventsObjects implements Listener {
 							} else {
 								gui.open(player);
 							}
+							return;
 						}
 					}
 				}

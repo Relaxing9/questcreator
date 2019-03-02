@@ -11,11 +11,9 @@ import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
 import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
 import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
-import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.gui.ConfirmGUI;
-import be.pyrrh4.questcreator.model.Model;
 import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.category.PlayerStatus;
 import be.pyrrh4.questcreator.model.category.activator.type.ActivatorNPC;
@@ -81,13 +79,7 @@ public class EventsCitizens implements Listener {
 					}
 					// start quest
 					PlayerStatus status = category.getStatusFor(player, StartCause.NPC_INTERACT);
-					if (status.getAvailable().isEmpty() && !((!status.getInCooldown().isEmpty() && category.getGuiShowCooldown(player)) || (!status.getCompleted().isEmpty() && category.getGuiShowCompleted(player)))) {
-						if (!status.getInCooldown().isEmpty()) {
-							Model model = status.getInCooldown().keySet().iterator().next();
-							QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWN.send(player, "{time}", Utils.formatDurationMillis(status.getInCooldown().get(model)), "{quest}", model.getName(player));
-							return;
-						}
-					} else if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
+					if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
 						QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
 						return;
 					} else {

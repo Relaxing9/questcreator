@@ -42,16 +42,15 @@ public class QcGUI extends GUI {
 
 		// add content
 		QCUser targetUser = QCUser.get(target);
-		List<Model> models = Utils.asList(status.getAvailable());
-		models.addAll(status.getInProgress());
-		if (category.getGuiShowCooldown(target)) models.addAll(status.getInCooldown().keySet());
-		if (category.getGuiShowCompleted(target)) models.addAll(status.getCompleted());
-		if (category.getGuiShowUnavailable(target)) models.addAll(status.getUnavailable());
+		List<Model> models = Utils.asListMultiple(status.getAvailable(), status.getInProgress(), status.getInCooldown(), status.getCompleted(), status.getUnavailable());
+		Boolean showCooldown = category.getGuiShowCooldown(target);
+		Boolean showCompleted = category.getGuiShowCompleted(target);
+		Boolean showUnavailable = category.getGuiShowUnavailable(target);
 		for (final Model model : models) {
 			if (model.loadResult().getError() != null) {
 				QuestCreator.inst().warning("Could not add model " + model.getId() + " to category GUI " + category.getId() + " : it was loaded with errors");
 			} else {
-				final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, targetUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, -1, true, true);
+				final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, targetUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, -1, true, showUnavailable, showCooldown, showCompleted);
 				if (item == null) {
 					continue;
 				}
@@ -71,7 +70,7 @@ public class QcGUI extends GUI {
 		}
 	}
 
-	public QcGUI(final QcGUISettings settings, final String fromGUIId, final Player target, final StartCause customClickStartCause, boolean showUnavailable) {
+	public QcGUI(final QcGUISettings settings, final String fromGUIId, final Player target, final StartCause customClickStartCause, boolean showUnavailable, boolean showCooldown, boolean showCompleted) {
 		super(QuestCreator.inst(), settings.getName(), settings.getSize(), 53, true, ClickTolerance.ONLY_TOP, QuestCreator.inst().getGuiManager().ITEM_PAGE_PREVIOUS, null/*TODO : add item page previous empty*/, QuestCreator.inst().getGuiManager().ITEM_PAGE_NEXT, null);
 
 		// add content
@@ -108,7 +107,7 @@ public class QcGUI extends GUI {
 				} else {
 					// get item
 					int slot = guiItem.getItemData().getSlot() < 0 ? -1 : guiItem.getItemData().getSlot();
-					final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, qcUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, slot, false, showUnavailable);
+					final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, qcUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, slot, false, showUnavailable, showCooldown, showCompleted);
 					if (item == null) {
 						continue;
 					}
@@ -157,7 +156,7 @@ public class QcGUI extends GUI {
 						}
 						// get item
 						addModel = model;
-						addItem = QuestCreator.inst().getGuiManager().getQuestItem(model, target, qcUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, slot, false, showUnavailable);
+						addItem = QuestCreator.inst().getGuiManager().getQuestItem(model, target, qcUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, slot, false, showUnavailable, showCooldown, showCompleted);
 						if (addItem == null) {
 							continue;
 						}

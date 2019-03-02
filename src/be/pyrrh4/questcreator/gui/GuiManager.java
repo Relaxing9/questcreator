@@ -114,7 +114,7 @@ public class GuiManager {
 				content.add(new QcGUIItem("quest_" + quest.getModel().getId(), new ItemData("quest_" + quest.getModel().getId(), -1, -1, null), -1, null, quest.getModel().getId(), null, null));
 			}
 			QcGUISettings settings = new QcGUISettings(id, QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine(), Utils.getInventorySize(content.size()), content);
-			return new QcGUI(settings, fromGUIId, player, customClickStartCause, true);
+			return new QcGUI(settings, fromGUIId, player, customClickStartCause, false, false, false);
 		}
 		// category
 		if (id.toLowerCase().startsWith("npc_category_") || id.toLowerCase().startsWith("category_")) {
@@ -126,7 +126,7 @@ public class GuiManager {
 			return new QcGUI(fromGUIId, player, category, customClickStartCause);
 		}
 		// other
-		return guis.containsKey(id) ? new QcGUI(guis.get(id), fromGUIId, player, customClickStartCause, true) : null;
+		return guis.containsKey(id) ? new QcGUI(guis.get(id), fromGUIId, player, customClickStartCause, true, true, true) : null;
 	}
 
 	public void unregisterGUIs() {
@@ -134,16 +134,18 @@ public class GuiManager {
 	}
 
 	// static methods
-	public ItemData getQuestItem(Model model, Player target, QCUser user, StartCause startCause, int slot, boolean forCategoryMenu, boolean showUnavailable) {
+	public ItemData getQuestItem(Model model, Player target, QCUser user, StartCause startCause, int slot, boolean forCategoryMenu, boolean showUnavailable, boolean showCooldown, boolean showCompleted) {
 		// completed
 		int completions = user.getQuestHistorySize(model.getId());
 		Integer max = model.getMaxCompletions(target);
 		if (max != null && max > 0 && completions >= max) {
+			if (!showCompleted) return null;
 			ItemData item = model.getItem(target, "item_completed", QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED);
 			return item == null ? null : new ItemData("quest_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : "")));
 		}
 		// cooldown
 		else if (!user.isCooldownOver(model.getId())) {
+			if (!showCooldown) return null;
 			ItemData item = model.getItem(target, "item_cooldown", QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN);
 			return item == null ? null : new ItemData("quest_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId()))));
 		}
