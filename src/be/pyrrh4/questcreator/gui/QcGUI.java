@@ -42,13 +42,16 @@ public class QcGUI extends GUI {
 
 		// add content
 		QCUser targetUser = QCUser.get(target);
-		Boolean showUnavailable = category.getGuiShowUnavailable(target);
-		List<Model> models = Utils.asListMultiple(status.getAvailable(), status.getInProgress(), status.getInCooldown().keySet(), status.getUnavailable(), status.getCompleted());
+		List<Model> models = Utils.asList(status.getAvailable());
+		models.addAll(status.getInProgress());
+		if (category.getGuiShowCooldown(target)) models.addAll(status.getInCooldown().keySet());
+		if (category.getGuiShowCompleted(target)) models.addAll(status.getCompleted());
+		if (category.getGuiShowUnavailable(target)) models.addAll(status.getUnavailable());
 		for (final Model model : models) {
 			if (model.loadResult().getError() != null) {
 				QuestCreator.inst().warning("Could not add model " + model.getId() + " to category GUI " + category.getId() + " : it was loaded with errors");
 			} else {
-				final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, targetUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, -1, true, showUnavailable);
+				final ItemData item = QuestCreator.inst().getGuiManager().getQuestItem(model, target, targetUser, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, -1, true, true);
 				if (item == null) {
 					continue;
 				}

@@ -81,7 +81,7 @@ public class EventsCitizens implements Listener {
 					}
 					// start quest
 					PlayerStatus status = category.getStatusFor(player, StartCause.NPC_INTERACT);
-					if (status.getAvailable().isEmpty()) {
+					if (status.getAvailable().isEmpty() && !((!status.getInCooldown().isEmpty() && category.getGuiShowCooldown(player)) || (!status.getCompleted().isEmpty() && category.getGuiShowCompleted(player)))) {
 						if (!status.getInCooldown().isEmpty()) {
 							Model model = status.getInCooldown().keySet().iterator().next();
 							QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWN.send(player, "{time}", Utils.formatDurationMillis(status.getInCooldown().get(model)), "{quest}", model.getName(player));

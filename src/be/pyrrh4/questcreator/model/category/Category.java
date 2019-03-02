@@ -41,6 +41,8 @@ public class Category extends QCLoadable<Category> {
 		registerSetting(new SettingString("gui_name", "Category GUI", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUINAMELORE.getLines()));
 		registerSetting(new SettingBoolean("gui_right_click_start", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE.getLines()));
 		registerSetting(new SettingBoolean("gui_show_unavailable", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWUNAVAILABLE.getLines()));
+		registerSetting(new SettingBoolean("gui_show_cooldown", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN.getLines()));
+		registerSetting(new SettingBoolean("gui_show_completed", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED.getLines()));
 	}
 
 	// get
@@ -76,6 +78,14 @@ public class Category extends QCLoadable<Category> {
 		return getSettingBoolean("gui_show_unavailable").getParsed(parsing);
 	}
 
+	public Boolean getGuiShowCooldown(Player parsing) {
+		return getSettingBoolean("gui_show_cooldown").getParsed(parsing);
+	}
+
+	public Boolean getGuiShowCompleted(Player parsing) {
+		return getSettingBoolean("gui_show_completed").getParsed(parsing);
+	}
+	
 	public Activator getActivator() {
 		return activator;
 	}

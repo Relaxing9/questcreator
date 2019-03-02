@@ -1283,6 +1283,18 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Il giocatore potrebbe essere abilitato", "&7 a vedere le quest che non sono disponibili", "&7 per lei, nella GUI.")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN", file,
+			"en_US", Utils.asList("&7Should the player be able to see", "&7 the quests that are in cooldown", "&7 for him, in the GUI."),
+			"fr_FR", Utils.asList("&7Est-ce que le joueur doit pouvoir", "&7 voir les quêtes qui sont en", "&7 attente pour lui, dans le GUI.")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED", file,
+			"en_US", Utils.asList("&7Should the player be able to see", "&7 the quests that are completed", "&7 for him, in the GUI."),
+			"fr_FR", Utils.asList("&7Est-ce que le joueur doit pouvoir", "&7 voir les quêtes qui sont", "&7 complétées pour lui, dans le GUI.")
+			);
+
 	// editor : condition
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE", file,

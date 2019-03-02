@@ -24,6 +24,10 @@ categories:
     gui_name: 'Example Quest'
     # Will right-clicking the quest in a quest GUI start it ?
     gui_right_click_start: true
+    # Show quests or not depending on their status
+    gui_show_unavailable: true
+    gui_show_cooldown: true
+    gui_show_completed: true
   
   # Our default farm category
   example_farm:
@@ -37,6 +41,9 @@ categories:
       - example_farm_2
     gui_name: 'Example Farm Quests'
     gui_right_click_start: true
+    gui_show_unavailable: true
+    gui_show_cooldown: true
+    gui_show_completed: true
 
 # Compact NPC categories
 # Here you can have a less heavy config to define quests for NPCs, and a category named 'npc_[id]' will automatically be created
@@ -51,3 +58,6 @@ compact_npc_categories:
     particle_progress: FIREWORKS_SPARK
     particle_cooldown: CLOUD
     particle_completed: CLOUD
+    gui_show_unavailable: true
+    gui_show_cooldown: true
+    gui_show_completed: true
