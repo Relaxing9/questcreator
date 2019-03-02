@@ -50,14 +50,17 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		}
 
 		// location
-		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getSettingInteger("id").getParsed(player));
+		Integer npcId = getSettingInteger("id").getParsed(player);
+		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(npcId);
 		Location location = null;
+		QuestCreator.inst().debug("[NPC] Particles, for npc " + npcId + ", npc " + npc + ", location " + location);// FIXME delete logs
 		if (npc == null || (location = npc.getLocation()) == null || !(player.getWorld().equals(location.getWorld()))) {
 			return;
 		}
 
 		// offset
 		Double offy = getSettingDouble("particle_offy").getParsed(player);
+		QuestCreator.inst().debug("[NPC] Particles, for npc " + npcId + ", offy " + offy);
 		if (offy == null) {
 			return;
 		}
@@ -76,6 +79,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		}
 
 		// play particle
+		QuestCreator.inst().debug("[NPC] Particles, for npc " + npcId + ", effect " + effect + ", av " + status.getAvailable().size() + ", progr " + status.getInProgress().size() + ", cool " + status.getInCooldown().size() + ", compl " + status.getCompleted().size());
 		if (effect != null) {
 			ParticleManager.INSTANCE.send(effect, location.clone().add(0D, offy, 0D), 0F, 1, player);
 		}
