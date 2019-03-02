@@ -3,7 +3,9 @@ package be.pyrrh4.questcreator.model.object.type.server;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -12,6 +14,7 @@ import org.bukkit.potion.PotionEffectType;
 import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.loadable.Loadable;
 import be.pyrrh4.pyrcore.lib.loadable.setting.SettingStringList;
+import be.pyrrh4.pyrcore.lib.messenger.Replacer;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
 import be.pyrrh4.pyrcore.lib.messenger.Title;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -26,6 +29,8 @@ import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.model.object.type.server.ObjectServerCommandsPerform.ExecutionType;
+import be.pyrrh4.questcreator.model.util.QuestUserRole;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
@@ -80,6 +85,31 @@ public class ObjectServerActionList extends AbstractTimerQuestObject {
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
 				Player leader = quest.getLeader().getPlayer();
 				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'COMMAND [execution_type] [leader_only] [command]'
+			if (action.equals("COMMAND")) {
+				// get disallowed commands
+				List<String> disallowedCommands = Utils.emptyList();
+				for (String command : QuestCreator.inst().getConfiguration().getListFormatted("disallowed_server_commands_perform", disallowedCommands)) {
+					disallowedCommands.add(command.toLowerCase());
+				}
+				// params
+				String[] params = parameters.split(" ");
+				ExecutionType executionType = Utils.valueOfOrNull(ExecutionType.class, params[0]);
+				Boolean leaderOnly = Boolean.valueOf(params[1]);
+				String command = params[2];
+				// replacers
+				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
+				Replacer replacer = new Replacer(messageReplacers.get(quest));
+				// perform
+				if (executionType != null && leaderOnly != null && command != null && !disallowedCommands.contains(command)) {
+					Set<PCUser> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
+					for (Player player : PCUser.getOnlinePlayers(players)) {
+						Bukkit.dispatchCommand(executionType.equals(ExecutionType.AS_PLAYER) ? player : Bukkit.getConsoleSender(), replacer.apply(command.replace("{player}", player.getName())));
+					}
+				}
+				// return
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'TITLE [fade_in] [duration] [fade_out] [title],[subtitle]'

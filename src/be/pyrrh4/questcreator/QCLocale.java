@@ -2378,7 +2378,8 @@ public class QCLocale {
 					"&7- &6SOUND [type] [volume] [pitch] &7to play a sound",
 					"&7- &6PARTICLES [type] [amount] [quest players only] [world,x,y,z]", "&7  to display particles",
 					"&7- &6EFFECT [type] [level] [ticks] &7to give a potion effect",
-					"&7- &6OBJECT [branch id] [object id] &7to perform", "&7  an object (only SERVER objects allowed)"),
+					"&7- &6OBJECT [branch id] [object id] &7to perform", "&7  an object (only SERVER objects allowed)",
+					"&7- &6COMMAND [execution_type] [leader_only] [command]", "&7  to perform a command"),
 			"fr_FR", Utils.asList("&7Quelles actions doivent être exécutées",
 					"&7- &6WAIT [seconds] &7pour attendre",
 					"&7- &6MESSAGE [message] &7pour envoyer un message",
@@ -2386,7 +2387,8 @@ public class QCLocale {
 					"&7- &6SOUND [type] [volume] [pitch] &7pour jouer un son",
 					"&7- &6PARTICLES [type] [amount] [quest players only] [world,x,y,z]", "&7  pour afficher des particules",
 					"&7- &6EFFECT [type] [level] [ticks] &7pour donner un effet de potion",
-					"&7- &6OBJECT [branch id] [object id] &7pour exécuter", "&7  un objet (uniquement des objets SERVER autorisés)"),
+					"&7- &6OBJECT [branch id] [object id] &7pour exécuter", "&7  un objet (uniquement des objets SERVER autorisés)",
+					"&7- &6COMMAND [execution_type] [leader_only] [command]", "&7  pour exécuter une commande"),
 			"zh_CN", Utils.asList("&7执行的行为", "&7- &6WAIT [秒数] &7等待时间", "&7- &6MESSAGE [消息] &7发送消息", "&7- &6TITLE [淡入] [持续时间] [淡出] [标题],[子标题]", "&7  发送标题", "&7- &6SOUND [音效名] [音量] [音高] &7 播放音效", "&7- &6PARTICLES [类型] [数量] [只对任务中的玩家有效] [world,x,y,z]", "&7  显示粒子效果", "&7- &6EFFECT [类型] [等级] [刻] &7给予药水效果", "&7- &6OBJECT [分支id] [任务目标 id]", "&7  执行任务目标 (只允许使用服务器任务目标)"),
 			"it_IT", Utils.asList("&7Quali azioni dovrebbero essere eseguite", "&7- &6ASPETTA &7devi aspettare &6[seconds] ", "&7- &6MESSAGGIO [message] &7per inviare un messaggio", "&7- &6TITOLO [fadein] [duration] [fadeout] [title],[subtitle]", "&7  per inviare un titolo", "&7- &6SUONO [type] [volume] [pitch] &7per riprodurre un suono", "&7- &6PARTICELLE [type] [amount] [quest players only] [world,x,y,z]", "&7  per mostrare una particella", "&7- &6EFFETTI [type] [level] [ticks] &7per dare l'effetto di una pozione", "&7- &6OGGETTO [branch id] [object id] &7per esibire", "&7  un oggetto (only SERVER objects allowed)")
 			);

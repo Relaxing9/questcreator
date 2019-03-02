@@ -4,7 +4,7 @@ description: 'Create unlimited custom quests. The only limit is your imagination
 author: PYRRH4
 website: www.pyrrh4.be
 # Techy
-version: 4.9.0
+version: 4.10.0
 api-version: 1.13
 main: be.pyrrh4.questcreator.QuestCreator
 depend: [PyrCore]
