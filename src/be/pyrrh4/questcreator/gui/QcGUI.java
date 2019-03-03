@@ -42,7 +42,7 @@ public class QcGUI extends GUI {
 
 		// add content
 		QCUser targetUser = QCUser.get(target);
-		List<Model> models = Utils.asListMultiple(status.getAvailable(), status.getInProgress(), status.getInCooldown().values(), status.getCompleted(), status.getUnavailable());
+		List<Model> models = Utils.asListMultiple(status.getAvailable(), status.getInProgress(), status.getInCooldown().keySet(), status.getCompleted(), status.getUnavailable());
 		Boolean showCooldown = category.getGuiShowCooldown(target);
 		Boolean showCompleted = category.getGuiShowCompleted(target);
 		Boolean showUnavailable = category.getGuiShowUnavailable(target);
