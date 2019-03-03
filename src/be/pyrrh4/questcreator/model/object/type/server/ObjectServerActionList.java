@@ -45,7 +45,15 @@ public class ObjectServerActionList extends AbstractTimerQuestObject {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getSettingStringList("actions").getParsed(quest.getLeader().getPlayer()).size());
+		List<String> actions = getSettingStringList("actions").getParsed(quest.getLeader().getPlayer());
+		int goal = actions.size();
+		if (goal != 0) {
+			String last = actions.get(goal - 1);
+			if (last.toUpperCase().startsWith("WAIT")) {// because we increment the index at the beginning, before starting the actions, and Quest checks if progress is complete before calling progressInner
+				++goal;
+			}
+		}
+		progress.setGoal(goal);
 	}
 
 	private transient Map<Quest, Long> waitingEnd = new HashMap<Quest, Long>();
