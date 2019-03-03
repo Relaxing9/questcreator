@@ -13,8 +13,6 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
-import su.nightexpress.quantumrpg.api.ItemAPI;
-import su.nightexpress.quantumrpg.modules.EModule;
 
 public class ConditionMMOItemsItem extends Condition {
 
@@ -52,13 +50,14 @@ public class ConditionMMOItemsItem extends Condition {
 		if (getTakeAfterCompletion(parsingPlayer)) {
 			Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
 			if (operation.equals(Operation.HAS)) {
-				EModule module = getSettingEnum("module", EModule.class).getParsed(parsingPlayer);
-				String itemName = getSettingString("item_name").getParsed(parsingPlayer);
+				Type itemType = getSettingEnum("item_type", Type.class).getParsed(parsingPlayer);
+				String itemId = getSettingString("item_id").getParsed(parsingPlayer);
+				ItemData lookItem = new ItemData(null, MMOItems.getItem(itemType, itemId));
 				Integer amount = getSettingInteger("amount").getParsed(parsingPlayer);
 				int count = amount;
 				for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
 					ItemStack item = player.getInventory().getItem(slot);
-					if (item != null && module.equals(ItemAPI.getItemModule(item)) && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().equals(itemName)) {
+					if (item != null && lookItem.isSimilar(item)) {
 						int newCount = item.getAmount() - count;
 						if (newCount <= 0) {
 							count = -newCount;
