@@ -521,10 +521,10 @@ public class QuestCreator extends PyrPlugin {
 				backend = BackEnd.JSON;
 			}
 			this.dataManager = new QCDataManager(backend);
-			dataManager.enable();
 		} else {
-			dataManager.synchronize();
+			dataManager.disable();
 		}
+		dataManager.enable();
 
 		// success
 		return true;
