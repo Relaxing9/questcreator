@@ -83,7 +83,6 @@ import be.pyrrh4.questcreator.util.AdapterQuestObjectType;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.JournalUtils;
 
-// test
 // TODO : later for NPCs, particles patterns (such as PyrParticles)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)
