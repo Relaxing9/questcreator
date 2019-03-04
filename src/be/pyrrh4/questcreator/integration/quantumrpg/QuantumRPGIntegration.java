@@ -36,7 +36,7 @@ public class QuantumRPGIntegration extends PluginIntegration {
 		OBJECT_PLAYER_QUANTUMRPG_ITEM_IDENTIFY = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_IDENTIFY", ObjectPlayerQuantumRPGItemIdentify.class, Category.PLAYER, "QuantumRPG");
 		OBJECT_PLAYER_QUANTUMRPG_ITEM_PICKUP = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_PICKUP", ObjectPlayerQuantumRPGItemPickup.class, Category.PLAYER, "QuantumRPG");
 		OBJECT_PLAYER_QUANTUMRPG_SOCKET_EXTRACT = QObjectType.registerType("PLAYER_QUANTUMRPG_SOCKET_EXTRACT", ObjectPlayerQuantumRPGSocketExtract.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_SERVER_QUANTUMRPG_ITEM_GIVE = QObjectType.registerType("SERVER_QUANTUMRPG_ITEM_GIVE", ObjectServerQuantumRPGItemGive.class, Category.PLAYER, "QuantumRPG");
+		OBJECT_SERVER_QUANTUMRPG_ITEM_GIVE = QObjectType.registerType("SERVER_QUANTUMRPG_ITEM_GIVE", ObjectServerQuantumRPGItemGive.class, Category.SERVER, "QuantumRPG");
 		// condition types
 		CONDITION_QUANTUMRPG_ITEM = ConditionType.registerType("QUANTUMRPG_ITEM", ConditionQuantumRPGItem.class, true, "QuantumRPG");
 		// events

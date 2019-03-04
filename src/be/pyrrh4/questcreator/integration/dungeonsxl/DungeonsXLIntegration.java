@@ -25,7 +25,7 @@ public class DungeonsXLIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = QObjectType.registerType("OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH", ObjectPlayerDungeonsXLDungeonFinish.class, Category.PLAYER, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_FINISH", ObjectPlayerDungeonsXLDungeonFinish.class, Category.PLAYER, "DungeonsXL");
 		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_START", ObjectPlayerDungeonsXLDungeonStart.class, Category.PLAYER, "DungeonsXL");
 		OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = QObjectType.registerType("PLAYER_DUNGEONSXL_FLOOR_START", ObjectPlayerDungeonsXLFloorStart.class, Category.PLAYER, "DungeonsXL");
 		OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = QObjectType.registerType("PLAYER_DUNGEONSXL_MOB_KILL", ObjectPlayerDungeonsXLMobKill.class, Category.PLAYER, "DungeonsXL");
