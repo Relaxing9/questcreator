@@ -1267,6 +1267,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Nome della GUI di questa categoria")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTOPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTOPLORE", file,
+			"en_US", Utils.asList("&7Should the active quests be stopped when", "&7 right-clicked in the GUI"),
+			"fr_FR", Utils.asList("&7Est-ce que les quêtes actives doivent être", "&7 annulées si clic-droit dans le GUI")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE", file,
 			"en_US", Utils.asList("&7Should the quests be started when", "&7 right-clicked in the GUI"),

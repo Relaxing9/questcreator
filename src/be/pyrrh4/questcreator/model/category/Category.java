@@ -40,6 +40,7 @@ public class Category extends QCLoadable<Category> {
 		registerSetting(new SettingStringList("quest_list", Utils.emptyList(), true, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_QUESTLISTLORE.getLines()));
 		registerSetting(new SettingString("gui_name", "Category GUI", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUINAMELORE.getLines()));
 		registerSetting(new SettingBoolean("gui_right_click_start", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE.getLines()));
+		registerSetting(new SettingBoolean("gui_right_click_stop", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTOPLORE.getLines()));
 		registerSetting(new SettingBoolean("gui_show_unavailable", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWUNAVAILABLE.getLines()));
 		registerSetting(new SettingBoolean("gui_show_cooldown", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN.getLines()));
 		registerSetting(new SettingBoolean("gui_show_completed", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED.getLines()));
@@ -74,6 +75,10 @@ public class Category extends QCLoadable<Category> {
 		return getSettingBoolean("gui_right_click_start").getParsed(parsing);
 	}
 
+	public Boolean getGuiRightClickStop(Player parser) {
+		return getSettingBoolean("gui_right_click_stop").getParsed(parser);
+	}
+
 	public Boolean getGuiShowUnavailable(Player parsing) {
 		return getSettingBoolean("gui_show_unavailable").getParsed(parsing);
 	}
@@ -85,7 +90,7 @@ public class Category extends QCLoadable<Category> {
 	public Boolean getGuiShowCompleted(Player parsing) {
 		return getSettingBoolean("gui_show_completed").getParsed(parsing);
 	}
-	
+
 	public Activator getActivator() {
 		return activator;
 	}

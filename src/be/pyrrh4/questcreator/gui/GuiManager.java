@@ -147,13 +147,13 @@ public class GuiManager {
 		else if (!user.isCooldownOver(model.getId())) {
 			if (!showCooldown) return null;
 			ItemData item = model.getItem(target, "item_cooldown", QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN);
-			return item == null ? null : new ItemData("quest_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId()))));
+			return item == null ? null : new ItemData("quest_cooldown_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId()))));
 		}
 		// progress
 		else if (QuestCreator.inst().getData().getQuests().has(new PCUser(target), model.getId())) {
 			Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(target), model.getId());
 			ItemData item = model.getItem(target, "item_progress", QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
-			return item == null ? null : new ItemData("quest_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{detailed_progression}", quest.getDetailedProgression(false, false)));
+			return item == null ? null : new ItemData("quest_progress_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{detailed_progression}", quest.getDetailedProgression(false, false)));
 		}
 		// other
 		else {
@@ -173,7 +173,7 @@ public class GuiManager {
 				} else {
 					detailedErrors = model.getStartConditionsErrors(target.getPlayer(), new ArrayList<Player>());
 				}
-				return new ItemData("quest_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{detailed_errors}", detailedErrors));
+				return new ItemData("quest_unavailable_" + model.getId(), slot < 0 ? item.getSlot() : slot, item.getChance(), item.getItemStack("{name}", model.getName(target), "{description}", model.getDescription(target), "{detailed_errors}", detailedErrors));
 			}
 			// available
 			else {

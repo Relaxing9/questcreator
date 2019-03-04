@@ -11,7 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import be.pyrrh4.pyrcore.PCLocale;
+import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.gui.ClickTolerance;
 import be.pyrrh4.pyrcore.lib.gui.ClickeableItem;
 import be.pyrrh4.pyrcore.lib.gui.GUI;
@@ -21,11 +21,13 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
+import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.model.Model;
 import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.category.PlayerStatus;
 import be.pyrrh4.questcreator.model.category.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.model.util.StopCause;
 import be.pyrrh4.questcreator.quest.QuestManager.CheckResult;
 
 public class QcGUI extends GUI {
@@ -58,9 +60,17 @@ public class QcGUI extends GUI {
 				ClickeableItem clickeableItem = new ClickeableItem(item) {
 					@Override
 					public boolean onClick(final Player player, final ClickType clickType, final GUI gui, final int pageIndex) {
-						Boolean rightClickStart = model.getCategory(target).getGuiRightClickStart(target);
-						if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && (rightClickStart == null ? false : rightClickStart)) {
-							onClickQuestAvailable(model.getId(), target, player, clickType, customClickStartCause, gui, pageIndex);
+						// left-click, informations
+						if (clickType.toString().contains("LEFT")) {
+							QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(target), "{description}", model.getDescription(target));
+						}
+						// right-click
+						else if (clickType.toString().contains("RIGHT")) {
+							if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStart(target)) {
+								startQuest(model.getId(), target, player, customClickStartCause);
+							} else if (item.getId().startsWith("quest_progress_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStop(target)) {
+								stopQuest(model.getId(), target, player);
+							}
 						}
 						return true;
 					}
@@ -115,9 +125,17 @@ public class QcGUI extends GUI {
 					ClickeableItem clickeableItem = new ClickeableItem(item) {
 						@Override
 						public boolean onClick(final Player player, final ClickType clickType, final GUI gui, final int pageIndex) {
-							Boolean rightClickStart = model.getCategory(target).getGuiRightClickStart(target);
-							if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && (rightClickStart == null ? false : rightClickStart)) {
-								onClickQuestAvailable(guiItem.getQuest(), target, player, clickType, customClickStartCause, gui, pageIndex);
+							// left-click, informations
+							if (clickType.toString().contains("LEFT")) {
+								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(target), "{description}", model.getDescription(target));
+							}
+							// right-click
+							else if (clickType.toString().contains("RIGHT")) {
+								if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStart(target)) {
+									startQuest(model.getId(), target, player, customClickStartCause);
+								} else if (item.getId().startsWith("quest_progress_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStop(target)) {
+									stopQuest(model.getId(), target, player);
+								}
 							}
 							return true;
 						}
@@ -172,9 +190,17 @@ public class QcGUI extends GUI {
 					ClickeableItem clickeableItem = new ClickeableItem(item) {
 						@Override
 						public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
-							Boolean rightClickStart = model.getCategory(target).getGuiRightClickStart(target);
-							if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && (rightClickStart == null ? false : rightClickStart)) {
-								onClickQuestAvailable(item.getId().substring("quest_available_".length()), target, player, clickType, customClickStartCause, gui, pageIndex);
+							// left-click, informations
+							if (clickType.toString().contains("LEFT")) {
+								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(target), "{description}", model.getDescription(target));
+							}
+							// right-click
+							else if (clickType.toString().contains("RIGHT")) {
+								if (item.getId().startsWith("quest_available_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStart(target)) {
+									startQuest(model.getId(), target, player, customClickStartCause);
+								} else if (item.getId().startsWith("quest_progress_") && model.getCategory(target) != null && model.getCategory(target).getGuiRightClickStop(target)) {
+									stopQuest(model.getId(), target, player);
+								}
 							}
 							return true;
 						}
@@ -246,27 +272,51 @@ public class QcGUI extends GUI {
 		if (getPages().isEmpty()) createPage();
 	}
 
-	private void onClickQuestAvailable(final String questId, final Player target, final Player player, final ClickType clickType, final StartCause customClickStartCause, final GUI fromGUI, final int fromGUIPageIndex) {
-		Model model = QuestCreator.inst().getModelManager().getModel(questId);
+	private void startQuest(String modelId, Player target, Player whoClicked, StartCause customClickStartCause) {
+		Model model = QuestCreator.inst().getModelManager().getModel(modelId);
 		// unknown model
 		if (model == null) {
-			QuestCreator.inst().error("Couldn't proceed click in GUI " + getName() + " for item quest " + questId + " (unknown model)");
+			QuestCreator.inst().error("Couldn't start quest in GUI " + getName() + " for " + modelId + " (unknown model)");
 			return;
 		}
-		// left click, informations
-		if (clickType.toString().contains("LEFT")) {
-			QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(target), "{description}", model.getDescription(target));
+		// running
+		Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(target), modelId);
+		if (quest != null) {
+			QuestCreator.inst().error("Couldn't start quest in GUI " + getName() + " for " + modelId + " (already active)");
+			return;
 		}
-		// right click, start attempt
-		else if (clickType.toString().contains("RIGHT")) {
-			if (QCPerm.QUESTCREATOR_GUI_START.hasOffline(target)) {
-				if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, player, null).equals(CheckResult.STARTED)) {
-					player.closeInventory();
-				}
-			} else {
-				PCLocale.MSG_GENERIC_NOPERMISSION.send(player, "{plugin}", QuestCreator.inst().getName());
-			}
+		// no permission
+		if (!QCPerm.QUESTCREATOR_GUI_START.has(target)) {
+			//QuestCreator.inst().error("Couldn't start quest in GUI " + getName() + " for " + modelId + " (no permission)");
+			return;
 		}
+		// start attempt
+		if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, customClickStartCause != null ? customClickStartCause : StartCause.GUI_CLICK, target, null).equals(CheckResult.STARTED)) {
+			whoClicked.closeInventory();
+		}
+	}
+
+	private void stopQuest(String modelId, Player target, Player whoClicked) {
+		Model model = QuestCreator.inst().getModelManager().getModel(modelId);
+		// unknown model
+		if (model == null) {
+			QuestCreator.inst().error("Couldn't stop quest in GUI " + getName() + " for " + modelId + " (unknown model)");
+			return;
+		}
+		// not running
+		Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(target), modelId);
+		if (quest == null) {
+			QuestCreator.inst().error("Couldn't stop quest in GUI " + getName() + " for " + modelId + " (not active)");
+			return;
+		}
+		// no permission
+		if (!QCPerm.QUESTCREATOR_GUI_STOP.has(target)) {
+			//QuestCreator.inst().error("Couldn't stop quest in GUI " + getName() + " for " + modelId + " (no permission)");
+			return;
+		}
+		// cancel
+		quest.stop(StopCause.GUI_CANCEL, false, false, true);
+		whoClicked.closeInventory();
 	}
 
 }
