@@ -104,6 +104,7 @@ gui:
     lore:
       - '&7{description}'
       - '{detailed_progression}'
+      - '&bRight click to stop this quest'
   # item_cooldown : will be shown when the quest status is 'completed' and the player hasn't reached max_completions and the cooldown is not over
   item_cooldown:
     type: DIAMOND_SWORD
