@@ -11,6 +11,8 @@ import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
 import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
 import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.gui.ConfirmGUI;
@@ -71,6 +73,13 @@ public class EventsCitizens implements Listener {
 							protected void onConfirm() {
 								for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getElements(new PCUser(player)))) {
 									if (Utils.containsIgnoreCase(category.getQuestList(player), (quest.getModel().getId()))) {
+										// can't stop
+										Player leader = quest.getLeader().getPlayer();
+										if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+											QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
+											return;
+										}
+										// stop
 										quest.stop(StopCause.NPC_CANCEL, false, false, true);
 									}
 								}

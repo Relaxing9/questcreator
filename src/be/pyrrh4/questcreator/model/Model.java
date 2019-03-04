@@ -65,6 +65,7 @@ public class Model extends QCLoadable<Model> {
 		registerSetting(new SettingBoolean("send_object_update_message", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SENDOBJECTUPDATELORE.getLines()));
 		registerSetting(new SettingStringList("restricted_worlds", Utils.emptyList(), false, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_RESTRICTEDWORLDSLORE.getLines()));
 		registerSetting(new SettingPerm("permission", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE.getLines()));
+		registerSetting(new SettingBoolean("allow_stop", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ALLOWSTOPLORE.getLines()));
 		registerSetting(new ItemSetting(this, "gui.item_available", false, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLELORE.getLines()));
 		registerSetting(new ItemSetting(this, "gui.item_available_category", false, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLECATEGORYLORE.getLines()));
 		registerSetting(new ItemSetting(this, "gui.item_progress", false, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMPROGRESSLORE.getLines()));
@@ -141,6 +142,10 @@ public class Model extends QCLoadable<Model> {
 
 	public Perm getPermission(Player parsing) {
 		return getSettingPerm("permission").getParsed(parsing);
+	}
+
+	public Boolean getAllowStop(Player parser) {
+		return getSettingBoolean("allow_stop").getParsed(parser);
 	}
 
 	public ItemData getItemAvailable(Player parsing) {

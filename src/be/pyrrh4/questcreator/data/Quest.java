@@ -818,7 +818,7 @@ public class Quest extends DataElement {
 	 * @param executePostObjects true if post objects (success/fail) should be executed
 	 * @param executeCancelObjects true if the cancel objects should be executed
 	 */
-	private boolean stopping = false;
+	private transient boolean stopping = false;
 
 	public void stop(StopCause stopCause, boolean succeed, boolean executePostObjects, boolean executeCancelObjects) {
 		if (stopping) {

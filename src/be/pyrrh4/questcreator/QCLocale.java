@@ -225,6 +225,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&cPrima completa la quest precedente!")
 			);
 
+	public static final Text MSG_QUESTCREATOR_CANTSTOPQUEST = new Text(
+			"MSG_QUESTCREATOR_CANTSTOPQUEST", file,
+			"en_US", "&6QuestCreator >> &7You can't stop quest &c{quest}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas arrêter la quête &c{quest}&7."
+			);
+
 	public static final Text MSG_QUESTCREATOR_STOPQUEST = new Text(
 			"MSG_QUESTCREATOR_STOPQUEST", file,
 			"en_US", "&6QuestCreator >> &7You stopped quest &c{quest} &7for &c{player}&7.",
@@ -1613,6 +1619,12 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Est-ce que le message de complétion d'objet", "&7 doit être envoyé lorsque l'un des objets d'un", "&7 objet &6GROUP &7est complété"),
 			"zh_CN", Utils.asList("&7当&6一组任务目标&7完成时", "&7是否发送任务目标完成的消息"),
 			"it_IT", Utils.asList("&7Dovrebbe essere inviato il messaggio di completamento dell'oggetto", "&7 quando uno degli obbiettivi di un &6GRUPPO &7di obbiettivi", "&7 è completo")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_ALLOWSTOPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_ALLOWSTOPLORE", file,
+			"en_US", Utils.asList("&7Should the quest leader/players be allowed to stop", "&7 the quest (if no special permission)"),
+			"fr_FR", Utils.asList("&7Est-ce le leader/les joueurs d'une quête sont autorisés", "&7 à l'arrêter (si pas de permission spéciale)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_RESTRICTEDWORLDSLORE = new Text(

@@ -314,6 +314,11 @@ public class QcGUI extends GUI {
 			//QuestCreator.inst().error("Couldn't stop quest in GUI " + getName() + " for " + modelId + " (no permission)");
 			return;
 		}
+		// can't stop
+		if (quest.isUser(new PCUser(whoClicked)) && !quest.getModel().getAllowStop(target) && !QCPerm.QUESTCREATOR_ADMIN.has(whoClicked)) {
+			QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(whoClicked, "{quest}", quest.getModel().getName(target));
+			return;
+		}
 		// cancel
 		quest.stop(StopCause.GUI_CANCEL, false, false, true);
 		whoClicked.closeInventory();

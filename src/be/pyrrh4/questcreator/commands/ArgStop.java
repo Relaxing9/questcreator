@@ -42,6 +42,7 @@ public class ArgStop extends CommandArgument {
 			final Player target = paramPlayer.getPlayer(call, true);
 			if (target != null) {
 				final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+				final boolean admin = paramPlayer.has(call);
 				// no quests
 				if (QuestCreator.inst().getData().getQuests().getElements(new PCUser(target)).isEmpty()) {
 					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(sender, "{player}", target.getName());
@@ -50,7 +51,13 @@ public class ArgStop extends CommandArgument {
 				// stop all
 				else {
 					for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(target))) {
-						quest.stop(self ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
+						// can't stop
+						if (!admin && !quest.getModel().getAllowStop(target) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target));
+							continue;
+						}
+						// stop
+						quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
 						QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", quest.getModel().getName(target));
 						if (!self) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", quest.getModel().getName(target));
 					}
@@ -62,6 +69,7 @@ public class ArgStop extends CommandArgument {
 			final Player target = paramPlayer.getPlayer(call, true);
 			if (target != null) {
 				final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+				final boolean admin = paramPlayer.has(call);
 				// specified model
 				if (paramQuest.has(call)) {
 					Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
@@ -72,8 +80,13 @@ public class ArgStop extends CommandArgument {
 							QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
 							return;
 						}
+						// can't stop
+						if (!admin && !quest.getModel().getAllowStop(target) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target));
+							return;
+						}
 						// cancel
-						quest.stop(self ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
+						quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
 						QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
 						if (!self) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target));
 					}
@@ -96,7 +109,13 @@ public class ArgStop extends CommandArgument {
 						new ActiveQuestSelectorGUI(target, QCLocale.GUI_QUESTCREATOR_STOPSELECTNAME.getLine("{player}", target.getName())) {
 							@Override
 							public void onSelect(Quest quest) {
-								quest.stop(self ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
+								// can't stop
+								if (!admin && !quest.getModel().getAllowStop(target) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
+									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target));
+									return;
+								}
+								// stop
+								quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
 								QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", quest.getModel().getName(target));
 								if (!self) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", quest.getModel().getName(target));
 							}
