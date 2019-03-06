@@ -5,29 +5,51 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.SettingGoto;
-import be.pyrrh4.questcreator.loadable.setting.complex.ConditionListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.condition.Condition;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.parseable.primitive.PPGoto;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectConditions extends AbstractTimerQuestObject {
+public class ObjectConditions extends TimerObject {
 
 	// base
-	public ObjectConditions(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.CONDITIONS);
-		registerSetting(new SettingEnum<ObjectConditions.Type>("conditions_type", "ALL_CORRECT", false, ObjectConditions.Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE.getLines()));
-		registerSetting(new ConditionListSetting(this, "conditions", true, EditorGUI.ICON_IMPORTANT, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
-		registerSetting(new SettingGoto("fail_goto", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOLORE.getLines()));
+	private PPEnum<ObjectConditions.Type> conditionsType = addComponent(new PPEnum<ObjectConditions.Type>("conditions_type", this, "ALL_CORRECT", ObjectConditions.Type.class, "conditions type", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE.getLines()));
+	private LPCondition conditions = addComponent(new LPCondition("conditions", this, true, 19, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
+	private PPGoto failGoto = addComponent(new PPGoto("fail_goto", this, null, false, 20, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOLORE.getLines()));
+
+	public ObjectConditions(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.CONDITIONS, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	public PPEnum<ObjectConditions.Type> getConditionsType() {
+		return conditionsType;
+	}
+
+	public ObjectConditions.Type getConditionsType(Player parser) {
+		return conditionsType.getParsedValue(parser);
+	}
+
+	public LPCondition getConditions() {
+		return conditions;
+	}
+
+	public PPGoto getFailGoto() {
+		return failGoto;
+	}
+
+	public Goto getFailGoto(Player parser) {
+		return failGoto.getParsedValue(parser);
 	}
 
 	// methods
@@ -39,14 +61,13 @@ public class ObjectConditions extends AbstractTimerQuestObject {
 	public CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// location setting
 		Player leader = quest.getLeader().getPlayer();
-		if (!getLoadSetting("location", LocationSetting.class).isValid(leader, leader)) {
+		if (!getLocation().isValid(leader, leader)) {
 			return CallResult.NONE;
 		}
 		// check
 		List<Player> allPlayers = PCUser.getOnlinePlayers(quest.getUsers());
 		int correct = 0;
-		ConditionListSetting conditions = getLoadSetting("conditions");
-		for (Condition condition : conditions.list().values()) {
+		for (Condition condition : conditions.getElements().values()) {
 			Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
 			if (leaderOnly == null) return CallResult.NONE;
 			if (leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
@@ -54,14 +75,14 @@ public class ObjectConditions extends AbstractTimerQuestObject {
 			}
 		}
 		// success
-		ObjectConditions.Type conditionsType = getSettingEnum("conditions_type", ObjectConditions.Type.class).getParsed(leader);
+		ObjectConditions.Type conditionsType = getConditionsType(leader);
 		if (conditionsType == null) return CallResult.NONE;
-		if ((conditionsType.equals(ObjectConditions.Type.ALL_CORRECT) && correct == conditions.list().size())
+		if ((conditionsType.equals(ObjectConditions.Type.ALL_CORRECT) && correct == conditions.getElements().size())
 				|| (conditionsType.equals(ObjectConditions.Type.SINGLE_CORRECT) && correct >= 1)
 				|| (conditionsType.equals(ObjectConditions.Type.ALL_INCORRECT) && correct == 0)
-				|| (conditionsType.equals(ObjectConditions.Type.SINGLE_INCORRECT) && correct < conditions.list().size())) {
+				|| (conditionsType.equals(ObjectConditions.Type.SINGLE_INCORRECT) && correct < conditions.getElements().size())) {
 			// take
-			for (Condition condition : conditions.list().values()) {
+			for (Condition condition : conditions.getElements().values()) {
 				Boolean take = condition.getTakeAfterCompletion(leader);
 				if (take == null) return CallResult.NONE;
 				if (take) {
@@ -80,7 +101,7 @@ public class ObjectConditions extends AbstractTimerQuestObject {
 		}
 		// fail
 		else {
-			Goto failGoto = getSettingGoto("fail_goto").getParsed(leader);
+			Goto failGoto = getFailGoto(leader);
 			if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
 				activeBranch.getCurrentObjects().setCustomGoto(failGoto);
 				progress.setCurrent(1D);

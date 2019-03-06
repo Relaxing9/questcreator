@@ -1,10 +1,14 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingDouble;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPDouble;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
@@ -12,24 +16,34 @@ import be.pyrrh4.questcreator.model.condition.ConditionType;
 public class ConditionMoney extends Condition {
 
 	// base
-	public ConditionMoney(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.MONEY);
-		registerSetting(new SettingDouble("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPDouble amount = addComponent(new PPDouble("amount", this, "1", 0d, Double.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ConditionMoney(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.MONEY, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPDouble getAmount() {
+		return amount;
+	}
+
+	public Double getAmount(Player parser) {
+		return amount.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		Double amount = getSettingDouble("amount").getParsed(player);
-		return amount == null ? false : PyrCore.inst().getVaultIntegration() == null ? false : PyrCore.inst().getVaultIntegration().get(player) >= amount;
+	public boolean isValid(Player player, Player parser) {
+		Double amount = getAmount(parser);
+		if (amount == null || PyrCore.inst().getVaultIntegration() == null) return false;
+		return PyrCore.inst().getVaultIntegration().get(player) >= amount;
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
-		Double amount = getSettingDouble("amount").getParsed(player);
-		if (amount != null && PyrCore.inst().getVaultIntegration() != null) {
-			PyrCore.inst().getVaultIntegration().take(player, amount);
-		}
+	public void take(Player player, Player parser) {
+		Double amount = getAmount(parser);
+		if (amount == null || PyrCore.inst().getVaultIntegration() == null) return;
+		PyrCore.inst().getVaultIntegration().take(player, amount);
 	}
 
 }

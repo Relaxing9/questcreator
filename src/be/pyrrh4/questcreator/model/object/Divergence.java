@@ -4,49 +4,68 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
 import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.loadable.QCLoadable;
-import be.pyrrh4.questcreator.loadable.setting.SettingGoto;
-import be.pyrrh4.questcreator.loadable.setting.complex.ConditionListSetting;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.object.type.ObjectConditions;
+import be.pyrrh4.questcreator.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.parseable.primitive.PPGoto;
 
-public class Divergence extends QCLoadable<Divergence> {
+public class Divergence extends ContainerParseable {
+
+	// FIXME v5 : allow physical actions (PLAYER objects)
 
 	// base
-	public Divergence(Loadable<?> parent, String id, boolean mandatory, Mat icon, List<String> description) {
-		super(parent, id, mandatory, icon, description);
-		registerSetting(new SettingString("text", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCETEXTLORE.getLines()));
-		registerSetting(new SettingString("redo_text", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEREDOTEXTLORE.getLines()));
-		registerSetting(new SettingGoto("goto", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEGOTOLORE.getLines()));
-		registerSetting(new SettingEnum<ObjectConditions.Type>("conditions_type", "ALL_CORRECT", false, ObjectConditions.Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE.getLines()));
-		registerSetting(new ConditionListSetting(this, "conditions", false, EditorGUI.ICON_IMPORTANT, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCECONDITIONSLORE.getLines()));
+	private PPString text = addComponent(new PPString("text", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE.getLines()));
+	private PPString redoText = addComponent(new PPString("redo_text", this, null, true, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE.getLines()));
+	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, true, 2, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE.getLines()));
+	private PPEnum<ObjectConditions.Type> conditionsType = addComponent(new PPEnum<ObjectConditions.Type>("conditions_type", this, "ALL_CORRECT", ObjectConditions.Type.class, "conditions type", false, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE.getLines()));
+	private LPCondition conditions = addComponent(new LPCondition("conditions", this, false, 4, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
+
+	public Divergence(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "divergence choice", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public String getText(Player parsing) {
-		return getSettingString("text").getParsed(parsing);
+	public PPString getText() {
+		return text;
 	}
 
-	public String getRedoText(Player parsing) {
-		return getSettingString("redo_text").getParsed(parsing);
+	public String getText(Player parser) {
+		return text.getParsedValue(parser);
 	}
 
-	public Goto getGoto(Player parsing) {
-		return getSettingGoto("goto").getParsed(parsing);
+	public PPString getRedoText() {
+		return redoText;
 	}
 
-	public ObjectConditions.Type getConditionsType(Player parsing) {
-		return getSettingEnum("conditions_type", ObjectConditions.Type.class).getParsed(parsing);
+	public String getRedoText(Player parser) {
+		return redoText.getParsedValue(parser);
 	}
 
-	public ConditionListSetting getConditions() {
-		return getLoadSetting("conditions", ConditionListSetting.class);
+	public PPGoto getGoto() {
+		return goto_;
+	}
+
+	public Goto getGoto(Player parser) {
+		return goto_.getParsedValue(parser);
+	}
+
+	public PPEnum<ObjectConditions.Type> getConditionsType() {
+		return conditionsType;
+	}
+
+	public ObjectConditions.Type getConditionsType(Player parser) {
+		return conditionsType.getParsedValue(parser);
+	}
+
+	public LPCondition getConditions() {
+		return conditions;
 	}
 
 }

@@ -8,6 +8,7 @@ import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class MythicMobsIntegration extends PluginIntegration {
 
@@ -25,8 +26,8 @@ public class MythicMobsIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_PLAYER_MYTHICMOBS_KILL = QObjectType.registerType("PLAYER_MYTHICMOBS_KILL", ObjectPlayerMythicMobsKill.class, Category.PLAYER, "MythicMobs");
-		OBJECT_SERVER_MYTHICMOBS_SPAWN = QObjectType.registerType("SERVER_MYTHICMOBS_SPAWN", ObjectServerMythicMobsSpawn.class, Category.SERVER, "MythicMobs");
+		OBJECT_PLAYER_MYTHICMOBS_KILL = QObjectType.registerType("PLAYER_MYTHICMOBS_KILL", ObjectPlayerMythicMobsKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "MythicMobs");
+		OBJECT_SERVER_MYTHICMOBS_SPAWN = QObjectType.registerType("SERVER_MYTHICMOBS_SPAWN", ObjectServerMythicMobsSpawn.class, Category.SERVER, CPLocation.Need.REQUIRED, "MythicMobs");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsMythicMobs(), QuestCreator.inst());
 		// register

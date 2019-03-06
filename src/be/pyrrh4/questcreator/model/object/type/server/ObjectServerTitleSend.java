@@ -1,23 +1,34 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.TitleSetting;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.container.CPTitle;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerTitleSend extends AbstractTimerQuestObject {
+public class ObjectServerTitleSend extends TimerObject {
 
 	// base
-	public ObjectServerTitleSend(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_TITLE_SEND, LocationSetting.Need.USELESS);
-		registerSetting(new TitleSetting(this, "title", true, EditorGUI.ICON_TEXT, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
+	private CPTitle title = addComponent(new CPTitle("title", this, true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
+
+	public ObjectServerTitleSend(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_TITLE_SEND, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public CPTitle getTitle() {
+		return title;
 	}
 
 	// methods
@@ -27,8 +38,8 @@ public class ObjectServerTitleSend extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		TitleSetting title = getLoadSetting("title");
-		title.get(quest.getLeader().getPlayer()).send(PCUser.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
+		Player leader = quest.getLeader().getPlayer();
+		title.getParsed(leader).send(PCUser.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
 	}

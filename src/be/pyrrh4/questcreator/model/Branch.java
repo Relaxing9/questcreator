@@ -1,58 +1,75 @@
 package be.pyrrh4.questcreator.model;
 
 import java.util.List;
-import java.util.Map;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
 import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.loadable.QCLoadable;
-import be.pyrrh4.questcreator.loadable.setting.complex.ObjectListSetting;
 import be.pyrrh4.questcreator.model.object.QObject;
+import be.pyrrh4.questcreator.parseable.list.LPQObject;
 
 /**
  * Represents the configuration and data of a quest branch
  */
-public class Branch extends QCLoadable<Branch> {
+public class Branch extends ContainerParseable {
 
 	// base
-	public Branch(Loadable<?> parent, String id, boolean mandatory, Mat icon, List<String> description) {
-		super(parent, id, mandatory, icon, description);
-		registerSetting(new SettingString("name", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_NAMELORE.getLines()));
-		registerSetting(new SettingBoolean("auto_start", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_AUTOSTARTLORE.getLines()));
-		registerSetting(new SettingBoolean("mandatory", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_MANDATORYLORE.getLines()));
-		registerSetting(new SettingString("starts_at", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_STARTSATLORE.getLines()));
-		registerSetting(new ObjectListSetting(this, "objects", true, EditorGUI.ICON_IMPORTANT, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_OBJECTSLORE.getLines()));
+	// FIXME : rename settings
+	private PPString name = addComponent(new PPString("name", this, null, false, 0, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_NAMELORE.getLines()));
+	private PPBoolean autoStart = addComponent(new PPBoolean("auto_start", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_AUTOSTARTLORE.getLines()));
+	private PPBoolean mandatory = addComponent(new PPBoolean("mandatory", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_MANDATORYLORE.getLines()));
+	private PPString startsAt = addComponent(new PPString("starts_at", this, null, true, 3, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_STARTSATLORE.getLines()));
+	private LPQObject objects = addComponent(new LPQObject("objects", this, true, 4, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_OBJECTSLORE.getLines()));
+
+	public Branch(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "quest branch", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public String getName(Player parsing) {
-		return getSettingString("name").getParsed(parsing);
+	public PPString getName() {
+		return name;
 	}
 
-	public Boolean getAutoStart(Player parsing) {
-		return getSettingBoolean("auto_start").getParsed(parsing);
+	public String getName(Player parser) {
+		return name.getParsedValue(parser);
 	}
 
-	public Boolean getMandatory(Player parsing) {
-		return getSettingBoolean("mandatory").getParsed(parsing);
+	public PPBoolean getAutoStart() {
+		return autoStart;
 	}
 
-	public String getStartsAt(Player parsing) {
-		return getSettingString("starts_at").getParsed(parsing);
+	public Boolean getAutoStart(Player parser) {
+		return autoStart.getParsedValue(parser);
 	}
 
-	public Map<String, QObject> getObjects() {
-		return getLoadSetting("objects", ObjectListSetting.class).list();
+	public PPBoolean getMandatory() {
+		return mandatory;
+	}
+
+	public Boolean getMandatory(Player parser) {
+		return mandatory.getParsedValue(parser);
+	}
+
+	public PPString getStartsAt() {
+		return startsAt;
+	}
+
+	public String getStartsAt(Player parser) {
+		return startsAt.getParsedValue(parser);
+	}
+
+	public LPQObject getObjects() {
+		return objects;
 	}
 
 	public QObject getObject(String id) {
-		return getObjects().get(id);
+		return objects.getElement(id);
 	}
 
 }

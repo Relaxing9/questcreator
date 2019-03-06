@@ -34,8 +34,8 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
+import be.pyrrh4.questcreator.loadable.setting.complex.ChoiceListSetting;
 import be.pyrrh4.questcreator.loadable.setting.complex.ConditionListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.DivergenceListSetting;
 import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
@@ -54,13 +54,13 @@ public class ArgSystem extends CommandArgument {
 	private static final Param paramQuest = new Param(Utils.asList("quest", "q"), null, null, false, false);
 	private static final Param paramBranch = new Param(Utils.asList("branch", "b"), null, null, false, false);
 	private static final Param paramObject = new Param(Utils.asList("object", "o"), null, null, false, false);
-	private static final Param paramDivergence = new Param(Utils.asList("divergence", "d"), null, null, false, false);
+	private static final Param paramChoice = new Param(Utils.asList("divergence", "d"), null, null, false, false);
 	private static final Param paramLeader = new Param(Utils.asList("leader", "l"), null, null, false, false);
 	private static final Param paramWikitype = new Param(Utils.asList("wikitype", "wt"), null, null, false, false);
 	private static final Param paramFakecraft = new Param(Utils.asList("fakecraft", "fc"), null, null, false, false);
 
 	public ArgSystem() {
-		super(QuestCreator.inst(), Utils.asList("system"), null, null, false, paramAction, paramPlayer, paramQuest, paramBranch, paramObject, paramDivergence, paramLeader, paramWikitype, paramFakecraft);
+		super(QuestCreator.inst(), Utils.asList("system"), null, null, false, paramAction, paramPlayer, paramQuest, paramBranch, paramObject, paramChoice, paramLeader, paramWikitype, paramFakecraft);
 	}
 
 	@Override
@@ -74,18 +74,18 @@ public class ArgSystem extends CommandArgument {
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user, paramQuest.getString(call));
 				String branchId = paramBranch.getString(call);
 				String objectId = paramObject.getString(call);
-				String divergenceId = paramDivergence.getString(call);
+				String divergenceId = paramChoice.getString(call);
 				if (player != null && quest != null && branchId != null && objectId != null && divergenceId != null) {
 					if (quest.hasRole(user, QuestUserRole.LEADER)) {
 						QObject object = quest.getValidBranchObject(branchId, objectId);
 						if (Utils.instanceOf(object, ObjectDiverge.class)) {
-							ObjectDiverge objectDivergence = (ObjectDiverge) object;
+							ObjectDiverge objectChoice = (ObjectDiverge) object;
 							ObjectProgression progress = quest.getCurrentBranch(branchId).getObjectProgression(objectId);
 							// choose
-							DivergenceListSetting divergences = objectDivergence.getChoices();
-							Divergence divergence = divergences.list().get(divergenceId);
+							ChoiceListSetting divergences = objectChoice.getChoices();
+							Divergence divergence = divergences.getElements().get(divergenceId);
 							if (divergence != null && progress != null && !progress.isComplete()) {
-								Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectDivergence, divergence, player));
+								Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
 								return;
 							}
 						}
@@ -206,7 +206,7 @@ public class ArgSystem extends CommandArgument {
 			//lines.add(spaces.substring(2) + "# " + list.getId() + " (" + Utils.separateOnCaps(list.getClass().getSimpleName()) + ", " + (list.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(list.getDescription()), true).replace(",  ", " ")));
 			//lines.add(spaces.substring(2) + list.getId() + ":");
 			list.addSample();
-			for (Loadable<?> child : Utils.asSortedList(list.list().values())) {
+			for (Loadable<?> child : Utils.asSortedList(list.getElements().values())) {
 				lines.add(spaces + child.getId() + ":" + (compact ? "" : " # sample"));
 				wikiDesc(child, lines, spaces + "  ", compact);
 			}
@@ -217,7 +217,7 @@ public class ArgSystem extends CommandArgument {
 			//lines.add(spaces.substring(2) + "# " + list.getId() + " (" + Utils.separateOnCaps(list.getClass().getSimpleName()) + ", " + (list.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(list.getDescription()), true).replace(",  ", " ")));
 			//lines.add(spaces.substring(2) + list.getId() + ":");
 			list.addSample();
-			for (Condition child : Utils.asSortedList(list.list().values())) {
+			for (Condition child : Utils.asSortedList(list.getElements().values())) {
 				lines.add(spaces + child.getId() + ":" + (compact ? "" : " # sample"));
 				wikiDesc(child, lines, spaces + "  ", compact);
 			}

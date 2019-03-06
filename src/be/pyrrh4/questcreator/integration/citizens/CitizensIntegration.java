@@ -7,37 +7,29 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
-import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
 import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 import net.citizensnpcs.api.ai.Goal;
 import net.citizensnpcs.api.npc.NPC;
 
 public class CitizensIntegration extends PluginIntegration {
 
 	// base
-	public QObjectType OBJECT_PLAYER_NPC_INTERACT = QObjectType.registerType("PLAYER_NPC_INTERACT", ObjectPlayerNpcInteract.class, Category.PLAYER, "Citizens");
-	public QObjectType OBJECT_PLAYER_NPC_KILL = QObjectType.registerType("PLAYER_NPC_KILL", ObjectPlayerNpcKill.class, Category.PLAYER, "Citizens");
-	public QObjectType OBJECT_SERVER_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_NPC_DISPLAY_CHANGE", ObjectServerNpcDisplayChange.class, Category.SERVER);
-	public QObjectType OBJECT_SERVER_NPC_MOVE = QObjectType.registerType("SERVER_NPC_MOVE", ObjectServerNpcMove.class, Category.SERVER);
+	public QObjectType OBJECT_PLAYER_NPC_INTERACT;
+	public QObjectType OBJECT_PLAYER_NPC_KILL;
+	public QObjectType OBJECT_SERVER_NPC_DISPLAY_CHANGE;
+	public QObjectType OBJECT_SERVER_NPC_MOVE;
 	private Map<Integer, NpcData> knownNpcs = new HashMap<Integer, NpcData>();
-	private YMLConfiguration config = null;
 
 	public CitizensIntegration(String pluginName) {
 		super(pluginName);
 	}
 
 	// get
-	/**
-	 * @return the NPC configuration file (<code>/plugins/PyrCore/questcreator_npcs.yml</code>)
-	 */
-	public YMLConfiguration getConfiguration() {
-		return config;
-	}
-
 	/**
 	 * @return a map of known NPCs
 	 */
@@ -68,10 +60,10 @@ public class CitizensIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_PLAYER_NPC_INTERACT = QObjectType.registerType("PLAYER_NPC_INTERACT", ObjectPlayerNpcInteract.class, Category.PLAYER, "Citizens");
-		this.OBJECT_PLAYER_NPC_KILL = QObjectType.registerType("PLAYER_NPC_KILL", ObjectPlayerNpcKill.class, Category.PLAYER, "Citizens");
-		this.OBJECT_SERVER_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_NPC_DISPLAY_CHANGE", ObjectServerNpcDisplayChange.class, Category.SERVER, "Citizens");
-		this.OBJECT_SERVER_NPC_MOVE = QObjectType.registerType("SERVER_NPC_MOVE", ObjectServerNpcMove.class, Category.SERVER, "Citizens");
+		this.OBJECT_PLAYER_NPC_INTERACT = QObjectType.registerType("PLAYER_NPC_INTERACT", ObjectPlayerNpcInteract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_PLAYER_NPC_KILL = QObjectType.registerType("PLAYER_NPC_KILL", ObjectPlayerNpcKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_SERVER_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_NPC_DISPLAY_CHANGE", ObjectServerNpcDisplayChange.class, Category.SERVER, CPLocation.Need.USELESS, "Citizens");
+		this.OBJECT_SERVER_NPC_MOVE = QObjectType.registerType("SERVER_NPC_MOVE", ObjectServerNpcMove.class, Category.SERVER, CPLocation.Need.REQUIRED, "Citizens");
 		// events
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsCitizens(), QuestCreator.inst());
 		// register

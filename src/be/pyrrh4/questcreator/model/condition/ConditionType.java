@@ -3,10 +3,11 @@ package be.pyrrh4.questcreator.model.condition;
 import java.lang.reflect.Constructor;
 import java.util.List;
 
-import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
-import be.pyrrh4.pyrcore.lib.loadable.Creatable;
-import be.pyrrh4.pyrcore.lib.loadable.LoadResult;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.data.CompactDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
 import be.pyrrh4.pyrcore.lib.util.ServerVersion;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -19,8 +20,7 @@ import be.pyrrh4.questcreator.model.condition.type.ConditionQuestWentthroughObje
 import be.pyrrh4.questcreator.model.condition.type.ConditionVariable;
 import be.pyrrh4.questcreator.model.condition.type.ConditionXpLevel;
 
-
-public final class ConditionType implements Creatable<Condition>, Comparable<ConditionType> {
+public final class ConditionType implements Comparable<ConditionType> {
 
 	// special
 	public static final ConditionType ITEM = registerType("ITEM", ConditionItem.class, true);
@@ -34,12 +34,12 @@ public final class ConditionType implements Creatable<Condition>, Comparable<Con
 
 	// registration
 	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
-		return registerType(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, requiredPlugins);
+		return registerType(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
-	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion requiredVersion, String... requiredPlugins) {
+	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
 		id = id.toUpperCase();
-		ConditionType type = new ConditionType(id, conditionClass, canTakeAfterCompletion, requiredVersion, requiredPlugins);
+		ConditionType type = new ConditionType(id, conditionClass, canTakeAfterCompletion, minVersion, maxVersion, requiredPlugins);
 		QuestCreator.inst().getModelManager().getConditionTypes().put(id, type);
 		return type;
 	}
@@ -56,18 +56,19 @@ public final class ConditionType implements Creatable<Condition>, Comparable<Con
 	private String id;
 	private Class<? extends Condition> conditionClass;
 	private boolean canTakeAfterCompletion;
-	private ServerVersion requiredVersion;
+	private ServerVersion minVersion, maxVersion;
 	private List<String> requiredPlugins;
 
 	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
-		this(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, requiredPlugins);
+		this(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
-	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion requiredVersion, String... requiredPlugins) {
+	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
 		this.id = id;
 		this.conditionClass = conditionClass;
 		this.canTakeAfterCompletion = canTakeAfterCompletion;
-		this.requiredVersion = requiredVersion;
+		this.minVersion = minVersion;
+		this.maxVersion = maxVersion;
 		this.requiredPlugins = requiredPlugins == null ? Utils.emptyList() : Utils.asList(requiredPlugins);
 	}
 
@@ -84,8 +85,12 @@ public final class ConditionType implements Creatable<Condition>, Comparable<Con
 		return canTakeAfterCompletion;
 	}
 
-	public ServerVersion getRequiredVersion() {
-		return requiredVersion;
+	public ServerVersion getMinVersion() {
+		return minVersion;
+	}
+
+	public ServerVersion getMaxVersion() {
+		return maxVersion;
 	}
 
 	public List<String> getRequiredPlugins() {
@@ -102,42 +107,50 @@ public final class ConditionType implements Creatable<Condition>, Comparable<Con
 		return null;
 	}
 
-	@Override
-	public LoadResult<Condition> createNew(Loadable<?> parent, String id) {
-		return createNew(parent, id, null, null, null);
-	}
-
-	@Override
-	public LoadResult<Condition> createNew(Loadable<?> parent, String id, YMLConfiguration config, String configPath, String configErrorPrefix) {
+	public Condition createNew(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// invalid version
-		if (ServerVersion.CURRENT.isLessThan(this.getRequiredVersion())) {
-			return new LoadResult<Condition>(parent.loadResult().getConfigErrorPrefix(), new ConditionMoney(parent, id), "condition type '" + this.getId() + "' required at least server version " + this.getRequiredVersion().getName() + " (this server is running " + ServerVersion.CURRENT.getName() + ")", true);
+		if (!ServerVersion.CURRENT.isAtLeast(getMinVersion())) {
+			data.log("condition type " + getId() + " requires at least server version " + getMinVersion().getName());
+			return null;
 		}
-
+		if (!ServerVersion.CURRENT.isLessThan(getMaxVersion())) {
+			data.log("condition type " + getId() + " supports at max server version " + getMaxVersion().getName());
+			return null;
+		}
 		// invalid plugins
 		for (String requiredPlugin : this.getRequiredPlugins()) {
 			if (!Utils.isPluginEnabled(requiredPlugin)) {
-				return new LoadResult<Condition>(parent.loadResult().getConfigErrorPrefix(), new ConditionMoney(parent, id), "condition type '" + this.getId() + "' required plugin " + requiredPlugin + " to be fully enabled", true);
+				data.log("condition type " + getId() + " requires plugin " + requiredPlugin + " to be enabled");
+				return null;
 			}
 		}
-
-		// initialize condition
+		// create
 		try {
 			// create instance
-			Constructor<? extends Condition> constructor = this.getConditionClass().getConstructor(Loadable.class, String.class);
-			Condition condition = constructor.newInstance(parent, id);
-			condition.loadResult().setConfigErrorPrefix(configErrorPrefix);
-			// load settings if from config
-			if (config != null && configPath != null) {
-				condition.loadSettings(config, configPath);
+			Constructor<? extends Condition> constructor = getConditionClass().getConstructor(String.class, Parseable.class, boolean.class, int.class, Mat.class, List.class);
+			Condition component = constructor.newInstance(id, parent, mandatory, editorSlot, editorIcon, editorDescription);
+			// load data
+			data.setComponent(component);
+			component.setLastData(data);
+			if (data instanceof CompactDataLink) {
+				CompactDataLink compact = (CompactDataLink) data;
+				if (compact.getParameters() != null) {
+					component.load(compact);
+				}
+			} else if (data instanceof RegularDataLink) {
+				RegularDataLink regular = (RegularDataLink) data;
+				if (regular.getConfig() != null) {
+					component.load(regular);
+				}
 			}
 			// return
-			return condition.loadResult();
+			return component;
 		}
-		// couldn't initialize
+		// couldn't create
 		catch (Throwable exception) {
+			data.log("unknown error when creating condition " + id + " (" + getConditionClass().getName() + ") with type " + getId());
 			exception.printStackTrace();
-			return new LoadResult<Condition>(parent.loadResult().getConfigErrorPrefix(), new ConditionMoney(parent, id), "an unknown error occured while trying to instanciate condition " + this.getConditionClass().getSimpleName(), true);
+			return null;
 		}
 	}
 
@@ -151,7 +164,7 @@ public final class ConditionType implements Creatable<Condition>, Comparable<Con
 	public String toString() {
 		return getId();
 	}
-	
+
 	@Override
 	public int compareTo(ConditionType o) {
 		return String.CASE_INSENSITIVE_ORDER.compare(getId(), o.getId());

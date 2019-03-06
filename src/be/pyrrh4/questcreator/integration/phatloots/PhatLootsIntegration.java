@@ -8,6 +8,7 @@ import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class PhatLootsIntegration extends PluginIntegration {
 
@@ -25,8 +26,8 @@ public class PhatLootsIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_PLAYER_PHATLOOTS_LOOT = QObjectType.registerType("PLAYER_PHATLOOTS_LOOT", useDE() ? ObjectPlayerPhatlootsLootDE.class : ObjectPlayerPhatlootsLoot.class, Category.PLAYER, "PhatLoots");
-		this.OBJECT_SERVER_PHATLOOTS_LOOT = QObjectType.registerType("SERVER_PHATLOOTS_LOOT", useDE() ? ObjectServerPhatLootsLootDE.class : ObjectServerPhatLootsLoot.class, Category.SERVER, "PhatLoots");
+		this.OBJECT_PLAYER_PHATLOOTS_LOOT = QObjectType.registerType("PLAYER_PHATLOOTS_LOOT", useDE() ? ObjectPlayerPhatlootsLootDE.class : ObjectPlayerPhatlootsLoot.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "PhatLoots");
+		this.OBJECT_SERVER_PHATLOOTS_LOOT = QObjectType.registerType("SERVER_PHATLOOTS_LOOT", useDE() ? ObjectServerPhatLootsLootDE.class : ObjectServerPhatLootsLoot.class, Category.SERVER, CPLocation.Need.REQUIRED, "PhatLoots");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = (useDE() ? new EventsPhatLootsDE() : new EventsPhatLoots()), QuestCreator.inst());
 		// register

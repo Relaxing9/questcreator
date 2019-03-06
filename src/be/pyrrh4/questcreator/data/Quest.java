@@ -44,14 +44,14 @@ import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Branch;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.object.QDistanceObject;
+import be.pyrrh4.questcreator.model.object.DistanceQObject;
 import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.object.QObject.CallResult;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
 import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
 import be.pyrrh4.questcreator.model.object.type.ObjectGroup;
 import be.pyrrh4.questcreator.model.object.type.server.ObjectServerCheckpointCreate;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.model.util.Cooldown;
 import be.pyrrh4.questcreator.model.util.QuestSaving;
 import be.pyrrh4.questcreator.model.util.QuestState;
@@ -414,7 +414,7 @@ public class Quest extends DataElement {
 		private CallResult result;
 	}
 
-	private BranchCallResult checkBranch(BranchProgression activeBranch, Event event, Player player, Player parsingPlayer) {
+	private BranchCallResult checkBranch(BranchProgression activeBranch, Event event, Player player, Player parser) {
 		// check branch
 		BranchCallResult branchResult = new BranchCallResult();
 		branchResult.result = activeBranch.check(event, player);
@@ -427,7 +427,7 @@ public class Quest extends DataElement {
 				// post message and sound
 				activeBranch.getCurrentObjects().postMessageSound(this);
 				// apply goto
-				Goto objectGoto = activeBranch.getCurrentObjects().getCustomGoto() != null ? activeBranch.getCurrentObjects().getCustomGoto() : activeBranch.getCurrentObjects().getSettingGoto("goto").getParsed(parsingPlayer);
+				Goto objectGoto = activeBranch.getCurrentObjects().getCustomGoto() != null ? activeBranch.getCurrentObjects().getCustomGoto() : activeBranch.getCurrentObjects().getSettingGoto("goto").getParsed(parser);
 				ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ?
 						ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
 				// quest end
@@ -440,7 +440,7 @@ public class Quest extends DataElement {
 				}
 				// object : keep going if it's a timer call
 				else if (gotoResult.equals(ApplyGotoResult.OBJECT) && event == null && player == null) {
-					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parsingPlayer);
+					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser);
 					if (subBranchResult.questEnd) {
 						branchResult.questEnd = true;
 					}
@@ -1151,8 +1151,8 @@ public class Quest extends DataElement {
 				if (progressNameSetting == null && !admin) {
 					detailedProgression.addAll(QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSECRET.getLines());
 				} else {
-					if (object instanceof QDistanceObject) {
-						QDistanceObject distanceObject = (QDistanceObject) object;
+					if (object instanceof DistanceQObject) {
+						DistanceQObject distanceObject = (DistanceQObject) object;
 						Text msg = objects.getGroupType(leader).equals(ObjectGroup.Type.SINGLE_OBJECT) ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE)
 								: (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALLSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALL);
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
@@ -1202,8 +1202,8 @@ public class Quest extends DataElement {
 				} else {
 					ObjectProgression objectProgress = active.getA().getObjectProgression(active.getB().getId());
 					if (objectProgress != null) {
-						if (active.getB() instanceof QDistanceObject) {
-							QDistanceObject distanceObject = (QDistanceObject) active.getB();
+						if (active.getB() instanceof DistanceQObject) {
+							DistanceQObject distanceObject = (DistanceQObject) active.getB();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
 									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))).get(0);

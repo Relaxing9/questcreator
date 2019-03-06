@@ -1,32 +1,62 @@
 package be.pyrrh4.questcreator.integration.mythicmobs;
 
+import java.util.List;
+
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import io.lumine.xikage.mythicmobs.MythicMobs;
 import io.lumine.xikage.mythicmobs.api.bukkit.BukkitAPIHelper;
 import io.lumine.xikage.mythicmobs.api.exceptions.InvalidMobTypeException;
 
-public class ObjectServerMythicMobsSpawn extends AbstractTimerQuestObject {
+public class ObjectServerMythicMobsSpawn extends TimerObject {
 
 	// base
-	public ObjectServerMythicMobsSpawn(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMythicMobs().OBJECT_SERVER_MYTHICMOBS_SPAWN);
-		registerSetting(new SettingString("mob_name", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBNAMELORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-		registerSetting(new SettingBoolean("quest_limited_mob", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUESTLIMITEDMOBLORE.getLines()));
+	private PPString mobId = addComponent(new PPString("mob_id", this, null, true, 18, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPBoolean questLimitedMob = addComponent(new PPBoolean("quest_limited_mob", this, "false", true, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUESTLIMITEDMOBLORE.getLines()));
+
+	public ObjectServerMythicMobsSpawn(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMythicMobs().OBJECT_SERVER_MYTHICMOBS_SPAWN, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getMobId() {
+		return mobId;
+	}
+
+	public String getMobId(Player parser) {
+		return mobId.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
+	}
+
+	public PPBoolean getQuestLimitedMob() {
+		return questLimitedMob;
+	}
+
+	public Boolean getQuestLimitedMob(Player parser) {
+		return questLimitedMob.getParsedValue(parser);
 	}
 
 	// methods
@@ -36,21 +66,20 @@ public class ObjectServerMythicMobsSpawn extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		LocationSetting loc = getLoadSetting("location");
 		Player leader = quest.getLeader().getPlayer();
-		String mobName = getSettingString("mob_name").getParsed(leader);
-		Integer amount = getSettingInteger("amount").getParsed(leader);
-		Boolean questLimitedMob = getSettingBoolean("quest_limited_mob").getParsed(leader);
+		String mobId = getMobId(leader);
+		Integer amount = getAmount(leader);
+		Boolean questLimitedMob = getQuestLimitedMob(leader);
 		try {
 			BukkitAPIHelper api = MythicMobs.inst().getAPIHelper();
 			for (int i = 0; i < amount; i++) {
-				Entity entity = api.spawnMythicMob(mobName, loc.getLocationOrRandom(quest.getLeader().getPlayer().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers())));
+				Entity entity = api.spawnMythicMob(mobId, getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader));
 				if (questLimitedMob) {
 					quest.linkMob(entity);
 				}
 			}
 		} catch (InvalidMobTypeException ignored) {
-			QuestCreator.inst().error("Could not spawn MythicMob " + mobName + ", type not found");
+			QuestCreator.inst().error("Could not spawn MythicMob " + mobId + ", type not found");
 		}
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

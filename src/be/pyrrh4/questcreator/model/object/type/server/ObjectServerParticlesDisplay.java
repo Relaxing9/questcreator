@@ -1,30 +1,60 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.versioncompat.particle.ParticleManager;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerParticlesDisplay extends AbstractTimerQuestObject {
+public class ObjectServerParticlesDisplay extends TimerObject {
 
 	// base
-	public ObjectServerParticlesDisplay(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_PARTICLES_DISPLAY, LocationSetting.Need.REQUIRED);
-		registerSetting(new SettingEnum<ParticleManager.Type>("particle_type", ParticleManager.Type.HEART.name(), false, ParticleManager.Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PARTICLETYPELORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-		registerSetting(new SettingBoolean("quest_players_only", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PARTICLEQUESTPLAYERSONLYLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleType = addComponent(new PPEnum<ParticleManager.Type>("particle_type", this, ParticleManager.Type.HEART.name(), ParticleManager.Type.class, "particle type", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PARTICLETYPELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPBoolean questsPlayerOnly = addComponent(new PPBoolean("quest_players_only", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PARTICLEQUESTPLAYERSONLYLORE.getLines()));
+
+	public ObjectServerParticlesDisplay(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_PARTICLES_DISPLAY, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<ParticleManager.Type> getParticleType() {
+		return particleType;
+	}
+
+	public ParticleManager.Type getParticleType(Player parser) {
+		return particleType.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
+	}
+
+	public PPBoolean getQuestsPlayerOnly() {
+		return questsPlayerOnly;
+	}
+
+	public Boolean getQuestsPlayerOnly(Player parser) {
+		return questsPlayerOnly.getParsedValue(parser);
 	}
 
 	// methods
@@ -34,14 +64,13 @@ public class ObjectServerParticlesDisplay extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		LocationSetting loc = getLoadSetting("location");
 		Player leader = quest.getLeader().getPlayer();
-		ParticleManager.Type particleType = getSettingEnum("particle_type", ParticleManager.Type.class).getParsed(leader);
-		Integer amount = getSettingInteger("amount").getParsed(leader);
-		Boolean questPlayersOnly = getSettingBoolean("quest_players_only").getParsed(leader);
-		if (loc.isValid()) {
+		ParticleManager.Type particleType = getParticleType(leader);
+		Integer amount = getAmount(leader);
+		Boolean questPlayersOnly = getQuestsPlayerOnly(leader);
+		if (getLocation().isValid()) {
 			for (int i = 0; i < amount; i++) {
-				Location locat = loc.getLocationOrRandom(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()));
+				Location locat = getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader);
 				ParticleManager.INSTANCE.send(particleType, locat, 1.0F, 1, questPlayersOnly ? PCUser.getOnlinePlayers(quest.getUsers()) : locat.getWorld().getPlayers());
 			}
 		}

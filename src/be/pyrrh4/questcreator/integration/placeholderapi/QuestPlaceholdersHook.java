@@ -8,7 +8,6 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.object.QObject;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;

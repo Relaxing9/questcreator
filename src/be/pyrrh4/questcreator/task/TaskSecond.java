@@ -6,7 +6,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.category.Category;
 
 public class TaskSecond extends BukkitRunnable {
 

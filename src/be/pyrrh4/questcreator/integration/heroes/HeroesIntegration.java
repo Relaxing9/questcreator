@@ -17,6 +17,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class HeroesIntegration extends PluginIntegration implements Listener {
 
@@ -36,7 +37,7 @@ public class HeroesIntegration extends PluginIntegration implements Listener {
 		CONDITION_HEROES_CLASS_LEVEL = ConditionType.registerType("HEROES_CLASS_LEVEL", ConditionHeroesClassLevel.class, false, "Heroes");
 		CONDITION_HEROES_SKILL_LEVEL = ConditionType.registerType("HEROES_SKILL_LEVEL", ConditionHeroesSkill.class, false, "Heroes");
 		// object types
-		OBJECT_SERVER_HEROES_XP_CHANGE = QObjectType.registerType("SERVER_HEROES_XP_CHANGE", ObjectServerHeroesXpChange.class, Category.SERVER, "Heroes");
+		OBJECT_SERVER_HEROES_XP_CHANGE = QObjectType.registerType("SERVER_HEROES_XP_CHANGE", ObjectServerHeroesXpChange.class, Category.SERVER, CPLocation.Need.USELESS, "Heroes");
 		// register
 		QuestCreator.inst().setIntegrationHeroes(this);
 		// events

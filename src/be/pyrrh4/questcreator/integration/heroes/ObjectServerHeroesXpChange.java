@@ -1,5 +1,7 @@
 package be.pyrrh4.questcreator.integration.heroes;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import com.herocraftonline.heroes.Heroes;
@@ -7,25 +9,54 @@ import com.herocraftonline.heroes.characters.Hero;
 import com.herocraftonline.heroes.characters.classes.HeroClass;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingDouble;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPDouble;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerHeroesXpChange extends AbstractTimerQuestObject {
+public class ObjectServerHeroesXpChange extends TimerObject {
 
 	// base
-	public ObjectServerHeroesXpChange(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationHeroes().OBJECT_SERVER_HEROES_XP_CHANGE);
-		registerSetting(new SettingString("class_name", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_HEROESCLASSLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "ADD", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingDouble("value", "1.0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+	private PPString className = addComponent(new PPString("class_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_HEROESCLASSLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 20, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPDouble value = addComponent(new PPDouble("value", this, "1", 0d, Double.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ObjectServerHeroesXpChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationHeroes().OBJECT_SERVER_HEROES_XP_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getClassName() {
+		return className;
+	}
+
+	public String getClassName(Player parser) {
+		return className.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPDouble getValue() {
+		return value;
+	}
+
+	public Double getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
@@ -36,9 +67,9 @@ public class ObjectServerHeroesXpChange extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		String className = getSettingString("class_name").getParsed(leader);
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
-		Double value = getSettingDouble("value").getParsed(leader);
+		String className = getClassName(leader);
+		Operation operation = getOperation(leader);
+		Double value = getValue(leader);
 		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
 			Hero hero = Heroes.getInstance().getCharacterManager().getHero(pl);
 			HeroClass heroClass = className != null ? Heroes.getInstance().getClassManager().getClass(className) : hero.getHeroClass();

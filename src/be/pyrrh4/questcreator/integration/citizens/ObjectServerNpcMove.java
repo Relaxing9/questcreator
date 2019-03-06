@@ -1,6 +1,7 @@
 package be.pyrrh4.questcreator.integration.citizens;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.bukkit.Location;
@@ -8,29 +9,48 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectServerNpcMove extends AbstractTimerQuestObject {
+public class ObjectServerNpcMove extends TimerObject {
 
 	// base
-	public ObjectServerNpcMove(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_MOVE);
-		registerSetting(new SettingInteger("npc", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "WALK_TO", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "WALK_TO", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+
+	public ObjectServerNpcMove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_MOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPInteger getNpc() {
+		return npc;
+	}
+
+	public Integer getNpc(Player parser) {
+		return npc.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
 	}
 
 	// methods
-	private transient NpcData npc = null;
 	private transient Map<Quest, NpcCustomMoveToGoal> walkToWaitCompletion = new HashMap<Quest, NpcCustomMoveToGoal>();
 
 	@Override
@@ -40,9 +60,7 @@ public class ObjectServerNpcMove extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		if (this.npc == null) {
-			this.npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getSettingInteger("npc").getParsed(leader));
-		}
+		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getNpc(leader));
 		if (walkToWaitCompletion == null) this.walkToWaitCompletion = new HashMap<Quest, NpcCustomMoveToGoal>();
 		NPC ent = npc.getNpc();
 		// unknown npc
@@ -60,12 +78,11 @@ public class ObjectServerNpcMove extends AbstractTimerQuestObject {
 			return CallResult.NONE;
 		}
 		// try to spawn it first
-		LocationSetting locSetting = getLoadSetting("location");
 		if (!ent.isSpawned()) {
 			Location loc = npc.getLocation();
 			// was never spawned, so just teleport him there regardless of the operation
 			if (loc == null) {
-				ent.spawn(locSetting.getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers())));
+				ent.spawn(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader));
 				progress.setCurrent(1D);
 				return CallResult.COMPLETE;
 			} else {
@@ -73,15 +90,15 @@ public class ObjectServerNpcMove extends AbstractTimerQuestObject {
 			}
 		}
 		// teleport
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
+		Operation operation = getOperation(leader);
 		if (operation.equals(Operation.TELEPORT)) {
-			ent.teleport(locSetting.getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers())), TeleportCause.PLUGIN);
+			ent.teleport(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader), TeleportCause.PLUGIN);
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
 		}
 		// move
 		else if (operation.equals(Operation.WALK_TO) || operation.equals(Operation.WALK_TO_WAIT_COMPLETION)) {
-			Location loc = locSetting.getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()));
+			Location loc = getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader);
 			// navigator
 			ent.getNavigator().setTarget(loc);
 			// goal

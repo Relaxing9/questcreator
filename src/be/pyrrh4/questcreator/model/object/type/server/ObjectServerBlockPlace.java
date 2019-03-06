@@ -1,27 +1,40 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.BlockSetting;
+import be.pyrrh4.pyrcore.PCLocale;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPMat;
 import be.pyrrh4.pyrcore.lib.util.Utils;
-import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerBlockPlace extends AbstractTimerQuestObject {
+public class ObjectServerBlockPlace extends TimerObject {
 
 	// base
-	public ObjectServerBlockPlace(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_BLOCK_PLACE, LocationSetting.Need.REQUIRED);
-		registerSetting(new BlockSetting(this, "block", true, EditorGUI.ICON_BLOCK, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BLOCKLORE.getLines()));
+	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, PCLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+
+	public ObjectServerBlockPlace(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_BLOCK_PLACE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPMat getBlockType() {
+		return blockType;
+	}
+
+	public Mat getBlockType(Player parser) {
+		return blockType.getParsedValue(parser);
 	}
 
 	// methods
@@ -31,23 +44,22 @@ public class ObjectServerBlockPlace extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		BlockSetting blockSetting = getLoadSetting("block");
-		LocationSetting loc = getLoadSetting("location");
-		// base
 		Player leader = quest.getLeader().getPlayer();
-		if (loc.isBase()) {
-			blockSetting.set(loc.getBase(leader).getBlock(), leader);
+		Mat blockType = getBlockType(leader);
+		// base
+		if (getLocation().isBase()) {
+			blockType.setBlock(getLocation().getBase(leader).getBlock());
 		}
 		// base with near
-		else if (loc.isBaseWithNear()) {
-			for (Block block : Utils.getBlocksAround(loc.getBase(leader), loc.getNear(leader))) {
-				blockSetting.set(block, leader);
+		else if (getLocation().isBaseWithNear()) {
+			for (Block block : Utils.getBlocksAround(getLocation().getBase(leader), getLocation().getNear(leader))) {
+				blockType.setBlock(block);
 			}
 		}
 		// base with bound
-		else if (loc.isBaseWithBound()) {
-			Block base = loc.getBase(leader).getBlock();
-			Block bound = loc.getBound(leader).getBlock();
+		else if (getLocation().isBaseWithBound()) {
+			Block base = getLocation().getBase(leader).getBlock();
+			Block bound = getLocation().getBound(leader).getBlock();
 			double x1 = base.getX(), y1 = base.getY(), z1 = base.getZ();
 			double x2 = bound.getX(), y2 = bound.getY(), z2 = bound.getZ();
 			double minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
@@ -57,7 +69,7 @@ public class ObjectServerBlockPlace extends AbstractTimerQuestObject {
 			for (int x = (int) minX; x <= (int) maxX; x++) {
 				for (int y = (int) minY; y <= (int) maxY; y++) {
 					for (int z = (int) minZ; z <= (int) maxZ; z++) {
-						blockSetting.set(world.getBlockAt(x, y, z), leader);
+						blockType.setBlock(world.getBlockAt(x, y, z));
 					}
 				}
 			}

@@ -7,45 +7,51 @@ import java.util.Map;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.MessageSpecial;
 import be.pyrrh4.pyrcore.lib.messenger.MessageSpecial.JComp;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.ConditionListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.DivergenceListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.condition.Condition;
-import be.pyrrh4.questcreator.model.object.AbstractEventQuestObject;
 import be.pyrrh4.questcreator.model.object.Divergence;
+import be.pyrrh4.questcreator.model.object.EventObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.parseable.list.LPDivergence;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
 
-public class ObjectDiverge extends AbstractEventQuestObject<QuestDivergeEvent> {
+public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 
 	// base
-	public ObjectDiverge(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.DIVERGE, QuestDivergeEvent.class, LocationSetting.Need.USELESS);
-		registerSetting(new SettingInteger("repeat_delay", "30", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_REPEATDELAYLORE.getLines()));
-		registerSetting(new DivergenceListSetting(this, "choices", true, EditorGUI.ICON_IMPORTANT, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE.getLines()));
+	private PPInteger repeatDelay = addComponent(new PPInteger("repeat_delay", this, "30", 0, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_REPEATDELAYLORE.getLines()));
+	private LPDivergence choices = addComponent(new LPDivergence("choices", this, true, 19, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE.getLines()));
+
+	public ObjectDiverge(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.DIVERGE, QuestDivergeEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public Integer getRepeatDelay(Player parsing) {
-		return getSettingInteger("repeat_delay").getParsed(parsing);
+	public PPInteger getRepeatDelay() {
+		return repeatDelay;
 	}
-
-	public DivergenceListSetting getChoices() {
-		return getLoadSetting("choices", DivergenceListSetting.class);
+	
+	public Integer getRepeatDelay(Player parser) {
+		return repeatDelay.getParsedValue(parser);
+	}
+	
+	public LPDivergence getChoices() {
+		return choices;
 	}
 
 	// methods
@@ -55,8 +61,8 @@ public class ObjectDiverge extends AbstractEventQuestObject<QuestDivergeEvent> {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuestDivergeEvent event, Player player) {
-		if (quest.equals(event.getQuest()) && getLoadSetting("choices", DivergenceListSetting.class).list().containsKey(event.getChoice().getId())) {
-			activeBranch.getCurrentObjects().setCustomGoto(event.getChoice().getSettingGoto("goto").getParsed(quest.getLeader().getPlayer()));
+		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId())) {
+			activeBranch.getCurrentObjects().setCustomGoto(event.getChoice().getGoto(quest.getLeader().getPlayer()));
 			quest.getFollowedPath().add(new FollowedObjectData(activeBranch.getBranchId(), getId(), event.getChoice().getId()));
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
@@ -70,13 +76,13 @@ public class ObjectDiverge extends AbstractEventQuestObject<QuestDivergeEvent> {
 			List<Player> online = PCUser.getOnlinePlayers(quest.getUsers());
 			Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));
 			String cantChoose = QCLocale.MSG_QUESTCREATOR_ONLYLEADERDIVERGE.getLine("{quest}", quest.getModel().getName(leader));
-			for (Divergence divergence : getLoadSetting("choices", DivergenceListSetting.class).list().values()) {
+			for (Divergence divergence : choices.getElements().values()) {
 				// conditions check
-				ConditionListSetting conditions = divergence.getConditions();
-				if (!conditions.list().isEmpty()) {
+				LPCondition conditions = divergence.getConditions();
+				if (!conditions.getElements().isEmpty()) {
 					List<Player> allPlayers = PCUser.getOnlinePlayers(quest.getUsers());
 					int correct = 0;
-					for (Condition condition : conditions.list().values()) {
+					for (Condition condition : conditions.getElements().values()) {
 						Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
 						if (leaderOnly == null) continue;
 						if (leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
@@ -85,10 +91,10 @@ public class ObjectDiverge extends AbstractEventQuestObject<QuestDivergeEvent> {
 					}
 					ObjectConditions.Type conditionsType = divergence.getConditionsType(leader);
 					if (conditionsType == null) continue;
-					if (!((conditionsType.equals(ObjectConditions.Type.ALL_CORRECT) && correct == conditions.list().size())
+					if (!((conditionsType.equals(ObjectConditions.Type.ALL_CORRECT) && correct == conditions.getElements().size())
 							|| (conditionsType.equals(ObjectConditions.Type.SINGLE_CORRECT) && correct >= 1)
 							|| (conditionsType.equals(ObjectConditions.Type.ALL_INCORRECT) && correct == 0)
-							|| (conditionsType.equals(ObjectConditions.Type.SINGLE_INCORRECT) && correct < conditions.list().size()))) {
+							|| (conditionsType.equals(ObjectConditions.Type.SINGLE_INCORRECT) && correct < conditions.getElements().size()))) {
 						continue;
 					}
 				}

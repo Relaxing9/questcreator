@@ -18,7 +18,6 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.quest.QuestManager.CheckResult;
 

@@ -1,11 +1,15 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -16,26 +20,57 @@ import be.pyrrh4.questcreator.model.condition.ConditionType;
 public class ConditionVariable extends Condition {
 
 	// base
-	public ConditionVariable(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.VARIABLE);
-		registerSetting(new SettingBoolean("placeholder_api", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PLACEHOLDERAPILORE.getLines()));
-		registerSetting(new SettingString("variable", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VARIABLELORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "EQUALS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingString("value", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE.getLines()));
+	private PPBoolean placeholderAPI = addComponent(new PPBoolean("placeholder_api", this, "false", false, 9, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PLACEHOLDERAPILORE.getLines()));
+	private PPString variable = addComponent(new PPString("variable", this, null, true, 10, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VARIABLELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "EQUALS", Operation.class, "operation", false, 11, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPString value = addComponent(new PPString("value", this, null, true, 12, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE.getLines()));
+
+	public ConditionVariable(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.VARIABLE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPBoolean getPlaceholderAPI() {
+		return placeholderAPI;
+	}
+
+	public Boolean getPlaceholderAPI(Player parser) {
+		return placeholderAPI.getParsedValue(parser);
+	}
+
+	public PPString getVariable() {
+		return variable;
+	}
+
+	public String getVariable(Player parser) {
+		return variable.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPString getValue() {
+		return value;
+	}
+
+	public String getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
+	public boolean isValid(Player player, Player parser) {
 		// settings
-		Boolean placeholderAPI = getSettingBoolean("placeholder_api").getParsed(player);
-		String variable = getSettingString("variable").getParsed(player);
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(player);
-		String value = getSettingString("value").getParsed(player);
-		if (placeholderAPI == null || variable == null || operation == null || value == null) {
-			return false;
-		}
-
+		Boolean placeholderAPI = getPlaceholderAPI(parser);
+		String variable = getVariable(parser);
+		Operation operation = getOperation(player);
+		String value = getValue(parser);
+		if (placeholderAPI == null || variable == null || operation == null || value == null) return false;
 		// check
 		String current = placeholderAPI ? Utils.fillPlaceholderAPI(player, variable) : QCUser.get(player).getVariable(variable);
 		if (operation.equals(Operation.EQUALS)) {
@@ -87,7 +122,7 @@ public class ConditionVariable extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
 		// TODO for QC
 	}
 

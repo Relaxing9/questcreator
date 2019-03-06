@@ -1,25 +1,35 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.EffectListSetting;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.container.CPPotionEffect;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.list.LPPotionEffect;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerPlayerEffectsRemove extends AbstractTimerQuestObject {
+public class ObjectServerPlayerEffectsRemove extends TimerObject {
 
 	// base
-	public ObjectServerPlayerEffectsRemove(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_PLAYER_EFFECTS_REMOVE, LocationSetting.Need.USELESS);
-		registerSetting(new EffectListSetting(this, "effects", true, EditorGUI.ICON_EFFECT, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
+	private LPPotionEffect effects = addComponent(new LPPotionEffect("effects", this, true, 18, EditorGUI.ICON_POTION, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
+
+	public ObjectServerPlayerEffectsRemove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_PLAYER_EFFECTS_REMOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public LPPotionEffect getEffects() {
+		return effects;
 	}
 
 	// methods
@@ -29,10 +39,11 @@ public class ObjectServerPlayerEffectsRemove extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		EffectListSetting effects = getLoadSetting("effects");
 		Player leader = quest.getLeader().getPlayer();
 		for (Player player : PCUser.getOnlinePlayers(quest.getUsers())) {
-			effects.remove(player, leader);
+			for (CPPotionEffect effect : effects.getElements().values()) {
+				effect.remove(player, leader);
+			}
 		}
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

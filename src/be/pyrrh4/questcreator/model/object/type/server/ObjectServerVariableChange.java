@@ -1,33 +1,71 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.parseable.placeholder.PlaceholderParser;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.model.util.QuestUserRole;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerVariableChange extends AbstractTimerQuestObject {
+public class ObjectServerVariableChange extends TimerObject {
 
 	// base
-	public ObjectServerVariableChange(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_VARIABLE_CHANGE, LocationSetting.Need.USELESS);
-		registerSetting(new SettingString("variable", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "ADD", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingString("value", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VALUELORE.getLines()));
-		registerSetting(new SettingBoolean("leader_only", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LEADERONLYLORE.getLines()));
+	private PPString variable = addComponent(new PPString("variable", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPString value = addComponent(new PPString("value", this, null, true, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VALUELORE.getLines()));
+	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "true", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LEADERONLYLORE.getLines()));
+
+	public ObjectServerVariableChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_VARIABLE_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getVariable() {
+		return variable;
+	}
+
+	public String getVariable(Player parser) {
+		return variable.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPString getValue() {
+		return value;
+	}
+
+	public String getValue(Player parser) {
+		return value.getParsedValue(parser);
+	}
+
+	public PPBoolean getLeaderOnly() {
+		return leaderOnly;
+	}
+
+	public Boolean getLeaderOnly(Player parser) {
+		return leaderOnly.getParsedValue(parser);
 	}
 
 	// methods
@@ -39,10 +77,10 @@ public class ObjectServerVariableChange extends AbstractTimerQuestObject {
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set
 		Player leader = quest.getLeader().getPlayer();
-		String variable = getSettingString("variable").getParsed(leader);
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
-		String value = getSettingString("value").getParsed(leader);
-		Boolean leaderOnly = getSettingBoolean("leader_only").getParsed(leader);
+		String variable = getVariable(leader);
+		Operation operation = getOperation(leader);
+		String value = getValue(leader);
+		Boolean leaderOnly = getLeaderOnly(leader);
 		for (PCUser pcUser : quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class))) {
 			// parse value
 			String parsed = PlaceholderParser.parseAll(pcUser.getPlayer(), value);

@@ -1932,32 +1932,32 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Se specificato, e se le condizioni non sono", "&7 complete, il goto sarà chiamato")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCETEXTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCETEXTLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE", file,
 			"en_US", Utils.asList("&7Clickeable text for this divergence"),
 			"fr_FR", Utils.asList("&7Texte clickable pour cette divergence"),
 			"zh_CN", Utils.asList("&7这个分支的可点击文本信息"),
 			"it_IT", Utils.asList("&7Testo cliccabile per questa divergenza")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEREDOTEXTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEREDOTEXTLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE", file,
 			"en_US", Utils.asList("&7Clickeable text for this divergence, displayed when", "&7 the player already clicked it once before"),
 			"fr_FR", Utils.asList("&7Texte clickable pour cette divergence, affiché lorsque", "&7 le joueur l'a déjà cliqué une fois auparavant"),
 			"zh_CN", Utils.asList("&7这个分支的可点击文本信息,", "&7在玩家已点击一次后显示的信息"),
 			"it_IT", Utils.asList("&7Testo cliccabile per questa divergenza, visualizzato quando", "&7 il giocatore l'ha già fatto una volta")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEGOTOLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCEGOTOLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE", file,
 			"en_US", Utils.asList("&7Where should we go when this choice is clicked"),
 			"fr_FR", Utils.asList("&7Où doit-on aller lorsque ce choix est cliqué"),
 			"zh_CN", Utils.asList("&7如果点击这一抉择则执行什么"),
 			"it_IT", Utils.asList("&7Dove dovremmo andare quando viene cliccata questa scelta")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCECONDITIONSLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCECONDITIONSLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE", file,
 			"en_US", Utils.asList("&7List of conditions for the choice to appear"),
 			"fr_FR", Utils.asList("&7Liste de conditions pour que le choix apparaisse"),
 			"zh_CN", Utils.asList("&7出现抉择的条件列表"),
@@ -1972,8 +1972,8 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7La scelta sarà rinviata nella chat", "&7 ogni X secondi")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE", file,
 			"en_US", Utils.asList("&7List of choices that the player can click"),
 			"fr_FR", Utils.asList("&7Liste de choix que ce joueur peut cliquer"),
 			"zh_CN", Utils.asList("&7玩家可点击的抉择列表"),

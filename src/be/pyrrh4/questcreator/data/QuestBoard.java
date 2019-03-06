@@ -20,7 +20,6 @@ import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.category.Category;
 
 public class QuestBoard extends DataBoard<Quest> {
 

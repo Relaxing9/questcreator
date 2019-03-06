@@ -1,10 +1,14 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.lib.Perm;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingPerm;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPPerm;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
@@ -12,25 +16,31 @@ import be.pyrrh4.questcreator.model.condition.ConditionType;
 public class ConditionPermission extends Condition {
 
 	// base
-	public ConditionPermission(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.PERMISSION);
-		registerSetting(new SettingPerm("permission", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_PERMISSIONLORE.getLines()));
+	private PPPerm permission = addComponent(new PPPerm("permission", this, null, false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_PERMISSIONLORE.getLines()));
+
+	public ConditionPermission(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.PERMISSION, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public Perm getPermission(Player parsing) {
-		return getSettingPerm("permission").getParsed(parsing);
+	public PPPerm getPermission() {
+		return permission;
+	}
+
+	public Perm getPermission(Player parser) {
+		return permission.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
+	public boolean isValid(Player player, Player parser) {
 		Perm permission = getPermission(player);
 		return permission == null ? false : permission.has(player);
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
+		// TODO : with vault
 	}
 
 }

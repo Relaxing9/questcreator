@@ -5,6 +5,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class MMOItemsIntegration extends PluginIntegration {
 
@@ -20,7 +21,7 @@ public class MMOItemsIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_SERVER_MMOITEMS_ITEM_GIVE = QObjectType.registerType("SERVER_MMOITEMS_ITEM_GIVE", ObjectServerMMOItemsItemGive.class, Category.SERVER, "MMOItems");
+		OBJECT_SERVER_MMOITEMS_ITEM_GIVE = QObjectType.registerType("SERVER_MMOITEMS_ITEM_GIVE", ObjectServerMMOItemsItemGive.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems");
 		// condition types
 		CONDITION_MMOITEMS_ITEM = ConditionType.registerType("MMOITEMS_ITEM", ConditionMMOItemsItem.class, true, "MMOItems");
 		// register

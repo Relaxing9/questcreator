@@ -12,40 +12,52 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingStringList;
+import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
 import be.pyrrh4.pyrcore.lib.messenger.Title;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.pyrcore.lib.versioncompat.particle.ParticleManager;
 import be.pyrrh4.pyrcore.lib.versioncompat.sound.Sound;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.model.object.TimerObject;
 import be.pyrrh4.questcreator.model.object.type.server.ObjectServerCommandsPerform.ExecutionType;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.model.util.QuestUserRole;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerActionList extends AbstractTimerQuestObject {
+public class ObjectServerActionList extends TimerObject {
 
 	// base
-	public ObjectServerActionList(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_ACTION_LIST, LocationSetting.Need.USELESS);
-		registerSetting(new SettingStringList("actions", Utils.emptyList(), true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+
+	public ObjectServerActionList(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_ACTION_LIST, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPStringList getActions() {
+		return actions;
+	}
+
+	public List<String> getActions(Player parser) {
+		return actions.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		List<String> actions = getSettingStringList("actions").getParsed(quest.getLeader().getPlayer());
+		List<String> actions = getActions(quest.getLeader().getPlayer());
 		int goal = actions.size();
 		if (goal != 0) {
 			String last = actions.get(goal - 1);
@@ -70,7 +82,8 @@ public class ObjectServerActionList extends AbstractTimerQuestObject {
 			}
 		}
 		// complete
-		List<String> rawActions = getSettingStringList("actions").getParsed(quest.getLeader().getPlayer());
+		Player leader = quest.getLeader().getPlayer();
+		List<String> rawActions = getActions(leader);
 		int index = (int) progress.getCurrent();
 		if (index >= rawActions.size()) {
 			progress.setCurrent(progress.getGoal());
@@ -91,7 +104,6 @@ public class ObjectServerActionList extends AbstractTimerQuestObject {
 			// action 'MESSAGE [message]'
 			if (action.equals("MESSAGE")) {
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
-				Player leader = quest.getLeader().getPlayer();
 				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}

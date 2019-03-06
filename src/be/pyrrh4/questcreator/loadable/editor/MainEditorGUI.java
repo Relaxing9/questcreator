@@ -12,15 +12,14 @@ import be.pyrrh4.pyrcore.PyrCore;
 import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
 import be.pyrrh4.pyrcore.lib.loadable.editor.EditorCallback;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorItem;
 import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.pyrcore.lib.util.input.ChatInput;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.category.Category;
 
 public class MainEditorGUI extends EditorGUI {
 

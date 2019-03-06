@@ -1,41 +1,72 @@
 package be.pyrrh4.questcreator.integration.quantumrpg;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.AbstractEventQuestObject;
+import be.pyrrh4.questcreator.model.object.EventObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import su.nightexpress.quantumrpg.api.events.QuantumEntityItemPickupEvent;
 import su.nightexpress.quantumrpg.modules.EModule;
 
-public class ObjectPlayerQuantumRPGItemPickup extends AbstractEventQuestObject<QuantumEntityItemPickupEvent > {
+public class ObjectPlayerQuantumRPGItemPickup extends EventObject<QuantumEntityItemPickupEvent > {
 
 	// base
-	public ObjectPlayerQuantumRPGItemPickup(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationQuantumRPG().OBJECT_PLAYER_QUANTUMRPG_ITEM_PICKUP, QuantumEntityItemPickupEvent.class);
-		registerSetting(new SettingEnum<EModule>("module", null, true, EModule.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGMODULELORE.getLines()));
-		registerSetting(new SettingString("item_name", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGITEMLORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<EModule> module = addComponent(new PPEnum<EModule>("module", this, null, EModule.class, "module", true, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGMODULELORE.getLines()));
+	private PPString itemName = addComponent(new PPString("item_name", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGITEMLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ObjectPlayerQuantumRPGItemPickup(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationQuantumRPG().OBJECT_PLAYER_QUANTUMRPG_ITEM_PICKUP, QuantumEntityItemPickupEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<EModule> getModule() {
+		return module;
+	}
+
+	public EModule getModule(Player parser) {
+		return module.getParsedValue(parser);
+	}
+
+	public PPString getItemName() {
+		return itemName;
+	}
+
+	public String getItemName(Player parser) {
+		return itemName.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getSettingInteger("amount").getParsed(quest.getLeader().getPlayer()));
+		progress.setGoal(getAmount(quest.getLeader().getPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumEntityItemPickupEvent event, Player player) {
 		Player leader = quest.getLeader().getPlayer();
-		EModule module = getSettingEnum("module", EModule.class).getParsed(leader);
-		String itemName = getSettingString("item_name").getParsed(leader);
+		EModule module = getModule(leader);
+		String itemName = getItemName(leader);
 		if ((module != null ? module.equals(event.getModule()) : true)) {
 			if (itemName != null) {
 				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)) {

@@ -1,21 +1,25 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.SettingModel;
 import be.pyrrh4.questcreator.model.Branch;
 import be.pyrrh4.questcreator.model.Model;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObject;
+import be.pyrrh4.questcreator.parseable.primitive.PPModel;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
 
@@ -23,27 +27,64 @@ import be.pyrrh4.questcreator.util.QuestHistoryElement;
 public class ConditionQuestWentthroughObject extends Condition {
 
 	// base
-	public ConditionQuestWentthroughObject(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.QUEST_WENTTHROUGH_OBJECT);
-		registerSetting(new SettingModel("quest", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MODELLORE.getLines()));
-		registerSetting(new SettingString("branch", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BRANCHLORE.getLines()));
-		registerSetting(new SettingString("object", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OBJECTLORE.getLines()));
-		registerSetting(new SettingBoolean("check_last_completion_only", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLASTCOMPLETIONONLYLORE.getLines()));
+	private PPModel quest = addComponent(new PPModel("quest", this, null, true, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MODELLORE.getLines()));
+	private PPString branch = addComponent(new PPString("branch", this, null, true, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BRANCHLORE.getLines()));
+	private PPString object = addComponent(new PPString("object", this, null, true, 11, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OBJECTLORE.getLines()));
+	private PPBoolean checkLastCompletionOnly = addComponent(new PPBoolean("check_last_completion_only", this, "false", false, 12, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLASTCOMPLETIONONLYLORE.getLines()));
+
+	public ConditionQuestWentthroughObject(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.QUEST_WENTTHROUGH_OBJECT, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+	
+	// get
+	public PPModel getQuest() {
+		return quest;
+	}
+	
+	public Model getQuest(Player parser) {
+		return quest.getParsedValue(parser);
+	}
+	
+	public PPString getBranch() {
+		return branch;
+	}
+	
+	public String getBranch(Player parser) {
+		return branch.getParsedValue(parser);
+	}
+	
+	public PPString getObject() {
+		return object;
+	}
+	
+	public String getObject(Player parser) {
+		return object.getParsedValue(parser);
+	}
+	
+	public PPBoolean getCheckLastCompletionOnly() {
+		return checkLastCompletionOnly;
+	}
+	
+	public Boolean getCheckLastCompletionOnly(Player parser) {
+		return checkLastCompletionOnly.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		// settings
-		Model model = getSettingModel("quest").getParsed(player);
-		if (model == null) return false;
-		Branch branch = model.getBranch(getSettingString("branch").getParsed(player));
+	public boolean isValid(Player player, Player parser) {
+		// get
+		Model quest = getQuest(parser);
+		if (quest == null) return false;
+		String branchId = getBranch(parser);
+		Branch branch = branchId != null ? quest.getBranch(branchId) : null;
 		if (branch == null) return false;
-		QObject object = branch.getObject(getSettingString("object").getParsed(player));
+		String objectId = getObject(parser);
+		QObject object = objectId != null ?branch.getObject(objectId) : null;
 		if (object == null) return false;
-
+		Boolean lastOnly = getCheckLastCompletionOnly(parser);
+		if (lastOnly == null) return false;
 		// check
-		return has(parsingPlayer, model, branch, object, getSettingBoolean("check_last_completion_only").getParsed(player));
+		return has(parser, quest, branch, object, lastOnly);
 	}
 
 	public static boolean has(Player player, Model model, Branch branch, QObject object, boolean lastCompletionOnly) {
@@ -75,7 +116,7 @@ public class ConditionQuestWentthroughObject extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
 	}
 
 }

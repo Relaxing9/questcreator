@@ -1,21 +1,25 @@
 package be.pyrrh4.questcreator.integration.phatloots;
 
-import org.bukkit.block.Block;
+import java.util.List;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import de.articdive.phatloots.PhatLootsAPI;
 
-public class ObjectServerPhatLootsLootDE extends AbstractTimerQuestObject {
+public class ObjectServerPhatLootsLootDE extends TimerObject {
 
 	// base
-	public ObjectServerPhatLootsLootDE(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationPhatLoots().OBJECT_SERVER_PHATLOOTS_LOOT);
+	public ObjectServerPhatLootsLootDE(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationPhatLoots().OBJECT_SERVER_PHATLOOTS_LOOT, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods
@@ -25,10 +29,10 @@ public class ObjectServerPhatLootsLootDE extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		LocationSetting loc = getLoadSetting("location");
-		Block block = loc.getBase(quest.getLeader().getPlayer()).getBlock();
+		Player leader = quest.getLeader().getPlayer();
+		Block block = getLocation().getBase(leader).getBlock();
 		if (PhatLootsAPI.isPhatLootChest(block)) {
-			PhatLootsAPI.loot(block, quest.getLeader().getPlayer().getPlayer());
+			PhatLootsAPI.loot(block, leader);
 		}
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

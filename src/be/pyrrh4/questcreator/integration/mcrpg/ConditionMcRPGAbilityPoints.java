@@ -1,10 +1,14 @@
 package be.pyrrh4.questcreator.integration.mcrpg;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -14,17 +18,35 @@ import us.eunoians.mcrpg.players.PlayerManager;
 public class ConditionMcRPGAbilityPoints extends Condition {
 
 	// base
-	public ConditionMcRPGAbilityPoints(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMcRPG().CONDITION_MCRPG_ABILITY_POINTS);
-		registerSetting(new SettingEnum<Operation>("operation", "EQUALS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingInteger("value", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "EQUALS", Operation.class, "operation", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger value = addComponent(new PPInteger("value", this, "1", 0, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ConditionMcRPGAbilityPoints(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMcRPG().CONDITION_MCRPG_ABILITY_POINTS, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPInteger getValue() {
+		return value;
+	}
+
+	public Integer getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
-		Integer value = getSettingInteger("value").getParsed(parsingPlayer);
+	public boolean isValid(Player player, Player parser) {
+		Operation operation = getOperation(parser);
+		Integer value = getValue(parser);
 		if (operation.equals(Operation.EQUALS)) {
 			return PlayerManager.getPlayer(player.getUniqueId()).getAbilityPoints() == value;
 		} else if (operation.equals(Operation.DIFFERENT)) {
@@ -38,11 +60,11 @@ public class ConditionMcRPGAbilityPoints extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
-		if (getTakeAfterCompletion(parsingPlayer)) {
-			Integer value = getSettingInteger("value").getParsed(parsingPlayer);
+	public void take(Player player, Player parser) {
+		if (getTakeAfterCompletion(parser)) {
+			Integer value = getValue(parser);
 			McRPGPlayer user = PlayerManager.getPlayer(player.getUniqueId());
-			int points = user.getAbilityPoints() - value;
+			int points = user.getAbilityPoints() - value;// TODO : better than this, "diff", "at least", ...
 			user.setAbilityPoints(points < 0 ? 0 : points);
 		}
 	}

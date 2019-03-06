@@ -1,9 +1,13 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
@@ -11,24 +15,33 @@ import be.pyrrh4.questcreator.model.condition.ConditionType;
 public class ConditionXpLevel extends Condition {
 
 	// base
-	public ConditionXpLevel(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.XP_LEVEL);
-		registerSetting(new SettingInteger("level", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_XPLEVELLORE.getLines()));
+	private PPInteger level = addComponent(new PPInteger("level", this, "1", 0, Integer.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER_LEVEL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_XPLEVELLORE.getLines()));
+
+	public ConditionXpLevel(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.XP_LEVEL, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPInteger getLevel() {
+		return level;
+	}
+
+	public Integer getLevel(Player parser) {
+		return level.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		Integer level = getSettingInteger("level").getParsed(player);
+	public boolean isValid(Player player, Player parser) {
+		Integer level = getLevel(parser);
 		return level == null ? false : player.getLevel() >= level;
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
-		Integer level = getSettingInteger("level").getParsed(player);
-		if (level != null) {
-			player.setLevel(player.getLevel() - level);
-		}
+	public void take(Player player, Player parser) {
+		Integer level = getLevel(parser);
+		if (level == null) return;
+		player.setLevel(player.getLevel() - level);
 	}
 
 }

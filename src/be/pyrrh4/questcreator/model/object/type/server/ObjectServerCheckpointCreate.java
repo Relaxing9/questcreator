@@ -1,22 +1,39 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.SettingGoto;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.parseable.primitive.PPGoto;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerCheckpointCreate extends AbstractTimerQuestObject {
+public class ObjectServerCheckpointCreate extends TimerObject {
 
 	// base
-	public ObjectServerCheckpointCreate(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_CHECKPOINT_CREATE, LocationSetting.Need.USELESS);
-		registerSetting(new SettingGoto("restart_goto", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE.getLines()));
+	private PPGoto restartGoto = addComponent(new PPGoto("restart_goto", this, null, true, 18, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE.getLines()));
+
+	public ObjectServerCheckpointCreate(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_CHECKPOINT_CREATE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPGoto getRestartGoto() {
+		return restartGoto;
+	}
+
+	public Goto getRestartGoto(Player parser) {
+		return restartGoto.getParsedValue(parser);
 	}
 
 	// methods

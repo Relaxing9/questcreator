@@ -1,11 +1,15 @@
 package be.pyrrh4.questcreator.integration.skillapi;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import com.sucy.skill.SkillAPI;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -13,19 +17,29 @@ import be.pyrrh4.questcreator.model.condition.Condition;
 public class ConditionSkillAPIGroup extends Condition {
 
 	// base
-	public ConditionSkillAPIGroup(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationSkillAPI().CONDITION_SKILLAPI_GROUP);
-		registerSetting(new SettingString("group_name", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPIGROUPLORE.getLines()));
+	private PPString groupName = addComponent(new PPString("group_name", this, null, true, 18, EditorGUI.ICON_GROUP, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPIGROUPLORE.getLines()));
+
+	public ConditionSkillAPIGroup(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationSkillAPI().CONDITION_SKILLAPI_GROUP, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getGroupName() {
+		return groupName;
+	}
+
+	public String getGroupName(Player parser) {
+		return groupName.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		return SkillAPI.getPlayerData(player).hasClass(getSettingString("group_name").getParsed(parsingPlayer));
+	public boolean isValid(Player player, Player parser) {
+		return SkillAPI.getPlayerData(player).hasClass(getGroupName(parser));
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
 	}
 
 }

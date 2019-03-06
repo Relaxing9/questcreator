@@ -1,30 +1,61 @@
 package be.pyrrh4.questcreator.integration.jobsreborn;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import com.gamingmesh.jobs.Jobs;
 import com.gamingmesh.jobs.container.Job;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingDouble;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPDouble;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerJobsRebornXpChange extends AbstractTimerQuestObject {
+public class ObjectServerJobsRebornXpChange extends TimerObject {
 
 	// base
-	public ObjectServerJobsRebornXpChange(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationJobsReborn().OBJECT_SERVER_JOBSREBORN_XP_CHANGE);
-		registerSetting(new SettingString("job_name", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_JOBSJOBNAME.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "ADD", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingDouble("value", "1.0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+	private PPString jobName = addComponent(new PPString("job_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_JOBSJOBNAME.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 20, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPDouble value = addComponent(new PPDouble("value", this, "1", 0d, Double.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ObjectServerJobsRebornXpChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationJobsReborn().OBJECT_SERVER_JOBSREBORN_XP_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getJobName() {
+		return jobName;
+	}
+
+	public String getJobName(Player parser) {
+		return jobName.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPDouble getValue() {
+		return value;
+	}
+
+	public Double getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
@@ -35,9 +66,9 @@ public class ObjectServerJobsRebornXpChange extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
-		Double value = getSettingDouble("value").getParsed(leader);
-		String jobName = getSettingString("job_name").getParsed(leader);
+		Operation operation = getOperation(leader);
+		Double value = getValue(leader);
+		String jobName = getJobName(leader);
 		Job job = jobName != null ? Jobs.getJob(jobName) : null;
 		if (job == null) {
 			QuestCreator.inst().error("Couldn't decode job " + jobName + " in object " + getId() + " in quest " + quest.getModel().getId() + " for " + leader.getName());

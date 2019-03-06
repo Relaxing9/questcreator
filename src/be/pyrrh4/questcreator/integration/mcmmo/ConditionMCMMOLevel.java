@@ -1,13 +1,17 @@
 package be.pyrrh4.questcreator.integration.mcmmo;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import com.gmail.nossr50.api.ExperienceAPI;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -15,19 +19,45 @@ import be.pyrrh4.questcreator.model.condition.Condition;
 public class ConditionMCMMOLevel extends Condition {
 
 	// base
-	public ConditionMCMMOLevel(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMcMMO().CONDITION_MCMMO_LEVEL);
-		registerSetting(new SettingString("skill_name", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCMMOSKILLLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "EQUALS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingInteger("value", "1.0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+	private PPString skillName = addComponent(new PPString("skill_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCMMOSKILLLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "EQUALS", Operation.class, "operation", false, 20, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger value = addComponent(new PPInteger("value", this, "1", 0, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ConditionMCMMOLevel(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMcMMO().CONDITION_MCMMO_LEVEL, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getSkillName() {
+		return skillName;
+	}
+
+	public String getSkillName(Player parser) {
+		return skillName.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPInteger getValue() {
+		return value;
+	}
+
+	public Integer getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		String skillName = getSettingString("skill_name").getParsed(parsingPlayer);
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
-		Integer value = getSettingInteger("value").getParsed(parsingPlayer);
+	public boolean isValid(Player player, Player parser) {
+		String skillName = getSkillName(parser);
+		Operation operation = getOperation(parser);
+		Integer value = getValue(parser);
 		if (operation.equals(Operation.EQUALS)) {
 			return ExperienceAPI.getLevel(player, skillName) == value;
 		} else if (operation.equals(Operation.DIFFERENT)) {
@@ -41,7 +71,7 @@ public class ConditionMCMMOLevel extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
 	}
 
 	// type

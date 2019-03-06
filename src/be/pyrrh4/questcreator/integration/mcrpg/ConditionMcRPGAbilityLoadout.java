@@ -1,9 +1,13 @@
 package be.pyrrh4.questcreator.integration.mcrpg;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -13,22 +17,40 @@ import us.eunoians.mcrpg.types.UnlockedAbilities;
 public class ConditionMcRPGAbilityLoadout extends Condition {
 
 	// base
-	public ConditionMcRPGAbilityLoadout(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMcRPG().CONDITION_MCRPG_ABILITY_LOADOUT);
-		registerSetting(new SettingEnum<UnlockedAbilities>("ability", null, true, UnlockedAbilities.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCRPGABILITYLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "HAS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPEnum<UnlockedAbilities> ability = addComponent(new PPEnum<UnlockedAbilities>("ability", this, null, UnlockedAbilities.class, "ability", true, 18, EditorGUI.ICON_SKILL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCRPGABILITYLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+
+	public ConditionMcRPGAbilityLoadout(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMcRPG().CONDITION_MCRPG_ABILITY_LOADOUT, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<UnlockedAbilities> getAbility() {
+		return ability;
+	}
+
+	public UnlockedAbilities getAbility(Player parser) {
+		return ability.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		UnlockedAbilities ability = getSettingEnum("ability", UnlockedAbilities.class).getParsed(parsingPlayer);
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
+	public boolean isValid(Player player, Player parser) {
+		UnlockedAbilities ability = getAbility(parser);
+		Operation operation = getOperation(parser);
 		return operation.equals(PlayerManager.getPlayer(player.getUniqueId()).getAbilityLoadout().contains(ability) ? Operation.HAS : Operation.HAS_NOT);
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
+	public void take(Player player, Player parser) {
 	}
 
 	// operation

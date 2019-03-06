@@ -9,6 +9,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class SkillAPIIntegration extends PluginIntegration {
 
@@ -42,13 +43,13 @@ public class SkillAPIIntegration extends PluginIntegration {
 		this.CONDITION_SKILLAPI_POINTS = ConditionType.registerType("SKILLAPI_POINTS", ConditionSkillAPIPoints.class, false, "SkillAPI");
 		this.CONDITION_SKILLAPI_TOTALXP= ConditionType.registerType("SKILLAPI_TOTALXP", ConditionSkillAPITotalXp.class, false, "SkillAPI");
 		// object types
-		this.OBJECT_PLAYER_SKILLAPI_CAST = QObjectType.registerType("PLAYER_SKILLAPI_CAST", ObjectPlayerSkillAPICast.class, Category.PLAYER, "SkillAPI");
-		this.OBJECT_PLAYER_SKILLAPI_UPGRADE = QObjectType.registerType("PLAYER_SKILLAPI_UPGRADE", ObjectPlayerSkillAPIUpgrade.class, Category.PLAYER, "SkillAPI");
-		this.OBJECT_PLAYER_SKILLAPI_XP_GAIN = QObjectType.registerType("PLAYER_SKILLAPI_XP_GAIN", ObjectPlayerSkillAPIXpGain.class, Category.PLAYER, "SkillAPI");
-		this.OBJECT_SERVER_SKILLAPI_LEVEL_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_LEVEL_CHANGE", ObjectServerSkillAPILevelChange.class, Category.SERVER, "SkillAPI");
-		this.OBJECT_SERVER_SKILLAPI_CLASS_PROFESS = QObjectType.registerType("SERVER_SKILLAPI_CLASS_PROFESS", ObjectServerSkillAPIClassProfess.class, Category.SERVER, "SkillAPI");
-		this.OBJECT_SERVER_SKILLAPI_POINTS_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_POINTS_CHANGE", ObjectServerSkillAPIPointsChange.class, Category.SERVER, "SkillAPI");
-		this.OBJECT_SERVER_SKILLAPI_XP_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_XP_CHANGE", ObjectServerSkillAPIXpChange.class, Category.SERVER, "SkillAPI");
+		this.OBJECT_PLAYER_SKILLAPI_CAST = QObjectType.registerType("PLAYER_SKILLAPI_CAST", ObjectPlayerSkillAPICast.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "SkillAPI");
+		this.OBJECT_PLAYER_SKILLAPI_UPGRADE = QObjectType.registerType("PLAYER_SKILLAPI_UPGRADE", ObjectPlayerSkillAPIUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "SkillAPI");
+		this.OBJECT_PLAYER_SKILLAPI_XP_GAIN = QObjectType.registerType("PLAYER_SKILLAPI_XP_GAIN", ObjectPlayerSkillAPIXpGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "SkillAPI");
+		this.OBJECT_SERVER_SKILLAPI_LEVEL_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_LEVEL_CHANGE", ObjectServerSkillAPILevelChange.class, Category.SERVER, CPLocation.Need.USELESS, "SkillAPI");
+		this.OBJECT_SERVER_SKILLAPI_CLASS_PROFESS = QObjectType.registerType("SERVER_SKILLAPI_CLASS_PROFESS", ObjectServerSkillAPIClassProfess.class, Category.SERVER, CPLocation.Need.USELESS, "SkillAPI");
+		this.OBJECT_SERVER_SKILLAPI_POINTS_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_POINTS_CHANGE", ObjectServerSkillAPIPointsChange.class, Category.SERVER, CPLocation.Need.USELESS, "SkillAPI");
+		this.OBJECT_SERVER_SKILLAPI_XP_CHANGE = QObjectType.registerType("SERVER_SKILLAPI_XP_CHANGE", ObjectServerSkillAPIXpChange.class, Category.SERVER, CPLocation.Need.USELESS, "SkillAPI");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsSkillAPI(), QuestCreator.inst());
 		// register

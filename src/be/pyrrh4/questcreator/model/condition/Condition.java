@@ -1,6 +1,5 @@
 package be.pyrrh4.questcreator.model.condition;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -8,32 +7,34 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
 import be.pyrrh4.pyrcore.PCLocale;
-import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
-import be.pyrrh4.pyrcore.lib.loadable.LoadResult;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorCallback;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorItem;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingText;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.ListParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.data.CompactDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;
+import be.pyrrh4.pyrcore.lib.parseable.editor.ModifCallback;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPText;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.loadable.QCLoadable;
-import be.pyrrh4.questcreator.model.condition.type.ConditionMoney;
 
-public abstract class Condition extends QCLoadable<Condition> {
+public abstract class Condition extends ContainerParseable {
 
 	// base
 	private ConditionType type;
+	// FIXME v5 : rename settings (not only for condition)
+	private PPBoolean checkLeaderOnly = addComponent(new PPBoolean("check_leader_only", this, "true", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLEADERONLYLORE.getLines()));
+	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
+	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
 
-	public Condition(Loadable<?> parent, String id, ConditionType type) {
-		super(parent, id, true, EditorGUI.ICON_IMPORTANT, Utils.emptyList());
+	public Condition(String id, ConditionType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "condition", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
-		registerSetting(new SettingBoolean("check_leader_only", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLEADERONLYLORE.getLines()));
-		registerSetting(new SettingBoolean("take_after_completion", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
-		registerSetting(new SettingText("error_message", Utils.emptyList(), false, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
 	}
 
 	// get
@@ -41,31 +42,57 @@ public abstract class Condition extends QCLoadable<Condition> {
 		return type;
 	}
 
-	public Boolean getCheckLeaderOnly(Player parsing) {
-		return getSettingBoolean("check_leader_only").getParsed(parsing);
+	public PPBoolean getCheckLeaderOnly() {
+		return checkLeaderOnly;
 	}
 
-	public Boolean getTakeAfterCompletion(Player parsing) {
-		return getSettingBoolean("take_after_completion").getParsed(parsing);
+	public Boolean getCheckLeaderOnly(Player parser) {
+		return checkLeaderOnly.getParsedValue(parser);
 	}
 
-	public Text getErrorMessage(Player parsing) {
-		return getSettingText("error_message").getParsed(parsing);
+	public PPBoolean getTakeAfterCompletion() {
+		return takeAfterCompletion;
+	}
+
+	public Boolean getTakeAfterCompletion(Player parser) {
+		return takeAfterCompletion.getParsedValue(parser);
+	}
+
+	public PPText getErrorMessage() {
+		return errorMessage;
+	}
+
+	public Text getErrorMessage(Player parser) {
+		return errorMessage.getParsedValue(parser);
+	}
+
+	// clone
+	protected Condition() {
+		super();
+	}
+
+	@Override
+	public Condition clone() {
+		Condition clone = (Condition) super.clone();
+		clone.type = type;
+		return clone;
 	}
 
 	/**
 	 * @param player the player to check
-	 * @return true if the player have the condition
+	 * @param parser the parsing player
+	 * @return true if the player has the condition
 	 */
-	public abstract boolean isValid(Player player, Player parsingPlayer);
+	public abstract boolean isValid(Player player, Player parser);
 
 	/**
 	 * @param the players to check
+	 * @param parser the parsing player
 	 * @return true if all the players have the condition
 	 */
-	public boolean isValid(Collection<? extends Player> players, Player parsingPlayer) {
+	public boolean isValid(Collection<? extends Player> players, Player parser) {
 		for (Player player : players) {
-			if (!isValid(player, parsingPlayer)) {
+			if (!isValid(player, parser)) {
 				return false;
 			}
 		}
@@ -75,126 +102,178 @@ public abstract class Condition extends QCLoadable<Condition> {
 	/**
 	 * Take the condition if applicable
 	 * @param player the player
+	 * @param parser the parsing player
 	 */
-	public abstract void take(Player player, Player parsingPlayer);
+	public abstract void take(Player player, Player parser);
 
 	/**
 	 * Take the condition if applicable
 	 * @param player the players
+	 * @param parser the parsing player
 	 */
-	public void take(Collection<? extends Player> players, Player parsingPlayer) {
+	public void take(Collection<? extends Player> players, Player parser) {
 		for (Player player : players) {
-			take(player, parsingPlayer);
+			take(player, parser);
 		}
 	}
 
-	// methods
+	// save
 	@Override
-	public List<String> loadDescribe(String spaces, int depth) {
-		List<String> desc = super.loadDescribe(spaces, depth);
-		desc.add(0, spaces + "§7> §6type §7: §e" + type.getId());
+	public void save(DataLink data) {
+		super.save(data);
+		if (data instanceof CompactDataLink) {
+			CompactDataLink compact = (CompactDataLink) data;
+			compact.setRaw(type.getId() + " " + compact.getRaw());
+		} else if (data instanceof RegularDataLink) {
+			RegularDataLink regular = (RegularDataLink) data;
+			regular.getConfig().set(regular.getPath() + ".type", type.getId());
+		}
+	}
+
+	// editor
+	@Override
+	public List<String> describe(int depth) {
+		List<String> desc = super.describe(depth);
+		String spaces = Utils.copyString(" ", depth + 1);
+		desc.add(1, spaces + " §6> type : §e" + type.getId());
 		return desc;
 	}
 
 	@Override
-	public void saveSettings(YMLConfiguration config, String configRoot) {
-		super.saveSettings(config, configRoot);
-		config.set(configRoot + ".type", type.getId());
-	}
-
-	@Override
-	public int loadEditorFillReplacers(final EditorGUI gui, final EditorGUI parent, final String name, final EditorCallback onModif) {
-		// add item
-		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type",
-				EditorGUI.fillItemLore(QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE.getLines(), "condition type", Utils.asList("§e" + type.getId()), true)) {
+	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
+		// add type selector
+		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override
-			protected void onClick(Player player, ClickType clickType, int pageIndex) {
-				// init sub
-				EditorGUI subEnum = new EditorGUI(gui, "Select type") {
-					private EditorGUI subEnumThis = this;
+			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+				// create sub GUI
+				String name = Utils.getNewInventoryName(gui.getName(), "type");
+				EditorGUI sub = new EditorGUI(getLastData().getPlugin(), gui, name, 9, 7) {
+					private EditorGUI subThis = this;
 					@Override
 					protected void fill() {
-						// values
-						int valueSlot = -1;
-						for (final ConditionType value : Utils.asObjectSortedList(ConditionType.values())) {
-							subEnumThis.setRegularItem(new EditorItem("value_" + value.getId(), ++valueSlot, Mat.ENDER_CHEST, value.getId(), null) {
-								@Override
-								protected void onClick(Player player, ClickType clickType, int pageIndex) {
-									LoadResult<Condition> result = value.createNew(Condition.this.loadParent(), Condition.this.getId());
-									// error loading
-									if (result.getError() != null) {
-										player.sendMessage("§cError : " + result.getError());
-										gui.open(player);
-									}
-									// initialize new GUI and open it
-									else {
-										// clone generic settings
-										Condition res = result.getResult();
-										res.getSettingBoolean("check_leader_only").setValue(getSettingBoolean("check_leader_only").getValue());
-										res.getSettingBoolean("take_after_completion").setValue(getSettingBoolean("take_after_completion").getValue());
-										res.getSettingText("error_message").setValue(getSettingText("error_message").getValue());
-										// replace child and open GUI
-										Condition.this.loadParent().loadEditorReplace(result.getResult(), player, gui, parent, name, onModif);
-										// modif
-										onModif.callback();
-									}
-								}
-							});
-						}
-						// back
-						subEnumThis.setPersistentItem(new EditorItem("back", 52, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+						// current
+						EditorGUI.fillItemCurrent(subThis, player, "type", Utils.asList(type.getId()), null, "condition type", isMandatory(), getEditorIcon(), 0, onModif);
+						// select
+						setRegularItem(new EditorItem("control_item_select", 2, Mat.ENDER_CHEST, PCLocale.GUI_GENERIC_EDITORENUMSELECT.getLine(), PCLocale.GUI_GENERIC_EDITORENUMSELECTLORE.getLines()) {
 							@Override
-							protected void onClick(Player player, ClickType clickType, int pageIndex) {
+							protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+								// selection gui
+								EditorGUI subSelection = new EditorGUI(getLastData().getPlugin(), gui, Utils.getNewInventoryName(gui.getName(), "Select"), 54, 44) {
+									@Override
+									protected void fill() {
+										// add values
+										for (final ConditionType val : ConditionType.values()) {
+											final String valName = val.getId();
+											setRegularItem(new EditorItem("value_" + valName, -1, Mat.ENDER_CHEST, "§6" + valName, null) {
+												@Override
+												protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+													Condition curr = Condition.this;
+													final Condition result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
+													// error loading
+													if (result == null) {
+														player.sendMessage("§cAn unknown error occured, check the console for more details.");
+														gui.open(player);
+													}
+													// success
+													else {
+														// replace result
+														if (Utils.instanceOf(Condition.this.getParent(), ContainerParseable.class)) {
+															((ContainerParseable) Condition.this.getParent()).addComponent(result);
+														} else if (Utils.instanceOf(Condition.this.getParent(), ListParseable.class)) {
+															((ListParseable<Condition>) Condition.this.getParent()).addElement(result);
+														}
+														onModif.callback(subThis, player);
+														// create result GUI
+														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
+														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorMaxRegularSlot()) {
+															private EditorGUI compThis = this;
+															@Override
+															protected void fill() {
+																result.fillEditor(compThis, player, onModif);
+															}
+														};
+														// back item
+														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+															@Override
+															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																gui.getParent().open(player);
+															}
+														});
+														// open it
+														comp.open(player);
+													}
+												}
+											});
+										}
+										// back item
+										setPersistentItem(new EditorItem("control_item_back", 52, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+											@Override
+											protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+												gui.open(player);
+											}
+										});
+									}
+								};
+								// open it
+								subSelection.open(player);
+							}
+						});
+						// back item
+						setPersistentItem(new EditorItem("control_item_back", 8, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+							@Override
+							protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 								gui.open(player);
 							}
 						});
 					}
 				};
-				// open sub
-				subEnum.open(player);
+				// open it
+				sub.open(player);
 			}
 		});
-		// return
-		return 1;
+		// super
+		super.fillEditor(gui, player, onModif);
 	}
 
 	// static methods
 	/**
-	 * Load a condition from a configuration
-	 * @param path the condition root path
-	 * @return the load result
+	 * Load an element from a configuration
+	 * @return the loaded condition, or null if couldn't instantiate it for some reason
 	 */
-	public static LoadResult<Condition> load(Loadable<?> parent, String id, YMLConfiguration config, String configRoot, String configErrorPrefix) {
-		// missing type setting
-		if (!config.contains(configRoot + ".type")) {
-			return new LoadResult<Condition>(parent.loadResult().getConfigErrorPrefix(), new ConditionMoney(parent, id), "missing setting of type 'condition type' at '" + configRoot + ".type'", true);
+	public static Condition load(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		// compact
+		ConditionType type = null;
+		if (data instanceof CompactDataLink) {
+			CompactDataLink compact = (CompactDataLink) data;
+			// missing type setting
+			if (!compact.getParameters().containsKey("type")) {
+				data.log("missing mandatory primitive setting of type condition type");
+				return null;
+			}
+			// invalid type
+			type = ConditionType.valueOf(compact.getParameters().get("type"));
+			if (type == null) {
+				data.log("invalid primitive setting of type condition type");
+				return null;
+			}
+		} else if (data instanceof RegularDataLink) {
+			RegularDataLink regular = (RegularDataLink) data;
+			// missing type setting
+			if (!regular.getConfig().contains(regular.getPath() + ".type")) {
+				data.log("missing mandatory primitive setting of type condition type");
+				return null;
+			}
+			// invalid type
+			type = ConditionType.valueOf(regular.getConfig().getString(regular.getPath() + ".type", ""));
+			if (type == null) {
+				data.log("invalid primitive setting of type condition type");
+				return null;
+			}
+		} else {
+			return null;
 		}
-
-		// invalid type
-		ConditionType type = ConditionType.valueOf(config.getString(configRoot + ".type", null));
-		if (type == null) {
-			return new LoadResult<Condition>(parent.loadResult().getConfigErrorPrefix(), new ConditionMoney(parent, id), "invalid setting of type 'condition type' at '" + configRoot + ".type'", true);
-		}
-
-		// create condition
-		return type.createNew(parent, id, config, configRoot, configErrorPrefix);
-	}
-
-	/**
-	 * Load a condition from a configuration
-	 * @param path the conditions root path
-	 * @return a list of results, or null if no conditions found at this path
-	 */
-	public static List<LoadResult<Condition>> loadList(Loadable<?> parent, YMLConfiguration config, List<String> configRoots, String configErrorPrefix) {
-		List<LoadResult<Condition>> results = new ArrayList<LoadResult<Condition>>();
-		for (String conditionPath : configRoots) {
-			int idIndex = conditionPath.lastIndexOf(".") + 1;
-			String conditionId = idIndex < 0 ? conditionPath : conditionPath.substring(idIndex);
-			LoadResult<Condition> result = load(parent, conditionId, config, conditionPath, configErrorPrefix);
-			result.setError("(condition " + conditionId + ") " + result.getError(), true);
-			results.add(result);
-		}
-		return results;
+		// create
+		return type.createNew(id, parent, data, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 }

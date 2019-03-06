@@ -5,6 +5,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class JobsRebornIntegration extends PluginIntegration {
 
@@ -22,7 +23,7 @@ public class JobsRebornIntegration extends PluginIntegration {
 		// condition types
 		CONDITION_JOBSREBORN_JOB_LEVEL = ConditionType.registerType("CONDITION_JOBSREBORN_JOB_LEVEL", ConditionJobsRebornJobLevel.class, false, "Heroes");
 		// object types
-		OBJECT_SERVER_JOBSREBORN_XP_CHANGE = QObjectType.registerType("SERVER_JOBSREBORN_XP_CHANGE", ObjectServerJobsRebornXpChange.class, Category.SERVER, "Heroes");
+		OBJECT_SERVER_JOBSREBORN_XP_CHANGE = QObjectType.registerType("SERVER_JOBSREBORN_XP_CHANGE", ObjectServerJobsRebornXpChange.class, Category.SERVER, CPLocation.Need.USELESS, "Heroes");
 		// register
 		QuestCreator.inst().setIntegrationJobsReborn(this);
 	}

@@ -1,22 +1,25 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.model.util.QuestUserRole;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerPlayerTeleport extends AbstractTimerQuestObject {
+public class ObjectServerPlayerTeleport extends TimerObject {
 
 	// base
-	public ObjectServerPlayerTeleport(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_PLAYER_TELEPORT, LocationSetting.Need.REQUIRED);
+	public ObjectServerPlayerTeleport(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_PLAYER_TELEPORT, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods
@@ -27,10 +30,10 @@ public class ObjectServerPlayerTeleport extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// teleport
-		LocationSetting loc = getLoadSetting("location");
-		if (loc.canGetRandom()) {
+		if (getLocation().canGetRandom()) {
+			Player leader = quest.getLeader().getPlayer();
 			for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
-				pl.teleport(loc.getLocationOrRandom(quest.getLeader().getPlayer().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER))));
+				pl.teleport(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader));
 			}
 		}
 		progress.setCurrent(1D);

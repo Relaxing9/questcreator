@@ -1,25 +1,39 @@
 package be.pyrrh4.questcreator.model.object.type.player;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
-import be.pyrrh4.questcreator.model.object.QDistanceObject;
+import be.pyrrh4.questcreator.model.object.DistanceQObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectPlayerWalk extends AbstractTimerQuestObject implements QDistanceObject {
+public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 
 	// base
-	public ObjectPlayerWalk(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.PLAYER_WALK, LocationSetting.Need.REQUIRED);
-		registerSetting(new SettingEnum<WalkType>("walk_type", "WALK_TO", false, WalkType.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WALKTYPELORE.getLines()));
+	private PPEnum<WalkType> walkType = addComponent(new PPEnum<WalkType>("walk_type", this, "WALK_TO", WalkType.class, "walk type", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WALKTYPELORE.getLines()));
+
+	public ObjectPlayerWalk(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.PLAYER_WALK, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+	
+	// get
+	public PPEnum<WalkType> getWalkType() {
+		return walkType;
+	}
+	
+	public WalkType getWalkType(Player parser) {
+		return walkType.getParsedValue(parser);
 	}
 
 	// methods
@@ -38,17 +52,16 @@ public class ObjectPlayerWalk extends AbstractTimerQuestObject implements QDista
 
 	@Override
 	public double getDistance(Quest quest) {
-		WalkType walkType = getSettingEnum("walk_type", WalkType.class).getParsed(quest.getLeader().getPlayer());
+		Player leader = quest.getLeader().getPlayer();
+		WalkType walkType = getWalkType(leader);
 		if (walkType != null) {
 			// walk to
-			LocationSetting loc = getLoadSetting("location");
 			if (walkType.equals(WalkType.WALK_TO)) {
 				// check remaining distance
 				double remaining = 0D;
-				Player leader = quest.getLeader().getPlayer();
 				for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
-					if (!loc.isValid(pl, leader)) {
-						double dist = loc.getRemainingDistanceFor(pl);
+					if (!getLocation().isValid(pl, leader)) {
+						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {
 							remaining += dist;
 						} else {
@@ -63,10 +76,9 @@ public class ObjectPlayerWalk extends AbstractTimerQuestObject implements QDista
 			else if (walkType.equals(WalkType.WALK_AWAY_FROM)) {
 				// check remaining distance
 				double remaining = 0D;
-				Player leader = quest.getLeader().getPlayer();
 				for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
-					if (loc.isValid(pl, leader)) {
-						double dist = loc.getRemainingDistanceFor(pl);
+					if (getLocation().isValid(pl, leader)) {
+						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {
 							remaining += dist;
 						} else {

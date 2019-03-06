@@ -5,41 +5,56 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingStringList;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.object.QObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
 public class ObjectGroup extends QObject {
 
 	// base
-	public ObjectGroup(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.GROUP, LocationSetting.Need.USELESS);
-		registerSetting(new SettingEnum<ObjectGroup.Type>("group_type", "ALL_OBJECTS", false, ObjectGroup.Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPTYPELORE.getLines()));
-		registerSetting(new SettingStringList("group_objects", Utils.emptyList(), true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
-		registerSetting(new SettingBoolean("execution_order", "false", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
+	private PPEnum<ObjectGroup.Type> groupType = addComponent(new PPEnum<ObjectGroup.Type>("group_type", this, "ALL_OBJECTS", ObjectGroup.Type.class, "group type", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPTYPELORE.getLines()));
+	private PPStringList groupObjects = addComponent(new PPStringList("group_objects", this, Utils.emptyList(), true, 19, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
+	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
+
+	public ObjectGroup(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.GROUP, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public ObjectGroup.Type getGroupType(Player parsing) {
-		return getSettingEnum("group_type", ObjectGroup.Type.class).getParsed(parsing);
-	}
-	
-	public List<String> getGroupObjects(Player parsing) {
-		return getSettingStringList("group_objects").getParsed(parsing);
+	public PPEnum<ObjectGroup.Type> getGroupType() {
+		return groupType;
 	}
 
-	public Boolean getExecutionOrder(Player parsing) {
-		return getSettingBoolean("execution_order").getParsed(parsing);
+	public ObjectGroup.Type getGroupType(Player parser) {
+		return groupType.getParsedValue(parser);
+	}
+
+	public PPStringList getGroupObjects() {
+		return groupObjects;
+	}
+
+	public List<String> getGroupObjects(Player parser) {
+		return groupObjects.getParsedValue(parser);
+	}
+
+	public PPBoolean getExecutionOrder() {
+		return executionOrder;
+	}
+
+	public Boolean getExecutionOrder(Player parser) {
+		return executionOrder.getParsedValue(parser);
 	}
 
 	// base : custom goto
@@ -62,7 +77,7 @@ public class ObjectGroup extends QObject {
 	}
 
 	// type
-	// TODO : remove this type thing, and add a numeric setting
+	// FIXME v5 : remove this type thing, and add a numeric setting
 	public static enum Type {
 		/**
 		 * the group contains multiple objects and they all need to be completed to continue

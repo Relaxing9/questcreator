@@ -1,25 +1,39 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.List;
+
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingFloat;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPFloat;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerExplosionCreate extends AbstractTimerQuestObject {
+public class ObjectServerExplosionCreate extends TimerObject {
 
 	// base
-	public ObjectServerExplosionCreate(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_EXPLOSION_CREATE, LocationSetting.Need.REQUIRED);
-		registerSetting(new SettingFloat("power", "2.0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXPLOSIONPOWERLORE.getLines()));
+	private PPFloat power = addComponent(new PPFloat("power", this, "2", 0f, Float.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXPLOSIONPOWERLORE.getLines()));
+
+	public ObjectServerExplosionCreate(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_EXPLOSION_CREATE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPFloat getPower() {
+		return power;
+	}
+
+	public Float getPower(Player parser) {
+		return power.getParsedValue(parser);
 	}
 
 	// methods
@@ -29,10 +43,9 @@ public class ObjectServerExplosionCreate extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		LocationSetting locSetting = getLoadSetting("location");
 		Player leader = quest.getLeader().getPlayer();
-		Float power = getSettingFloat("power").getParsed(leader);
-		Location loc = locSetting.getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()));
+		Float power = getPower(leader);
+		Location loc = getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader);
 		if (loc != null) {
 			loc.getWorld().createExplosion(loc, power);
 		}

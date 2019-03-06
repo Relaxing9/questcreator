@@ -1,27 +1,50 @@
 package be.pyrrh4.questcreator.integration.mcrpg;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingFloat;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import us.eunoians.mcrpg.players.McRPGPlayer;
 import us.eunoians.mcrpg.players.PlayerManager;
 
-public class ObjectServerMcRPGAbilityPointsChange extends AbstractTimerQuestObject {
+public class ObjectServerMcRPGAbilityPointsChange extends TimerObject {
 
 	// base
-	public ObjectServerMcRPGAbilityPointsChange(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMcRPG().OBJECT_SERVER_MCRPG_ABILITY_POINTS_CHANGE);
-		registerSetting(new SettingEnum<Operation>("operation", "ADD", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingFloat("value", "1.0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger value = addComponent(new PPInteger("value", this, "1", 0, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ObjectServerMcRPGAbilityPointsChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMcRPG().OBJECT_SERVER_MCRPG_ABILITY_POINTS_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPInteger getValue() {
+		return value;
+	}
+
+	public Integer getValue(Player parser) {
+		return value.getParsedValue(parser);
 	}
 
 	// methods
@@ -32,8 +55,8 @@ public class ObjectServerMcRPGAbilityPointsChange extends AbstractTimerQuestObje
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
-		Integer value = getSettingInteger("value").getParsed(leader);
+		Operation operation = getOperation(leader);
+		Integer value = getValue(leader);
 		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
 			McRPGPlayer user = PlayerManager.getPlayer(pl.getUniqueId());
 			int points = user.getAbilityPoints();

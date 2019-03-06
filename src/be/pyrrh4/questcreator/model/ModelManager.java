@@ -12,7 +12,6 @@ import be.pyrrh4.pyrcore.lib.loadable.LoadResult;
 import be.pyrrh4.pyrcore.lib.util.ServerVersion;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.category.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.category.activator.type.ActivatorNPC;
 import be.pyrrh4.questcreator.model.condition.ConditionType;

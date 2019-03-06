@@ -1,25 +1,38 @@
 package be.pyrrh4.questcreator.integration.worldedit;
 
 import java.io.File;
+import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerWorldEditSchematicPaste extends AbstractTimerQuestObject {
+public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 
 	// base
-	public ObjectServerWorldEditSchematicPaste(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationWorldEdit().OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE);
-		registerSetting(new SettingString("schematic_file", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
+	private PPString schematicFile = addComponent(new PPString("schematic_file", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
+
+	public ObjectServerWorldEditSchematicPaste(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationWorldEdit().OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getSchematicFile() {
+		return schematicFile;
+	}
+
+	public String getSchematicFile(Player parser) {
+		return schematicFile.getParsedValue(parser);
 	}
 
 	// methods
@@ -31,15 +44,14 @@ public class ObjectServerWorldEditSchematicPaste extends AbstractTimerQuestObjec
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// unknown file
 		Player leader = quest.getLeader().getPlayer();
-		File schematicFile = new File(QuestCreator.inst().getDataFolder().getParent() + "/WorldEdit/schematics/" + getSettingString("schematic_file").getParsed(leader));
+		File schematicFile = new File(QuestCreator.inst().getDataFolder().getParent() + "/WorldEdit/schematics/" + getSchematicFile(leader));
 		if (!schematicFile.exists()) {
 			logError("schematic file " + schematicFile.getPath() + " doesn't exist");
 			return CallResult.NONE;
 		}
 		// copy
 		try {
-			LocationSetting loc = getLoadSetting("location");
-			QuestCreator.inst().getIntegrationWorldEdit().pasteSchematic(loc.getBase(leader), schematicFile);
+			QuestCreator.inst().getIntegrationWorldEdit().pasteSchematic(getLocation().getBase(leader), schematicFile);
 		} catch (Throwable exception) {
 			exception.printStackTrace();
 			logError("could not load schematic from file " + schematicFile.getPath() + " (see above)");

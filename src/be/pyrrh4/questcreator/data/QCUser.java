@@ -18,7 +18,6 @@ import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.category.Category;
 import be.pyrrh4.questcreator.model.util.Cooldown;
 import be.pyrrh4.questcreator.util.JournalEntry;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;

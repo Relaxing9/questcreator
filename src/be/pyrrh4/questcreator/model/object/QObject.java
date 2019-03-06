@@ -8,56 +8,58 @@ import org.bukkit.event.inventory.ClickType;
 
 import be.pyrrh4.pyrcore.PCLocale;
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
-import be.pyrrh4.pyrcore.lib.loadable.LoadResult;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorCallback;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorItem;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnumList;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingText;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.SoundSetting;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.ListParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.container.CPSound;
+import be.pyrrh4.pyrcore.lib.parseable.data.CompactDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
+import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;
+import be.pyrrh4.pyrcore.lib.parseable.editor.ModifCallback;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnumList;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPText;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.QCLoadable;
-import be.pyrrh4.questcreator.loadable.setting.SettingGoto;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.ForbiddenActionType;
 import be.pyrrh4.questcreator.model.Goto;
-import be.pyrrh4.questcreator.model.object.type.ObjectNoAction;
+import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.parseable.primitive.PPGoto;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
 /**
  * Represents the configuration and data of a quest object
  */
-public abstract class QObject extends QCLoadable<QObject> {
+public abstract class QObject extends ContainerParseable {
 
 	// base
 	private QObjectType type;
+	private PPString name = addComponent(new PPString("name", this, null, false, 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NAMELORE.getLines()));
+	private PPString progressName = addComponent(new PPString("progress_name", this, null, false, 2, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSNAMELORE.getLines()));
+	private PPText message = addComponent(new PPText("message", this, null, false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE.getLines()));
+	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 4, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
+	private CPSound sound = addComponent(new CPSound("sound", this, false, 5, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
+	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 6, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
 
-	public QObject(Loadable<?> parent, String id, QObjectType type, LocationSetting.Need locationNeed) {
-		super(parent, id, true, EditorGUI.ICON_IMPORTANT, Utils.emptyList());
+	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
+	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
+	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 11, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
+	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 12, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
+	private CPLocation location = null;
+
+	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
-		registerSetting(new SettingString("name", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NAMELORE.getLines()));
-		registerSetting(new SettingString("progress_name", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSNAMELORE.getLines()));
-		registerSetting(new SettingGoto("goto", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
-		registerSetting(new SettingText("message", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE.getLines()));
-		registerSetting(new SettingText("post_message", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
-		registerSetting(new SettingInteger("wait", "0", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
-		registerSetting(new SettingInteger("chance", "100", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
-		registerSetting(new SettingEnumList<ForbiddenActionType>("forbidden", Utils.emptyList(), false, ForbiddenActionType.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
-		registerSetting(new SoundSetting(this, "sound", false, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
-		registerSetting(new SoundSetting(this, "post_sound", false, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
-		if (!locationNeed.equals(LocationSetting.Need.USELESS)) {
-			registerSetting(new LocationSetting(this, "location", locationNeed.equals(LocationSetting.Need.REQUIRED), EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines()));
-		}
+		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 13, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
 
 	// get
@@ -65,48 +67,92 @@ public abstract class QObject extends QCLoadable<QObject> {
 		return type;
 	}
 
-	public String getName(Player parsing) {
-		return getSettingString("name").getParsed(parsing);
+	public PPString getName() {
+		return name;
 	}
 
-	public String getProgressName(Player parsing) {
-		return getSettingString("progress_name").getParsed(parsing);
+	public String getName(Player parser) {
+		return name.getParsedValue(parser);
 	}
 
-	public Goto getGoto(Player parsing) {
-		return getSettingGoto("goto").getParsed(parsing);
+	public PPString getProgressName() {
+		return progressName;
 	}
 
-	public Text getMessage(Player parsing) {
-		return getSettingText("message").getParsed(parsing);
+	public String getProgressName(Player parser) {
+		return progressName.getParsedValue(parser);
 	}
 
-	public Text getPostMessage(Player parsing) {
-		return getSettingText("post_message").getParsed(parsing);
+	public PPGoto getGoto() {
+		return goto_;
 	}
 
-	public Integer getWait(Player parsing) {
-		return getSettingInteger("wait").getParsed(parsing);
+	public Goto getGoto(Player parser) {
+		return goto_.getParsedValue(parser);
 	}
 
-	public Integer getChance(Player parsing) {
-		return getSettingInteger("chance").getParsed(parsing);
+	public PPText getMessage() {
+		return message;
 	}
 
-	public List<ForbiddenActionType> getForbidden(Player parsing) {
-		return getSettingEnumList("forbidden", ForbiddenActionType.class).getParsed(parsing);
+	public Text getMessage(Player parser) {
+		return message.getParsedValue(parser);
 	}
 
-	public SoundSetting getSound() {
-		return getLoadSetting("sound", SoundSetting.class);
+	public PPText getPostMessage() {
+		return postMessage;
 	}
 
-	public SoundSetting getPostSound() {
-		return getLoadSetting("post_sound", SoundSetting.class);
+	public Text getPostMessage(Player parser) {
+		return postMessage.getParsedValue(parser);
 	}
 
-	public LocationSetting getLocation() {
-		return getLoadSetting("location", LocationSetting.class);
+	public PPInteger getWait() {
+		return wait;
+	}
+
+	public Integer getWait(Player parser) {
+		return wait.getParsedValue(parser);
+	}
+
+	public PPInteger getChance() {
+		return chance;
+	}
+
+	public Integer getChance(Player parser) {
+		return chance.getParsedValue(parser);
+	}
+
+	public PPEnumList<ForbiddenActionType> getForbidden() {
+		return forbidden;
+	}
+
+	public List<ForbiddenActionType> getForbidden(Player parser) {
+		return forbidden.getParsedValue(parser);
+	}
+
+	public CPSound getSound() {
+		return sound;
+	}
+
+	public CPSound getPostSound() {
+		return postSound;
+	}
+
+	public CPLocation getLocation() {
+		return location;
+	}
+
+	// clone
+	protected QObject() {
+		super();
+	}
+
+	@Override
+	public QObject clone() {
+		QObject clone = (QObject) super.clone();
+		clone.type = type;
+		return clone;
 	}
 
 	// methods
@@ -120,10 +166,7 @@ public abstract class QObject extends QCLoadable<QObject> {
 			message.send(players, quest.getMessageReplacers(true, true));
 		}
 		// sound
-		SoundSetting sound = getSound();
-		if (sound.isValid()) {
-			sound.play(leader, players);
-		}
+		getSound().play(players, leader);
 	}
 
 	public void postMessageSound(Quest quest) {
@@ -136,25 +179,7 @@ public abstract class QObject extends QCLoadable<QObject> {
 			postMessage.send(players, quest.getMessageReplacers(true, true));
 		}
 		// sound
-		SoundSetting postSound = getPostSound();
-		if (postSound.isValid()) {
-			postSound.play(leader, players);
-		}
-	}
-
-	/** Copy settings to the specified object */
-	public void copySettings(QObject other) {
-		other.getSettingString("name").setValue(getSettingString("name").getValue());
-		other.getSettingString("progress_name").setValue(getSettingString("progress_name").getValue());
-		other.getSettingGoto("goto").setValue(getSettingGoto("goto").getValue());
-		other.getSettingText("message").setValue(getSettingText("message").getValue());
-		other.getSettingText("post_message").setValue(getSettingText("post_message").getValue());
-		other.getSettingInteger("wait").setValue(getSettingInteger("wait").getValue());
-		other.getSettingInteger("chance").setValue(getSettingInteger("chance").getValue());
-		other.getSettingEnumList("forbidden", ForbiddenActionType.class).setValue(getSettingEnumList("forbidden", ForbiddenActionType.class).getValue());
-		getLoadSetting("sound", SoundSetting.class).copySettings(other.getLoadSetting("sound", SoundSetting.class));
-		getLoadSetting("post_sound", SoundSetting.class).copySettings(other.getLoadSetting("post_sound", SoundSetting.class));
-		if (getSettings().containsKey("location") && other.getSettings().containsKey("location")) getLoadSetting("location", LocationSetting.class).copySettings(other.getLoadSetting("location", LocationSetting.class));
+		getPostSound().play(players, leader);
 	}
 
 	/**
@@ -185,126 +210,163 @@ public abstract class QObject extends QCLoadable<QObject> {
 		QuestCreator.inst().error(message);
 	}
 
-	// overriden
+	// save
 	@Override
-	public List<String> loadDescribe(String spaces, int depth) {
-		List<String> desc = super.loadDescribe(spaces, depth);
-		desc.add(0, spaces + "§7> §6type §7: §e" + type.getId());
+	public void save(DataLink data) {
+		super.save(data);
+		if (data instanceof CompactDataLink) {
+			CompactDataLink compact = (CompactDataLink) data;
+			compact.setRaw(type.getId() + " " + compact.getRaw());
+		} else if (data instanceof RegularDataLink) {
+			RegularDataLink regular = (RegularDataLink) data;
+			regular.getConfig().set(regular.getPath() + ".type", type.getId());
+		}
+	}
+
+	// editor
+	@Override
+	public List<String> describe(int depth) {
+		List<String> desc = super.describe(depth);
+		String spaces = Utils.copyString(" ", depth + 1);
+		desc.add(1, spaces + " §6> type : §e" + type.getId());
 		return desc;
 	}
 
 	@Override
-	public void saveSettings(YMLConfiguration config, String configRoot) {
-		super.saveSettings(config, configRoot);
-		config.set(configRoot + ".type", type.getId());
-	}
-
-	@Override
-	public int loadEditorFillReplacers(final EditorGUI gui, final EditorGUI parent, final String name, final EditorCallback onModif) {
-		// add item
-		gui.setRegularItem(new EditorItem("object_type", 0, Mat.ENDER_CHEST, "§6type",
-				EditorGUI.fillItemLore(QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines(), "object type", Utils.asList("§e" + type.getId()), true)) {
+	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
+		// add type selector
+		gui.setRegularItem(new EditorItem("object_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override
-			protected void onClick(Player player, ClickType clickType, int pageIndex) {
-				// init sub
-				EditorGUI subEnum = new EditorGUI(gui, "Select type") {
-					private EditorGUI subEnumThis = this;
+			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+				// create sub GUI
+				String name = Utils.getNewInventoryName(gui.getName(), "type");
+				EditorGUI sub = new EditorGUI(getLastData().getPlugin(), gui, name, 9, 7) {
+					private EditorGUI subThis = this;
 					@Override
 					protected void fill() {
-						// values
-						int valueSlot = -1;
-						for (final QObjectType value : Utils.asObjectSortedList(QObjectType.values())) {
-							subEnumThis.setRegularItem(new EditorItem("value_" + value.getId(), ++valueSlot, Mat.ENDER_CHEST, value.getId(), null) {
-								@Override
-								protected void onClick(Player player, ClickType clickType, int pageIndex) {
-									LoadResult<QObject> result = value.createNew(QObject.this.loadParent(), QObject.this.getId());
-									// error loading
-									if (result.getError() != null) {
-										player.sendMessage("§cError : " + result.getError());
-										gui.open(player);
-									}
-									// initialize new GUI and open it
-									else {
-										// clone generic settings
-										QObject res = result.getResult();
-										res.getSettingString("name").setValue(getSettingString("name").getValue());
-										res.getSettingString("progress_name").setValue(getSettingString("progress_name").getValue());
-										res.getSettingGoto("goto").setValue(getSettingGoto("goto").getValue());
-										res.getSettingText("message").setValue(getSettingText("message").getValue());
-										res.getSettingText("post_message").setValue(getSettingText("post_message").getValue());
-										res.getSettingInteger("wait").setValue(getSettingInteger("wait").getValue());
-										res.getSettingInteger("chance").setValue(getSettingInteger("chance").getValue());
-										res.getSettingEnumList("forbidden", ForbiddenActionType.class).setValue(getSettingEnumList("forbidden", ForbiddenActionType.class).getValue());
-										res.getLoadSettings().remove("sound");
-										res.registerSetting(getLoadSetting("sound", SoundSetting.class));
-										res.getLoadSettings().remove("post_sound");
-										res.registerSetting(getLoadSetting("post_sound", SoundSetting.class));
-										if (res.getLoadSettings().containsKey("location") && getLoadSettings().containsKey("location")) {
-											res.getLoadSettings().remove("location");
-											res.registerSetting(getLoadSetting("location", LocationSetting.class).clone());
-										}
-										// replace child and open GUI
-										QObject.this.loadParent().loadEditorReplace(res, player, gui, parent, name, onModif);
-										// modif
-										onModif.callback();
-									}
-								}
-							});
-						}
-						// backOsw
-						subEnumThis.setPersistentItem(new EditorItem("back", 52, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+						// current
+						EditorGUI.fillItemCurrent(subThis, player, "type", Utils.asList(type.getId()), null, "quest object type", isMandatory(), getEditorIcon(), 0, onModif);
+						// select
+						setRegularItem(new EditorItem("control_item_select", 2, Mat.ENDER_CHEST, PCLocale.GUI_GENERIC_EDITORENUMSELECT.getLine(), PCLocale.GUI_GENERIC_EDITORENUMSELECTLORE.getLines()) {
 							@Override
-							protected void onClick(Player player, ClickType clickType, int pageIndex) {
+							protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+								// selection gui
+								EditorGUI subSelection = new EditorGUI(getLastData().getPlugin(), gui, Utils.getNewInventoryName(gui.getName(), "Select"), 54, 44) {
+									@Override
+									protected void fill() {
+										// add values
+										for (final QObjectType val : QObjectType.values()) {
+											final String valName = val.getId();
+											setRegularItem(new EditorItem("value_" + valName, -1, Mat.ENDER_CHEST, "§6" + valName, null) {
+												@Override
+												protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+													QObject curr = QObject.this;
+													final QObject result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
+													// error loading
+													if (result == null) {
+														player.sendMessage("§cAn unknown error occured, check the console for more details.");
+														gui.open(player);
+													}
+													// success
+													else {
+														// replace result
+														if (Utils.instanceOf(QObject.this.getParent(), ContainerParseable.class)) {
+															((ContainerParseable) QObject.this.getParent()).addComponent(result);
+														} else if (Utils.instanceOf(QObject.this.getParent(), ListParseable.class)) {
+															((ListParseable<QObject>) QObject.this.getParent()).addElement(result);
+														}
+														onModif.callback(subThis, player);
+														// create result GUI
+														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
+														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorMaxRegularSlot()) {
+															private EditorGUI compThis = this;
+															@Override
+															protected void fill() {
+																result.fillEditor(compThis, player, onModif);
+															}
+														};
+														// back item
+														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+															@Override
+															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																gui.getParent().open(player);
+															}
+														});
+														// open it
+														comp.open(player);
+													}
+												}
+											});
+										}
+										// back item
+										setPersistentItem(new EditorItem("control_item_back", 52, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+											@Override
+											protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+												gui.open(player);
+											}
+										});
+									}
+								};
+								// open it
+								subSelection.open(player);
+							}
+						});
+						// back item
+						setPersistentItem(new EditorItem("control_item_back", 8, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+							@Override
+							protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 								gui.open(player);
 							}
 						});
 					}
 				};
-				// open sub
-				subEnum.open(player);
+				// open it
+				sub.open(player);
 			}
 		});
-		// return
-		return 1;
+		// super
+		super.fillEditor(gui, player, onModif);
 	}
 
 	// static methods
 	/**
-	 * Load an object from a configuration
-	 * @param objectId the object id
-	 * @param config the configuration
-	 * @param path the object root path
-	 * @return the load result
+	 * Load an element from a configuration
+	 * @return the loaded quest object, or null if couldn't instantiate it for some reason
 	 */
-	public static LoadResult<QObject> load(Loadable<?> parent, String id, YMLConfiguration config, String configRoot, String configErrorPrefix) {
-		// no type in config
-		if (!config.contains(configRoot + ".type")) {
-			return new LoadResult<QObject>(parent.loadResult().getConfigErrorPrefix(), new ObjectNoAction(parent, id), "missing setting of type 'object type' at '" + configRoot + ".type'", true);
+	public static QObject load(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		// compact
+		QObjectType type = null;
+		if (data instanceof CompactDataLink) {
+			CompactDataLink compact = (CompactDataLink) data;
+			// missing type setting
+			if (!compact.getParameters().containsKey("type")) {
+				data.log("missing mandatory primitive setting of type quest object type");
+				return null;
+			}
+			// invalid type
+			type = QObjectType.valueOf(compact.getParameters().get("type"));
+			if (type == null) {
+				data.log("invalid primitive setting of type quest object type");
+				return null;
+			}
+		} else if (data instanceof RegularDataLink) {
+			RegularDataLink regular = (RegularDataLink) data;
+			// missing type setting
+			if (!regular.getConfig().contains(regular.getPath() + ".type")) {
+				data.log("missing mandatory primitive setting of type quest object type");
+				return null;
+			}
+			// invalid type
+			type = QObjectType.valueOf(regular.getConfig().getString(regular.getPath() + ".type", ""));
+			if (type == null) {
+				data.log("invalid primitive setting of type quest object type");
+				return null;
+			}
+		} else {
+			return null;
 		}
-
-		// invalid type
-		QObjectType type = QObjectType.valueOf(config.getString(configRoot + ".type", null));
-		if (type == null) {
-			return new LoadResult<QObject>(parent.loadResult().getConfigErrorPrefix(), new ObjectNoAction(parent, id), "invalid setting of type 'object type' at '" + configRoot + ".type'", true);
-		}
-
-		// create new
-		return type.createNew(parent, id, config, configRoot, configErrorPrefix);
-	}
-
-	// call result
-	public static enum CallResult {
-
-		// values
-		NONE,
-		PROGRESS,
-		COMPLETE;
-
-		// methods
-		public boolean isAtLeast(CallResult other) {
-			return ordinal() >= other.ordinal();
-		}
-
+		// create
+		return type.createNew(id, parent, data, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 }

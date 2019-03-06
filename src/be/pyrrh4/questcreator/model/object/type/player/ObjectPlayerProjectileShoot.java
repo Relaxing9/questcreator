@@ -1,47 +1,76 @@
 package be.pyrrh4.questcreator.model.object.type.player;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.entity.ProjectileHitEvent;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.BlockSetting;
+import be.pyrrh4.pyrcore.PCLocale;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPMat;
 import be.pyrrh4.pyrcore.lib.util.ProjectileType;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractEventQuestObject;
+import be.pyrrh4.questcreator.model.object.EventObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectPlayerProjectileShoot extends AbstractEventQuestObject<ProjectileHitEvent> {
+public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent> {
 
 	// base
-	public ObjectPlayerProjectileShoot(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.PLAYER_PROJECTILE_SHOOT, ProjectileHitEvent.class);
-		registerSetting(new BlockSetting(this, "block", false, EditorGUI.ICON_BLOCK, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BLOCKLORE.getLines()));
-		registerSetting(new SettingEnum<ProjectileType>("projectile_type", null, false, ProjectileType.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROJECTILETYPELORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, PCLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPEnum<ProjectileType> projectileType = addComponent(new PPEnum<ProjectileType>("projectile_type", this, null, ProjectileType.class, "projectile type", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROJECTILETYPELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ObjectPlayerProjectileShoot(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.PLAYER_PROJECTILE_SHOOT, ProjectileHitEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPMat getBlockType() {
+		return blockType;
+	}
+
+	public Mat getBlockType(Player parser) {
+		return blockType.getParsedValue(parser);
+	}
+
+	public PPEnum<ProjectileType> getProjectileType() {
+		return projectileType;
+	}
+
+	public ProjectileType getProjectileType(Player parser) {
+		return projectileType.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getSettingInteger("amount").getParsed(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().getPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
 		Projectile entity = event.getEntity();
-		LocationSetting loc = getLoadSetting("location");
-		BlockSetting blockSetting = getLoadSetting("block");
 		Player leader = quest.getLeader().getPlayer();
-		ProjectileType projectileType = getSettingEnum("projectile_type", ProjectileType.class).getParsed(leader);
-		if (loc.isValid(player, entity.getLocation()) && blockSetting.isValid(event.getHitBlock(), leader) && (projectileType == null ? true : projectileType.equals(ProjectileType.get(entity)))) {
+		Mat blockType = getBlockType(leader);
+		ProjectileType projectileType = getProjectileType(leader);
+		if (getLocation().isValid(entity.getLocation(), player, leader) && (blockType != null ? blockType.isMat(event.getHitBlock()) : true) && (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

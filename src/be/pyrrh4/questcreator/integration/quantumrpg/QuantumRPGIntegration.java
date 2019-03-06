@@ -8,6 +8,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class QuantumRPGIntegration extends PluginIntegration {
 
@@ -30,13 +31,13 @@ public class QuantumRPGIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_PLAYER_QUANTUMRPG_ACTIVE_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_ACTIVE_ITEM_USE", ObjectPlayerQuantumRPGActiveItemUse.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_PLAYER_QUANTUMRPG_CONSUME_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_CONSUME_ITEM_USE", ObjectPlayerQuantumRPGConsumeItemUse.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_PLAYER_QUANTUMRPG_CUSTOM_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_CUSTOM_ITEM_USE", ObjectPlayerQuantumRPGCustomItemUse.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_PLAYER_QUANTUMRPG_ITEM_IDENTIFY = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_IDENTIFY", ObjectPlayerQuantumRPGItemIdentify.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_PLAYER_QUANTUMRPG_ITEM_PICKUP = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_PICKUP", ObjectPlayerQuantumRPGItemPickup.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_PLAYER_QUANTUMRPG_SOCKET_EXTRACT = QObjectType.registerType("PLAYER_QUANTUMRPG_SOCKET_EXTRACT", ObjectPlayerQuantumRPGSocketExtract.class, Category.PLAYER, "QuantumRPG");
-		OBJECT_SERVER_QUANTUMRPG_ITEM_GIVE = QObjectType.registerType("SERVER_QUANTUMRPG_ITEM_GIVE", ObjectServerQuantumRPGItemGive.class, Category.SERVER, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_ACTIVE_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_ACTIVE_ITEM_USE", ObjectPlayerQuantumRPGActiveItemUse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_CONSUME_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_CONSUME_ITEM_USE", ObjectPlayerQuantumRPGConsumeItemUse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_CUSTOM_ITEM_USE = QObjectType.registerType("PLAYER_QUANTUMRPG_CUSTOM_ITEM_USE", ObjectPlayerQuantumRPGCustomItemUse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_ITEM_IDENTIFY = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_IDENTIFY", ObjectPlayerQuantumRPGItemIdentify.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_ITEM_PICKUP = QObjectType.registerType("PLAYER_QUANTUMRPG_ITEM_PICKUP", ObjectPlayerQuantumRPGItemPickup.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_PLAYER_QUANTUMRPG_SOCKET_EXTRACT = QObjectType.registerType("PLAYER_QUANTUMRPG_SOCKET_EXTRACT", ObjectPlayerQuantumRPGSocketExtract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
+		OBJECT_SERVER_QUANTUMRPG_ITEM_GIVE = QObjectType.registerType("SERVER_QUANTUMRPG_ITEM_GIVE", ObjectServerQuantumRPGItemGive.class, Category.SERVER, CPLocation.Need.USELESS, "QuantumRPG");
 		// condition types
 		CONDITION_QUANTUMRPG_ITEM = ConditionType.registerType("QUANTUMRPG_ITEM", ConditionQuantumRPGItem.class, true, "QuantumRPG");
 		// events

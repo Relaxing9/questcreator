@@ -1,26 +1,25 @@
 package be.pyrrh4.questcreator.model.object;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
 /**
  * Represents a quest object that reacts to a timer call (null event and player)
  */
-public abstract class AbstractTimerQuestObject extends QObject {
+public abstract class TimerObject extends QObject {
 
 	// base
-	public AbstractTimerQuestObject(Loadable<?> parent, String id, QObjectType type) {
-		this(parent, id, type, LocationSetting.Need.OPTIONAL);
-	}
-
-	public AbstractTimerQuestObject(Loadable<?> parent, String id, QObjectType type, LocationSetting.Need locationNeed) {
-		super(parent, id, type, locationNeed);
+	public TimerObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, type, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// progress
@@ -37,5 +36,15 @@ public abstract class AbstractTimerQuestObject extends QObject {
 	 * Checks for progress.
 	 */
 	protected abstract CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress);
+
+	// clone
+	protected TimerObject() {
+		super();
+	}
+
+	@Override
+	public TimerObject clone() {
+		return (TimerObject) super.clone();
+	}
 
 }

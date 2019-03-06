@@ -1,34 +1,54 @@
 package be.pyrrh4.questcreator.integration.citizens;
 
+import java.util.List;
+
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import net.citizensnpcs.api.event.DespawnReason;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectServerNpcDisplayChange extends AbstractTimerQuestObject {
+public class ObjectServerNpcDisplayChange extends TimerObject {
 
 	// base
-	public ObjectServerNpcDisplayChange(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_DISPLAY_CHANGE);
-		registerSetting(new SettingInteger("npc", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-		registerSetting(new SettingEnum<Operation>("operation", "SHOW", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "SHOW", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+
+	public ObjectServerNpcDisplayChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_DISPLAY_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPInteger getNpc() {
+		return npc;
+	}
+
+	public Integer getNpc(Player parser) {
+		return npc.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
 	}
 
 	// methods
-	private transient NpcData npc = null;
-
 	@Override
 	public void initialize(Quest quest, BranchProgression branch, ObjectProgression progress) {
 	}
@@ -36,9 +56,7 @@ public class ObjectServerNpcDisplayChange extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		if (this.npc == null) {
-			this.npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getSettingInteger("npc").getParsed(leader));
-		}
+		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getNpc(leader));
 		NPC ent = npc.getNpc();
 		// unknown npc
 		if (ent == null) {
@@ -46,7 +64,7 @@ public class ObjectServerNpcDisplayChange extends AbstractTimerQuestObject {
 			return CallResult.NONE;
 		}
 		// hide
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(leader);
+		Operation operation = getOperation(leader);
 		if (operation.equals(Operation.HIDE)) {
 			if (ent.isSpawned()) {
 				ent.despawn(DespawnReason.PLUGIN);
@@ -55,10 +73,9 @@ public class ObjectServerNpcDisplayChange extends AbstractTimerQuestObject {
 		// show
 		else if (operation.equals(Operation.SHOW)) {
 			if (!ent.isSpawned()) {
-				LocationSetting locSetting = getLoadSetting("location");
 				Location loc = npc.getLocation();
 				if (loc == null) {
-					loc = locSetting.getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()));
+					loc = getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader);
 				}
 				if (loc == null) {
 					QuestCreator.inst().error("Could not show npc with id " + npc.getId() + " because he was never spawned and there are no valid location settings for this object (quest " + quest.getModel().getId() + ", object " + getId() + ")");

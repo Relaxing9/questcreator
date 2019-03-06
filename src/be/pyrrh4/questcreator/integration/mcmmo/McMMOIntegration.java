@@ -10,6 +10,7 @@ import be.pyrrh4.questcreator.integration.mcrpg.ObjectServerMcRPGAbilityPointsCh
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class McMMOIntegration extends PluginIntegration {
 
@@ -34,10 +35,10 @@ public class McMMOIntegration extends PluginIntegration {
 		CONDITION_MCMMO_LEVEL = ConditionType.registerType("MCMMO_LEVEL", ConditionMCMMOLevel.class, false, "mcMMO");
 		CONDITION_MCMMO_XP = ConditionType.registerType("MCMMO_XP", ConditionMCMMOXp.class, false, "mcMMO");
 		// object types
-		OBJECT_PLAYER_MCMMO_LEVEL_GAIN = QObjectType.registerType("PLAYER_MCMMO_LEVEL_GAIN", ObjectPlayerMcMMOLevelGain.class, Category.PLAYER, "mcMMO");
-		OBJECT_PLAYER_MCMMO_XP_GAIN = QObjectType.registerType("PLAYER_MCMMO_XP_GAIN", ObjectPlayerMcMMOXpGain.class, Category.PLAYER, "mcMMO");
-		OBJECT_SERVER_MCMMO_LEVEL_CHANGE = QObjectType.registerType("SERVER_MCMMO_LEVEL_CHANGE", ObjectServerMcMMOLevelChange.class, Category.SERVER, "mcMMO");
-		OBJECT_SERVER_MCMMO_XP_CHANGE = QObjectType.registerType("SERVER_MCMMO_XP_CHANGE", ObjectServerMcRPGAbilityPointsChange.class, Category.SERVER, "mcMMO");
+		OBJECT_PLAYER_MCMMO_LEVEL_GAIN = QObjectType.registerType("PLAYER_MCMMO_LEVEL_GAIN", ObjectPlayerMcMMOLevelGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "mcMMO");
+		OBJECT_PLAYER_MCMMO_XP_GAIN = QObjectType.registerType("PLAYER_MCMMO_XP_GAIN", ObjectPlayerMcMMOXpGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "mcMMO");
+		OBJECT_SERVER_MCMMO_LEVEL_CHANGE = QObjectType.registerType("SERVER_MCMMO_LEVEL_CHANGE", ObjectServerMcMMOLevelChange.class, Category.SERVER, CPLocation.Need.USELESS, "mcMMO");
+		OBJECT_SERVER_MCMMO_XP_CHANGE = QObjectType.registerType("SERVER_MCMMO_XP_CHANGE", ObjectServerMcRPGAbilityPointsChange.class, Category.SERVER, CPLocation.Need.USELESS, "mcMMO");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsMcMMO(), QuestCreator.inst());
 		// register

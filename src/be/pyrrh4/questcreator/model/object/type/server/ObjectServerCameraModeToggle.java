@@ -1,22 +1,38 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerCameraModeToggle extends AbstractTimerQuestObject {
+public class ObjectServerCameraModeToggle extends TimerObject {
 
 	// base
-	public ObjectServerCameraModeToggle(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_CAMERA_MODE_TOGGLE, LocationSetting.Need.USELESS);
-		registerSetting(new SettingBoolean("toggle", "false", true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
+	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
+
+	public ObjectServerCameraModeToggle(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_CAMERA_MODE_TOGGLE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPBoolean getToggle() {
+		return toggle;
+	}
+
+	public Boolean getToggle(Player parser) {
+		return toggle.getParsedValue(parser);
 	}
 
 	// methods
@@ -27,7 +43,8 @@ public class ObjectServerCameraModeToggle extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set camera mode
-		Boolean toggle = getSettingBoolean("toggle").getParsed(quest.getLeader().getPlayer());
+		Player leader = quest.getLeader().getPlayer();
+		Boolean toggle = getToggle(leader);
 		quest.setCameraMode(toggle);
 		// log
 		QuestCreator.inst().advancedDebug((toggle ? "Enabling" : "Disabling") + " camera mode in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");

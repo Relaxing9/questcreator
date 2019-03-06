@@ -1,13 +1,17 @@
 package be.pyrrh4.questcreator.integration.mmoitems;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -17,21 +21,55 @@ import net.Indyuce.mmoitems.api.Type;
 public class ConditionMMOItemsItem extends Condition {
 
 	// base
-	public ConditionMMOItemsItem(Loadable<?> parent, String id) {
-		super(parent, id, QuestCreator.inst().getIntegrationMMOItems().CONDITION_MMOITEMS_ITEM);
-		registerSetting(new SettingEnum<Operation>("operation", "HAS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new SettingEnum<Type>("item_type", null, true, Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
-		registerSetting(new SettingString("item_id", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMIDLORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<Type> itemType = addComponent(new PPEnum<Type>("item_type", this, null, Type.class, "item type", true, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
+	private PPString itemId = addComponent(new PPString("item_id", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMIDLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 20, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ConditionMMOItemsItem(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationMMOItems().CONDITION_MMOITEMS_ITEM, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<Type> getItemType() {
+		return itemType;
+	}
+
+	public Type getItemType(Player parser) {
+		return itemType.getParsedValue(parser);
+	}
+
+	public PPString getItemId() {
+		return itemId;
+	}
+
+	public String getItemId(Player parser) {
+		return itemId.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
-		Type itemType = getSettingEnum("item_type", Type.class).getParsed(parsingPlayer);
-		String itemId = getSettingString("item_id").getParsed(parsingPlayer);
-		Integer amount = getSettingInteger("amount").getParsed(parsingPlayer);
+	public boolean isValid(Player player, Player parser) {
+		Operation operation = getOperation(parser);
+		Type itemType = getItemType(parser);
+		String itemId = getItemId(parser);
+		Integer amount = getAmount(parser);
 		int count = 0;
 		ItemData lookItem = new ItemData(null, MMOItems.getItem(itemType, itemId));
 		if (lookItem.getItemStack() == null) {
@@ -46,14 +84,14 @@ public class ConditionMMOItemsItem extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
-		if (getTakeAfterCompletion(parsingPlayer)) {
-			Operation operation = getSettingEnum("operation", Operation.class).getParsed(parsingPlayer);
+	public void take(Player player, Player parser) {
+		if (getTakeAfterCompletion(parser)) {
+			Operation operation = getOperation(parser);
 			if (operation.equals(Operation.HAS)) {
-				Type itemType = getSettingEnum("item_type", Type.class).getParsed(parsingPlayer);
-				String itemId = getSettingString("item_id").getParsed(parsingPlayer);
+				Type itemType = getItemType(parser);
+				String itemId = getItemId(parser);
 				ItemData lookItem = new ItemData(null, MMOItems.getItem(itemType, itemId));
-				Integer amount = getSettingInteger("amount").getParsed(parsingPlayer);
+				Integer amount = getAmount(parser);
 				int count = amount;
 				for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
 					ItemStack item = player.getInventory().getItem(slot);

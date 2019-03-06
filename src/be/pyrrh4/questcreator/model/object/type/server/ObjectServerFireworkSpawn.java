@@ -1,5 +1,7 @@
 package be.pyrrh4.questcreator.model.object.type.server;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 import org.bukkit.Color;
@@ -11,22 +13,24 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.pyrcore.lib.util.collection.SortedMap;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectServerFireworkSpawn extends AbstractTimerQuestObject {
+public class ObjectServerFireworkSpawn extends TimerObject {
 
 	// static fields
 	private static SortedMap<String, Color> COLORS = new SortedMap<String, Color>();
@@ -41,15 +45,73 @@ public class ObjectServerFireworkSpawn extends AbstractTimerQuestObject {
 	}
 
 	// base
-	public ObjectServerFireworkSpawn(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.SERVER_FIREWORK_SPAWN, LocationSetting.Need.REQUIRED);
-		registerSetting(new SettingEnum<FireworkEffect.Type>("firework.type", FireworkEffect.Type.CREEPER.name(), false, FireworkEffect.Type.class, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
-		registerSetting(new SettingString("firework.color", "AQUA", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COLORLORE.getLines()));
-		registerSetting(new SettingString("firework.fade_color", "BLUE", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FADECOLORLORE.getLines()));
-		registerSetting(new SettingBoolean("firework.flicker", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FLICKERLORE.getLines()));
-		registerSetting(new SettingBoolean("firework.trail", "true", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TRAILLORE.getLines()));
-		registerSetting(new SettingInteger("firework.power", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
-		registerSetting(new SettingInteger("amount", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<FireworkEffect.Type> fireworkType = addComponent(new PPEnum<FireworkEffect.Type>("firework.type", this, FireworkEffect.Type.CREEPER.name(), FireworkEffect.Type.class, "firework effect", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
+	private PPString fireworkColor = addComponent(new PPString("firework.color", this, "AQUA", false, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COLORLORE.getLines()));
+	private PPString fireworkFadeColor = addComponent(new PPString("firework.fade_color", this, "BLUE", false, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FADECOLORLORE.getLines()));
+	private PPBoolean fireworkFlicker = addComponent(new PPBoolean("firework.flicker", this, "true", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FLICKERLORE.getLines()));
+	private PPBoolean fireworkTrail = addComponent(new PPBoolean("firework.trail", this, "true", false, 22, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TRAILLORE.getLines()));
+	private PPInteger fireworkPower = addComponent(new PPInteger("firework.power", this, "1", 0, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ObjectServerFireworkSpawn(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_FIREWORK_SPAWN, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<FireworkEffect.Type> getFireworkType() {
+		return fireworkType;
+	}
+
+	public FireworkEffect.Type getFireworkType(Player parser) {
+		return fireworkType.getParsedValue(parser);
+	}
+
+	public PPString getFireworkColor() {
+		return fireworkColor;
+	}
+
+	public String getFireworkColor(Player parser) {
+		return fireworkColor.getParsedValue(parser);
+	}
+
+	public PPString getFireworkFadeColor() {
+		return fireworkFadeColor;
+	}
+
+	public String getFireworkFadeColor(Player parser) {
+		return fireworkFadeColor.getParsedValue(parser);
+	}
+
+	public PPBoolean getFireworkFlicker() {
+		return fireworkFlicker;
+	}
+
+	public Boolean getFireworkFlicker(Player parser) {
+		return fireworkFlicker.getParsedValue(parser);
+	}
+
+	public PPBoolean getFireworkTrail() {
+		return fireworkTrail;
+	}
+
+	public Boolean getFireworkTrail(Player parser) {
+		return fireworkTrail.getParsedValue(parser);
+	}
+
+	public PPInteger getFireworkPower() {
+		return fireworkPower;
+	}
+
+	public Integer getFireworkPower(Player parser) {
+		return fireworkPower.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
 	}
 
 	// methods
@@ -59,18 +121,13 @@ public class ObjectServerFireworkSpawn extends AbstractTimerQuestObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		LocationSetting loc = getLoadSetting("location");
 		Player leader = quest.getLeader().getPlayer();
-		FireworkEffect.Type fireworkType = getSettingEnum("firework.type", FireworkEffect.Type.class).getParsed(leader);
-		Color color = COLORS.get(getSettingString("firework.color").getParsed(leader));
-		Color fadeColor = COLORS.get(getSettingString("firework.fade_color").getParsed(leader));
-		boolean flicker = getSettingBoolean("firework.flicker").getParsed(leader);
-		boolean trail = getSettingBoolean("firework.trail").getParsed(leader);
-		int power = getSettingInteger("firework.power").getParsed(leader);
-		FireworkEffect effect = FireworkEffect.builder().with(fireworkType).withColor(color).withFade(fadeColor).flicker(flicker).trail(trail).build();
-		Integer amount = getSettingInteger("amount").getParsed(leader);
-		for (int i = 0; i < amount; i++) {
-			Location location = loc.getLocationOrRandom(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()));
+		FireworkEffect effect = FireworkEffect.builder().with(getFireworkType(leader)).withColor(COLORS.get(getFireworkColor(leader)))
+				.withFade(COLORS.get(getFireworkFadeColor(leader))).flicker(getFireworkFlicker(leader)).trail(getFireworkTrail(leader)).build();
+		Collection<Player> allPlayers = PCUser.getOnlinePlayers(quest.getUsers());
+		Integer power = getFireworkPower(leader);
+		for (int i = 0; i < getAmount(leader); i++) {
+			Location location = getLocation().getLocationOrRandom(leader, allPlayers, leader);
 			Firework firework = (Firework) location.getWorld().spawnEntity(location, EntityType.FIREWORK);
 			FireworkMeta meta = firework.getFireworkMeta();
 			meta.addEffect(effect);

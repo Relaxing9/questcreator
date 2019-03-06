@@ -1,11 +1,14 @@
 package be.pyrrh4.questcreator.model.condition.type;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.complex.ItemListSetting;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.list.LPItem;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.model.condition.Condition;
@@ -14,24 +17,36 @@ import be.pyrrh4.questcreator.model.condition.ConditionType;
 public class ConditionItem extends Condition {
 
 	// base
-	public ConditionItem(Loadable<?> parent, String id) {
-		super(parent, id, ConditionType.ITEM);
-		registerSetting(new SettingEnum<Operation>("operation", "HAS", false, Operation.class, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-		registerSetting(new ItemListSetting(this, "items", true, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 9, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, true, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE.getLines()));
+
+	public ConditionItem(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.ITEM, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public LPItem getItems() {
+		return items;
 	}
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parsingPlayer) {
-		ItemListSetting items = getLoadSetting("items");
-		Operation operation = getSettingEnum("operation", Operation.class).getParsed(player);
-		return Utils.equals(operation, items.isValid(player, parsingPlayer) ? Operation.HAS : Operation.HAS_NOT);
+	public boolean isValid(Player player, Player parser) {
+		Operation operation = getOperation(parser);
+		if (operation == null) return false;
+		return Utils.equals(operation, items.contains(player, parser) ? Operation.HAS : Operation.HAS_NOT);
 	}
 
 	@Override
-	public void take(Player player, Player parsingPlayer) {
-		ItemListSetting items = getLoadSetting("items");
-		items.remove(player, parsingPlayer, false);
+	public void take(Player player, Player parser) {
+		items.take(player, parser);
 	}
 
 	// operation

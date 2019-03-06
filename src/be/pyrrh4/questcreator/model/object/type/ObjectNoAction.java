@@ -1,18 +1,21 @@
 package be.pyrrh4.questcreator.model.object.type;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
+import java.util.List;
+
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectNoAction extends AbstractTimerQuestObject {
+public class ObjectNoAction extends TimerObject {
 
 	// base
-	public ObjectNoAction(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.NO_ACTION, LocationSetting.Need.USELESS);
+	public ObjectNoAction(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.NO_ACTION, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

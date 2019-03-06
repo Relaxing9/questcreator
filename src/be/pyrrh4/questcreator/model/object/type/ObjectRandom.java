@@ -4,29 +4,48 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingStringList;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.SettingGoto;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Branch;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.condition.type.ConditionQuestWentthroughObject;
-import be.pyrrh4.questcreator.model.object.AbstractTimerQuestObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.object.TimerObject;
+import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.parseable.primitive.PPGoto;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectRandom extends AbstractTimerQuestObject {
+public class ObjectRandom extends TimerObject {
 
 	// base
-	public ObjectRandom(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.RANDOM, LocationSetting.Need.USELESS);
-		registerSetting(new SettingStringList("random", null, true, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMOBJECTSLORE.getLines()));
-		registerSetting(new SettingGoto("all_done_goto", null, false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMALLDONEGOTOLORE.getLines()));
+	private PPStringList random = addComponent(new PPStringList("random", this, null, true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMOBJECTSLORE.getLines()));
+	private PPGoto allDoneGoto = addComponent(new PPGoto("all_done_goto", this, null, false, 19, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMALLDONEGOTOLORE.getLines()));
+
+	public ObjectRandom(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.RANDOM, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	public PPStringList getRandom() {
+		return random;
+	}
+
+	public List<String> getRandom(Player parser) {
+		return random.getParsedValue(parser);
+	}
+
+	public PPGoto getAllDoneGoto() {
+		return allDoneGoto;
+	}
+
+	public Goto getAllDoneGoto(Player parser) {
+		return allDoneGoto.getParsedValue(parser);
 	}
 
 	// methods
@@ -37,10 +56,10 @@ public class ObjectRandom extends AbstractTimerQuestObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		List<String> setting = getSettingStringList("random").getParsed(leader);
+		List<String> setting = getRandom(leader);
 		if (setting != null) {
 			// get all done goto
-			Goto allDoneGoto = getSettingGoto("all_done_goto").getParsed(leader);
+			Goto allDoneGoto = getAllDoneGoto(leader);
 			// select a goto
 			setting = Utils.asList(setting);
 			Goto selectedGoto = null;

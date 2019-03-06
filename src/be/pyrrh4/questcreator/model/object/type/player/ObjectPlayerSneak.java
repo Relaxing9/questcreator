@@ -9,45 +9,56 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingInteger;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
-import be.pyrrh4.questcreator.model.object.AbstractEventQuestObject;
+import be.pyrrh4.questcreator.model.object.EventObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.util.CallResult;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 
-public class ObjectPlayerSneak extends AbstractEventQuestObject<PlayerToggleSneakEvent> {
+public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 
 	// base
-	public ObjectPlayerSneak(Loadable<?> parent, String id) {
-		super(parent, id, QObjectType.PLAYER_SNEAK, PlayerToggleSneakEvent.class);
-		registerSetting(new SettingInteger("time", "1", false, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMESNEAKLORE.getLines()));
+	private PPInteger time = addComponent(new PPInteger("time", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMESNEAKLORE.getLines()));
+
+	public ObjectPlayerSneak(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.PLAYER_SNEAK, PlayerToggleSneakEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
-	// settings
+	// get
+	public PPInteger getTime() {
+		return time;
+	}
+
+	public Integer getTime(Player parser) {
+		return time.getParsedValue(parser);
+	}
+
+	// methods
 	private transient BukkitTask currentTask = null;
 	private transient List<Quest> currentQuests = new ArrayList<Quest>();
 
-	// methods
 	@Override
 	public void initialize(Quest quest, final BranchProgression initializedBranch, ObjectProgression progress) {
-		progress.setGoal(getSettingInteger("time").getParsed(quest.getLeader().getPlayer()));
+		progress.setGoal(getTime(quest.getLeader().getPlayer()).doubleValue());
 		// initialize task
 		if (currentTask == null) {
-			final LocationSetting loc = getLoadSetting("location");
 			this.currentTask = new BukkitRunnable() {
 				@Override
 				public void run() {
 					for (Quest quest : Utils.asList(currentQuests)) {
 						// check if all sneaking
 						boolean allOk = true;
+						Player leader = quest.getLeader().getPlayer();
 						for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
-							if (!pl.isSneaking() || !loc.isValid(pl, pl.getLocation())) {
+							if (!pl.isSneaking() || !getLocation().isValid(pl, leader)) {
 								allOk = false;
 								break;
 							}
@@ -69,8 +80,8 @@ public class ObjectPlayerSneak extends AbstractEventQuestObject<PlayerToggleSnea
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerToggleSneakEvent event, Player player) {
-		LocationSetting loc = getLoadSetting("location");
-		if (loc.isValid(player, player.getLocation())) {
+		Player leader = quest.getLeader().getPlayer();
+		if (getLocation().isValid(player, leader)) {
 			if (!currentQuests.contains(quest)) {
 				currentQuests.add(quest);
 			}

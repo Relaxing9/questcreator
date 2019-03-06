@@ -9,6 +9,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class McRPGIntegration extends PluginIntegration {
 
@@ -34,11 +35,11 @@ public class McRPGIntegration extends PluginIntegration {
 		CONDITION_MCRPG_ABILITY_POINTS = ConditionType.registerType("MCRPG_ABILITY_POINTS", ConditionMcRPGAbilityPoints.class, true, "McRPG");
 		CONDITION_MCRPG_ABILITY_LOADOUT = ConditionType.registerType("MCRPG_ABILITY_LOADOUT", ConditionMcRPGAbilityLoadout.class, false, "McRPG");
 		// object types
-		OBJECT_PLAYER_MCRPG_ABILITY_ACTIVATE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_ACTIVATE", ObjectPlayerMcRPGAbilityActivate.class, Category.PLAYER, "McRPG");
-		OBJECT_PLAYER_MCRPG_ABILITY_UPGRADE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_UPGRADE", ObjectPlayerMcRPGAbilityUpgrade.class, Category.PLAYER, "McRPG");
-		OBJECT_PLAYER_MCRPG_LEVEL_GAIN = QObjectType.registerType("PLAYER_MCRPG_LEVEL_GAIN", ObjectPlayerMcRPGLevelGain.class, Category.PLAYER, "McRPG");
-		OBJECT_PLAYER_MCRPG_XP_GAIN = QObjectType.registerType("PLAYER_MCRPG_XP_GAIN", ObjectPlayerMcRPGExpGainEvent.class, Category.PLAYER, "McRPG");
-		OBJECT_SERVER_MCRPG_ABILITY_POINTS_CHANGE = QObjectType.registerType("SERVER_MCRPG_ABILITY_POINTS_CHANGE", ObjectServerMcRPGAbilityPointsChange.class, Category.SERVER, "McRPG");
+		OBJECT_PLAYER_MCRPG_ABILITY_ACTIVATE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_ACTIVATE", ObjectPlayerMcRPGAbilityActivate.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
+		OBJECT_PLAYER_MCRPG_ABILITY_UPGRADE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_UPGRADE", ObjectPlayerMcRPGAbilityUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
+		OBJECT_PLAYER_MCRPG_LEVEL_GAIN = QObjectType.registerType("PLAYER_MCRPG_LEVEL_GAIN", ObjectPlayerMcRPGLevelGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
+		OBJECT_PLAYER_MCRPG_XP_GAIN = QObjectType.registerType("PLAYER_MCRPG_XP_GAIN", ObjectPlayerMcRPGExpGainEvent.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
+		OBJECT_SERVER_MCRPG_ABILITY_POINTS_CHANGE = QObjectType.registerType("SERVER_MCRPG_ABILITY_POINTS_CHANGE", ObjectServerMcRPGAbilityPointsChange.class, Category.SERVER, CPLocation.Need.USELESS, "McRPG");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsMcRPG(), QuestCreator.inst());
 		// register

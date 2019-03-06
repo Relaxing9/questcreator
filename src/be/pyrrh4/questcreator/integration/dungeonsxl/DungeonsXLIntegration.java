@@ -7,6 +7,7 @@ import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class DungeonsXLIntegration extends PluginIntegration {
 
@@ -25,10 +26,10 @@ public class DungeonsXLIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_FINISH", ObjectPlayerDungeonsXLDungeonFinish.class, Category.PLAYER, "DungeonsXL");
-		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_START", ObjectPlayerDungeonsXLDungeonStart.class, Category.PLAYER, "DungeonsXL");
-		OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = QObjectType.registerType("PLAYER_DUNGEONSXL_FLOOR_START", ObjectPlayerDungeonsXLFloorStart.class, Category.PLAYER, "DungeonsXL");
-		OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = QObjectType.registerType("PLAYER_DUNGEONSXL_MOB_KILL", ObjectPlayerDungeonsXLMobKill.class, Category.PLAYER, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_FINISH = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_FINISH", ObjectPlayerDungeonsXLDungeonFinish.class, Category.PLAYER, CPLocation.Need.USELESS, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_DUNGEON_START = QObjectType.registerType("PLAYER_DUNGEONSXL_DUNGEON_START", ObjectPlayerDungeonsXLDungeonStart.class, Category.PLAYER, CPLocation.Need.USELESS, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_FLOOR_START = QObjectType.registerType("PLAYER_DUNGEONSXL_FLOOR_START", ObjectPlayerDungeonsXLFloorStart.class, Category.PLAYER, CPLocation.Need.USELESS, "DungeonsXL");
+		OBJECT_PLAYER_DUNGEONSXL_MOB_KILL = QObjectType.registerType("PLAYER_DUNGEONSXL_MOB_KILL", ObjectPlayerDungeonsXLMobKill.class, Category.PLAYER, CPLocation.Need.USELESS, "DungeonsXL");
 		// events
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsDungeonsXL(), QuestCreator.inst());
 		// register

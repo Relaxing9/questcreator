@@ -8,6 +8,7 @@ import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 public class MagicIntegration extends PluginIntegration {
 
@@ -31,14 +32,14 @@ public class MagicIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_PLAYER_MAGIC_MOB_KILL = QObjectType.registerType("PLAYER_MAGIC_MOB_KILL", ObjectPlayerMagicMobKill.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_SPELL_ADD = QObjectType.registerType("PLAYER_MAGIC_SPELL_ADD", ObjectPlayerMagicSpellAdd.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_SPELL_CAST = QObjectType.registerType("PLAYER_MAGIC_SPELL_CAST", ObjectPlayerMagicSpellCast.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_SPELL_UPGRADE = QObjectType.registerType("PLAYER_MAGIC_SPELL_UPGRADE", ObjectPlayerMagicSpellUpgrade.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_WAND_ACTIVATE = QObjectType.registerType("PLAYER_MAGIC_WAND_ACTIVATE", ObjectPlayerMagicWandActivate.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_WAND_CRAFT = QObjectType.registerType("PLAYER_MAGIC_WAND_CRAFT", ObjectPlayerMagicWandCraft.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_WAND_DEACTIVATE = QObjectType.registerType("PLAYER_MAGIC_WAND_DEACTIVATE", ObjectPlayerMagicWandDeactivate.class, Category.PLAYER, "Magic");
-		OBJECT_PLAYER_MAGIC_WAND_UPGRADE = QObjectType.registerType("PLAYER_MAGIC_WAND_UPGRADE", ObjectPlayerMagicWandUpgrade.class, Category.PLAYER, "Magic");
+		OBJECT_PLAYER_MAGIC_MOB_KILL = QObjectType.registerType("PLAYER_MAGIC_MOB_KILL", ObjectPlayerMagicMobKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_SPELL_ADD = QObjectType.registerType("PLAYER_MAGIC_SPELL_ADD", ObjectPlayerMagicSpellAdd.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_SPELL_CAST = QObjectType.registerType("PLAYER_MAGIC_SPELL_CAST", ObjectPlayerMagicSpellCast.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_SPELL_UPGRADE = QObjectType.registerType("PLAYER_MAGIC_SPELL_UPGRADE", ObjectPlayerMagicSpellUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_WAND_ACTIVATE = QObjectType.registerType("PLAYER_MAGIC_WAND_ACTIVATE", ObjectPlayerMagicWandActivate.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_WAND_CRAFT = QObjectType.registerType("PLAYER_MAGIC_WAND_CRAFT", ObjectPlayerMagicWandCraft.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_WAND_DEACTIVATE = QObjectType.registerType("PLAYER_MAGIC_WAND_DEACTIVATE", ObjectPlayerMagicWandDeactivate.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
+		OBJECT_PLAYER_MAGIC_WAND_UPGRADE = QObjectType.registerType("PLAYER_MAGIC_WAND_UPGRADE", ObjectPlayerMagicWandUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Magic");
 		// listeners
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsMagic(), QuestCreator.inst());
 		// register

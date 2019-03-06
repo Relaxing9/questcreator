@@ -14,6 +14,7 @@ import be.pyrrh4.pyrcore.lib.util.ServerVersion;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 
 
 public class WorldEditIntegration extends PluginIntegration {
@@ -29,7 +30,7 @@ public class WorldEditIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_12, "WorldEdit");
+		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, CPLocation.Need.REQUIRED, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_12, "WorldEdit");
 		// register
 		QuestCreator.inst().setIntegrationWorldEdit(this);
 	}
