@@ -79,8 +79,8 @@ public class Model extends ContainerParseable {
 	private LPQObject failObjects = addComponent(new LPQObject("fail_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_FAILOBJECTSLORE.getLines()));
 	private LPQObject cancelObjects = addComponent(new LPQObject("cancel_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_CANCELOBJECTSLORE.getLines()));
 
-	public Model(String id, File file, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, typeName, mandatory, editorSlot, editorIcon, editorDescription);
+	public Model(String id, File file, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "quest model", mandatory, editorSlot, editorIcon, editorDescription);
 		this.file = file;
 	}
 
@@ -271,7 +271,7 @@ public class Model extends ContainerParseable {
 	public LPBranch getBranches() {
 		return branches;
 	}
-	
+
 	public Branch getBranch(String branchId) {
 		return branches.getElement(branchId);
 	}
@@ -286,20 +286,6 @@ public class Model extends ContainerParseable {
 
 	public LPQObject getCancelObjects() {
 		return cancelObjects;
-	}
-
-	// category getter
-	public Category getCategory(Player leader) {
-		for (Category category : QuestCreator.inst().getModelManager().getCategories().values()) {
-			if (category.getLastData().getLastError() != null) {
-				continue;
-			}
-			List<String> quests = category.getQuestList(leader);
-			if (Utils.containsIgnoreCase(quests, getId())) {
-				return category;
-			}
-		}
-		return null;
 	}
 
 	// methods

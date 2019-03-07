@@ -95,26 +95,6 @@ public class QCUser extends DataElement {
 	}
 
 	/**
-	 * @param category the category to check
-	 * @return the size of the completed quest history for the specified category
-	 */
-	public int getQuestHistorySize(Category category) {
-		int count = 0;
-		List<String> quests = category.getQuestList(user.getPlayer());
-		if (quests != null) {
-			for (int i = 0; i < quests.size(); ++i) {
-				quests.set(i, quests.get(i).toLowerCase());
-			}
-			for (QuestHistoryElement quest : questHistory) {
-				if (quests.contains(quest.getModel().toLowerCase())) {
-					count++;
-				}
-			}
-		}
-		return count;
-	}
-
-	/**
 	 * @param modelId the quest model id
 	 * @return the last completed quest history element for the specified model (or null if none found)
 	 */
@@ -188,7 +168,7 @@ public class QCUser extends DataElement {
 	 */
 	public boolean isCooldownOver(String modelId) {
 		Model model = QuestCreator.inst().getModelManager().getModel(modelId);
-		Cooldown cooldown = model.getSettingCooldown("cooldown").getParsed(getUser().getPlayer());
+		Cooldown cooldown = model.getCooldown(getUser().getPlayer());
 		if (cooldown != null && questCooldownEnd.containsKey(modelId) && (model != null && cooldown.getType().equals(Cooldown.Type.DISABLED) ? true : questCooldownEnd.get(modelId) < System.currentTimeMillis())) {
 			questCooldownEnd.remove(modelId);
 			pushAsync();

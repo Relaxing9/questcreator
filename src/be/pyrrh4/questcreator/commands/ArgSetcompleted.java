@@ -82,8 +82,8 @@ public class ArgSetcompleted extends CommandArgument {
 		user.removeQuestHistory(model.getId(), false);
 		// set
 		List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
-		for (Branch branch : model.getBranches().values()) {
-			for (QObject object : branch.getObjects().values()) {
+		for (Branch branch : model.getBranches().getElements().values()) {
+			for (QObject object : branch.getObjects().getElements().values()) {
 				followedPath.add(new FollowedObjectData(branch.getId(), object.getId(), null));
 			}
 		}

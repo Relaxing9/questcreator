@@ -1215,6 +1215,32 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&7是否随机选择玩家", "&7而不是只选择队长"),
 			"it_IT", Utils.asList("&7Un giocatore random potrebbe essere", "&7 scelto invece del leader delle quest")
 			);
+	
+	// editor : quest group
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE", file,
+			"en_US", Utils.asList("&7Max concurrent running quests", "&7 for this group"),
+			"fr_FR", Utils.asList("&7Quêtes actives maximales en même", "&7 temps pour ce groupe"),
+			"it_IT", Utils.asList("&7Numero massimo di missioni simultanee", "&7 in esecuzione per questa groupa")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTGROUP_EXECUTIONORDERLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTGROUP_EXECUTIONORDERLORE", file,
+			"en_US", Utils.asList("&7Should the quests be done in the", " &7order of registration (requires the previous", "&7 quest to be done every time)"),
+			"fr_FR", Utils.asList("&7Est-ce que les quêtes doivent être", "&7 faites dans l'ordre d'enregistrement (requière", "&7 que la quête précédente soit faite", "&7 à chaque fois)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_ACTIVATORSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_ACTIVATORSLORE", file,
+			"en_US", Utils.asList("&7List of activators for this quest"),
+			"fr_FR", Utils.asList("&7Liste d'activateurs pour cette quête")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_GROUPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_GROUPLORE", file,
+			"en_US", Utils.asList("&7In what group should the quest be"),
+			"fr_FR", Utils.asList("&7Dans quel groupe est-ce que la quête doit être")
+			);
 
 	// editor : category
 	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_ACTIVATORLORE = new Text(
@@ -1233,36 +1259,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tipo di attivatore")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_MAXCONCURRENTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_MAXCONCURRENTLORE", file,
-			"en_US", Utils.asList("&7Max concurrent running quests", "&7 for this category"),
-			"fr_FR", Utils.asList("&7Quêtes actives maximales en même", "&7 temps pour cette catégorie"),
-			"zh_CN", Utils.asList("&7这种任务类型的", "&7最大接受任务数"),
-			"it_IT", Utils.asList("&7Numero massimo di missioni simultanee", "&7 in esecuzione per questa categoria")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_EXECUTIONORDERLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_EXECUTIONORDERLORE", file,
-			"en_US", Utils.asList("&7Should the quests be done in the", " &6quest_list &7order"),
-			"fr_FR", Utils.asList("&7Est-ce que les quêtes doivent être", "&7 faites dans l'ordre de &6quest_list"),
-			"zh_CN", Utils.asList("&7任务是否需以&6任务列表&7顺序", "完成"),
-			"it_IT", Utils.asList("&7Dovrebbero essere fatte le", " &7quest nell'ordine &6quest_list")
-			);
-
 	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_PREVIOUSQUESTREQUIREDLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CATEGORY_PREVIOUSQUESTREQUIREDLORE", file,
 			"en_US", Utils.asList("&7If &6execution_order &7is &6true&7,", "&7 must the previous quest be done before", "&7 starting the next one"),
 			"fr_FR", Utils.asList("&7Si &6execution_order &7est &6true&7,", "&7 est-ce que la quête précédente doit", "&7 être faite avant de commencer la suivante"),
 			"zh_CN", Utils.asList("&7如果 &6execution_order &7为 &6true&7,", "&7是否需完成上一个任务", "&7才能开始下一个任务"),
 			"it_IT", Utils.asList("&7se &6execution_order &7è &6vero&7,", "&7 la quest precedente deve essere fatta", "&7 prima di iniziare un'altra")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_QUESTLISTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_QUESTLISTLORE", file,
-			"en_US", Utils.asList("&7Quest list for this category"),
-			"fr_FR", Utils.asList("&7Liste de quêtes pour cette catégorie"),
-			"zh_CN", Utils.asList("&7这一类型的任务列表"),
-			"it_IT", Utils.asList("&7Lista delle quest per questa categoria")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUINAMELORE = new Text(
@@ -1412,12 +1414,10 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Id dell'NPS di Citizens")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_SELECTIONGUIWHENONEQUESTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CONDITION_SELECTIONGUIWHENONEQUESTLORE", file,
-			"en_US", Utils.asList("&7Should the quest model selection GUI be", "&7 opened when there's only one"),
-			"fr_FR", Utils.asList("&7Est-ce que le GUI de sélection de modèle", "&7 de quête doit être ouvert lorsqu'il", "&7 n'y en a qu'un"),
-			"zh_CN", Utils.asList("&7是否在只有一个时", "&7打开任务模型选择菜单"),
-			"it_IT", Utils.asList("&7Dovrebbe essere aperta la GUI di selezione", "&7 del modello di ricerca quando ce n'è una sola")
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE", file,
+			"en_US", Utils.asList("&7Starting at how many quests shoud the selection", "&7 gui be opened"),
+			"fr_FR", Utils.asList("&7À partir de combien de quêtes est-ce que le GUI de", "&7 de sélection doit être ouvert")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ALLOWGUICLICKSTARTLORE = new Text(

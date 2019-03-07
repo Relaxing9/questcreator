@@ -57,11 +57,6 @@ import be.pyrrh4.pyrcore.lib.event.PlayerFireBlockEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerKillEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerSpawnedMobEvent;
 import be.pyrrh4.pyrcore.lib.gui.GUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingLocation;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingString;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingUUID;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
@@ -70,14 +65,12 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.gui.ConfirmGUI;
-import be.pyrrh4.questcreator.model.category.PlayerStatus;
-import be.pyrrh4.questcreator.model.category.activator.type.ActivatorBlock;
-import be.pyrrh4.questcreator.model.category.activator.type.ActivatorEntity;
-import be.pyrrh4.questcreator.model.category.activator.type.ActivatorPreciseEntity;
+import be.pyrrh4.questcreator.model.activator.type.ActivatorBlock;
+import be.pyrrh4.questcreator.model.activator.type.ActivatorEntity;
+import be.pyrrh4.questcreator.model.activator.type.ActivatorPreciseEntity;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.model.util.StopCause;
 import be.pyrrh4.questcreator.util.ClickType;
-
 
 public class EventsObjects implements Listener {
 

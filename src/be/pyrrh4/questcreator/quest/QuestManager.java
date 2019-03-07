@@ -33,7 +33,7 @@ import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.data.Quest.PauseResult;
 import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.category.activator.ActivatorType;
+import be.pyrrh4.questcreator.model.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.util.QCScoreboardHandler;
 import be.pyrrh4.questcreator.util.QuestAwaitingQueue;

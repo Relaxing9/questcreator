@@ -3,6 +3,7 @@ package be.pyrrh4.questcreator.commands;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -20,23 +21,19 @@ import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
 import be.pyrrh4.pyrcore.lib.event.PlayerCraftedItemEvent;
-import be.pyrrh4.pyrcore.lib.loadable.AbstractListSetting;
-import be.pyrrh4.pyrcore.lib.loadable.AbstractSetting;
-import be.pyrrh4.pyrcore.lib.loadable.AbstractUniqueSetting;
-import be.pyrrh4.pyrcore.lib.loadable.Loadable;
-import be.pyrrh4.pyrcore.lib.loadable.LoadableListSetting;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnum;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingEnumList;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Messenger;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.ListParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.PrimitiveParseable;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnumList;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.loadable.setting.complex.ChoiceListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.ConditionListSetting;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.condition.Condition;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.Divergence;
@@ -44,6 +41,8 @@ import be.pyrrh4.questcreator.model.object.QObject;
 import be.pyrrh4.questcreator.model.object.QObjectType;
 import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
 import be.pyrrh4.questcreator.model.util.QuestUserRole;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.parseable.list.LPDivergence;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.quest.QuestAwaiting;
 
@@ -82,7 +81,7 @@ public class ArgSystem extends CommandArgument {
 							ObjectDiverge objectChoice = (ObjectDiverge) object;
 							ObjectProgression progress = quest.getCurrentBranch(branchId).getObjectProgression(objectId);
 							// choose
-							ChoiceListSetting divergences = objectChoice.getChoices();
+							LPDivergence divergences = objectChoice.getChoices();
 							Divergence divergence = divergences.getElements().get(divergenceId);
 							if (divergence != null && progress != null && !progress.isComplete()) {
 								Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
@@ -136,7 +135,8 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
-								QObject inst = type.createNew(new Loadable<Object>(null, "parent", false, null, null) {}, "object").getResult();
+								QObject inst = type.createNew("object", null, null, false, -1, null, null);
+								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add(type.isPlayerRunObject() ? "This object is something that the quest players will have to do.\n" : "This object is something that the server will do for the quest players.\n");
 								lines.add("```YAML");
@@ -149,8 +149,8 @@ public class ArgSystem extends CommandArgument {
 								lines.add("      object:");
 								wikiDesc(inst, lines, "        ", true);
 								lines.add("```\n");
-								LocationSetting loc = inst.getLocation();
-								lines.add("Setting `location` is " + (loc == null ? "useless" : (loc.loadMandatory() ? "required" : "optional")) + " for this object.\n");
+								CPLocation loc = inst.getLocation();
+								lines.add("Setting `location` is " + (loc == null ? "useless" : (loc.isMandatory() ? "required" : "optional")) + " for this object.\n");
 							} catch (Throwable ignored) {
 								Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, "QuestCreator", "Skipped type " + type.getId());
 							}
@@ -161,7 +161,8 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
 							try {
-								Condition inst = type.createNew(new Loadable<Object>(null, "parent", false, null, null) {}, "condition").getResult();
+								Condition inst = type.createNew("condition", null, null, false, -1, null, null);
+								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add("```YAML");
 								lines.add("condition:");
@@ -199,45 +200,44 @@ public class ArgSystem extends CommandArgument {
 		}
 	}
 
-	private void wikiDesc(Loadable<?> loadable, List<String> lines, String spaces, boolean compact) {
-		// list of something
-		if (loadable instanceof LoadableListSetting<?>) {
-			LoadableListSetting<?> list = (LoadableListSetting<?>) loadable;
-			//lines.add(spaces.substring(2) + "# " + list.getId() + " (" + Utils.separateOnCaps(list.getClass().getSimpleName()) + ", " + (list.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(list.getDescription()), true).replace(",  ", " ")));
-			//lines.add(spaces.substring(2) + list.getId() + ":");
-			list.addSample();
-			for (Loadable<?> child : Utils.asSortedList(list.getElements().values())) {
+	private void wikiDesc(Parseable component, List<String> lines, String spaces, boolean compact) {
+		// list
+		if (component instanceof ListParseable) {
+			ListParseable<? extends Parseable> list = (ListParseable<? extends Parseable>) component;
+			list.createElement("1");
+			for (Parseable child : Utils.asSortedList(list.getElements().values())) {
 				lines.add(spaces + child.getId() + ":" + (compact ? "" : " # sample"));
 				wikiDesc(child, lines, spaces + "  ", compact);
 			}
 		}
-		// list of conditions
-		else if (loadable instanceof ConditionListSetting) {
-			ConditionListSetting list = (ConditionListSetting) loadable;
-			//lines.add(spaces.substring(2) + "# " + list.getId() + " (" + Utils.separateOnCaps(list.getClass().getSimpleName()) + ", " + (list.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(list.getDescription()), true).replace(",  ", " ")));
-			//lines.add(spaces.substring(2) + list.getId() + ":");
-			list.addSample();
-			for (Condition child : Utils.asSortedList(list.getElements().values())) {
-				lines.add(spaces + child.getId() + ":" + (compact ? "" : " # sample"));
-				wikiDesc(child, lines, spaces + "  ", compact);
+		// container
+		else if (component instanceof ContainerParseable) {
+			// type for object and condition
+			if (component instanceof QObject) {
+				lines.add(spaces + "type: " + ((QObject) component).getType().getId());
+			} else if (component instanceof Condition) {
+				lines.add(spaces + "type: " + ((Condition) component).getType().getId());
 			}
-		}
-		// regular loadable
-		else {
-			if (loadable instanceof QObject) {
-				lines.add(spaces + "type: " + ((QObject) loadable).getType().getId());
-			} else if (loadable instanceof Condition) {
-				lines.add(spaces + "type: " + ((Condition) loadable).getType().getId());
+			// find primitives
+			ContainerParseable container = (ContainerParseable) component;
+			List<PrimitiveParseable> primitives = new ArrayList<PrimitiveParseable>();
+			List<Parseable> others = new ArrayList<Parseable>();
+			List<String> generic = Utils.asList("name", "progress_name", "goto", "message", "post_message", "wait", "chance", "forbidden", "sound", "post_sound", "location");
+			for (Parseable comp : container.getComponents().values()) {
+				if (component instanceof QObject && generic.contains(comp.getId())) continue;
+				if (comp instanceof PrimitiveParseable) primitives.add((PrimitiveParseable) comp);
+				else others.add(comp);
 			}
-			for (AbstractSetting<?> setting : Utils.asSortedList(loadable.getSettings().values())) {
-				if (loadable instanceof QObject && Utils.asList("name", "progress_name", "goto", "message", "post_message", "wait", "chance", "forbidden").contains(setting.getId())) continue;
-				if (!compact) lines.add(spaces + "# " + setting.getId() + " (" + setting.getTypeName() + ", " + (setting.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(setting.getDescription()), true).replace(",  ", " ")).replace("nBT", "NBT"));
-				if (setting instanceof AbstractUniqueSetting<?>) {
-					AbstractUniqueSetting<?> unique = (AbstractUniqueSetting<?>) setting;
-					if (unique instanceof SettingEnum<?>) {
+			// describe primitives first
+			List<String> lists = Utils.asList("PPEnumList", "PPMatList", "PPStringList", "PPText");
+			for (PrimitiveParseable primitive : Utils.asSortedList(primitives)) {
+				if (!compact) lines.add(spaces + "# " + primitive.getId() + " (" + primitive.getTypeName() + ", " + (primitive.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(primitive.getEditorDescription()), true).replace(",  ", " ")).replace("nBT", "NBT"));
+				// single setting
+				if (!lists.contains(primitive.getClass().getSimpleName())) {
+					if (primitive instanceof PPEnum<?>) {
 						List<String> values = Utils.emptyList();
 						int i = 0;
-						for (Enum<?> value : ((SettingEnum<?>) unique).getTypeClass().getEnumConstants()) {
+						for (Enum<?> value : ((PPEnum<?>) primitive).getEnumClass().getEnumConstants()) {
 							if (++i == 15) {
 								values.add("...");
 								break;
@@ -246,13 +246,14 @@ public class ArgSystem extends CommandArgument {
 						}
 						if (!compact) lines.add(spaces + "# possible values : " + Utils.asNiceString(values, true));
 					}
-					lines.add(spaces + unique.getId() + ": '" + (unique.getDef() == null || unique.getDef().isEmpty() ? "/" : unique.getDef()) + "'");
-				} else if (setting instanceof AbstractListSetting<?>) {
-					AbstractListSetting<?> list = (AbstractListSetting<?>) setting;
-					if (list instanceof SettingEnumList<?>) {
+					lines.add(spaces + primitive.getId() + ": '" + (primitive.getDefaultValue() == null || primitive.getDefaultValue().isEmpty() || ((String) primitive.getDefaultValue().get(0)).isEmpty() ? "/" : primitive.getDefaultValue().get(0)) + "'");
+				}
+				// list setting
+				else {
+					if (primitive instanceof PPEnumList<?>) {
 						List<String> values = Utils.emptyList();
 						int i = 0;
-						for (Enum<?> value : ((SettingEnumList<?>) list).getTypeClass().getEnumConstants()) {
+						for (Enum<?> value : ((PPEnumList<?>) primitive).getEnumClass().getEnumConstants()) {
 							if (++i == 15) {
 								values.add("...");
 								break;
@@ -261,19 +262,19 @@ public class ArgSystem extends CommandArgument {
 						}
 						if (!compact) lines.add(spaces + "# possible values : " + Utils.asNiceString(values, true));
 					}
-					lines.add(spaces + list.getId() + ":" + (list.getDef() != null && !list.getDef().isEmpty() ? "" : " []"));
-					if (list.getDef() != null && !list.getDef().isEmpty()) {
-						for (String def : list.getDef()) {
+					lines.add(spaces + primitive.getId() + ":" + (primitive.getDefaultValue() != null && !primitive.getDefaultValue().isEmpty() ? "" : " []"));
+					if (primitive.getDefaultValue() != null && !primitive.getDefaultValue().isEmpty()) {
+						for (String def : (List<String>) primitive.getDefaultValue()) {
 							lines.add(spaces + "  - '" + def + "'");
 						}
 					}
 				}
 			}
-			for (Loadable<?> child : Utils.asSortedList(loadable.getLoadSettings().values())) {
-				if (loadable instanceof QObject && Utils.asList("sound", "post_sound", "location").contains(child.getId())) continue;
-				if (!compact) lines.add(spaces + "# " + child.getId() + " (" + Utils.separateOnCaps(child.getClass().getSimpleName()) + ", " + (child.loadMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(child.loadDescription()), true).replace(",  ", " ")));
-				lines.add(spaces + child.getId() + ":");
-				wikiDesc(child, lines, spaces + "  ", compact);
+			// describe others
+			for (Parseable other : Utils.asSortedList(others)) {
+				if (!compact) lines.add(spaces + "# " + other.getId() + " (" + Utils.separateOnCaps(other.getClass().getSimpleName()) + ", " + (other.isMandatory() ? "mandatory" : "optional") + ") : " + Utils.uncapitalizeFirstLetter(Utils.asNiceString(Utils.unformat(other.getEditorDescription()), true).replace(",  ", " ")));
+				lines.add(spaces + other.getId() + ":");
+				wikiDesc(other, lines, spaces + "  ", compact);
 			}
 		}
 	}

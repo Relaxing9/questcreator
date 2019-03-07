@@ -17,7 +17,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.gui.ConfirmGUI;
 import be.pyrrh4.questcreator.model.category.PlayerStatus;
-import be.pyrrh4.questcreator.model.category.activator.type.ActivatorNPC;
+import be.pyrrh4.questcreator.model.activator.type.ActivatorNPC;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.model.util.StopCause;
 import be.pyrrh4.questcreator.util.ClickType;

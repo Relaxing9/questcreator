@@ -8,14 +8,17 @@ import java.util.Map;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
-import be.pyrrh4.pyrcore.lib.loadable.LoadResult;
-import be.pyrrh4.pyrcore.lib.util.ServerVersion;
+import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.category.activator.ActivatorType;
-import be.pyrrh4.questcreator.model.category.activator.type.ActivatorNPC;
+import be.pyrrh4.questcreator.model.activator.Activator;
+import be.pyrrh4.questcreator.model.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.model.registration.Group;
+import be.pyrrh4.questcreator.model.registration.RegisteredModel;
+import be.pyrrh4.questcreator.model.registration.RegistrationManager;
 
 public class ModelManager {
 
@@ -27,7 +30,7 @@ public class ModelManager {
 	private Map<String, ConditionType> conditionTypes = new HashMap<String, ConditionType>();
 	private Map<String, ActivatorType> activatorTypes = new HashMap<String, ActivatorType>();
 	private Map<String, Model> models = new HashMap<String, Model>();// LOWER CASE KEY
-	private Map<String, Category> categories = new HashMap<String, Category>();// LOWER CASE KEY
+	private RegistrationManager registration = new RegistrationManager();
 
 	public ModelManager() {
 	}
@@ -36,51 +39,15 @@ public class ModelManager {
 	public void reloadConfig() {
 		// clear models
 		models.clear();
-		categories.clear();
 		// load
 		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/"));
-		// load categories
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/categories.yml"), "categories.yml", true, true);
-		for (String id : config.getKeysForSection("categories", false)) {
-			Category category = new Category(id.toLowerCase());
-			category.loadSettings(config, "categories." + id);
-			categories.put(id.toLowerCase(), category);
-			QuestCreator.inst().success("Loaded category " + id.toLowerCase());
-		}
-		// load compact NPC categories
-		for (String id : config.getKeysForSection("compact_npc_categories", false)) {
-			if (Utils.isInteger(id)) {
-				final int npcId = Integer.parseInt(id);
-				Category category = new Category("compact_npc_" + id.toLowerCase()) {
-					@Override
-					public void loadSettings(YMLConfiguration config, String configRoot) {
-						// load settings
-						loadSuper(config, configRoot);
-						// load activator (root config path)
-						ActivatorNPC activator = new ActivatorNPC(this, "activator", npcId);
-						activator.loadSettings(config, configRoot);
-						setActivator(activator);
-						loadResult().setError(activator.loadResult().getError());
-					}
-				};
-				category.loadSettings(config, "compact_npc_categories." + id);
-				categories.put(category.getId(), category);
-				QuestCreator.inst().success("Loaded compact NPC category for NPC " + npcId);
-			}
-		}
+		// reload registration
+		registration.reloadConfig();
 	}
 
 	// ----------------------------------------------------------------------
 	// Getters
 	// ----------------------------------------------------------------------
-
-	public Map<String, Category> getCategories() {
-		return categories;
-	}
-
-	public Category getCategory(String id) {
-		return id == null ? null : categories.get(id.toLowerCase());
-	}
 
 	/**
 	 * @return a map containing all the quest models
@@ -111,6 +78,10 @@ public class ModelManager {
 			}
 		}
 		return null;
+	}
+
+	public RegistrationManager getRegistration() {
+		return registration;
 	}
 
 	/**
@@ -169,17 +140,20 @@ public class ModelManager {
 		else {
 			if (file.exists() && file.isFile() && file.getName().toLowerCase().endsWith(".yml")) {
 				try {
-					LoadResult<Model> result = loadModel(file);
-					if (result.getResult() != null) {
-						models.put(result.getResult().getId().toLowerCase(), result.getResult());
-						loaded++;
-						if (result.getError() == null) {
-							QuestCreator.inst().success("Loaded quest model " + Utils.getFileNameWithoutExtension(file));
-						} else {
-							QuestCreator.inst().warning("Loaded quest model " + Utils.getFileNameWithoutExtension(file) + " but some parts failed to load");
-						}
+					// get id and config
+					String id = Utils.getFileNameWithoutExtension(file).toLowerCase();
+					YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
+					// load
+					Model model = new Model(id, file, null, false, -1, EditorGUI.ICON_QUEST, null);
+					RegularDataLink data = new RegularDataLink(model, QuestCreator.inst(), "quest model " + id, config, "");
+					model.load(data);
+					models.put(id, model);
+					loaded++;
+					// log
+					if (model.getLastData().getLastError() == null) {
+						QuestCreator.inst().success("Loaded quest model " + Utils.getFileNameWithoutExtension(file));
 					} else {
-						//result.logError();
+						QuestCreator.inst().warning("Loaded quest model " + Utils.getFileNameWithoutExtension(file) + " but some parts failed to load");
 					}
 				} catch (Throwable exception) {
 					QuestCreator.inst().error("Could not load quest model from file " + file.getPath() + " :");
@@ -190,60 +164,37 @@ public class ModelManager {
 		}
 	}
 
-	/**
-	 * Load a quest model from a file
-	 * @file a valid .yml file
-	 * @return null if succeed, or a string containing the error message
-	 */
-	private LoadResult<Model> loadModel(File file) {
-		// get id and config
-		String id = Utils.getFileNameWithoutExtension(file).toLowerCase();
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
-
-		// version
-		if (config.contains("server_versions")) {
-			List<String> versions = Utils.split(",", config.getString("server_versions", null), false);
-			if (!versions.contains(ServerVersion.CURRENT.toString())) {
-				LoadResult<Model> result = new LoadResult<Model>(file.getName());
-				return result.setError("version isn't allowed");
-			}
-		}
-
-		// initialize model
-		Model model = new Model(id, file);
-		model.loadResult().setConfigErrorPrefix(file.getName());
-		model.loadSettings(config, "");
-
-		// return
-		return model.loadResult();
-	}
-
 	// notify errors for models and categories
 	private List<String> exampleQuests = Utils.asList("example", "example_farm_1", "example_farm_2");
 	public void notifyLoadingErrors(Player player) {
-		List<String> errorCategories = Utils.emptyList(), errorModels = Utils.emptyList(), missingCategories = Utils.emptyList();
-		for (Category category : categories.values()) {
-			if (category.loadResult().getError() != null) {
-				errorCategories.add(category.getId());
-			}
+		// find errors
+		List<String> activatorLoadingError = Utils.emptyList();
+		List<String> groupLoadingError = Utils.emptyList();
+		List<String> questLoadingError = Utils.emptyList();
+		List<String> questRegistrationUnknown = Utils.emptyList();
+		List<String> questActivatorUnknown = Utils.emptyList();
+		for (Activator activator : registration.getActivators().values()) {
+			if (activator.getLastData().getLastError() != null) activatorLoadingError.add(activator.getId());
+		}
+		for (Group group : registration.getGroups().values()) {
+			if (group.getLastData().getLastError() != null) groupLoadingError.add(group.getId());
 		}
 		for (Model model : models.values()) {
 			if (exampleQuests.contains(model.getId())) continue;
-			if (model.loadResult().getError() != null) {
-				errorModels.add(model.getId());
-			} else if (model.getCategory(null) == null) {
-				missingCategories.add(model.getId());
-			}
+			if (model.getLastData().getLastError() != null) questLoadingError.add(model.getId());
+			RegisteredModel reg = registration.getModel(model.getId());
+			if (reg == null) questRegistrationUnknown.add(model.getId());
+			else if (reg.getActivators().getValue() == null || reg.getActivators().getValue().isEmpty()) questActivatorUnknown.add(model.getId());
 		}
-		if (!errorCategories.isEmpty()) {
-			QuestCreator.inst().messageError(player, (errorModels.size() > 1 ? "Those categories were" : "This category was") + " loaded with errors and won't work as intended : <" + Utils.asNiceString(errorCategories, true) + ">");
-		}
-		if (!errorModels.isEmpty()) {
-			QuestCreator.inst().messageError(player, (errorModels.size() > 1 ? "Those quest models were" : "This quest model was") + " loaded with errors and won't work as intended : <" + Utils.asNiceString(errorModels, true) + ">");
-		}
-		if (!missingCategories.isEmpty()) {
-			QuestCreator.inst().messageError(player, (missingCategories.size() > 1 ? "Those quest models are" : "This quest model is") + " not in any category and won't start in any way : <" + Utils.asNiceString(missingCategories, true) + ">");
-		}
+		// log
+		if (activatorLoadingError.isEmpty() && groupLoadingError.isEmpty() && questLoadingError.isEmpty() && questRegistrationUnknown.isEmpty() && questActivatorUnknown.isEmpty()) return;
+		QuestCreator.inst().messageError(player, "Some problems were found on loading :");
+		if (!activatorLoadingError.isEmpty()) QuestCreator.inst().messageError(player, "- Error while loading activator" + Utils.getPlural(activatorLoadingError.size()) + " : <" + Utils.asNiceString(activatorLoadingError, true) + ">");
+		if (!groupLoadingError.isEmpty()) QuestCreator.inst().messageError(player, "- Error while loading group" + Utils.getPlural(groupLoadingError.size()) + " : <" + Utils.asNiceString(groupLoadingError, true) + ">");
+		if (!questLoadingError.isEmpty()) QuestCreator.inst().messageError(player, "- Error while loading quest model" + Utils.getPlural(questLoadingError.size()) + " : <" + Utils.asNiceString(questLoadingError, true) + ">");
+		if (!questRegistrationUnknown.isEmpty()) QuestCreator.inst().messageError(player, "- Unregistered quest model" + Utils.getPlural(questRegistrationUnknown.size()) + " : <" + Utils.asNiceString(questRegistrationUnknown, true) + ">");
+		if (!questActivatorUnknown.isEmpty()) QuestCreator.inst().messageError(player, "- Empty activators for quest model" + Utils.getPlural(questActivatorUnknown.size()) + " : <" + Utils.asNiceString(questActivatorUnknown, true) + ">");
+		QuestCreator.inst().messageError(player, "... the above objects won't work as intended.");
 	}
 
 }

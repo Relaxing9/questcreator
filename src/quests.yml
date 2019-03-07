@@ -1,0 +1,29 @@
+#----------------------------------------------------------------------------------------------------
+# Quest registration file for QuestCreator
+#----------------------------------------------------------------------------------------------------
+
+# Register your quests here
+quests:
+  example: # 'example' is the quest id (file name without extension .yml)
+    activators: # how should the quest be activated (registered below) ; a quest can have multiple activators
+      - example_enabled
+  example_farm_1:
+    activators:
+      - example_enabled
+    group: example_farm # in what group should the quest be (registered below) (optional)
+  example_farm_2:
+    activators:
+      - example_enabled
+    group: example_farm
+
+# Register your quest activators here
+# Check the wiki to get a list of activator types and their settings
+activators:
+  example_enabled: # 'example_enabled' is the activator id
+    type: ENABLED # this will just allow the quest to be started
+
+# Register your quest groups here
+groups:
+  example_farm: # 'example_farm' is the group id
+    max_concurrent: 1 # maximum concurrent amount of quests
+    execution_order: true # should the quests be executed in order (the order is the order of registration, see top of the file)
