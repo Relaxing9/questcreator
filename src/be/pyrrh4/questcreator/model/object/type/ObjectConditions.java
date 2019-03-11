@@ -103,7 +103,7 @@ public class ObjectConditions extends TimerObject {
 		else {
 			Goto failGoto = getFailGoto(leader);
 			if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
-				activeBranch.getCurrentObjects().setCustomGoto(failGoto);
+				activeBranch.getCurrentGroup().setCustomGoto(failGoto);
 				progress.setCurrent(1D);
 				return CallResult.COMPLETE;
 			}

@@ -200,7 +200,7 @@ public class ObjectServerActionList extends TimerObject {
 				if (!quest.getCurrentBranchesIds().contains(branchId)) {
 					Branch newBranch = quest.getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
-					newBranchProgress.initializeCurrentObjects(false);
+					newBranchProgress.initializeCurrentGroup(false);
 					quest.setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
 				}

@@ -9,6 +9,7 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.model.object.QObject;
+import be.pyrrh4.questcreator.model.registration.GroupRegistration;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
@@ -38,11 +39,11 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.toLowerCase().equals("completions_all")) {
 			return String.valueOf(QCUser.get(player).getQuestHistory().size());
 		}
-		// %questcreator_completions_category_<category id>%
-		if (params.toLowerCase().startsWith("completions_category_")) {
-			String categoryId = params.substring("completions_category_".length());
-			Category category = QuestCreator.inst().getModelManager().getCategory(categoryId);
-			return String.valueOf(category != null ? QCUser.get(player).getQuestHistorySize(category) : 0);
+		// %questcreator_completions_group_<group id>%
+		if (params.toLowerCase().startsWith("completions_group_")) {
+			String groupId = params.substring("completions_group_".length());
+			GroupRegistration group = QuestCreator.inst().getModelManager().getRegistration().getGroup(groupId);
+			return String.valueOf(group != null ? QCUser.get(player).getQuestHistorySize(group) : 0);
 		}
 		// %questcreator_completions_<model id>%
 		if (params.toLowerCase().startsWith("completions_")) {

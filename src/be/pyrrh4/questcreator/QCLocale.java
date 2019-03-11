@@ -1428,10 +1428,10 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7La missione dovrebbe essere iniziata quando", "&7 si clicca col tasto destro in una GUI regolare")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_STARTCLICKTYPELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CONDITION_STARTCLICKTYPELORE", file,
-			"en_US", Utils.asList("&7Type of click that starts a quest or", "&7 opens the quest model selection GUI"),
-			"fr_FR", Utils.asList("&7Type de clic qui démarre une quête ou", "&7 qui ouvre le GUI de sélection de", "&7 modèle de quête"),
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE", file,
+			"en_US", Utils.asList("&7Type of click that starts/stop a quest or", "&7 opens the quest model selection GUI"),
+			"fr_FR", Utils.asList("&7Type de clic qui démarre/arrête une quête ou", "&7 qui ouvre le GUI de sélection de", "&7 modèle de quête"),
 			"zh_CN", Utils.asList("&7开始任务或打开任务模型选择菜单", "&7的点击类型"),
 			"it_IT", Utils.asList("&7Tipo di clic che avvia una missione o", "&7 apre la GUI di selezione del modello di ricerca")
 			);

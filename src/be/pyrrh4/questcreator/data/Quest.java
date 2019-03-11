@@ -40,7 +40,6 @@ import be.pyrrh4.pyrcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestStopEvent;
-import be.pyrrh4.questcreator.loadable.setting.complex.LocationSetting;
 import be.pyrrh4.questcreator.model.Branch;
 import be.pyrrh4.questcreator.model.Goto;
 import be.pyrrh4.questcreator.model.Model;
@@ -58,6 +57,7 @@ import be.pyrrh4.questcreator.model.util.QuestState;
 import be.pyrrh4.questcreator.model.util.QuestUserRole;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.parseable.container.CPLocation;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.quest.QuestError;
@@ -226,7 +226,7 @@ public class Quest extends DataElement {
 		// new
 		for (BranchProgression branch : currentBranches.values()) {
 			if (!branch.isEnded()) {
-				for (String objectId : branch.getCurrentObjects().getGroupObjects(leader)) {
+				for (String objectId : branch.getCurrentGroup().getGroupObjects(leader)) {
 					if (!branch.getObjectProgression(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
 						if (object.getProgressName(leader) != null && object.getType().isPlayerRunObject()) {
@@ -239,7 +239,7 @@ public class Quest extends DataElement {
 		// new, but secret
 		for (BranchProgression branch : currentBranches.values()) {
 			if (!branch.isEnded()) {
-				for (String objectId : branch.getCurrentObjects().getGroupObjects(leader)) {
+				for (String objectId : branch.getCurrentGroup().getGroupObjects(leader)) {
 					if (!branch.getObjectProgression(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
 						if (object.getType().isPlayerRunObject()) {
@@ -389,11 +389,11 @@ public class Quest extends DataElement {
 			QuestCreator.inst().getData().getQuests().add(this);
 			// initialize branches
 			Player leader = getLeader().getPlayer();
-			for (Branch branch : getModel().getBranches().values()) {
+			for (Branch branch : getModel().getBranches().getElements().values()) {
 				Boolean auto = branch.getAutoStart(leader);
 				if (auto != null && auto) {
 					BranchProgression activeBranch = new BranchProgression(this, branch);
-					activeBranch.initializeCurrentObjects(false);
+					activeBranch.initializeCurrentGroup(false);
 					currentBranches.put(branch.getId(), activeBranch);
 					QuestCreator.inst().advancedDebug("Started branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
 				}
@@ -419,15 +419,15 @@ public class Quest extends DataElement {
 		BranchCallResult branchResult = new BranchCallResult();
 		branchResult.result = activeBranch.check(event, player);
 		// progress
-		if (branchResult.result.isAtLeast(QObject.CallResult.PROGRESS)) {
+		if (branchResult.result.isAtLeast(CallResult.PROGRESS)) {
 			// log
 			QuestCreator.inst().advancedDebug("Checking " + (event == null ? "timer" : "event " + event.getClass().getSimpleName()) + " for branch " + activeBranch.getBranchId() + " (objects " + activeBranch.getCurrentObjectId() + ") in quest " + modelId + " (leader " + getLeader().toStringName() + ") : " + branchResult.result.toString());
 			// branch has completed current objects
-			if (branchResult.result.equals(QObject.CallResult.COMPLETE)) {
+			if (branchResult.result.equals(CallResult.COMPLETE)) {
 				// post message and sound
-				activeBranch.getCurrentObjects().postMessageSound(this);
+				activeBranch.getCurrentGroup().postMessageSound(this);
 				// apply goto
-				Goto objectGoto = activeBranch.getCurrentObjects().getCustomGoto() != null ? activeBranch.getCurrentObjects().getCustomGoto() : activeBranch.getCurrentObjects().getSettingGoto("goto").getParsed(parser);
+				Goto objectGoto = activeBranch.getCurrentGroup().getCustomGoto() != null ? activeBranch.getCurrentGroup().getCustomGoto() : activeBranch.getCurrentGroup().getGoto(parser);
 				ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ?
 						ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
 				// quest end
@@ -521,9 +521,9 @@ public class Quest extends DataElement {
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (event == null && gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
 			Pair<BranchProgression, QObject> gpsObj = getActivePlayerObject();
-			LocationSetting locSetting = gpsObj.getB().getLocation();
+			CPLocation locSetting = gpsObj.getB().getLocation();
 			if (gpsObj != null && locSetting != null) {
-				Location center = locSetting.getClosestLocationFor(getLeader().getPlayer());
+				Location center = locSetting.getClosestLocationFor(leader, leader);
 				// create GPS
 				if (center != null && (lastGps == null || (!lastGps.getA().equals(gpsObj.getA().getBranchId()) || !lastGps.getB().equals(gpsObj.getB().getId())))) {
 					QuestCreator.inst().getIntegrationGPS().setTarget(PCUser.getOnlinePlayers(users.keySet()), center);
@@ -532,7 +532,7 @@ public class Quest extends DataElement {
 				// ensure is valid for everyone
 				for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
 					if (!QuestCreator.inst().getIntegrationGPS().isActive(pl) && !locSetting.isValid(pl, leader)) {
-						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);
+						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);// TODO per player gps
 					}
 				}
 			} else {
@@ -576,11 +576,11 @@ public class Quest extends DataElement {
 				Integer chance = nextObj.getChance(leader);
 				if (chance != null && chance >= 0 && chance <= 100 && Utils.random(0, 100) > chance) {
 					QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : no chance, so skip it and apply GOTO instantly");
-					return applyGoto(activeBranch, nextObj.getSettingGoto("goto").getParsed(leader));
+					return applyGoto(activeBranch, nextObj.getGoto(leader));
 				}
 				// initialize next object and continue
 				activeBranch.setCurrentObjectId(nextObj.getId());
-				activeBranch.initializeCurrentObjects(false);
+				activeBranch.initializeCurrentGroup(false);
 				QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
 				return ApplyGotoResult.OBJECT;
 			}
@@ -590,7 +590,7 @@ public class Quest extends DataElement {
 				if (!getCurrentBranchesIds().contains(branchId)) {
 					Branch newBranch = getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
-					newBranchProgress.initializeCurrentObjects(false);
+					newBranchProgress.initializeCurrentGroup(false);
 					setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + getModel().getId() + " (leader " + getLeader().toStringName() + ")");
 				}
@@ -756,9 +756,9 @@ public class Quest extends DataElement {
 			// no checkpoint
 			else {
 				// initialize objects
-				activeBranch.initializeCurrentObjects(true);
+				activeBranch.initializeCurrentGroup(true);
 				// send choices pre message/sound and choices
-				for (String objectId : activeBranch.getCurrentObjects().getGroupObjects(leader)) {
+				for (String objectId : activeBranch.getCurrentGroup().getGroupObjects(leader)) {
 					final QObject object = getValidBranchObject(activeBranch.getBranchId(), objectId);
 					if (object instanceof ObjectDiverge) {
 						new BukkitRunnable() {
@@ -781,10 +781,10 @@ public class Quest extends DataElement {
 			} else {
 				activeBranch.setCurrentObjectId(activeBranch.getLatestCheckpointId());
 				activeBranch.setWaitingTimeEnd(0L);
-				activeBranch.initializeCurrentObjects(true);
+				activeBranch.initializeCurrentGroup(true);
 
 				// apply goto
-				Goto restartGoto = ((ObjectServerCheckpointCreate) obj).getSettingGoto("restart_goto").getParsed(leader);
+				Goto restartGoto = ((ObjectServerCheckpointCreate) obj).getRestartGoto(leader);
 				ApplyGotoResult gotoResult = restartGoto == null || restartGoto.getType() == null || restartGoto.getType().equals(Goto.Type.NONE) ?
 						ApplyGotoResult.NONE : applyGoto(activeBranch, restartGoto);
 				if (gotoResult.equals(ApplyGotoResult.END)) {
@@ -843,11 +843,11 @@ public class Quest extends DataElement {
 		if (executePostObjects) {
 			try {
 				if (succeed) {
-					for (QObject object : getModel().getSuccessObjects().values()) {
+					for (QObject object : getModel().getSuccessObjects().getElements().values()) {
 						runPostObject(object, "Couldn't execute success object " + object.getId() + " for quest " + getModel().getId());
 					}
 				} else {
-					for (QObject object : getModel().getFailObjects().values()) {
+					for (QObject object : getModel().getFailObjects().getElements().values()) {
 						runPostObject(object, "Couldn't execute fail object " + object.getId() + " for quest " + getModel().getId());
 					}
 				}
@@ -860,7 +860,7 @@ public class Quest extends DataElement {
 		// cancel objects
 		if (executeCancelObjects) {
 			try {
-				for (QObject object : getModel().getCancelObjects().values()) {
+				for (QObject object : getModel().getCancelObjects().getElements().values()) {
 					runPostObject(object, "Couldn't execute cancel object " + object.getId() + " for quest " + getModel().getId());
 				}
 			} catch (Throwable exception) {
@@ -876,7 +876,7 @@ public class Quest extends DataElement {
 
 		// cooldown
 		Player leader = getLeader().getPlayer();
-		Cooldown cooldown = getModel().getSettingCooldown("cooldown").getParsed(leader);
+		Cooldown cooldown = getModel().getCooldown(leader);
 		long cooldownMillis = -1L;
 		if (cooldown != null) {
 			if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
@@ -1081,7 +1081,7 @@ public class Quest extends DataElement {
 					continue;
 				}
 				// objects progress
-				ObjectGroup objects = activeBranch.getCurrentObjects();
+				ObjectGroup objects = activeBranch.getCurrentGroup();
 				double progress = 0D, goal = 0D;
 				for (String objectId : objects.getGroupObjects(leaderPlayer)) {
 					ObjectProgression objectProgress = activeBranch.getObjectProgression(objectId);
@@ -1143,7 +1143,7 @@ public class Quest extends DataElement {
 			List<String> branchName = branchNameSetting == null && !admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILBRANCHNAMESECRET.getLines() : QCLocale.MISC_QUESTCREATOR_QUESTDETAILBRANCHNAME.getLines("{branch_name}", (branchNameSetting == null ? "Branch '" + branch.getId() + "'" : branchNameSetting) + (activeBranch.isEnded() ? " §c(ENDED)" : ""));
 			if (!Utils.isContentEmpty(branchName)) detailedProgression.addAll(branchName);
 			// objects progress
-			ObjectGroup objects = activeBranch.getCurrentObjects();
+			ObjectGroup objects = activeBranch.getCurrentGroup();
 			for (String objectId : objects.getGroupObjects(leader)) {
 				QObject object = getValidBranchObject(branch.getId(), objectId);
 				// object name and progress

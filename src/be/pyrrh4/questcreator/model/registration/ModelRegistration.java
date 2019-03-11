@@ -12,13 +12,13 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
 import be.pyrrh4.questcreator.QCLocale;
 
-public class RegisteredModel extends ContainerParseable {
+public class ModelRegistration extends ContainerParseable {
 
 	// base
 	private PPStringList activators = addComponent(new PPStringList("activators", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_ACTIVATORSLORE.getLines()));
 	private PPString group = addComponent(new PPString("group", this, null, false, 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_GROUPLORE.getLines()));
 
-	public RegisteredModel(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public ModelRegistration(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "registered quest model", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
@@ -40,12 +40,12 @@ public class RegisteredModel extends ContainerParseable {
 	}
 
 	// clone
-	protected RegisteredModel() {
+	protected ModelRegistration() {
 	}
 
 	@Override
-	public RegisteredModel clone() {
-		return (RegisteredModel) super.clone();
+	public ModelRegistration clone() {
+		return (ModelRegistration) super.clone();
 	}
 
 }

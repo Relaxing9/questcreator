@@ -16,8 +16,8 @@ import be.pyrrh4.questcreator.model.activator.Activator;
 import be.pyrrh4.questcreator.model.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.condition.ConditionType;
 import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.registration.Group;
-import be.pyrrh4.questcreator.model.registration.RegisteredModel;
+import be.pyrrh4.questcreator.model.registration.GroupRegistration;
+import be.pyrrh4.questcreator.model.registration.ModelRegistration;
 import be.pyrrh4.questcreator.model.registration.RegistrationManager;
 
 public class ModelManager {
@@ -176,13 +176,13 @@ public class ModelManager {
 		for (Activator activator : registration.getActivators().values()) {
 			if (activator.getLastData().getLastError() != null) activatorLoadingError.add(activator.getId());
 		}
-		for (Group group : registration.getGroups().values()) {
+		for (GroupRegistration group : registration.getGroups().values()) {
 			if (group.getLastData().getLastError() != null) groupLoadingError.add(group.getId());
 		}
 		for (Model model : models.values()) {
 			if (exampleQuests.contains(model.getId())) continue;
 			if (model.getLastData().getLastError() != null) questLoadingError.add(model.getId());
-			RegisteredModel reg = registration.getModel(model.getId());
+			ModelRegistration reg = registration.getModel(model.getId());
 			if (reg == null) questRegistrationUnknown.add(model.getId());
 			else if (reg.getActivators().getValue() == null || reg.getActivators().getValue().isEmpty()) questActivatorUnknown.add(model.getId());
 		}

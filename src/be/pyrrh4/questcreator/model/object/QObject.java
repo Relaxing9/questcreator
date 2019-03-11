@@ -155,6 +155,13 @@ public abstract class QObject extends ContainerParseable {
 		return clone;
 	}
 
+	@Override
+	public <T extends Parseable> T cloneAs(Class<T> clazz) {
+		QObject clone = (QObject) super.cloneAs(clazz);
+		clone.type = type;
+		return (T) clone;
+	}
+
 	// methods
 	public void preMessageSound(Quest quest) {
 		Player leader = quest.getLeader().getPlayer();

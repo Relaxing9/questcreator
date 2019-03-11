@@ -16,31 +16,40 @@ public class RegistrationManager {
 
 	// base
 	private Map<String, Activator> activators = new HashMap<String, Activator>();
-	private Map<String, Group> groups = new HashMap<String, Group>();
-	private Map<String, RegisteredModel> models = new HashMap<String, RegisteredModel>();
+	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();
+	private Map<String, GroupRegistration> groups = new HashMap<String, GroupRegistration>();
+	private Map<String, ModelRegistration> models = new HashMap<String, ModelRegistration>();
 
 	// get
 	public Map<String, Activator> getActivators() {
 		return activators;
 	}
 
+	public Map<Class<? extends Activator>, Map<String, Activator>> getActivatorsByClass() {
+		return activatorsByClass;
+	}
+
 	public Activator getActivator(String id) {
 		return activators.get(id.toLowerCase());
 	}
 
-	public Map<String, Group> getGroups() {
+	public <T extends Activator> Map<String, T> getActivators(Class<T> activatorClass) {
+		return (Map<String, T>) activatorsByClass.get(activatorClass);
+	}
+
+	public Map<String, GroupRegistration> getGroups() {
 		return groups;
 	}
 
-	public Group getGroup(String id) {
+	public GroupRegistration getGroup(String id) {
 		return groups.get(id.toLowerCase());
 	}
 
-	public Map<String, RegisteredModel> getModels() {
+	public Map<String, ModelRegistration> getModels() {
 		return models;
 	}
 
-	public RegisteredModel getModel(String id) {
+	public ModelRegistration getModel(String id) {
 		return models.get(id.toLowerCase());
 	}
 
@@ -59,13 +68,16 @@ public class RegistrationManager {
 			Activator activator = Activator.load(id, null, data, false, -1, EditorGUI.ICON_TECHNICAL, null);
 			if (activator != null) {
 				activators.put(id, activator);
+				Map<String, Activator> byClass = activatorsByClass.get(activator.getClass());
+				if (byClass == null) activatorsByClass.put(activator.getClass(), byClass = new HashMap<String, Activator>());
+				byClass.put(id, activator);
 			}
 		}
 		// groups
 		for (String id : config.getKeysForSection("groups", false)) {
 			id = id.toLowerCase();
 			DataLink data = config.isConfigurationSection("groups." + id) ? new RegularDataLink(null, QuestCreator.inst(), "quest group " + id, config, "groups." + id) : new CompactDataLink(null, QuestCreator.inst(), "quest group " + id, config, "groups." + id);
-			Group group = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);
+			GroupRegistration group = new GroupRegistration(id, null, false, -1, EditorGUI.ICON_GROUP, null);
 			data.setComponent(group);
 			group.load(data);
 			groups.put(id, group);
@@ -74,7 +86,7 @@ public class RegistrationManager {
 		for (String id : config.getKeysForSection("quests", false)) {
 			id = id.toLowerCase();
 			DataLink data = config.isConfigurationSection("quests." + id) ? new RegularDataLink(null, QuestCreator.inst(), "registered quest " + id, config, "quests." + id) : new CompactDataLink(null, QuestCreator.inst(), "registered quest " + id, config, "quests." + id);
-			RegisteredModel model = new RegisteredModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
+			ModelRegistration model = new ModelRegistration(id, null, false, -1, EditorGUI.ICON_QUEST, null);
 			data.setComponent(model);
 			model.load(data);
 			models.put(id, model);
@@ -89,11 +101,11 @@ public class RegistrationManager {
 			activator.save(new RegularDataLink(activator, QuestCreator.inst(), "activator " + activator.getId(), config, "activators." + activator.getId()));
 		}
 		// groups
-		for (Group group : groups.values()) {
+		for (GroupRegistration group : groups.values()) {
 			group.save(new RegularDataLink(group, QuestCreator.inst(), "group " + group.getId(), config, "groups." + group.getId()));
 		}
 		// models
-		for (RegisteredModel model : models.values()) {
+		for (ModelRegistration model : models.values()) {
 			model.save(new RegularDataLink(model, QuestCreator.inst(), "registered quest " + model.getId(), config, "quests." + model.getId()));
 		}
 	}

@@ -34,6 +34,7 @@ import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.data.Quest.PauseResult;
 import be.pyrrh4.questcreator.model.Model;
 import be.pyrrh4.questcreator.model.activator.ActivatorType;
+import be.pyrrh4.questcreator.model.registration.ModelRegistration;
 import be.pyrrh4.questcreator.model.util.StartCause;
 import be.pyrrh4.questcreator.util.QCScoreboardHandler;
 import be.pyrrh4.questcreator.util.QuestAwaitingQueue;
@@ -236,8 +237,7 @@ public class QuestManager {
 	public static enum CheckResult {
 
 		ERROR_LOADING("quest model was not loaded successfully", true),
-		NO_CATEGORY("quest model has no category defined", true),
-		NO_ACTIVATOR("category has no activator", true),
+		NO_ACTIVATOR("quest model has no registration or activator", true),
 		NO_PERMISSION("missing permission", false),
 		DISALLOWED_WORLD("disallowed world", false),
 		DISALLOWED_START_CAUSE("disallowed start reason", false),
@@ -293,21 +293,14 @@ public class QuestManager {
 	 */
 	public CheckResult checkPreconditions(Model model, StartCause startCause, Player leader, Collection<Player> coopPlayers, boolean forStart) {
 		// error loading
-		if (model.loadResult().getError() != null) {
+		if (model.getLastData().getLastError() != null) {
 			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.ERROR_LOADING);
 			return CheckResult.ERROR_LOADING;
 		}
 
-		// no category
-		Category category = model.getCategory(leader);
-		if (category == null) {
-			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.NO_CATEGORY);
-			return CheckResult.NO_CATEGORY;
-		}
-
-		// no activator
-		Activator activator = category.getActivator();
-		if (activator == null) {
+		// no activators/registration
+		ModelRegistration reg = QuestCreator.inst().getModelManager().getRegistration().getModel(model.getId());
+		if (reg != null ? reg.getActivators(leader).isEmpty() : true) {
 			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.NO_ACTIVATOR);
 			return CheckResult.NO_ACTIVATOR;
 		}

@@ -20,15 +20,16 @@ import be.pyrrh4.questcreator.integration.citizens.NpcData;
 import be.pyrrh4.questcreator.model.activator.Activator;
 import be.pyrrh4.questcreator.model.activator.ActivatorType;
 import be.pyrrh4.questcreator.model.activator.ParticleAssignable;
-import be.pyrrh4.questcreator.model.category.PlayerStatus;
 import be.pyrrh4.questcreator.model.object.QObjectType.Category;
 import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.util.ClickType;
 
 public class ActivatorNPC extends Activator implements ParticleAssignable {
 
 	// base
 	private PPInteger id = addComponent(new PPInteger("id", this, null, 0, Integer.MAX_VALUE, true, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_NPCIDLORE.getLines()));
 	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quest_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
+	private PPEnum<ClickType> interactionClick = addComponent(new PPEnum<ClickType>("interaction_click", this, "false", ClickType.class, "click type", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE.getLines()));
 	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
 	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "2", Double.MIN_VALUE, Double.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));
 	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 5, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
@@ -56,7 +57,15 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 	public Integer getMinQuestsForGui(Player parser) {
 		return minQuestsForGui.getParsedValue(parser);
 	}
-
+	
+	public PPEnum<ClickType> getInteractionClick() {
+		return interactionClick;
+	}
+	
+	public ClickType getInteractionClick(Player parser) {
+		return interactionClick.getParsedValue(parser);
+	}
+	
 	public PPBoolean getSneakClickCancel() {
 		return sneakClickCancel;
 	}

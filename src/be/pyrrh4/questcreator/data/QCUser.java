@@ -18,6 +18,7 @@ import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.model.registration.GroupRegistration;
 import be.pyrrh4.questcreator.model.util.Cooldown;
 import be.pyrrh4.questcreator.util.JournalEntry;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
@@ -88,6 +89,21 @@ public class QCUser extends DataElement {
 		int count = 0;
 		for (QuestHistoryElement quest : questHistory) {
 			if (quest.getModel().equalsIgnoreCase(modelId)) {
+				count++;
+			}
+		}
+		return count;
+	}
+
+	/**
+	 * @param group the group
+	 * @return the size of the completed quest history for the specified group
+	 */
+	public int getQuestHistorySize(GroupRegistration group) {
+		int count = 0;
+		List<String> groupModels = group.getQuests(user.getPlayer());
+		for (QuestHistoryElement quest : questHistory) {
+			if (groupModels.contains(quest.getModel().toLowerCase())) {
 				count++;
 			}
 		}

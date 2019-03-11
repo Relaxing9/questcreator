@@ -11,7 +11,6 @@ import be.pyrrh4.pyrcore.PCLocale;
 import be.pyrrh4.pyrcore.PyrCore;
 import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
-import be.pyrrh4.pyrcore.lib.loadable.editor.EditorCallback;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;

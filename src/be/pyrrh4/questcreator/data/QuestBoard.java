@@ -111,22 +111,6 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	/**
 	 * @param user the user
-	 * @param category the category
-	 * @return a list containing the active quests from the specified category
-	 */
-	public List<Quest> getElements(PCUser user, Category category) {
-		List<Quest> quests = new ArrayList<Quest>();
-		List<String> ids = category.getQuestList(user.getPlayer());
-		for (Quest quest : activeQuests.values()) {
-			if (ids.contains(quest.getModel().getId()) && quest.isUser(user)) {
-				quests.add(quest);
-			}
-		}
-		return quests;
-	}
-
-	/**
-	 * @param user the user
 	 * @param modelId the model id
 	 * @return a list containing the active quests with the specified model id for the specified user
 	 */
