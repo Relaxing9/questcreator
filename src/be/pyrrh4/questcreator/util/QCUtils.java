@@ -15,7 +15,7 @@ public class QCUtils {
 	// drop items
 	public static void giveItems(LPItem items, Player player, Player parser, Quest linkedQuest) {
 		for (CPItem item : items.getElements().values()) {
-			ItemStack stack = item.getItem(parser).getItemStack();
+			ItemStack stack = item.getParsedValue(parser).getItemStack();
 			if (linkedQuest != null) {
 				ItemStack nbtStack = linkedQuest.linkItem(stack);
 				if (nbtStack != null) stack = nbtStack;

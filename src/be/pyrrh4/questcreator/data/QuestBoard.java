@@ -20,6 +20,7 @@ import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.model.registration.GroupRegistration;
 
 public class QuestBoard extends DataBoard<Quest> {
 
@@ -89,6 +90,20 @@ public class QuestBoard extends DataBoard<Quest> {
 		List<Quest> quests = new ArrayList<Quest>();
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user)) {
+				quests.add(quest);
+			}
+		}
+		return quests;
+	}
+
+	/**
+	 * @return a list containing the active quests for the specified user and group
+	 */
+	public List<Quest> getElements(PCUser user, GroupRegistration group) {
+		List<Quest> quests = new ArrayList<Quest>();
+		List<String> groupQuests = group.getQuests(user.getPlayer());
+		for (Quest quest : activeQuests.values()) {
+			if (groupQuests.contains(quest.getModel().getId()) && quest.isUser(user)) {
 				quests.add(quest);
 			}
 		}

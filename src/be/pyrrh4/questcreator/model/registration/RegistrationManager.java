@@ -30,6 +30,7 @@ public class RegistrationManager {
 	}
 
 	public Activator getActivator(String id) {
+		if (id == null) return null;
 		return activators.get(id.toLowerCase());
 	}
 
@@ -42,6 +43,7 @@ public class RegistrationManager {
 	}
 
 	public GroupRegistration getGroup(String id) {
+		if (id == null) return null;
 		return groups.get(id.toLowerCase());
 	}
 
@@ -50,6 +52,7 @@ public class RegistrationManager {
 	}
 
 	public ModelRegistration getModel(String id) {
+		if (id == null) return null;
 		return models.get(id.toLowerCase());
 	}
 
