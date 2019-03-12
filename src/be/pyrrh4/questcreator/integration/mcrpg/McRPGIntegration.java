@@ -6,10 +6,10 @@ import org.bukkit.event.Listener;
 
 import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.condition.ConditionType;
-import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.object.QObjectType.Category;
-import be.pyrrh4.questcreator.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.module.condition.ConditionType;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.QObjectType.Category;
+import be.pyrrh4.questcreator.util.parseable.container.CPLocation;
 
 public class McRPGIntegration extends PluginIntegration {
 

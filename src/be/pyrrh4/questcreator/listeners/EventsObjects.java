@@ -64,12 +64,12 @@ import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.gui.ConfirmGUI;
-import be.pyrrh4.questcreator.model.activator.type.ActivatorBlock;
-import be.pyrrh4.questcreator.model.activator.type.ActivatorEntity;
-import be.pyrrh4.questcreator.model.activator.type.ActivatorPreciseEntity;
-import be.pyrrh4.questcreator.model.util.StartCause;
-import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.StopCause;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorBlock;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorEntity;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorPreciseEntity;
+import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
 import be.pyrrh4.questcreator.util.ClickType;
 
 public class EventsObjects implements Listener {
@@ -285,7 +285,7 @@ public class EventsObjects implements Listener {
 	public void event(PlayerInteractEntityEvent event) {
 		// a category is activated by this entity
 		if (event.getRightClicked() != null) {
-			for (final Category category : QuestCreator.inst().getModelManager().getCategories().values()) {
+			for (final Category category : QuestCreator.inst().getModuleManager().getCategories().values()) {
 				if (category.loadResult().getError() != null) {
 					continue;
 				}
@@ -369,7 +369,7 @@ public class EventsObjects implements Listener {
 		// a category is activated by this block
 		if (event.getClickedBlock() != null) {
 			final Player player = event.getPlayer();
-			for (final Category category : QuestCreator.inst().getModelManager().getCategories().values()) {
+			for (final Category category : QuestCreator.inst().getModuleManager().getCategories().values()) {
 				if (category.loadResult().getError() != null) {
 					continue;
 				}

@@ -32,7 +32,7 @@ public class UserEvents implements Listener {
 			new BukkitRunnable() {
 				@Override
 				public void run() {
-					QuestCreator.inst().getModelManager().notifyLoadingErrors(player);
+					QuestCreator.inst().getModuleManager().notifyLoadingErrors(player);
 				}
 			}.runTaskLater(QuestCreator.inst(), 5L);
 		}

@@ -991,24 +991,13 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Crea e modifica le variabili globali")
 			);
 
-	// editor : settings
-	public static final Text GUI_QUESTCREATOR_EDITORGOTOSETTING = new Text(
-			"GUI_QUESTCREATOR_EDITORGOTOSETTING", file,
-			"en_US", "&6Setting of &6goto &7(if applicable)",
-			"fr_FR", "&6Paramètre de &6goto &7(si applicable)",
-			"zh_CN", Utils.asList("&6前往地点 的设置&7(如果可用)"),
-			"it_IT", Utils.asList("&6Setting di &6goto &7(se appligabile)")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITORCOOLDOWNSETTING = new Text(
-			"GUI_QUESTCREATOR_EDITORCOOLDOWNSETTING", file,
-			"en_US", "&6Setting of &6cooldown &7(if applicable)",
-			"fr_FR", "&6Paramètre de &6cooldown &7(si applicable)",
-			"zh_CN", Utils.asList("&6冷却设置 &7(如果可用)"),
-			"it_IT", Utils.asList("&6Setting del &6cooldown &7(if applicable)")
-			);
-
 	// editor : generic settings
+	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_SETTINGLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GENERIC_SETTINGLORE", file,
+			"en_US", "&6Setting (if applicable)",
+			"fr_FR", "&6Paramètre (si applicable)"
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE", file,
 			"en_US", Utils.asList("&7Operation to perform/check"),
@@ -1215,7 +1204,7 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&7是否随机选择玩家", "&7而不是只选择队长"),
 			"it_IT", Utils.asList("&7Un giocatore random potrebbe essere", "&7 scelto invece del leader delle quest")
 			);
-	
+
 	// editor : quest group
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE", file,
@@ -1230,6 +1219,12 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Est-ce que les quêtes doivent être", "&7 faites dans l'ordre d'enregistrement (requière", "&7 que la quête précédente soit faite", "&7 à chaque fois)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTGROUP_GUILORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTGROUP_GUILORE", file,
+			"en_US", Utils.asList("&7To what GUI should the quest be linked"),
+			"fr_FR", Utils.asList("&7À quel GUI doit être liée la quête")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_ACTIVATORSLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_ACTIVATORSLORE", file,
 			"en_US", Utils.asList("&7List of activators for this quest"),
@@ -1240,6 +1235,79 @@ public class QCLocale {
 			"GUI_QUESTCREATOR_EDITOR_REGISTEREDMODEL_GROUPLORE", file,
 			"en_US", Utils.asList("&7In what group should the quest be"),
 			"fr_FR", Utils.asList("&7Dans quel groupe est-ce que la quête doit être")
+			);
+
+	// editor : gui
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE", file,
+			"en_US", Utils.asList("&7The name of the GUI"),
+			"fr_FR", Utils.asList("&7Le nom du GUI")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SIZELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE", file,
+			"en_US", Utils.asList("&7The size of the GUI"),
+			"fr_FR", Utils.asList("&7La taille du GUI")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CONTENTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CONTENTLORE", file,
+			"en_US", Utils.asList("&7The content of the GUI"),
+			"fr_FR", Utils.asList("&7Le contenu du GUI")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_TYPELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_TYPELORE", file,
+			"en_US", Utils.asList("&7The type of content"),
+			"fr_FR", Utils.asList("&7Le type de contenu")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_ITEMLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_ITEMLORE", file,
+			"en_US", Utils.asList("&7The item"),
+			"fr_FR", Utils.asList("&7L'item")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_COMMANDSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_COMMANDSLORE", file,
+			"en_US", Utils.asList("&7The commands performed on click"),
+			"fr_FR", Utils.asList("&7Les commandes exécutées au click")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE", file,
+			"en_US", Utils.asList("&7The additionnal quests of the GUI", "&7 (added after &6content&7)"),
+			"fr_FR", Utils.asList("&7Les quêtes additionnelles du GUI", "&7 (ajoutées après &6content&7)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE", file,
+			"en_US", Utils.asList("&7Should those quests be visible"),
+			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE", file,
+			"en_US", Utils.asList("&7Should those quests be visible"),
+			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE", file,
+			"en_US", Utils.asList("&7Should those quests be visible"),
+			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE", file,
+			"en_US", Utils.asList("&7Should those quests be visible"),
+			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE", file,
+			"en_US", Utils.asList("&7Should those quests be visible"),
+			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
 			);
 
 	// editor : category

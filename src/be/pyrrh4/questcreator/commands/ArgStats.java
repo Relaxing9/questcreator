@@ -15,7 +15,7 @@ import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.module.model.Model;
 
 public class ArgStats extends CommandArgument {
 
@@ -37,7 +37,7 @@ public class ArgStats extends CommandArgument {
 				activeNames.add(quest.getModel().getName(target));
 			}
 			for (String completedId : data.getQuestHistoryModelsIds()) {
-				Model model = QuestCreator.inst().getModelManager().getModel(completedId);
+				Model model = QuestCreator.inst().getModuleManager().getModel(completedId);
 				Integer max = model != null ? model.getMaxCompletions(target) : null;
 				if (max != null) {
 					completedNames.add(model == null ? completedId : model.getName(target) + " (" + data.getQuestHistorySize(completedId) + (max < 1 ? ")" : "/" + max + ")"));

@@ -45,7 +45,6 @@ import be.pyrrh4.questcreator.data.QCDataManager;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.data.Quest.PauseResult;
-import be.pyrrh4.questcreator.gui.GuiManager;
 import be.pyrrh4.questcreator.integration.citizens.CitizensIntegration;
 import be.pyrrh4.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import be.pyrrh4.questcreator.integration.dynmap.DynmapIntegration;
@@ -70,9 +69,10 @@ import be.pyrrh4.questcreator.integration.worldguard.WorldGuardIntegrationLegacy
 import be.pyrrh4.questcreator.listeners.EventsObjects;
 import be.pyrrh4.questcreator.listeners.EventsObjects_194;
 import be.pyrrh4.questcreator.listeners.EventsObjects_pre112;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.ModelManager;
-import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.module.ModuleManager;
+import be.pyrrh4.questcreator.module.gui.GuiManager;
+import be.pyrrh4.questcreator.module.model.Model;
+import be.pyrrh4.questcreator.module.object.QObjectType;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.quest.QuestManager;
 import be.pyrrh4.questcreator.task.TaskMinute;
@@ -317,9 +317,9 @@ public class QuestCreator extends PyrPlugin {
 		@Override
 		public Model parse(CommandSender sender, Param parameter, String value) {
 			// doesn't exist (try id then name)
-			Model model = QuestCreator.inst().getModelManager().getModel(value);
+			Model model = QuestCreator.inst().getModuleManager().getModel(value);
 			if (model == null) {
-				model = QuestCreator.inst().getModelManager().getModelByName(sender instanceof Player ? (Player) sender : null, value);
+				model = QuestCreator.inst().getModuleManager().getModelByName(sender instanceof Player ? (Player) sender : null, value);
 			}
 			if (model == null) {
 				QCLocale.MSG_QUESTCREATOR_INVALIDMODELPARAM.send(sender, "{parameter}", "-" + parameter.toString(), "{value}", value);
@@ -339,7 +339,7 @@ public class QuestCreator extends PyrPlugin {
 			.create();
 
 	// managers
-	private ModelManager modelManager = null;
+	private ModuleManager modelManager = null;
 	private QuestManager questManager = null;
 	private GuiManager guiManager = null;
 	private JournalUtils journalUtils = null;
@@ -354,7 +354,7 @@ public class QuestCreator extends PyrPlugin {
 	/**
 	 * @return the quest model manager
 	 */
-	public ModelManager getModelManager() {
+	public ModuleManager getModuleManager() {
 		return modelManager;
 	}
 
@@ -500,7 +500,7 @@ public class QuestCreator extends PyrPlugin {
 			public void run() {
 				for (Player pl : Utils.getOnlinePlayers()) {
 					if (QCPerm.QUESTCREATOR_COMMAND_EDIT.has(pl) || QCPerm.QUESTCREATOR_ADMIN.has(pl)) {
-						QuestCreator.inst().getModelManager().notifyLoadingErrors(pl);
+						QuestCreator.inst().getModuleManager().notifyLoadingErrors(pl);
 					}
 				}
 			}
@@ -548,7 +548,7 @@ public class QuestCreator extends PyrPlugin {
 		}
 
 		// managers that don't change on reload
-		modelManager = new ModelManager();
+		modelManager = new ModuleManager();
 		questManager = new QuestManager();
 		guiManager = new GuiManager();
 

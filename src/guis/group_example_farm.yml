@@ -1,0 +1,33 @@
+#----------------------------------------------------------------------------------------------------
+# GUI configuration file (file name without the extension is the GUI identifier)
+#----------------------------------------------------------------------------------------------------
+
+# Settings
+name: 'Example Farm Quests'
+size: 9
+
+# Content : items of this GUI
+content:
+  
+  # display item
+  0:
+    type: NONE
+    item:
+      slot: 7
+      type: EMERALD
+      name: '&aDisplay Item'
+      lore:
+        - '&7Just for beauty purposes'
+    commands: # all items can have this, the commands will be performed on click
+      - 'say PYRRH4 is handsome !'
+
+# List of quests that'll be added to the GUI in the available space, after the GUI content was added
+quests:
+  - group:example_farm # add quests from group 'example_farm'
+
+# Which quests should be displayed
+show_quest_available: true
+show_quest_progress: true
+show_quest_cooldown: true
+show_quest_completed: true
+show_quest_unavailable: true

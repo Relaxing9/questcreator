@@ -1,0 +1,12 @@
+#----------------------------------------------------------------------------------------------------
+# Quest registration file for QuestCreator
+#----------------------------------------------------------------------------------------------------
+
+# Register your quest groups here
+
+groups:
+  
+  example_farm: # 'example_farm' is the group id
+    max_concurrent: 1 # maximum concurrent amount of quests
+    execution_order: true # should the quests be executed in order (the order is the order of registration, see top of the file)
+    gui: group_example_farm # this GUI is registered in guis.yml

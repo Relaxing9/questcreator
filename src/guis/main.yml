@@ -1,0 +1,43 @@
+#----------------------------------------------------------------------------------------------------
+# GUI configuration file (file name without the extension is the GUI identifier)
+#----------------------------------------------------------------------------------------------------
+
+# Settings
+name: 'Your quests'
+size: 9
+
+# Content : items of this GUI
+content:
+  
+  # example quest
+  0:
+    type: QUEST example # linked to QUEST 'example'
+    # 'item' is not required here
+  
+  # opens a category menu
+  1:
+    type: GUI_GROUP example_farm # linked to the GUI of GROUP 'example_farm'
+    item:
+      slot: 1
+      type: DIAMOND_PICKAXE
+      name: '&aExample Farm Quests'
+  
+  # opens the active quests menu
+  8:
+    type: GUI_ACTIVE_QUESTS # linked to the active quests GUI
+    item:
+      slot: 8
+      type: GOLD_INGOT
+      name: '&6Active Quests'
+      lore:
+        - '&7Check your active quests'
+
+# Quests
+quests:
+
+  # Which quests should be displayed
+  show_available: true
+  show_progress: true
+  show_cooldown: true
+  show_completed: true
+  show_unavailable: true

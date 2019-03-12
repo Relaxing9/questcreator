@@ -34,17 +34,17 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.condition.Condition;
-import be.pyrrh4.questcreator.model.condition.ConditionType;
-import be.pyrrh4.questcreator.model.object.Divergence;
-import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
-import be.pyrrh4.questcreator.model.util.QuestUserRole;
-import be.pyrrh4.questcreator.parseable.container.CPLocation;
-import be.pyrrh4.questcreator.parseable.list.LPDivergence;
+import be.pyrrh4.questcreator.module.QuestUserRole;
+import be.pyrrh4.questcreator.module.condition.Condition;
+import be.pyrrh4.questcreator.module.condition.ConditionType;
+import be.pyrrh4.questcreator.module.object.Divergence;
+import be.pyrrh4.questcreator.module.object.QObject;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.quest.QuestAwaiting;
+import be.pyrrh4.questcreator.util.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.util.parseable.list.LPDivergence;
 
 public class ArgSystem extends CommandArgument {
 

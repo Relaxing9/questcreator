@@ -10,9 +10,9 @@ import org.bukkit.event.Listener;
 import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.object.QObjectType.Category;
-import be.pyrrh4.questcreator.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.QObjectType.Category;
+import be.pyrrh4.questcreator.util.parseable.container.CPLocation;
 import net.citizensnpcs.api.ai.Goal;
 import net.citizensnpcs.api.npc.NPC;
 

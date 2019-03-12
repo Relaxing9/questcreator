@@ -15,7 +15,7 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
-import be.pyrrh4.questcreator.model.object.type.server.ObjectServerVariableChange.Operation;
+import be.pyrrh4.questcreator.module.object.type.server.ObjectServerVariableChange.Operation;
 
 public class ArgVariable extends CommandArgument {
 

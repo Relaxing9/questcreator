@@ -16,12 +16,12 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
-import be.pyrrh4.questcreator.gui.ModelSelectGUI;
-import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.util.StartCause;
-import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.StopCause;
+import be.pyrrh4.questcreator.module.gui.ModelSelectGUI;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.model.Model;
+import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
 
@@ -65,7 +65,7 @@ public class ArgSetcompleted extends CommandArgument {
 				}
 				// open quest selector
 				if (call.ensureSenderIsPlayer()) {
-					new ModelSelectGUI(target, QuestCreator.inst().getModelManager().getModels().values(), StartCause.COMMAND_ADMIN) {
+					new ModelSelectGUI(target, QuestCreator.inst().getModuleManager().getModels().values(), StartCause.COMMAND_ADMIN) {
 						@Override
 						public void onSelect(Model model) {
 							set(sender, target, self, amount, model);

@@ -17,9 +17,9 @@ import be.pyrrh4.pyrcore.lib.data.DataElement;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.registration.GroupRegistration;
-import be.pyrrh4.questcreator.model.util.Cooldown;
+import be.pyrrh4.questcreator.module.Cooldown;
+import be.pyrrh4.questcreator.module.group.Group;
+import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.util.JournalEntry;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
 
@@ -99,7 +99,7 @@ public class QCUser extends DataElement {
 	 * @param group the group
 	 * @return the size of the completed quest history for the specified group
 	 */
-	public int getQuestHistorySize(GroupRegistration group) {
+	public int getQuestHistorySize(Group group) {
 		int count = 0;
 		List<String> groupModels = group.getQuests(user.getPlayer());
 		for (QuestHistoryElement quest : questHistory) {
@@ -183,7 +183,7 @@ public class QCUser extends DataElement {
 	 * @return true if the cooldown is over for the specified model
 	 */
 	public boolean isCooldownOver(String modelId) {
-		Model model = QuestCreator.inst().getModelManager().getModel(modelId);
+		Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
 		Cooldown cooldown = model.getCooldown(getUser().getPlayer());
 		if (cooldown != null && questCooldownEnd.containsKey(modelId) && (model != null && cooldown.getType().equals(Cooldown.Type.DISABLED) ? true : questCooldownEnd.get(modelId) < System.currentTimeMillis())) {
 			questCooldownEnd.remove(modelId);

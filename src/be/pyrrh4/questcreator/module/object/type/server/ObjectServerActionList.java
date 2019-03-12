@@ -1,0 +1,233 @@
+package be.pyrrh4.questcreator.module.object.type.server;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.messenger.Replacer;
+import be.pyrrh4.pyrcore.lib.messenger.Text;
+import be.pyrrh4.pyrcore.lib.messenger.Title;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
+import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.pyrcore.lib.versioncompat.particle.ParticleManager;
+import be.pyrrh4.pyrcore.lib.versioncompat.sound.Sound;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.Quest;
+import be.pyrrh4.questcreator.module.CallResult;
+import be.pyrrh4.questcreator.module.QuestUserRole;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.object.QObject;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.TimerObject;
+import be.pyrrh4.questcreator.module.object.QObjectType.Category;
+import be.pyrrh4.questcreator.module.object.type.server.ObjectServerCommandsPerform.ExecutionType;
+import be.pyrrh4.questcreator.quest.BranchProgression;
+import be.pyrrh4.questcreator.quest.ObjectProgression;
+
+public class ObjectServerActionList extends TimerObject {
+
+	// base
+	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+
+	public ObjectServerActionList(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_ACTION_LIST, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPStringList getActions() {
+		return actions;
+	}
+
+	public List<String> getActions(Player parser) {
+		return actions.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		List<String> actions = getActions(quest.getLeader().getPlayer());
+		int goal = actions.size();
+		if (goal != 0) {
+			String last = actions.get(goal - 1);
+			if (last.toUpperCase().startsWith("WAIT")) {// because we increment the index at the beginning, before starting the actions, and Quest checks if progress is complete before calling progressInner
+				++goal;
+			}
+		}
+		progress.setGoal(goal);
+	}
+
+	private transient Map<Quest, Long> waitingEnd = new HashMap<Quest, Long>();
+	private transient Map<Quest, Object[]> messageReplacers = new HashMap<Quest, Object[]>();
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		// must wait
+		if (waitingEnd.containsKey(quest)) {
+			if (System.currentTimeMillis() < waitingEnd.get(quest)) {
+				return CallResult.NONE;
+			} else {
+				waitingEnd.remove(quest);
+			}
+		}
+		// complete
+		Player leader = quest.getLeader().getPlayer();
+		List<String> rawActions = getActions(leader);
+		int index = (int) progress.getCurrent();
+		if (index >= rawActions.size()) {
+			progress.setCurrent(progress.getGoal());
+			return CallResult.COMPLETE;
+		}
+		// next action
+		String rawAction = rawActions.get(index);
+		String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
+		String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
+		progress.alterCurrent(1D);// increment index
+		try {
+			// action 'WAIT [seconds]'
+			if (action.equals("WAIT")) {
+				int waitingSeconds = Integer.parseInt(parameters);
+				waitingEnd.put(quest, System.currentTimeMillis() + Utils.getSecondsInMillis(waitingSeconds));
+				return CallResult.PROGRESS;
+			}
+			// action 'MESSAGE [message]'
+			if (action.equals("MESSAGE")) {
+				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
+				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'COMMAND [execution_type] [leader_only] [command]'
+			if (action.equals("COMMAND")) {
+				// get disallowed commands
+				List<String> disallowedCommands = Utils.emptyList();
+				for (String command : QuestCreator.inst().getConfiguration().getListFormatted("disallowed_server_commands_perform", disallowedCommands)) {
+					disallowedCommands.add(command.toLowerCase());
+				}
+				// params
+				String[] params = parameters.split(" ");
+				ExecutionType executionType = Utils.valueOfOrNull(ExecutionType.class, params[0]);
+				Boolean leaderOnly = Boolean.valueOf(params[1]);
+				String command = params[2];
+				// replacers
+				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
+				Replacer replacer = new Replacer(messageReplacers.get(quest));
+				// perform
+				if (executionType != null && leaderOnly != null && command != null && !disallowedCommands.contains(command)) {
+					Set<PCUser> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
+					for (Player player : PCUser.getOnlinePlayers(players)) {
+						Bukkit.dispatchCommand(executionType.equals(ExecutionType.AS_PLAYER) ? player : Bukkit.getConsoleSender(), replacer.apply(command.replace("{player}", player.getName())));
+					}
+				}
+				// return
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'TITLE [fade_in] [duration] [fade_out] [title],[subtitle]'
+			if (action.equals("MESSAGE")) {
+				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
+				String[] params = parameters.split(" ");
+				int fadeIn = Integer.parseInt(params[0]);
+				int duration = Integer.parseInt(params[1]);
+				int fadeOut = Integer.parseInt(params[2]);
+				String[] split = params[3].split(",");
+				String title = split[0];
+				String subtitle = split[1];
+				new Title(title, subtitle, fadeIn, duration, fadeOut).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'SOUND [type] [volume] [pitch]'
+			if (action.equals("SOUND")) {
+				String[] params = parameters.split(" ");
+				Sound sound = Sound.from(params[0]);
+				float volume = params.length > 1 ? Float.parseFloat(params[1]) : 1F;
+				float pitch = params.length > 1 ? Float.parseFloat(params[2]) : 1F;
+				sound.play(PCUser.getOnlinePlayers(quest.getUsers()), volume, pitch);
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'PARTICLES [type] [amount] [quest players only] [world,x,y,z]'
+			if (action.equals("PARTICLES")) {
+				String[] params = parameters.split(" ");
+				ParticleManager.Type particleType = ParticleManager.Type.from(params[0]);
+				int amount = Integer.parseInt(params[1]);
+				boolean questPlayersOnly = Boolean.parseBoolean(params[2]);
+				Location location = Utils.unserializeWXYZLocation(params[3]);
+				for (int i = 0; i < amount; i++) {
+					ParticleManager.INSTANCE.send(particleType, location, 1.0F, 1, questPlayersOnly ? PCUser.getOnlinePlayers(quest.getUsers()) : location.getWorld().getPlayers());
+				}
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'EFFECT [type] [level] [ticks]'
+			if (action.equals("EFFECT")) {
+				String[] params = parameters.split(" ");
+				PotionEffectType effectType = Utils.potionEffectTypeOrNull(params[0]);
+				int level = Integer.parseInt(params[1]);
+				int duration = Integer.parseInt(params[2]);
+				PotionEffect effect = new PotionEffect(effectType, duration, level == 0 ? 0 : level - 1);
+				for (Player player : PCUser.getOnlinePlayers(quest.getUsers())) {
+					player.addPotionEffect(effect);
+				}
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'OBJECT [branch id] [object id]'
+			if (action.equals("OBJECT")) {
+				String[] params = parameters.split(" ");
+				Branch branch = quest.getModel().getBranch(params[0]);
+				QObject object = branch.getObject(params[1]);
+				if (!object.getType().getCategory().equals(Category.SERVER)) {
+					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (not a SERVER object) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					return progressInner(quest, activeBranch, progress);
+				}
+				if (object.getType().equals(QObjectType.SERVER_ACTION_LIST)) {
+					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (can't run a SERVER_ACTION_LIST in an object of same type) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					return progressInner(quest, activeBranch, progress);
+				}
+				object.progress(quest, null, new ObjectProgression(quest), null, null);
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'STARTBRANCH [branch id]'
+			if (action.equals("STARTBRANCH")) {
+				String branchId = parameters;
+				if (!quest.getCurrentBranchesIds().contains(branchId)) {
+					Branch newBranch = quest.getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
+					newBranchProgress.initializeCurrentGroup(false);
+					quest.setCurrentBranch(newBranchProgress);
+					QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+				}
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// action 'STOPBRANCH [branch id]'
+			if (action.equals("STOPBRANCH")) {
+				String branchId = parameters;
+				if (quest.getCurrentBranchesIds().contains(branchId)) {
+					BranchProgression gotoSettingBranchProgress = quest.getCurrentBranch(branchId);
+					gotoSettingBranchProgress.end();
+					QuestCreator.inst().advancedDebug("Stopped branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+				} else {
+					QuestCreator.inst().advancedDebug("Couldn't stop unknown branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+				}
+				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+			// unknown action, skip it
+			QuestCreator.inst().error("Unknown action type for '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+			return CallResult.NONE;
+		}
+		// can't decode action
+		catch (Throwable exception) {
+			exception.printStackTrace();
+			QuestCreator.inst().error("Couldn't decode action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+			return CallResult.NONE;
+		}
+	}
+
+}

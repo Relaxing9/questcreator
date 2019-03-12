@@ -3,8 +3,8 @@ package be.pyrrh4.questcreator.util;
 import java.util.List;
 import java.util.UUID;
 
-import be.pyrrh4.questcreator.model.util.StartCause;
-import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.StopCause;
 
 public class QuestHistoryElement {
 

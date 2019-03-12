@@ -15,8 +15,8 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestStartEvent;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.model.Model;
 
 public class QuestAwaiting {
 

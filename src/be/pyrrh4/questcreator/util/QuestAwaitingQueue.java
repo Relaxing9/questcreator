@@ -6,7 +6,7 @@ import java.util.UUID;
 
 import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.util.Utils;
-import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.module.StartCause;
 
 public class QuestAwaitingQueue {
 

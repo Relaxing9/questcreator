@@ -6,7 +6,7 @@ import be.pyrrh4.pyrcore.libs.com.google.gson.TypeAdapter;
 import be.pyrrh4.pyrcore.libs.com.google.gson.stream.JsonReader;
 import be.pyrrh4.pyrcore.libs.com.google.gson.stream.JsonToken;
 import be.pyrrh4.pyrcore.libs.com.google.gson.stream.JsonWriter;
-import be.pyrrh4.questcreator.model.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.QObjectType;
 
 public class AdapterQuestObjectType extends TypeAdapter<QObjectType> {
 

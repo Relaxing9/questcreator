@@ -8,8 +8,8 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.registration.GroupRegistration;
+import be.pyrrh4.questcreator.module.group.Group;
+import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
@@ -42,7 +42,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		// %questcreator_completions_group_<group id>%
 		if (params.toLowerCase().startsWith("completions_group_")) {
 			String groupId = params.substring("completions_group_".length());
-			GroupRegistration group = QuestCreator.inst().getModelManager().getRegistration().getGroup(groupId);
+			Group group = QuestCreator.inst().getModuleManager().getRegistration().getGroup(groupId);
 			return String.valueOf(group != null ? QCUser.get(player).getQuestHistorySize(group) : 0);
 		}
 		// %questcreator_completions_<model id>%

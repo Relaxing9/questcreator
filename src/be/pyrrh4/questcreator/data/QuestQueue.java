@@ -18,8 +18,8 @@ import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.quest.QuestManager.CheckResult;
 import be.pyrrh4.questcreator.util.QuestAwaitingQueue;
 
@@ -75,7 +75,7 @@ public class QuestQueue extends DataSingleton {
 	public void startQuestQueues() {
 		for (String modelId : Utils.asList(queue.keySet())) {
 			// unknown model
-			Model model = QuestCreator.inst().getModelManager().getModel(modelId);
+			Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
 			if (model == null) {
 				queue.remove(modelId);
 				QuestCreator.inst().debug("Removing queue with unknown model id '" + modelId + "'");

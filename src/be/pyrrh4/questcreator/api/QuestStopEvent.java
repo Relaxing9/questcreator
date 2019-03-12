@@ -4,7 +4,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.module.StopCause;
 
 /**
  * Called when a quest is stopped

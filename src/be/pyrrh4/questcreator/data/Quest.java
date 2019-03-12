@@ -40,30 +40,30 @@ import be.pyrrh4.pyrcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestStopEvent;
-import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.Goto;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.object.DistanceQObject;
-import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.object.QObjectType.Category;
-import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
-import be.pyrrh4.questcreator.model.object.type.ObjectGroup;
-import be.pyrrh4.questcreator.model.object.type.server.ObjectServerCheckpointCreate;
-import be.pyrrh4.questcreator.model.util.CallResult;
-import be.pyrrh4.questcreator.model.util.Cooldown;
-import be.pyrrh4.questcreator.model.util.QuestSaving;
-import be.pyrrh4.questcreator.model.util.QuestState;
-import be.pyrrh4.questcreator.model.util.QuestUserRole;
-import be.pyrrh4.questcreator.model.util.StartCause;
-import be.pyrrh4.questcreator.model.util.StopCause;
-import be.pyrrh4.questcreator.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.module.CallResult;
+import be.pyrrh4.questcreator.module.Cooldown;
+import be.pyrrh4.questcreator.module.Goto;
+import be.pyrrh4.questcreator.module.QuestSaving;
+import be.pyrrh4.questcreator.module.QuestState;
+import be.pyrrh4.questcreator.module.QuestUserRole;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.StopCause;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.model.Model;
+import be.pyrrh4.questcreator.module.object.DistanceQObject;
+import be.pyrrh4.questcreator.module.object.QObject;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.QObjectType.Category;
+import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
+import be.pyrrh4.questcreator.module.object.type.ObjectGroup;
+import be.pyrrh4.questcreator.module.object.type.server.ObjectServerCheckpointCreate;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.quest.QuestError;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QCUtils;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
+import be.pyrrh4.questcreator.util.parseable.container.CPLocation;
 
 /**
  * Represents an active quest
@@ -129,7 +129,7 @@ public class Quest extends DataElement {
 	 */
 	public Model getModel() {
 		if (model == null) {
-			this.model = QuestCreator.inst().getModelManager().getModel(modelId);
+			this.model = QuestCreator.inst().getModuleManager().getModel(modelId);
 		}
 		if (model == null) {
 			stop(StopCause.INVALID_MODEL, false, false, false);

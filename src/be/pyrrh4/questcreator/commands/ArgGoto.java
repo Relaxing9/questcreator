@@ -12,10 +12,10 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.gui.ActiveQuestSelectorGUI;
-import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.object.QObject;
+import be.pyrrh4.questcreator.module.gui.ActiveQuestSelectorGUI;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.model.Model;
+import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 
 public class ArgGoto extends CommandArgument {

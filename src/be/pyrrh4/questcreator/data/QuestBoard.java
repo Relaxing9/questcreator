@@ -20,7 +20,7 @@ import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.registration.GroupRegistration;
+import be.pyrrh4.questcreator.module.group.Group;
 
 public class QuestBoard extends DataBoard<Quest> {
 
@@ -99,7 +99,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	/**
 	 * @return a list containing the active quests for the specified user and group
 	 */
-	public List<Quest> getElements(PCUser user, GroupRegistration group) {
+	public List<Quest> getElements(PCUser user, Group group) {
 		List<Quest> quests = new ArrayList<Quest>();
 		List<String> groupQuests = group.getQuests(user.getPlayer());
 		for (Quest quest : activeQuests.values()) {
@@ -220,7 +220,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					Quest quest = new Quest(uuid);
 					quest.jsonPull();
 					// remove if model is invalid
-					if (QuestCreator.inst().getModelManager().getModel(quest.getModel().getId()) == null) {
+					if (QuestCreator.inst().getModuleManager().getModel(quest.getModel().getId()) == null) {
 						toDelete.add(quest);
 						if (!cleanModels.contains(quest.getModel().getId())) cleanModels.add(quest.getModel().getId());
 					}
@@ -277,7 +277,7 @@ public class QuestBoard extends DataBoard<Quest> {
 			Quest quest = new Quest(uuid);
 			quest.mysqlPull(set);
 			// remove if model is invalid
-			if (QuestCreator.inst().getModelManager().getModel(quest.getModel().getId()) == null) {
+			if (QuestCreator.inst().getModuleManager().getModel(quest.getModel().getId()) == null) {
 				toDelete.add(quest);
 				if (!cleanModels.contains(quest.getModel().getId())) cleanModels.add(quest.getModel().getId());
 			}

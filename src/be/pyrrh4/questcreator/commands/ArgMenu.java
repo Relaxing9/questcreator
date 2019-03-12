@@ -8,7 +8,7 @@ import be.pyrrh4.pyrcore.lib.command.Param;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.gui.QcGUI;
+import be.pyrrh4.questcreator.module.gui.QcGUI;
 
 public class ArgMenu extends CommandArgument {
 

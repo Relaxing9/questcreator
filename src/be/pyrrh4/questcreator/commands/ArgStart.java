@@ -10,8 +10,8 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.Model;
-import be.pyrrh4.questcreator.model.util.StartCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.quest.QuestAwaiting;
 
 public class ArgStart extends CommandArgument {

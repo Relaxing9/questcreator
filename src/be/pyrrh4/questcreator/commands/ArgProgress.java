@@ -17,7 +17,7 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 
 public class ArgProgress extends CommandArgument {

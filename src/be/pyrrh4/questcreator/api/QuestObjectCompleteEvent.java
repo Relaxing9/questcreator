@@ -4,8 +4,8 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.object.QObject;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.object.QObject;
 
 /**
  * Called when a quest object is completed

@@ -5,8 +5,8 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.object.Divergence;
-import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
+import be.pyrrh4.questcreator.module.object.Divergence;
+import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
 
 /**
  * Called when the leader of the quest makes a choice for a DIVERGE object - this event is used by the plugin itself to detect choices.

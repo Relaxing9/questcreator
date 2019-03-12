@@ -13,7 +13,7 @@ import be.pyrrh4.pyrcore.lib.messenger.Messenger.Level;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.module.model.Model;
 
 public class ArgList extends CommandArgument {
 
@@ -30,12 +30,12 @@ public class ArgList extends CommandArgument {
 			Player player = (Player) sender;
 			Messenger.send(player, Level.NORMAL_TITLE, "Quests", "Available quests :");
 			// no quests
-			if (QuestCreator.inst().getModelManager().getModels().isEmpty()) {
+			if (QuestCreator.inst().getModuleManager().getModels().isEmpty()) {
 				Messenger.send(player, Level.NORMAL_INFO, "  ", "No available quests.");
 			}
 			// has quests
 			else {
-				for (Model model : QuestCreator.inst().getModelManager().getModels().values()) {
+				for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
 					MessageSpecial special = new MessageSpecial();
 					special.newJComp("§2  >> §a" + model.getName(player) + " ").build(special);
 					List<String> description = model.getDescription(player);
@@ -56,12 +56,12 @@ public class ArgList extends CommandArgument {
 		else {
 			Messenger.send(sender, Level.NORMAL_TITLE, "Quests", "Available quests :");
 			// no quests
-			if (QuestCreator.inst().getModelManager().getModels().isEmpty()) {
+			if (QuestCreator.inst().getModuleManager().getModels().isEmpty()) {
 				Messenger.send(sender, Level.NORMAL_INFO, "  ", "No available quests.");
 			}
 			// has quests
 			else {
-				for (Model model : QuestCreator.inst().getModelManager().getModels().values()) {
+				for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
 					sender.sendMessage("§2  >> §7" + model.getName(null) + " §a(/quests start " + model.getId() + ")");
 				}
 			}

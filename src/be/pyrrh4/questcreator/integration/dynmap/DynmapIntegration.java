@@ -15,7 +15,7 @@ import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.module.model.Model;
 
 public class DynmapIntegration extends PluginIntegration {
 
@@ -53,7 +53,7 @@ public class DynmapIntegration extends PluginIntegration {
 		removeMarkers();
 		// get quests with dynmap markers
 		Map<Model, Location> markersModel = new HashMap<Model, Location>();
-		for (Model model : QuestCreator.inst().getModelManager().getModels().values()) {
+		for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
 			Location markerLocation = model.getDynmapMarkerLocation(null);
 			if (markerLocation != null) {
 				markersModel.put(model, markerLocation);

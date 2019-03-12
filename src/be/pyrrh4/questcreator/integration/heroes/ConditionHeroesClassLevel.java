@@ -17,7 +17,7 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.condition.Condition;
+import be.pyrrh4.questcreator.module.condition.Condition;
 
 public class ConditionHeroesClassLevel extends Condition {
 

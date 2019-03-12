@@ -11,11 +11,11 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.gui.ConfirmGUI;
-import be.pyrrh4.questcreator.model.activator.PlayerStatus;
-import be.pyrrh4.questcreator.model.activator.type.ActivatorNPC;
-import be.pyrrh4.questcreator.model.util.StartCause;
-import be.pyrrh4.questcreator.model.util.StopCause;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.StopCause;
+import be.pyrrh4.questcreator.module.activator.PlayerStatus;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorNPC;
+import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
 import be.pyrrh4.questcreator.util.ClickType;
 import net.citizensnpcs.api.event.NPCClickEvent;
 import net.citizensnpcs.api.event.NPCDeathEvent;
@@ -48,7 +48,7 @@ public class EventsCitizens implements Listener {
 		// an activator is linked to this NPC
 		final Player player = event.getClicker();
 		final NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(event.getNPC());
-		for (final ActivatorNPC activator : QuestCreator.inst().getModelManager().getRegistration().getActivators(ActivatorNPC.class).values()) {
+		for (final ActivatorNPC activator : QuestCreator.inst().getModuleManager().getRegistration().getActivators(ActivatorNPC.class).values()) {
 			if (activator.getLastData().getLastError() != null) continue;
 			if (activator.getNpcId(player) != npc.getId()) continue;
 			if (!clickType.equals(activator.getInteractionClick(player))) return;

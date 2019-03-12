@@ -19,13 +19,13 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestBranchCompleteEvent;
 import be.pyrrh4.questcreator.api.QuestObjectCompleteEvent;
 import be.pyrrh4.questcreator.data.Quest;
-import be.pyrrh4.questcreator.model.Branch;
-import be.pyrrh4.questcreator.model.ForbiddenActionType;
-import be.pyrrh4.questcreator.model.object.QObject;
-import be.pyrrh4.questcreator.model.object.QObjectType;
-import be.pyrrh4.questcreator.model.object.type.ObjectDiverge;
-import be.pyrrh4.questcreator.model.object.type.ObjectGroup;
-import be.pyrrh4.questcreator.model.util.CallResult;
+import be.pyrrh4.questcreator.module.CallResult;
+import be.pyrrh4.questcreator.module.ForbiddenActionType;
+import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.object.QObject;
+import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
+import be.pyrrh4.questcreator.module.object.type.ObjectGroup;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 
 /**

@@ -18,7 +18,7 @@ public class TaskSecond extends BukkitRunnable {
 		// update quests with timer
 		QuestCreator.inst().getQuestManager().check(null);
 		// update category timers
-		for (Category category : QuestCreator.inst().getModelManager().getCategories().values()) {
+		for (Category category : QuestCreator.inst().getModuleManager().getCategories().values()) {
 			if (category.loadResult().getError() != null) {
 				continue;
 			}

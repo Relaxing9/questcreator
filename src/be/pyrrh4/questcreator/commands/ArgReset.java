@@ -13,8 +13,8 @@ import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
-import be.pyrrh4.questcreator.gui.CompletedQuestSelectorGUI;
-import be.pyrrh4.questcreator.model.Model;
+import be.pyrrh4.questcreator.module.gui.CompletedQuestSelectorGUI;
+import be.pyrrh4.questcreator.module.model.Model;
 
 public class ArgReset extends CommandArgument {
 
@@ -83,7 +83,7 @@ public class ArgReset extends CommandArgument {
 							@Override
 							public void onSelect(String modelId) {
 								data.removeQuestHistory(modelId, true);
-								Model model = QuestCreator.inst().getModelManager().getModel(modelId);
+								Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
 								QCLocale.MSG_QUESTCREATOR_RESETQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
 								if (!self) QCLocale.MSG_QUESTCREATOR_RESETQUESTBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target));
 							}

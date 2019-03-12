@@ -1,0 +1,19 @@
+package be.pyrrh4.questcreator.module.activator.type;
+
+import java.util.List;
+
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.activator.Activator;
+import be.pyrrh4.questcreator.module.activator.ActivatorType;
+
+public class ActivatorAuto extends Activator {
+
+	// base
+	public ActivatorAuto(String id, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ActivatorType.AUTO, Utils.asList(StartCause.AUTO_START, StartCause.COMMAND, StartCause.COMMAND_ADMIN, StartCause.PLUGIN), parent, typeName, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+}

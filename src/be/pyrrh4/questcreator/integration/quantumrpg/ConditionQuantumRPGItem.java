@@ -13,7 +13,7 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.condition.Condition;
+import be.pyrrh4.questcreator.module.condition.Condition;
 import su.nightexpress.quantumrpg.api.ItemAPI;
 import su.nightexpress.quantumrpg.modules.EModule;
 

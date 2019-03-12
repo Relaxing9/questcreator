@@ -2,7 +2,7 @@ package be.pyrrh4.questcreator.integration.racesofthana;
 
 import be.pyrrh4.pyrcore.lib.integration.PluginIntegration;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.model.condition.ConditionType;
+import be.pyrrh4.questcreator.module.condition.ConditionType;
 
 public class RacesOfThanaIntegration extends PluginIntegration {
 

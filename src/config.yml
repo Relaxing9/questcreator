@@ -44,3 +44,24 @@ dynmap_quest_marker_icon: 'exclamation'
 disallowed_server_commands_perform:
   - 'op'
   - 'stop'
+
+# GUI config
+gui:
+  
+  # Previous page item
+  previous_page_item:
+    type: ARROW
+    name: '&7Previous page'
+  
+  # Next page item
+  next_page_item:
+    type: ARROW
+    name: '&7Next page'
+  
+  # Back item
+  back_item:
+    type: ARROW
+    name: '&7Back'
+  
+  # Main GUI id (the first one to show up when using /quests)
+  main_gui: 'main_gui'
