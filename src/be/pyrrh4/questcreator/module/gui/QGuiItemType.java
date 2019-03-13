@@ -1,4 +1,4 @@
-package be.pyrrh4.questcreator.module.gui.v2;
+package be.pyrrh4.questcreator.module.gui;
 
 public class QGuiItemType {
 
@@ -40,7 +40,6 @@ public class QGuiItemType {
 	// type
 	public static enum Type {
 
-		// FIXME v5 : do all of those
 		QUEST(true),
 		QUEST_GROUP(true),
 		GUI(true),

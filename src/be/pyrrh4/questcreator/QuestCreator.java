@@ -70,7 +70,6 @@ import be.pyrrh4.questcreator.listeners.EventsObjects;
 import be.pyrrh4.questcreator.listeners.EventsObjects_194;
 import be.pyrrh4.questcreator.listeners.EventsObjects_pre112;
 import be.pyrrh4.questcreator.module.ModuleManager;
-import be.pyrrh4.questcreator.module.gui.GuiManager;
 import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.module.object.QObjectType;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
@@ -319,7 +318,7 @@ public class QuestCreator extends PyrPlugin {
 			// doesn't exist (try id then name)
 			Model model = QuestCreator.inst().getModuleManager().getModel(value);
 			if (model == null) {
-				model = QuestCreator.inst().getModuleManager().getModelByName(sender instanceof Player ? (Player) sender : null, value);
+				model = QuestCreator.inst().getModuleManager().getModelByName(value, sender instanceof Player ? (Player) sender : null);
 			}
 			if (model == null) {
 				QCLocale.MSG_QUESTCREATOR_INVALIDMODELPARAM.send(sender, "{parameter}", "-" + parameter.toString(), "{value}", value);
@@ -341,7 +340,6 @@ public class QuestCreator extends PyrPlugin {
 	// managers
 	private ModuleManager modelManager = null;
 	private QuestManager questManager = null;
-	private GuiManager guiManager = null;
 	private JournalUtils journalUtils = null;
 
 	// misc
@@ -363,13 +361,6 @@ public class QuestCreator extends PyrPlugin {
 	 */
 	public QuestManager getQuestManager() {
 		return questManager;
-	}
-
-	/**
-	 * @return the GUI manager
-	 */
-	public GuiManager getGuiManager() {
-		return guiManager;
 	}
 
 	/**
@@ -406,16 +397,11 @@ public class QuestCreator extends PyrPlugin {
 
 	private QCDataManager dataManager = null;
 	private YMLConfiguration configuration = null;
-	private YMLConfiguration guiConfiguration;
 	private Map<String, String> globalVariables = new HashMap<String, String>();
 
 	@Override
 	public YMLConfiguration getConfiguration() {
 		return configuration;
-	}
-
-	public YMLConfiguration getGuiConfiguration() {
-		return guiConfiguration;
 	}
 
 	public Map<String, String> getGlobalVariables() {
@@ -506,11 +492,6 @@ public class QuestCreator extends PyrPlugin {
 			}
 		}.runTaskLater(QuestCreator.inst(), 20L);
 
-		// gui
-		guiConfiguration = new YMLConfiguration(this, new File(getDataFolder(), "guis.yml"), "guis.yml", false, true);
-		guiManager.reloadConfig();
-		success("Loaded guis.yml");
-
 		// journal utils
 		journalUtils = new JournalUtils();
 
@@ -546,11 +527,17 @@ public class QuestCreator extends PyrPlugin {
 			exception.printStackTrace();
 			error("Could not extract the default quest files");
 		}
+		extractor = new ResourceExtractor(QuestCreator.inst(), questsFolder, "guis", null);
+		try {
+			extractor.extract(false, true);
+		} catch (IOException exception) {
+			exception.printStackTrace();
+			error("Could not extract the default guis files");
+		}
 
 		// managers that don't change on reload
 		modelManager = new ModuleManager();
 		questManager = new QuestManager();
-		guiManager = new GuiManager();
 
 		// configuration
 		this.configuration = new YMLConfiguration(this, new File(getDataFolder() + "/config.yml"), "config.yml", false, true);

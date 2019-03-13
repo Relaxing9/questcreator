@@ -7,7 +7,7 @@ import be.pyrrh4.pyrcore.lib.parseable.ListParseable;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
 import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
-import be.pyrrh4.questcreator.module.gui.v2.QGuiItem;
+import be.pyrrh4.questcreator.module.gui.QGuiItem;
 
 public class LPQGuiItem extends ListParseable<QGuiItem> {
 

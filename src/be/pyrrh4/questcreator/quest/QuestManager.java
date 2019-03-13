@@ -292,7 +292,7 @@ public class QuestManager {
 	 * @param forStart if it's to start the quest (so that will log and send error messages for example)
 	 * @return a check result, depending on the leader and model state
 	 */
-	public CheckResult checkPreconditions(Model model, StartCause startCause, Player leader, Collection<Player> coopPlayers, boolean forStart) {
+	public CheckResult checkPreconditions(Model model, Player leader, StartCause startCause, Collection<Player> coopPlayers, boolean forStart) {
 		// error loading
 		if (model.getLastData().getLastError() != null) {
 			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.ERROR_LOADING);
@@ -300,7 +300,7 @@ public class QuestManager {
 		}
 
 		// no activators/registration
-		RegModel reg = QuestCreator.inst().getModuleManager().getRegistration().getModel(model.getId());
+		RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(model.getId());
 		if (reg != null ? reg.getActivators(leader).isEmpty() : true) {
 			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.NO_ACTIVATOR);
 			return CheckResult.NO_ACTIVATOR;
@@ -433,7 +433,7 @@ public class QuestManager {
 		}
 
 		// max instances for group
-		Group group = QuestCreator.inst().getModuleManager().getRegistration().getGroup(reg.getGroup(leader));
+		Group group = QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(leader));
 		max = group != null ? group.getMaxConcurrent(leader) : -1;
 		if (max <= 0 ? false : QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
 			if (forStart) {
@@ -484,7 +484,7 @@ public class QuestManager {
 		}
 
 		// preconditions
-		CheckResult result = checkPreconditions(model, cause, leader, coopPlayers, !cause.equals(StartCause.AUTO_START));
+		CheckResult result = checkPreconditions(model, leader, cause, coopPlayers, !cause.equals(StartCause.AUTO_START));
 		if (!result.isValid()) {
 			return result;
 		}
@@ -572,7 +572,7 @@ public class QuestManager {
 		QCUser qcUser = (QCUser) QCUser.get(player);
 		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(pcUser);
 		// iterate models
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getRegistration().getModels().values()) {
+		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getLastData().getLastError() != null) continue;
 			// get model and group
 			Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
@@ -580,7 +580,7 @@ public class QuestManager {
 			String groupId = reg.getGroup(player);
 			Group group = null;
 			if (groupId != null) {
-				group = QuestCreator.inst().getModuleManager().getRegistration().getGroup(groupId);
+				group = QuestCreator.inst().getModuleManager().getGroup(groupId);
 				if (group == null) {
 					continue;
 				}
@@ -614,7 +614,7 @@ public class QuestManager {
 				}
 				// check activators
 				for (String activatorId : reg.getActivators(player)) {
-					Activator activator = QuestCreator.inst().getModuleManager().getRegistration().getActivator(activatorId);
+					Activator activator = QuestCreator.inst().getModuleManager().getActivator(activatorId);
 					if (activator == null) continue;
 					// firstconnect
 					if (activator instanceof ActivatorFirstConnect) {

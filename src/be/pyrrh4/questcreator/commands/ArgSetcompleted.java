@@ -65,7 +65,7 @@ public class ArgSetcompleted extends CommandArgument {
 				}
 				// open quest selector
 				if (call.ensureSenderIsPlayer()) {
-					new ModelSelectGUI(target, QuestCreator.inst().getModuleManager().getModels().values(), StartCause.COMMAND_ADMIN) {
+					new ModelSelectGUI(target, QuestCreator.inst().getModuleManager().getModels().values()) {
 						@Override
 						public void onSelect(Model model) {
 							set(sender, target, self, amount, model);

@@ -8,7 +8,8 @@ import be.pyrrh4.pyrcore.lib.command.Param;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.module.gui.QcGUI;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.gui.QGui;
 
 public class ArgMenu extends CommandArgument {
 
@@ -25,15 +26,15 @@ public class ArgMenu extends CommandArgument {
 		Player target = paramPlayer.getPlayer(call, true);
 		if (target != null) {
 			boolean self = sender.getName().equalsIgnoreCase(target.getName());
-			String id = paramMenu.has(call) ? paramMenu.getString(call) : QuestCreator.inst().getGuiConfiguration().getString("main_gui", "main_gui");
+			String id = paramMenu.has(call) ? paramMenu.getString(call) : QuestCreator.inst().getConfiguration().getString("main_gui", "main_gui");
 			if (id != null) {
 				// open
-				QcGUI gui = QuestCreator.inst().getGuiManager().getNewGUI(id, null, target, null);
+				QGui gui = QuestCreator.inst().getModuleManager().getGui(id);
 				if (gui == null) {
 					QuestCreator.inst().messageError(sender, "Could not find any gui with id '" + id + "'.");
 					QuestCreator.inst().warning("Trying to open GUI " + id + " but doesn't exist (from command, sender " + sender.getName() + " " + (!self ? ", target " + target.getName() : "") + ")");
 				} else {
-					gui.open(sender);
+					gui.build(sender, StartCause.COMMAND).open(sender);
 				}
 			}
 		}

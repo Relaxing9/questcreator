@@ -1280,6 +1280,24 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Les quêtes additionnelles du GUI", "&7 (ajoutées après &6content&7)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE", file,
+			"en_US", Utils.asList("&7Click type to display quest informations"),
+			"fr_FR", Utils.asList("&7Type de clic pour afficher les informations de quête")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE", file,
+			"en_US", Utils.asList("&7Click type to start a quest"),
+			"fr_FR", Utils.asList("&7Type de clic pour démarrer une quête")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE", file,
+			"en_US", Utils.asList("&7Click type to stop a quest"),
+			"fr_FR", Utils.asList("&7Type de clic pour arrêter une quête")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE", file,
 			"en_US", Utils.asList("&7Should those quests be visible"),
@@ -1542,6 +1560,12 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Particule affichée lorsqu'une quête", "&7 est complétée"),
 			"zh_CN", Utils.asList("&7任务完成时", "&7显示的粒子效果"),
 			"it_IT", Utils.asList("&7Particelle mostrate quando una quest", "&7 è completa")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE", file,
+			"en_US", Utils.asList("&7Particle displayed when a quest", "&7 is not available"),
+			"fr_FR", Utils.asList("&7Particule affichée lorsqu'une quête", "&7 n'est pas disponible")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_BLOCKLORE = new Text(

@@ -1,7 +1,9 @@
 package be.pyrrh4.questcreator.module.group;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.bukkit.entity.Player;
 
@@ -14,7 +16,13 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.QCUser;
+import be.pyrrh4.questcreator.data.Quest;
+import be.pyrrh4.questcreator.module.StartCause;
+import be.pyrrh4.questcreator.module.activator.PlayerStatus;
+import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.module.model.RegModel;
+import be.pyrrh4.questcreator.quest.QuestManager.CheckResult;
 
 public class Group extends ContainerParseable {
 
@@ -60,6 +68,71 @@ public class Group extends ContainerParseable {
 			}
 		}
 		return quests;
+	}
+
+	public PlayerStatus getStatus(Player player, StartCause startCause) {
+		List<Model> available = new ArrayList<Model>();
+		List<Quest> progress = new ArrayList<Quest>();
+		Map<Model, Long> cooldown = new HashMap<Model, Long>();
+		List<Model> completed = new ArrayList<Model>();
+		List<Model> unavailable = new ArrayList<Model>();
+		QCUser user = QCUser.get(player);
+		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+		// check all quests
+		for (String modelId : getQuests(player)) {
+			RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(modelId);
+			if (reg.getActivators(player).contains(this.getId())) {
+				// get model
+				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
+				if (model == null) continue;
+				// in progress
+				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getUser(), model.getId());
+				if (quest != null) {
+					progress.add(quest);
+				} else {
+					// completed
+					if (user.getQuestHistorySize(model.getId()) > model.getMaxCompletions(player)) {
+						completed.add(model);
+					}
+					// cooldown
+					else if (!user.isCooldownOver(model.getId())) {
+						cooldown.put(model, user.getRemainingCooldown(model.getId()));
+					} else {
+						// unavailable (group)
+						List<String> groupQuests = this.getQuests(player);
+						// max concurrent reached
+						int curr = 0;
+						for (Quest qu : userQuests) {
+							if (groupQuests.contains(qu.getModel().getId())) {
+								++curr;
+							}
+						}
+						if (curr > this.getMaxConcurrent(player)) {
+							unavailable.add(model);
+							continue;
+						}
+						// previous quest not done
+						if (this.getExecutionOrder(player)) {
+							int index = groupQuests.indexOf(model.getId());
+							if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
+								continue;
+							}
+						}
+						// unavailable (preconditions)
+						CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
+						if (!result.isValid()) {
+							unavailable.add(model);
+						}
+						// available
+						else {
+							available.add(model);
+						}
+					}
+				}
+			}
+		}
+		// return
+		return new PlayerStatus(available, progress, cooldown, completed, unavailable);
 	}
 
 	// clone

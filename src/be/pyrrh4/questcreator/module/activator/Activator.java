@@ -51,7 +51,7 @@ public abstract class Activator extends ContainerParseable {
 		return startCauses;
 	}
 
-	public PlayerStatus getStatus(Player player, StartCause startCause, boolean forStart) {
+	public PlayerStatus getStatus(Player player, StartCause startCause) {
 		List<Model> available = new ArrayList<Model>();
 		List<Quest> progress = new ArrayList<Quest>();
 		Map<Model, Long> cooldown = new HashMap<Model, Long>();
@@ -60,7 +60,7 @@ public abstract class Activator extends ContainerParseable {
 		QCUser user = QCUser.get(player);
 		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
 		// check all registrations
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getRegistration().getModels().values()) {
+		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getActivators(player).contains(this.getId())) {
 				// get model and group
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
@@ -68,7 +68,7 @@ public abstract class Activator extends ContainerParseable {
 				String groupId = reg.getGroup(player);
 				Group group = null;
 				if (groupId != null) {
-					group = QuestCreator.inst().getModuleManager().getRegistration().getGroup(groupId);
+					group = QuestCreator.inst().getModuleManager().getGroup(groupId);
 					if (group == null) {
 						continue;
 					}
@@ -109,7 +109,7 @@ public abstract class Activator extends ContainerParseable {
 							}
 						}
 						// unavailable (preconditions)
-						CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, startCause, player, null, forStart);
+						CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
 						if (!result.isValid()) {
 							unavailable.add(model);
 						}

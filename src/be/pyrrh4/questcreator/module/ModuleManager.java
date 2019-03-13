@@ -1,26 +1,40 @@
 package be.pyrrh4.questcreator.module;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.bukkit.entity.Player;
 
+import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.lib.Perm;
 import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
+import be.pyrrh4.pyrcore.lib.gui.GUI;
+import be.pyrrh4.pyrcore.lib.gui.ItemData;
 import be.pyrrh4.pyrcore.lib.parseable.data.CompactDataLink;
 import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
 import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.QCUser;
+import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.activator.Activator;
 import be.pyrrh4.questcreator.module.activator.ActivatorType;
 import be.pyrrh4.questcreator.module.condition.ConditionType;
 import be.pyrrh4.questcreator.module.group.Group;
+import be.pyrrh4.questcreator.module.gui.QClickeableItem;
+import be.pyrrh4.questcreator.module.gui.QClickeableItem.Type;
+import be.pyrrh4.questcreator.module.gui.QGui;
 import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.module.model.RegModel;
 import be.pyrrh4.questcreator.module.object.QObjectType;
+import be.pyrrh4.questcreator.quest.QuestManager.CheckResult;
+import be.pyrrh4.questcreator.util.ClickType;
 
 public class ModuleManager {
 
@@ -36,6 +50,7 @@ public class ModuleManager {
 	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();// LOWER CASE KEY (value map)
 	private Map<String, Group> groups = new HashMap<String, Group>();// LOWER CASE KEY
 	private Map<String, RegModel> modelsRegistration = new HashMap<String, RegModel>();// LOWER CASE KEY
+	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
 
 	public ModuleManager() {
 	}
@@ -97,8 +112,7 @@ public class ModuleManager {
 	}
 
 	public Activator getActivator(String id) {
-		if (id == null) return null;
-		return activators.get(id.toLowerCase());
+		return id == null ? null : activators.get(id.toLowerCase());
 	}
 
 	public <T extends Activator> Map<String, T> getActivators(Class<T> activatorClass) {
@@ -110,8 +124,7 @@ public class ModuleManager {
 	}
 
 	public Group getGroup(String id) {
-		if (id == null) return null;
-		return groups.get(id.toLowerCase());
+		return id == null ? null : groups.get(id.toLowerCase());
 	}
 
 	public Map<String, RegModel> getModelRegistration() {
@@ -119,8 +132,15 @@ public class ModuleManager {
 	}
 
 	public RegModel getModelRegistration(String id) {
-		if (id == null) return null;
-		return modelsRegistration.get(id.toLowerCase());
+		return id == null ? null : modelsRegistration.get(id.toLowerCase());
+	}
+
+	public Map<String, QGui> getGuis() {
+		return guis;
+	}
+
+	public QGui getGui(String id) {
+		return id == null ? null : guis.get(id.toLowerCase());
 	}
 
 	// methods
@@ -130,6 +150,7 @@ public class ModuleManager {
 		activators.clear();
 		groups.clear();
 		models.clear();
+		guis.clear();
 		// load models
 		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
 		// load activators
@@ -183,6 +204,8 @@ public class ModuleManager {
 				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
 			}
 		}
+		// load guis
+		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
 	}
 
 	public void loadModels(File file) {
@@ -213,6 +236,40 @@ public class ModuleManager {
 					}
 				} catch (Throwable exception) {
 					QuestCreator.inst().error("Could not load quest model from file " + file.getPath() + " :");
+					exception.printStackTrace();
+				}
+			}
+		}
+	}
+
+	public void loadGuis(File file) {
+		if (file == null) return;
+		// directory
+		if (file.isDirectory()) {
+			for (File f : file.listFiles()) {
+				loadGuis(f);
+			}
+		}
+		// gui file
+		else {
+			if (file.exists() && file.isFile() && file.getName().toLowerCase().endsWith(".yml")) {
+				try {
+					// get id and config
+					String id = Utils.getFileNameWithoutExtension(file).toLowerCase();
+					YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
+					// load
+					QGui gui = new QGui(id, null, false, -1, EditorGUI.ICON_ITEM, null);
+					RegularDataLink data = new RegularDataLink(gui, QuestCreator.inst(), "gui " + id, config, "");
+					gui.load(data);
+					guis.put(id, gui);
+					// log
+					if (gui.getLastData().getLastError() == null) {
+						QuestCreator.inst().success("Loaded gui " + id);
+					} else {
+						QuestCreator.inst().warning("Loaded gui " + id + " but some parts failed to load");
+					}
+				} catch (Throwable exception) {
+					QuestCreator.inst().error("Could not load gui from file " + file.getPath() + " :");
 					exception.printStackTrace();
 				}
 			}
@@ -250,6 +307,119 @@ public class ModuleManager {
 		if (!questRegistrationUnknown.isEmpty()) QuestCreator.inst().messageError(player, "- Unregistered quest model" + Utils.getPlural(questRegistrationUnknown.size()) + " : <" + Utils.asNiceString(questRegistrationUnknown, true) + ">");
 		if (!questActivatorUnknown.isEmpty()) QuestCreator.inst().messageError(player, "- Empty activators for quest model" + Utils.getPlural(questActivatorUnknown.size()) + " : <" + Utils.asNiceString(questActivatorUnknown, true) + ">");
 		QuestCreator.inst().messageError(player, "... the above objects won't work as intended.");
+	}
+
+	// gui
+	public QClickeableItem getGUIQuestItem(final Player parser, final QCUser user, final List<Quest> userQuests, final StartCause startCause, final Model model, final int slot, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+		// in progress
+		final Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getUser(), model.getId());
+		if (quest != null) {
+			if (!showQuestProgress) return null;
+			ItemData item = model.getItemProgress().getParsedValue(parser);
+			ItemData it = item == null ? null : model.getItem(parser, new ItemData(item.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
+			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
+				@Override
+				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+					if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
+					} else if ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
+							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
+						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
+						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) || (quest.isUser(new PCUser(player)) && !quest.getModel().getAllowStop(parser))) {// can't stop
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
+						} else {// cancel
+							quest.stop(StopCause.GUI_CANCEL, false, false, true);
+							player.closeInventory();
+						}
+					}
+					return true;
+				}
+			};
+		} else {
+			// completed
+			int completions = user.getQuestHistorySize(model.getId());
+			if (completions > model.getMaxCompletions(parser)) {
+				return !showQuestCompleted ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COMPLETED, clickTypeInfo, slot, model.getItemCompleted().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""));
+			}
+			// cooldown
+			else if (!user.isCooldownOver(model.getId())) {
+				return !showQuestCooldown ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COOLDOWN, clickTypeInfo, slot, model.getItemCooldown().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId())));
+			} else {
+				// unavailable (group)
+				RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(model.getId());
+				Group group = reg != null ? QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(parser)) : null;
+				List<String> detailedErrors = null;
+				if (group != null) {
+					List<String> groupQuests = group.getQuests(parser);
+					// max concurrent reached
+					int curr = 0;
+					for (Quest qu : userQuests) {
+						if (groupQuests.contains(qu.getModel().getId())) {
+							++curr;
+						}
+					}
+					if (curr > group.getMaxConcurrent(parser)) {
+						detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
+					}
+					// previous quest not done
+					else if (group.getExecutionOrder(parser)) {
+						int index = groupQuests.indexOf(model.getId());
+						if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
+							detailedErrors = QCLocale.MSG_QUESTCREATOR_PREVIOUSNOTCOMPLETED.getLines();
+						}
+					}
+				}
+				// unavailable (preconditions)
+				CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, startCause, null, false);
+				if (!result.isValid()) {
+					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
+				}
+				// unavailable
+				if (detailedErrors != null) {
+					return !showQuestUnavailable ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_UNAVAILABLE, clickTypeInfo, slot, model.getItemUnavailable().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_UNAVAILABLE, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_errors}", detailedErrors);
+				}
+				// available
+				else {
+					if (!showQuestAvailable) return null;
+					ItemData item = model.getItemAvailable().getParsedValue(parser);
+					ItemData it = item == null ? null : model.getItem(parser, new ItemData(item.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
+					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
+						@Override
+						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+							if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
+							} else if ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+								Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(parser), model.getId());
+								if (quest != null) {// running
+									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
+								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
+								} else {// start attempt
+									if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, startCause, parser, null).equals(CheckResult.STARTED)) {
+										player.closeInventory();
+									}
+								}
+							}
+							return true;
+						}
+					};
+				}
+			}
+		}
+	}
+
+	private QClickeableItem getGUIQuestItemRegular(final Player parser, final Model model, final Type type, final ClickType clickTypeInfo, int slot, ItemData modelItem, Perm perm, Object... placeholders) {
+		ItemData item = model.getItem(parser, modelItem, perm);
+		if (item == null) return null;
+		return new QClickeableItem(parser, model, type, new ItemData(item.getId(), slot, item.getItemStack(placeholders))) {
+			@Override
+			public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+				if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+					QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
+				}
+				return true;
+			}
+		};
 	}
 
 }

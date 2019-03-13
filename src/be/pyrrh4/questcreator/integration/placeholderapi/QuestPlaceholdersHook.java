@@ -42,7 +42,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		// %questcreator_completions_group_<group id>%
 		if (params.toLowerCase().startsWith("completions_group_")) {
 			String groupId = params.substring("completions_group_".length());
-			Group group = QuestCreator.inst().getModuleManager().getRegistration().getGroup(groupId);
+			Group group = QuestCreator.inst().getModuleManager().getGroup(groupId);
 			return String.valueOf(group != null ? QCUser.get(player).getQuestHistorySize(group) : 0);
 		}
 		// %questcreator_completions_<model id>%

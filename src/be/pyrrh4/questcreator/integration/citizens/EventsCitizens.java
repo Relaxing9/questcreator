@@ -5,8 +5,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
-import be.pyrrh4.pyrcore.lib.gui.GUI;
-import be.pyrrh4.pyrcore.lib.loadable.setting.SettingBoolean;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -16,6 +14,7 @@ import be.pyrrh4.questcreator.module.StopCause;
 import be.pyrrh4.questcreator.module.activator.PlayerStatus;
 import be.pyrrh4.questcreator.module.activator.type.ActivatorNPC;
 import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
+import be.pyrrh4.questcreator.module.gui.QGui;
 import be.pyrrh4.questcreator.util.ClickType;
 import net.citizensnpcs.api.event.NPCClickEvent;
 import net.citizensnpcs.api.event.NPCDeathEvent;
@@ -48,7 +47,7 @@ public class EventsCitizens implements Listener {
 		// an activator is linked to this NPC
 		final Player player = event.getClicker();
 		final NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(event.getNPC());
-		for (final ActivatorNPC activator : QuestCreator.inst().getModuleManager().getRegistration().getActivators(ActivatorNPC.class).values()) {
+		for (final ActivatorNPC activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorNPC.class).values()) {
 			if (activator.getLastData().getLastError() != null) continue;
 			if (activator.getNpcId(player) != npc.getId()) continue;
 			if (!clickType.equals(activator.getInteractionClick(player))) return;
@@ -58,7 +57,7 @@ public class EventsCitizens implements Listener {
 				new ConfirmGUI("confirm_gui_quest_cancel") {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT, false);
+						PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT);
 						for (Quest quest : status.getProgress()) {
 							// can't stop
 							Player leader = quest.getLeader().getPlayer();
@@ -74,24 +73,27 @@ public class EventsCitizens implements Listener {
 			}
 			// not cancelling
 			else {
-				// start quest
-				PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT, false);
-				
-				
-				
-				if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
+				// open GUI
+				PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT);
+				if (status.getAll().size() >= activator.getMinQuestsForGui(player)) {
+					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
+					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
+					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
+					boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
+					boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
+					boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
+					boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
+					boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
+					QGui.buildStatus(player, status, StartCause.NPC_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable,
+							showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable).open(player);
+				}
+				// start first available
+				else if (!status.getAvailable().isEmpty()) {
 					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
-					return;
-				} else {
-					GUI gui = QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.NPC_INTERACT);
-					if (gui == null) {
-						QuestCreator.inst().messageError(player, "Couldn't create GUI with id <category_" + category.getId() + ">.");
-					} else {
-						gui.open(player);
-					}
-					return;
 				}
 			}
+			// done
+			return;
 		}
 	}
 

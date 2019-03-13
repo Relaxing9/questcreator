@@ -3,13 +3,12 @@ package be.pyrrh4.questcreator.listeners;
 import java.util.Iterator;
 import java.util.List;
 
-import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.EntityBlockFormEvent;
@@ -56,7 +55,6 @@ import be.pyrrh4.pyrcore.lib.event.PlayerCraftedItemEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerFireBlockEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerKillEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerSpawnedMobEvent;
-import be.pyrrh4.pyrcore.lib.gui.GUI;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
@@ -66,10 +64,12 @@ import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.StopCause;
+import be.pyrrh4.questcreator.module.activator.PlayerStatus;
 import be.pyrrh4.questcreator.module.activator.type.ActivatorBlock;
 import be.pyrrh4.questcreator.module.activator.type.ActivatorEntity;
 import be.pyrrh4.questcreator.module.activator.type.ActivatorPreciseEntity;
 import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
+import be.pyrrh4.questcreator.module.gui.QGui;
 import be.pyrrh4.questcreator.util.ClickType;
 
 public class EventsObjects implements Listener {
@@ -283,66 +283,103 @@ public class EventsObjects implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerInteractEntityEvent event) {
-		// a category is activated by this entity
-		if (event.getRightClicked() != null) {
-			for (final Category category : QuestCreator.inst().getModuleManager().getCategories().values()) {
-				if (category.loadResult().getError() != null) {
-					continue;
-				}
-				// try to find an activator for this entity
-				Activator entityActivator = null;
-				final Player player = event.getPlayer();
-				if (category.getActivator() instanceof ActivatorPreciseEntity) {
-					ActivatorPreciseEntity activator = (ActivatorPreciseEntity) category.getActivator();
-					Entity entity = Utils.getEntityByUUID(activator.getSetting("uuid", SettingUUID.class).getParsed(player));
-					if (entity != null && entity.getUniqueId().equals(event.getRightClicked().getUniqueId())) {
-						entityActivator = activator;
-					}
-				} else if (category.getActivator() instanceof ActivatorEntity) {
-					ActivatorEntity activator = (ActivatorEntity) category.getActivator();
-					String name = activator.getSetting("name", SettingString.class).getParsed(player);
-					if (name != null && name.equals(event.getRightClicked().getCustomName())) {
-						entityActivator = activator;
-					}
-				}
-				// found activator
-				if (entityActivator != null) {
-					// sneak, attempt to cancel
-					if (player.isSneaking() && entityActivator.getSetting("sneak_click_cancel", SettingBoolean.class).getParsed(player)) {
-						new ConfirmGUI("confirm_gui_quest_cancel") {
-							@Override
-							protected void onConfirm() {
-								for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getElements(new PCUser(player)))) {
-									if (Utils.containsIgnoreCase(category.getQuestList(player), (quest.getModel().getId()))) {
-										// can't stop
-										Player leader = quest.getLeader().getPlayer();
-										if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-											QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-											return;
-										}
-										// stop
-										quest.stop(StopCause.BLOCK_CANCEL, false, false, true);
-									}
-								}
+		if (event.getRightClicked() == null) return;
+		// an activator is linked to this NPC
+		final Player player = event.getPlayer();
+		final Entity entity = event.getRightClicked();
+		for (final ActivatorEntity activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorEntity.class).values()) {
+			if (activator.getLastData().getLastError() != null) continue;
+			if (!activator.getName(player).equals(entity.getCustomName())) continue;
+			// found our entity
+			// sneak, cancel quest
+			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
+				new ConfirmGUI("confirm_gui_quest_cancel") {
+					@Override
+					protected void onConfirm() {
+						PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
+						for (Quest quest : status.getProgress()) {
+							// can't stop
+							Player leader = quest.getLeader().getPlayer();
+							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
+								return;
 							}
-						}.open(player);
-					}
-					// start quest
-					PlayerStatus status = category.getStatusFor(player, StartCause.ENTITY_INTERACT);
-					if (status.getAvailable().size() == 1 && !entityActivator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
-						QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
-						return;
-					} else {
-						GUI gui = QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.ENTITY_INTERACT);
-						if (gui == null) {
-							QuestCreator.inst().messageError(player, "Couldn't create GUI with id <category_" + category.getId() + ">.");
-						} else {
-							gui.open(player);
+							// stop
+							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
 						}
-						return;
 					}
+				}.open(player);
+			}
+			// not cancelling
+			else {
+				// open GUI
+				PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
+				if (status.getAll().size() >= activator.getMinQuestsForGui(player)) {
+					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
+					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
+					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
+					boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
+					boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
+					boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
+					boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
+					boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
+					QGui.buildStatus(player, status, StartCause.ENTITY_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable,
+							showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable).open(player);
+				}
+				// start first available
+				else if (!status.getAvailable().isEmpty()) {
+					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
 				}
 			}
+			// done
+			return;
+		}
+		for (final ActivatorPreciseEntity activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorPreciseEntity.class).values()) {
+			if (activator.getLastData().getLastError() != null) continue;
+			if (!activator.getUUID(player).equals(entity.getUniqueId())) continue;
+			// found our entity
+			// sneak, cancel quest
+			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
+				new ConfirmGUI("confirm_gui_quest_cancel") {
+					@Override
+					protected void onConfirm() {
+						PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
+						for (Quest quest : status.getProgress()) {
+							// can't stop
+							Player leader = quest.getLeader().getPlayer();
+							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
+								return;
+							}
+							// stop
+							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
+						}
+					}
+				}.open(player);
+			}
+			// not cancelling
+			else {
+				// open GUI
+				PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
+				if (status.getAll().size() >= activator.getMinQuestsForGui(player)) {
+					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
+					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
+					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
+					boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
+					boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
+					boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
+					boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
+					boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
+					QGui.buildStatus(player, status, StartCause.ENTITY_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable,
+							showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable).open(player);
+				}
+				// start first available
+				else if (!status.getAvailable().isEmpty()) {
+					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
+				}
+			}
+			// done
+			return;
 		}
 	}
 
@@ -369,54 +406,55 @@ public class EventsObjects implements Listener {
 		// a category is activated by this block
 		if (event.getClickedBlock() != null) {
 			final Player player = event.getPlayer();
-			for (final Category category : QuestCreator.inst().getModuleManager().getCategories().values()) {
-				if (category.loadResult().getError() != null) {
-					continue;
-				}
-				if (category.getActivator() instanceof ActivatorBlock) {
-					ActivatorBlock activator = (ActivatorBlock) category.getActivator();
-					Location blockLocation = activator.getSetting("block", SettingLocation.class).getParsed(player);
-					ClickType startClickType = (ClickType) activator.getSetting("start_click_type", SettingEnum.class).getParsed(player);
-					if (blockLocation == null || startClickType == null) {
-						return;
-					}
-					if (Utils.coordsEquals(event.getClickedBlock().getLocation(), blockLocation) && ((event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && startClickType.equals(ClickType.RIGHT_CLICK)) || (event.getAction().equals(Action.LEFT_CLICK_BLOCK) && startClickType.equals(ClickType.LEFT_CLICK)))) {
-						// sneak, attempt to cancel
-						if (player.isSneaking() && activator.getSetting("sneak_click_cancel", SettingBoolean.class).getParsed(player)) {
-							new ConfirmGUI("confirm_gui_quest_cancel") {
-								@Override
-								protected void onConfirm() {
-									for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getElements(new PCUser(player)))) {
-										if (Utils.containsIgnoreCase(category.getQuestList(player), (quest.getModel().getId()))) {
-											// can't stop
-											Player leader = quest.getLeader().getPlayer();
-											if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-												QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-												return;
-											}
-											// stop
-											quest.stop(StopCause.BLOCK_CANCEL, false, false, true);
-										}
-									}
+			final Block block = event.getClickedBlock();
+			final ClickType clickType = event.getAction().toString().contains("RIGHT") ? ClickType.RIGHT_CLICK : ClickType.LEFT_CLICK;
+			for (final ActivatorBlock activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorBlock.class).values()) {
+				if (activator.getLastData().getLastError() != null) continue;
+				if (!Utils.coordsEquals(activator.getBlock(player), block.getLocation())) continue;
+				if (!clickType.equals(activator.getInteractionClick(player))) return;
+				// found our entity and click type is correct
+				// sneak, cancel quest
+				if (player.isSneaking() && activator.getSneakClickCancel(player)) {
+					new ConfirmGUI("confirm_gui_quest_cancel") {
+						@Override
+						protected void onConfirm() {
+							PlayerStatus status = activator.getStatus(player, StartCause.BLOCK_INTERACT);
+							for (Quest quest : status.getProgress()) {
+								// can't stop
+								Player leader = quest.getLeader().getPlayer();
+								if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
+									return;
 								}
-							}.open(player);
-						}
-						// start quest
-						PlayerStatus status = category.getStatusFor(player, StartCause.BLOCK_INTERACT);
-						if (status.getAvailable().size() == 1 && !activator.getSetting("selection_gui_when_one_quest", SettingBoolean.class).getParsed(player)) {
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, null);
-							return;
-						} else {
-							GUI gui = QuestCreator.inst().getGuiManager().getNewGUI("category_" + category.getId(), null, player, StartCause.BLOCK_INTERACT);
-							if (gui == null) {
-								QuestCreator.inst().messageError(player, "Couldn't create GUI with id <category_" + category.getId() + ">.");
-							} else {
-								gui.open(player);
+								// stop
+								quest.stop(StopCause.BLOCK_CANCEL, false, false, true);
 							}
-							return;
 						}
+					}.open(player);
+				}
+				// not cancelling
+				else {
+					// open GUI
+					PlayerStatus status = activator.getStatus(player, StartCause.BLOCK_INTERACT);
+					if (status.getAll().size() >= activator.getMinQuestsForGui(player)) {
+						ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
+						ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
+						ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
+						boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
+						boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
+						boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
+						boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
+						boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
+						QGui.buildStatus(player, status, StartCause.BLOCK_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable,
+								showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable).open(player);
+					}
+					// start first available
+					else if (!status.getAvailable().isEmpty()) {
+						QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, null);
 					}
 				}
+				// done
+				return;
 			}
 		}
 	}

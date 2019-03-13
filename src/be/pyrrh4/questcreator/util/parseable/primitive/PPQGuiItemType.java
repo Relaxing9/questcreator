@@ -17,7 +17,7 @@ import be.pyrrh4.pyrcore.lib.parseable.placeholder.PlaceholderParser;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.pyrcore.lib.util.input.ChatInput;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.module.gui.v2.QGuiItemType;
+import be.pyrrh4.questcreator.module.gui.QGuiItemType;
 
 public class PPQGuiItemType extends PrimitiveParseable<QGuiItemType> {
 

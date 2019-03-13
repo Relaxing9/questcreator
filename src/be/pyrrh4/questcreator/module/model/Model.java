@@ -53,11 +53,10 @@ public class Model extends ContainerParseable {
 	private PPLocation dynmapMarkerLocation = addComponent(new PPLocation("dynmap_marker_location", this, null, false, 6, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_DYNMAPMARKERLOCATIONLORE.getLines()));
 
 	private CPItem itemAvailable = addComponent(new CPItem("gui.item_available", this, false, 9, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLELORE.getLines()));
-	private CPItem itemAvailableCategory = addComponent(new CPItem("gui.item_available_category", this, false, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLECATEGORYLORE.getLines()));
-	private CPItem itemProgress = addComponent(new CPItem("gui.item_progress", this, false, 11, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMPROGRESSLORE.getLines()));
-	private CPItem itemCooldown = addComponent(new CPItem("gui.item_cooldown", this, false, 12, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNLORE.getLines()));
-	private CPItem itemCompleted = addComponent(new CPItem("gui.item_completed", this, false, 13, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOMPLETEDLORE.getLines()));
-	private CPItem itemUnavailable = addComponent(new CPItem("gui.item_unavailable", this, false, 14, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMUNAVAILABLELORE.getLines()));
+	private CPItem itemProgress = addComponent(new CPItem("gui.item_progress", this, false, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMPROGRESSLORE.getLines()));
+	private CPItem itemCooldown = addComponent(new CPItem("gui.item_cooldown", this, false, 11, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNLORE.getLines()));
+	private CPItem itemCompleted = addComponent(new CPItem("gui.item_completed", this, false, 12, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOMPLETEDLORE.getLines()));
+	private CPItem itemUnavailable = addComponent(new CPItem("gui.item_unavailable", this, false, 13, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMUNAVAILABLELORE.getLines()));
 
 	private PPEnum<QuestSaving> saving = addComponent(new PPEnum<QuestSaving>("saving", this, "ENABLED", QuestSaving.class, "quest saving", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SAVINGLORE.getLines()));
 	private PPInteger maxConcurrentInstances = addComponent(new PPInteger("max_concurrent_instances", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCONCURRENTINSTANCESLORE.getLines()));
@@ -138,10 +137,6 @@ public class Model extends ContainerParseable {
 
 	public CPItem getItemAvailable() {
 		return itemAvailable;
-	}
-
-	public CPItem getItemAvailableCategory() {
-		return itemAvailableCategory;
 	}
 
 	public CPItem getItemProgress() {
