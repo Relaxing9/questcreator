@@ -241,16 +241,15 @@ public class QuestManager {
 		NO_ACTIVATOR("quest model has no registration or activator", true),
 		NO_PERMISSION("missing permission", false),
 		DISALLOWED_WORLD("disallowed world", false),
-		DISALLOWED_START_CAUSE("disallowed start reason", false),
 		DISALLOWED_AUTO_START_COOP("auto start isn't allowed for coop quests", false),
 		ALREADY_FOLLOWING("already following the quest", false),
 		MAX_CONCURRENT_PLAYER("max concurrent quests reached", false),
 		MAX_CONCURRENT_MODEL("max concurrent instances reached", false),
 		MAX_CONCURRENT_MODEL_QUEUE("max concurrent instances reached, adding in queue", false),
-		MAX_CONCURRENT_CATEGORY("max concurrent category quests reached", false),
+		MAX_CONCURRENT_GROUP("max concurrent group quests reached", false),
 		MAX_COMPLETIONS_PLAYER("max completions reached", false),
 		COOLDOWN_PLAYER("cooldown not ended", false),
-		PREVIOUS_NOT_COMPLETED("previous category quest not completed", false),
+		PREVIOUS_NOT_COMPLETED("previous group quest not completed", false),
 		INVALID_START_CONDITIONS("start conditions aren't complete", false),
 		INVALID_MODEL("invalid quest model", false),
 		FINE(true, null, false),
@@ -341,32 +340,6 @@ public class QuestManager {
 			return CheckResult.DISALLOWED_WORLD;
 		}
 
-		// start cause isn't allowed
-		String modelName = model.getName(leader);
-		// TODO : also do this for BLOCK, ENTITY and PRECISE_ENTITY
-		/*if (forStart && !category.getActivator().getStartCauses().contains(startCause)) {
-			boolean b = true;
-			if (startCause.equals(StartCause.GUI_CLICK)) {
-				SettingBoolean bool = category.getActivator().getSetting("allow_gui_click_start", SettingBoolean.class);
-				if (bool == null || bool.getParsed(leader)) {
-					b = false;
-				}
-			}
-			if (b) {
-				if (startCause.equals(StartCause.NPC_INTERACT)) {
-					NPC npc = QuestCreator.inst().getIntegrationCitizens() == null ? null : QuestCreator.inst().getIntegrationCitizens().getNpc(category
-							.getActivator()
-							.getSetting("id", SettingInteger.class)
-							.getParsed(leader))
-							.getNpc();
-					QCLocale.MSG_QUESTCREATOR_REQUIRENPC.send(leader, "{quest}", modelName, "{npc}", npc == null ? "NPC " + category.getActivator().getSetting("id", SettingInteger.class).getParsed(leader) : npc.getName());
-				}
-				logQuestStartError(model.getId(), leader, CheckResult.DISALLOWED_START_CAUSE);
-				return CheckResult.DISALLOWED_START_CAUSE;
-			}
-		}*/
-		// FIXME v5 : for npc gui start, do that in GUI (for example "allow activators npc to be started from gui")
-
 		// auto start isn't allowed for coop quests
 		Integer max = model.getMaxPlayers(leader);
 		if (max != null && startCause.equals(StartCause.AUTO_START) && max > 1) {
@@ -388,6 +361,7 @@ public class QuestManager {
 		}
 
 		// max completions
+		String modelName = model.getName(leader);
 		max = model.getMaxCompletions(leader);
 		if (max <= 0 ? false : user.getQuestHistorySize(model.getId()) >= max) {
 			if (forStart) {
@@ -438,9 +412,9 @@ public class QuestManager {
 		if (max <= 0 ? false : QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
 			if (forStart) {
 				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
-				logQuestStartError(model.getId(), leader, CheckResult.MAX_CONCURRENT_CATEGORY);
+				logQuestStartError(model.getId(), leader, CheckResult.MAX_CONCURRENT_GROUP);
 			}
-			return CheckResult.MAX_CONCURRENT_CATEGORY;
+			return CheckResult.MAX_CONCURRENT_GROUP;
 		}
 
 		// requires previous quest
@@ -470,7 +444,6 @@ public class QuestManager {
 	/**
 	 * Attempt to put a quest in an awaiting state
 	 * @param model the quest model
-	 * @param category the category starting the quest
 	 * @param cause the start cause
 	 * @param leader the leader
 	 * @param coopPlayers the coop players to add, or null if none

@@ -185,14 +185,6 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi iniziare più di &c{max} &7quest{plural}.")
 			);
 
-	public static final Text MSG_QUESTCREATOR_QUESTMAXCATEGORY = new Text(
-			"MSG_QUESTCREATOR_QUESTMAXCATEGORY", file,
-			"en_US", "&6QuestCreator >> &7You can't start more than &c{max} &7quest{plural} in this category.",
-			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas commencer plus de &c{max} &7quête{plural} de cette catégorie.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能接受多于&c{max} &7个这种任务{plural}."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi iniziare più di &c{max} &7quest{plural} in questa categoria.")
-			);
-
 	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOMPLETED = new Text(
 			"MSG_QUESTCREATOR_QUESTALREADYCOMPLETED", file,
 			"en_US", "&6QuestCreator >> &7You already completed quest &c{quest}&7.",
@@ -1328,73 +1320,6 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Est-ce que ces quêtes doivent être visibles")
 			);
 
-	// editor : category
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_ACTIVATORLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_ACTIVATORLORE", file,
-			"en_US", Utils.asList("&7The activator defines under which", "&7 conditions the quests can be started"),
-			"fr_FR", Utils.asList("&7L'activateur définit sous quelles", "&7 conditions la quête peut être commencée"),
-			"zh_CN", Utils.asList("&7激活器", "&7设置在哪种条件下才能开始任务"),
-			"it_IT", Utils.asList("&7L'attivatore definito su quelle", "&7 condiziona le quest e può essere iniziato")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_ACTIVATORTYPELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_ACTIVATORTYPELORE", file,
-			"en_US", Utils.asList("&7Type of activator"),
-			"fr_FR", Utils.asList("&7Type d'activateur"),
-			"zh_CN", Utils.asList("&7激活器类型"),
-			"it_IT", Utils.asList("&7Tipo di attivatore")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_PREVIOUSQUESTREQUIREDLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_PREVIOUSQUESTREQUIREDLORE", file,
-			"en_US", Utils.asList("&7If &6execution_order &7is &6true&7,", "&7 must the previous quest be done before", "&7 starting the next one"),
-			"fr_FR", Utils.asList("&7Si &6execution_order &7est &6true&7,", "&7 est-ce que la quête précédente doit", "&7 être faite avant de commencer la suivante"),
-			"zh_CN", Utils.asList("&7如果 &6execution_order &7为 &6true&7,", "&7是否需完成上一个任务", "&7才能开始下一个任务"),
-			"it_IT", Utils.asList("&7se &6execution_order &7è &6vero&7,", "&7 la quest precedente deve essere fatta", "&7 prima di iniziare un'altra")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUINAMELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUINAMELORE", file,
-			"en_US", Utils.asList("&7Name of GUI for this category"),
-			"fr_FR", Utils.asList("&7Nom du GUI pour cette catégorie"),
-			"zh_CN", Utils.asList("&7这种任务类型的菜单名"),
-			"it_IT", Utils.asList("&7Nome della GUI di questa categoria")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTOPLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTOPLORE", file,
-			"en_US", Utils.asList("&7Should the active quests be stopped when", "&7 right-clicked in the GUI"),
-			"fr_FR", Utils.asList("&7Est-ce que les quêtes actives doivent être", "&7 annulées si clic-droit dans le GUI")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUIRIGHTCLICKSTARTLORE", file,
-			"en_US", Utils.asList("&7Should the quests be started when", "&7 right-clicked in the GUI"),
-			"fr_FR", Utils.asList("&7Est-ce que les quêtes doivent être", "&7 commencées si clic-droit dans le GUI"),
-			"zh_CN", Utils.asList("&7是否在右击菜单时", "&7开始任务"),
-			"it_IT", Utils.asList("&7Le quest dovrebbero essere avviate quando", "&7 si fa clic con il tasto destro sulla GUI")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWUNAVAILABLE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWUNAVAILABLE", file,
-			"en_US", Utils.asList("&7Should the player be able to see", "&7 the quests that are not available", "&7 for him, in the GUI."),
-			"fr_FR", Utils.asList("&7Est-ce que le joueur doit pouvoir", "&7 voir les quêtes qui ne sont pas", "&7 disponibles pour lui, dans le GUI."),
-			"zh_CN", Utils.asList("&7玩家是否可以", "&7在菜单内看到", "&7无法接受的任务."),
-			"it_IT", Utils.asList("&7Il giocatore potrebbe essere abilitato", "&7 a vedere le quest che non sono disponibili", "&7 per lei, nella GUI.")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOOLDOWN", file,
-			"en_US", Utils.asList("&7Should the player be able to see", "&7 the quests that are in cooldown", "&7 for him, in the GUI."),
-			"fr_FR", Utils.asList("&7Est-ce que le joueur doit pouvoir", "&7 voir les quêtes qui sont en", "&7 attente pour lui, dans le GUI.")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CATEGORY_GUISHOWCOMPLETED", file,
-			"en_US", Utils.asList("&7Should the player be able to see", "&7 the quests that are completed", "&7 for him, in the GUI."),
-			"fr_FR", Utils.asList("&7Est-ce que le joueur doit pouvoir", "&7 voir les quêtes qui sont", "&7 complétées pour lui, dans le GUI.")
-			);
-
 	// editor : condition
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE", file,
@@ -1741,14 +1666,6 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Item affiché dans les GUIs lorsque la", "&7 quête est disponible"),
 			"zh_CN", Utils.asList("&7当有可接受任务时", "&7在菜单内显示的图标"),
 			"it_IT", Utils.asList("&7Oggetto mostrato nella GUI quando la quest", "&7 è disponibile")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLECATEGORYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLECATEGORYLORE", file,
-			"en_US", Utils.asList("&7Item displayed in GUIs when the quest", "&7 is available (for category GUI)"),
-			"fr_FR", Utils.asList("&7Item affiché dans les GUIs lorsque la", "&7 quête est disponible (pour le GUI de catégorie)"),
-			"zh_CN", Utils.asList("&7当有可接受任务时", "&7在菜单内显示的图标(用于任务类型菜单)"),
-			"it_IT", Utils.asList("&7Oggetto mostrato nella GUI quando la quest", "&7 è disponibile (per categoria GUI)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_ITEMPROGRESSLORE = new Text(

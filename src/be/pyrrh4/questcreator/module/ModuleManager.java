@@ -320,9 +320,9 @@ public class ModuleManager {
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
 				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
-					if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+					if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
-					} else if ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+					} else if (clickTypeStop != null && ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
 							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
 						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
@@ -387,9 +387,9 @@ public class ModuleManager {
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
 						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
-							if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+							if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
-							} else if ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+							} else if (clickTypeStart != null && ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(parser), model.getId());
 								if (quest != null) {// running
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
@@ -414,7 +414,7 @@ public class ModuleManager {
 		return new QClickeableItem(parser, model, type, new ItemData(item.getId(), slot, item.getItemStack(placeholders))) {
 			@Override
 			public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
-				if ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick())) {
+				if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 					QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 				}
 				return true;

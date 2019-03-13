@@ -403,7 +403,7 @@ public class EventsObjects implements Listener {
 			return;
 		}
 
-		// a category is activated by this block
+		// an activator is activated by this block
 		if (event.getClickedBlock() != null) {
 			final Player player = event.getPlayer();
 			final Block block = event.getClickedBlock();
