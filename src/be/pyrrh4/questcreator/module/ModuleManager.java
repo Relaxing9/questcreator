@@ -258,7 +258,7 @@ public class ModuleManager {
 					String id = Utils.getFileNameWithoutExtension(file).toLowerCase();
 					YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
 					// load
-					QGui gui = new QGui(id, null, false, -1, EditorGUI.ICON_ITEM, null);
+					QGui gui = new QGui(id, file, null, false, -1, EditorGUI.ICON_ITEM, null);
 					RegularDataLink data = new RegularDataLink(gui, QuestCreator.inst(), "gui " + id, config, "");
 					gui.load(data);
 					guis.put(id, gui);

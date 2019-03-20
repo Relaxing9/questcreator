@@ -418,7 +418,11 @@ public class QuestCreator extends PyrPlugin {
 	}
 
 	public File getQuestsFolder() {
-		return new File(getDataFolder() + "/quests/");
+		return new File(getDataFolder() + "/quests/models/");
+	}
+
+	public File getGuisFolder() {
+		return new File(getDataFolder() + "/guis/");
 	}
 
 	@Override
@@ -468,7 +472,7 @@ public class QuestCreator extends PyrPlugin {
 		questJournalHotbarSlot = getConfiguration().getInt("quest_journal_hotbar_slot", 8);
 
 		// global variables
-		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/gvariables.yml"), "gvariables.yml", true, true);
+		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
 		globalVariables.clear();
 		for (String gvar : gvars.getKeysForSection("global_variables", false)) {
 			globalVariables.put(gvar.toLowerCase(), gvars.getString("global_variables." + gvar, null));
@@ -502,10 +506,8 @@ public class QuestCreator extends PyrPlugin {
 				backend = BackEnd.JSON;
 			}
 			this.dataManager = new QCDataManager(backend);
-		} else {
-			dataManager.disable();
+			dataManager.enable();
 		}
-		dataManager.enable();
 
 		// success
 		return true;

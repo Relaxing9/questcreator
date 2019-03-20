@@ -87,6 +87,7 @@ public class Model extends ContainerParseable {
 	public File getFile() {
 		return file;
 	}
+
 	public PPString getName() {
 		return name;
 	}
@@ -286,6 +287,19 @@ public class Model extends ContainerParseable {
 	// methods
 	public ItemData getItem(Player player, ItemData item, Perm itemPerm) {
 		return item != null && item.getType() != null && !item.getType().isAir() && item.isEnabled() && (itemPerm != null ? itemPerm.has(player) : true) ? item : null;
+	}
+
+	public Mat getIcon(Player parser) {
+		Mat icon = getIcon(itemAvailable, parser);
+		if (icon == null) icon = getIcon(itemProgress, parser);
+		if (icon == null) icon = getIcon(itemCooldown, parser);
+		if (icon == null) icon = getIcon(itemUnavailable, parser);
+		if (icon == null) icon = getIcon(itemCompleted, parser);
+		return icon;
+	}
+
+	private Mat getIcon(CPItem item, Player parser) {
+		return item != null ? item.getType(parser) : null;
 	}
 
 	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean forStart) {

@@ -4,16 +4,14 @@ import java.util.List;
 
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
-import be.pyrrh4.pyrcore.lib.util.Utils;
-import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.activator.Activator;
 import be.pyrrh4.questcreator.module.activator.ActivatorType;
 
 public class ActivatorDisabled extends Activator {
 
 	// base
-	public ActivatorDisabled(String id, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, ActivatorType.DISABLED, Utils.asList(StartCause.PLUGIN), parent, typeName, mandatory, editorSlot, editorIcon, editorDescription);
+	public ActivatorDisabled(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ActivatorType.DISABLED, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 }

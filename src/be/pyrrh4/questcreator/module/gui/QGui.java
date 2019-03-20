@@ -1,5 +1,6 @@
 package be.pyrrh4.questcreator.module.gui;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -32,6 +33,7 @@ import be.pyrrh4.questcreator.util.parseable.list.LPQGuiItem;
 public class QGui extends ContainerParseable {
 
 	// base
+	private File file = null;
 	private PPString name = addComponent(new PPString("name", this, null, true, 0, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE.getLines()));
 	private PPInteger size = addComponent(new PPInteger("size", this, "9", 9, 54, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SIZELORE.getLines()));
 	private LPQGuiItem content = addComponent(new LPQGuiItem("content", this, false, 2, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENTLORE.getLines()));
@@ -45,11 +47,16 @@ public class QGui extends ContainerParseable {
 	private PPBoolean showQuestCompleted = addComponent(new PPBoolean("show_quest_completed", this, "true", false, 10, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
 	private PPBoolean showQuestUnavailable = addComponent(new PPBoolean("show_quest_unavailable", this, "true", false, 11, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
-	public QGui(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public QGui(String id, File file, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "gui", mandatory, editorSlot, editorIcon, editorDescription);
+		this.file = file;
 	}
 
 	// get
+	public File getFile() {
+		return file;
+	}
+
 	public PPString getName() {
 		return name;
 	}

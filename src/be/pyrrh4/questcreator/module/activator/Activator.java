@@ -34,21 +34,15 @@ public abstract class Activator extends ContainerParseable {
 
 	// base
 	private ActivatorType type;
-	private List<StartCause> startCauses;
 
-	public Activator(String id, ActivatorType type, List<StartCause> startCauses, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public Activator(String id, ActivatorType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest activator", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
-		this.startCauses = startCauses;
 	}
 
 	// get
 	public ActivatorType getType() {
 		return type;
-	}
-
-	public List<StartCause> getStartCauses() {
-		return startCauses;
 	}
 
 	public PlayerStatus getStatus(Player player, StartCause startCause) {
@@ -148,7 +142,7 @@ public abstract class Activator extends ContainerParseable {
 	}
 
 	@Override
-	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
+	protected void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
 		gui.setRegularItem(new EditorItem("activator_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override

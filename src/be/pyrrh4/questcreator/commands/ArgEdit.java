@@ -5,6 +5,7 @@ import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.editor.EditorMainGUI;
 
 public class ArgEdit extends CommandArgument {
 
@@ -14,7 +15,7 @@ public class ArgEdit extends CommandArgument {
 
 	@Override
 	public void perform(CommandCall call) {
-		new MainEditorGUI().open(call.getSenderAsPlayer());
+		new EditorMainGUI().open(call.getSenderAsPlayer());
 	}
 
 }

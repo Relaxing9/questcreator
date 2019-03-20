@@ -8,9 +8,7 @@ import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
-import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.activator.Activator;
 import be.pyrrh4.questcreator.module.activator.ActivatorType;
 
@@ -19,8 +17,8 @@ public class ActivatorDaily extends Activator {
 	// base
 	private PPInteger hourOfDay = addComponent(new PPInteger("hour_of_day", this, "0", 0, 24, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_HOUROFDAYLORE.getLines()));
 
-	public ActivatorDaily(String id, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, ActivatorType.DAILY, Utils.asList(StartCause.AUTO_START, StartCause.COMMAND, StartCause.COMMAND_ADMIN, StartCause.PLUGIN), parent, typeName, mandatory, editorSlot, editorIcon, editorDescription);
+	public ActivatorDaily(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ActivatorType.DAILY, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get

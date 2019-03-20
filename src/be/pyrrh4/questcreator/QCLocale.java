@@ -951,22 +951,6 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Crea nuovi modelli delle quest", "&7 e inizia a creare le tue avventure")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITORCATEGORIES = new Text(
-			"GUI_QUESTCREATOR_EDITORCATEGORIES", file,
-			"en_US", "&6Quest categories",
-			"fr_FR", "&6Catégories de quêtes",
-			"zh_CN", Utils.asList("&6任务类型"),
-			"it_IT", Utils.asList("&6Categorie delle quest")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITORCATEGORIESLORE = new Text(
-			"GUI_QUESTCREATOR_EDITORCATEGORIESLORE", file,
-			"en_US", Utils.asList("&7Register your quests and define under", "&7 which conditions they can be started"),
-			"fr_FR", Utils.asList("&7Enregistrez vos quêtes et définissez", "&7 sous quelles conditions elles peuvent", "&7 être commencées"),
-			"zh_CN", Utils.asList("&7注册你的任务并设置", "&7在哪种情况下可以开始任务"),
-			"it_IT", Utils.asList("&7Registra la tua quest e definisci sotto", "&7 quali condizioni devono avere per", "&7 iniziare")
-			);
-
 	public static final Text GUI_QUESTCREATOR_EDITORGLOBALVARIABLES = new Text(
 			"GUI_QUESTCREATOR_EDITORGLOBALVARIABLES", file,
 			"en_US", "&6Global variables",
@@ -981,6 +965,66 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Créez et éditez les variables globales"),
 			"zh_CN", Utils.asList("&7创建和编辑全局变量"),
 			"it_IT", Utils.asList("&7Crea e modifica le variabili globali")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION", file,
+			"en_US", "&6Registration and activators",
+			"fr_FR", "&6Enregistrement et activateurs"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATIONLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATIONLORE", file,
+			"en_US", Utils.asList("&7Register your quest models and define under", "&7 which conditions they can be started"),
+			"fr_FR", Utils.asList("&7Enregistrez vos modèles de quête et définissez", "&7 sous quelles conditions elles peuvent démarrer")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_MODELS = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_MODELS", file,
+			"en_US", "&6Register models",
+			"fr_FR", "&6Enregistrement des modèles"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_MODELSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_MODELSLORE", file,
+			"en_US", Utils.asList("&7Register your quest models"),
+			"fr_FR", Utils.asList("&7Enregistrez vos modèles de quête")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORS = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORS", file,
+			"en_US", "&6Quest activators",
+			"fr_FR", "&6Activateurs de quête"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORSLORE", file,
+			"en_US", Utils.asList("&7Create activators for your quests"),
+			"fr_FR", Utils.asList("&7Créez des activateurs pour vos quêtes")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPS = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPS", file,
+			"en_US", "&6Quest groups",
+			"fr_FR", "&6Groupes de quête"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPSLORE", file,
+			"en_US", Utils.asList("&7Group your quests"),
+			"fr_FR", Utils.asList("&7Groupez vos quêtes")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORGUIS = new Text(
+			"GUI_QUESTCREATOR_EDITORGUIS", file,
+			"en_US", "&6GUI menus",
+			"fr_FR", "&6Menus GUI"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORGUISLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORGUISLORE", file,
+			"en_US", Utils.asList("&7Customize GUI menus"),
+			"fr_FR", Utils.asList("&7Personnalisez les menus GUI")
 			);
 
 	// editor : generic settings

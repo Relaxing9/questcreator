@@ -44,8 +44,8 @@ public class ActivatorEntity extends Activator implements ParticleAssignable {
 	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
 	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
-	public ActivatorEntity(String id, Parseable parent, String typeName, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, ActivatorType.ENTITY, Utils.asList(StartCause.ENTITY_INTERACT, StartCause.COMMAND, StartCause.COMMAND_ADMIN, StartCause.PLUGIN), parent, typeName, mandatory, editorSlot, editorIcon, editorDescription);
+	public ActivatorEntity(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ActivatorType.ENTITY, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get

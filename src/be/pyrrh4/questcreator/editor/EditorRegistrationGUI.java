@@ -1,0 +1,205 @@
+package be.pyrrh4.questcreator.editor;
+
+import java.io.File;
+
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+
+import be.pyrrh4.pyrcore.PCLocale;
+import be.pyrrh4.pyrcore.lib.PyrPlugin;
+import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorSelectionGUI;
+import be.pyrrh4.pyrcore.lib.parseable.editor.ModifCallback;
+import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.module.activator.Activator;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorEnabled;
+import be.pyrrh4.questcreator.module.group.Group;
+import be.pyrrh4.questcreator.module.model.Model;
+import be.pyrrh4.questcreator.module.model.RegModel;
+
+public class EditorRegistrationGUI extends EditorGUI {
+
+	// base
+	public EditorRegistrationGUI(PyrPlugin plugin, EditorGUI parent, String name, int size, int maxRegularSlot) {
+		super(plugin, parent, name, size, maxRegularSlot);
+	}
+
+	// methods
+	@Override
+	protected void fill() {
+		// models
+		setRegularItem(new EditorItem("models", 2, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELSLORE.getLines()) {
+			@Override
+			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
+				// sub
+				EditorSelectionGUI sub = new EditorSelectionGUI<RegModel>(QuestCreator.inst(), getParent(), "Model registration") {
+					@Override
+					protected void fill() {
+						super.fill();
+						// add values
+						int slot = -1;
+						for (RegModel reg : Utils.asSortedList(QuestCreator.inst().getModuleManager().getModelRegistration().values())) {
+							Mat icon = EditorGUI.ICON_QUEST;
+							String name = null;
+							Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
+							if (model != null) {
+								Mat modelIcon = model.getIcon(player);
+								if (modelIcon != null && !modelIcon.isAir()) icon = modelIcon;
+								name = model.getName(player);
+							}
+							addItem(reg, icon, reg.getId(), "§6" + reg.getId() + (name != null ? " (" + name + ")" : ""), ++slot);
+						}
+					}
+					@Override
+					protected boolean doesElementExist(String id) {
+						return QuestCreator.inst().getModuleManager().getModelRegistration(id) != null;
+					}
+					@Override
+					protected void onElementClick(final RegModel element, Player player, ClickType clickType, int pageIndex) {
+						element.createEditor(this, player, new ModifCallback() {
+							@Override
+							public void callback(EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, false);
+								element.save(new RegularDataLink(element, QuestCreator.inst(), "model registration " + element.getId(), config, element.getId()));
+								config.save();
+							}
+						}).open(player);
+					}
+					@Override
+					protected void createElement(String id) {
+						RegModel element = new RegModel(id, null, false, -1, null, null);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, false);
+						element.save(new RegularDataLink(element, QuestCreator.inst(), "model registration " + element.getId(), config, element.getId()));
+						config.save();
+						QuestCreator.inst().getModuleManager().getModelRegistration().put(id, element);
+					}
+					@Override
+					protected void deleteElement(RegModel element) {
+						QuestCreator.inst().getModuleManager().getModelRegistration().remove(element.getId().toLowerCase());
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, false);
+						config.set(element.getId(), null);
+						config.save();
+					}
+				};
+				// open sub
+				sub.open(player);
+			}
+		});
+		// activators
+		setRegularItem(new EditorItem("activators", 4, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORSLORE.getLines()) {
+			@Override
+			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
+				// sub
+				EditorSelectionGUI sub = new EditorSelectionGUI<Activator>(QuestCreator.inst(), getParent(), "Activators") {
+					@Override
+					protected void fill() {
+						super.fill();
+						// add values
+						int slot = -1;
+						for (Activator activator : Utils.asSortedList(QuestCreator.inst().getModuleManager().getActivators().values())) {
+							addItem(activator, EditorGUI.ICON_TECHNICAL, activator.getId(), "§6" + activator.getId(), ++slot);
+						}
+					}
+					@Override
+					protected boolean doesElementExist(String id) {
+						return QuestCreator.inst().getModuleManager().getActivator(id) != null;
+					}
+					@Override
+					protected void onElementClick(final Activator element, Player player, ClickType clickType, int pageIndex) {
+						element.createEditor(this, player, new ModifCallback() {
+							@Override
+							public void callback(EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, false);
+								element.save(new RegularDataLink(element, QuestCreator.inst(), "activator " + element.getId(), config, element.getId()));
+								config.save();
+							}
+						}).open(player);
+					}
+					@Override
+					protected void createElement(String id) {
+						Activator element = new ActivatorEnabled(id, null, false, -1, null, null);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, false);
+						element.save(new RegularDataLink(element, QuestCreator.inst(), "activator " + element.getId(), config, element.getId()));
+						config.save();
+						QuestCreator.inst().getModuleManager().getActivators().put(id, element);
+					}
+					@Override
+					protected void deleteElement(Activator element) {
+						QuestCreator.inst().getModuleManager().getModelRegistration().remove(element.getId().toLowerCase());
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, false);
+						config.set(element.getId(), null);
+						config.save();
+					}
+				};
+				// open sub
+				sub.open(player);
+			}
+		});
+		// groups
+		setRegularItem(new EditorItem("groups", 6, EditorGUI.ICON_GROUP, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPSLORE.getLines()) {
+			@Override
+			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
+				// sub
+				EditorSelectionGUI sub = new EditorSelectionGUI<Group>(QuestCreator.inst(), getParent(), "Groups") {
+					@Override
+					protected void fill() {
+						super.fill();
+						// add values
+						int slot = -1;
+						for (Group group : Utils.asSortedList(QuestCreator.inst().getModuleManager().getGroups().values())) {
+							addItem(group, EditorGUI.ICON_TECHNICAL, group.getId(), "§6" + group.getId(), ++slot);
+						}
+					}
+					@Override
+					protected boolean doesElementExist(String id) {
+						return QuestCreator.inst().getModuleManager().getGroup(id) != null;
+					}
+					@Override
+					protected void onElementClick(final Group element, Player player, ClickType clickType, int pageIndex) {
+						element.createEditor(this, player, new ModifCallback() {
+							@Override
+							public void callback(EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, false);
+								element.save(new RegularDataLink(element, QuestCreator.inst(), "group " + element.getId(), config, element.getId()));
+								config.save();
+							}
+						}).open(player);
+					}
+					@Override
+					protected void createElement(String id) {
+						Group element = new Group(id, null, false, -1, null, null);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, false);
+						element.save(new RegularDataLink(element, QuestCreator.inst(), "group " + element.getId(), config, element.getId()));
+						config.save();
+						QuestCreator.inst().getModuleManager().getGroups().put(id, element);
+					}
+					@Override
+					protected void deleteElement(Group element) {
+						QuestCreator.inst().getModuleManager().getModelRegistration().remove(element.getId().toLowerCase());
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, false);
+						config.set(element.getId(), null);
+						config.save();
+					}
+				};
+				// open sub
+				sub.open(player);
+			}
+		});
+		// back
+		if (getParent() != null) {
+			setPersistentItem(new EditorItem("control_item_back", 8, Mat.ARROW, PCLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+				@Override
+				protected void onClick(Player player, ClickType clickType, int pageIndex) {
+					getParent().open(player);
+				}
+			});
+		}
+	}
+
+}
