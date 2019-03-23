@@ -79,7 +79,7 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 			if (getLocation().isValid(block.getLocation(), player, leader) && (blockType != null ? blockType.isMat(block) : true) && items.contains(player, leader) && (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
 				progress.alterCurrent(1D);
 				if (progress.isComplete()) {
-					items.take(player, leader);// FIXME v5 : "take after completion"
+					items.take(player, leader, true);
 					return CallResult.COMPLETE;
 				}
 				return CallResult.PROGRESS;

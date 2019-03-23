@@ -1373,8 +1373,8 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tipo di condizione")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLEADERONLYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLEADERONLYLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE", file,
 			"en_US", Utils.asList("&7Should the condition be checked", "&7 only for the quest leader"),
 			"fr_FR", Utils.asList("&7Est-ce que la condition doit être", "&7 vérifiée uniquement pour le leader", "&7 de la quête"),
 			"zh_CN", Utils.asList("&7是否只检测", "&7任务队长的条件"),
@@ -1929,6 +1929,14 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tempo da aspettare prima che l'obbiettivo", "&7 inizi (in secondi)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE", file,
+			"en_US", Utils.asList("&7Should the condition be checked", "&7 only for the quest leader"),
+			"fr_FR", Utils.asList("&7Est-ce que la condition doit être", "&7 vérifiée uniquement pour le leader", "&7 de la quête"),
+			"zh_CN", Utils.asList("&7是否只检测", "&7任务队长的条件"),
+			"it_IT", Utils.asList("&7La condizione potrebbe essere controllata", "&7 solo per la il leader delle quest")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE", file,
 			"en_US", Utils.asList("&7Chance percentage for this object to be", "&7 started (otherwise &6goto &7is directly", "&7 called) (0.0-100.0)"),
@@ -1961,14 +1969,6 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7L'evento dovrebbe essere cancellato")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE", file,
-			"en_US", Utils.asList("&7How can the conditions be completed"),
-			"fr_FR", Utils.asList("&7Comment est-ce que les conditions peuvent", "&7 être complétées"),
-			"zh_CN", Utils.asList("&7如何完成条件"),
-			"it_IT", Utils.asList("&7Come possono essere completate le condizioni")
-			);
-
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE", file,
 			"en_US", Utils.asList("&7List of conditions"),
@@ -1977,8 +1977,20 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Lista delle condizioni")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE", file,
+			"en_US", Utils.asList("&7How many conditions needs to be valid"),
+			"fr_FR", Utils.asList("&7Combien de conditions doivent être valides")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE", file,
+			"en_US", Utils.asList("&7How many conditions needs to be NOT valid"),
+			"fr_FR", Utils.asList("&7Combien de conditions doivent être NON valides")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE", file,
 			"en_US", Utils.asList("&7If specified, and if the conditions are", "&7 not completed, this goto will be called"),
 			"fr_FR", Utils.asList("&7Si spécifié, et si les conditions ne sont", "&7 pas complétées, ce goto sera appelé"),
 			"zh_CN", Utils.asList("&7如果设置了这项, 如条件未完成,", "&7将执行这个goto"),
@@ -2033,8 +2045,8 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Elenco delle scelte a cui il giocatore può fare click")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPTYPELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPTYPELORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE", file,
 			"en_US", Utils.asList("&7How many objects should be completed for this object", "&7 to be completed"),
 			"fr_FR", Utils.asList("&7Combien d'objets doivent être complétés pour que cet", "&7 objet soit complété"),
 			"zh_CN", Utils.asList("&7完成这个任务目标所需的", "&7任务目标数"),

@@ -66,9 +66,15 @@ import be.pyrrh4.questcreator.integration.worldedit.WorldEditIntegration;
 import be.pyrrh4.questcreator.integration.worldguard.WorldGuardIntegration;
 import be.pyrrh4.questcreator.integration.worldguard.WorldGuardIntegration113;
 import be.pyrrh4.questcreator.integration.worldguard.WorldGuardIntegrationLegacy;
-import be.pyrrh4.questcreator.listeners.EventsObjects;
-import be.pyrrh4.questcreator.listeners.EventsObjects_194;
-import be.pyrrh4.questcreator.listeners.EventsObjects_pre112;
+import be.pyrrh4.questcreator.listeners.BlockEvents;
+import be.pyrrh4.questcreator.listeners.EntityEvents;
+import be.pyrrh4.questcreator.listeners.Events_1_9_4;
+import be.pyrrh4.questcreator.listeners.Events_pre_1_12;
+import be.pyrrh4.questcreator.listeners.ItemEvents;
+import be.pyrrh4.questcreator.listeners.PlayerEvents;
+import be.pyrrh4.questcreator.listeners.ProjectileEvents;
+import be.pyrrh4.questcreator.listeners.QuestEvents;
+import be.pyrrh4.questcreator.listeners.VehicleEvents;
 import be.pyrrh4.questcreator.module.ModuleManager;
 import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.module.object.QObjectType;
@@ -605,13 +611,19 @@ public class QuestCreator extends PyrPlugin {
 		minuteTask = new TaskMinute().runTaskTimer(this, 100L, 1200L);
 
 		// events
-		Bukkit.getPluginManager().registerEvents(new EventsObjects(), this);
+		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new EntityEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new ItemEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new PlayerEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new ProjectileEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new QuestEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new VehicleEvents(), this);
 
 		if (ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_9_4)) {
-			Bukkit.getPluginManager().registerEvents(new EventsObjects_194(), this);
+			Bukkit.getPluginManager().registerEvents(new Events_1_9_4(), this);
 		}
 		if (ServerVersion.CURRENT.isLessThan(ServerVersion.MC_1_12)) {
-			Bukkit.getPluginManager().registerEvents(new EventsObjects_pre112(), this);
+			Bukkit.getPluginManager().registerEvents(new Events_pre_1_12(), this);
 		}
 
 		// commands

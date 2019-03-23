@@ -8,7 +8,6 @@ import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
@@ -29,7 +28,6 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 	private PPString entryId = addComponent(new PPString("entry_id", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYIDLORE.getLines()));
 	private PPString entryTitle = addComponent(new PPString("entry_title", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYTITLELORE.getLines()));
 	private PPString entryDetail = addComponent(new PPString("entry_detail", this, null, false, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYDETAILLORE.getLines()));
-	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "false", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ACTIONLEADERONLYLORE.getLines()));
 
 	public ObjectServerJournalEntryAdd(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_JOURNAL_ENTRY_ADD, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -60,14 +58,6 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 		return entryDetail.getParsedValue(parser);
 	}
 
-	public PPBoolean getLeaderOnly() {
-		return leaderOnly;
-	}
-
-	public Boolean getLeaderOnly(Player parser) {
-		return leaderOnly.getParsedValue(parser);
-	}
-
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -80,8 +70,7 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 		String entryId = getEntryId(leader);
 		String entryTitle = getEntryTitle(leader);
 		String entryDetail = getEntryDetail(leader);
-		Boolean leaderOnly = getLeaderOnly(leader);
-		for (PCUser user : quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : null)) {
+		for (PCUser user : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
 			QCUser qcUser = QCUser.get(user);
 			qcUser.addJournalEntry(new JournalEntry(entryId, Utils.format(entryTitle), Utils.format(entryDetail)));
 			if (qcUser.isJournalToggle()) {

@@ -20,7 +20,6 @@ import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.CallResult;
-import be.pyrrh4.questcreator.module.condition.Condition;
 import be.pyrrh4.questcreator.module.object.Divergence;
 import be.pyrrh4.questcreator.module.object.EventObject;
 import be.pyrrh4.questcreator.module.object.QObjectType;
@@ -28,7 +27,7 @@ import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
-import be.pyrrh4.questcreator.util.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions;
 import be.pyrrh4.questcreator.util.parseable.list.LPDivergence;
 
 public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
@@ -45,11 +44,11 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 	public PPInteger getRepeatDelay() {
 		return repeatDelay;
 	}
-	
+
 	public Integer getRepeatDelay(Player parser) {
 		return repeatDelay.getParsedValue(parser);
 	}
-	
+
 	public LPDivergence getChoices() {
 		return choices;
 	}
@@ -78,25 +77,9 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 			String cantChoose = QCLocale.MSG_QUESTCREATOR_ONLYLEADERDIVERGE.getLine("{quest}", quest.getModel().getName(leader));
 			for (Divergence divergence : choices.getElements().values()) {
 				// conditions check
-				LPCondition conditions = divergence.getConditions();
-				if (!conditions.getElements().isEmpty()) {
-					List<Player> allPlayers = PCUser.getOnlinePlayers(quest.getUsers());
-					int correct = 0;
-					for (Condition condition : conditions.getElements().values()) {
-						Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
-						if (leaderOnly == null) continue;
-						if (leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
-							correct++;
-						}
-					}
-					ObjectConditions.Type conditionsType = divergence.getConditionsType(leader);
-					if (conditionsType == null) continue;
-					if (!((conditionsType.equals(ObjectConditions.Type.ALL_CORRECT) && correct == conditions.getElements().size())
-							|| (conditionsType.equals(ObjectConditions.Type.SINGLE_CORRECT) && correct >= 1)
-							|| (conditionsType.equals(ObjectConditions.Type.ALL_INCORRECT) && correct == 0)
-							|| (conditionsType.equals(ObjectConditions.Type.SINGLE_INCORRECT) && correct < conditions.getElements().size()))) {
-						continue;
-					}
+				CPConditions conditions = divergence.getConditions();
+				if (!conditions.isValid(quest)) {
+					continue;
 				}
 				// check for this quest path
 				boolean redo = false;

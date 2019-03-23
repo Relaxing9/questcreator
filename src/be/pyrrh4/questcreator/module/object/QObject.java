@@ -20,6 +20,7 @@ import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorItem;
 import be.pyrrh4.pyrcore.lib.parseable.editor.ModifCallback;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnumList;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
@@ -49,6 +50,7 @@ public abstract class QObject extends ContainerParseable {
 	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 4, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
 	private CPSound sound = addComponent(new CPSound("sound", this, false, 5, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
 	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 6, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
+	private PPBoolean forLeaderOnly = addComponent(new PPBoolean("for_leader_only", this, "false", false, 7, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE.getLines()));
 
 	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
 	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
@@ -141,6 +143,14 @@ public abstract class QObject extends ContainerParseable {
 
 	public CPLocation getLocation() {
 		return location;
+	}
+
+	public PPBoolean getForLeaderOnly() {
+		return forLeaderOnly;
+	}
+
+	public Boolean getForLeaderOnly(Player parser) {
+		return forLeaderOnly.getParsedValue(parser);
 	}
 
 	// clone

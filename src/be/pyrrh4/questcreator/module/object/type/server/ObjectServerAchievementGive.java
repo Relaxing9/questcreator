@@ -9,7 +9,6 @@ import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
@@ -25,7 +24,6 @@ public class ObjectServerAchievementGive extends TimerObject {
 
 	// base
 	private PPEnum<Achievement> achievementType = addComponent(new PPEnum<Achievement>("achievement_type", this, null, Achievement.class, "achievement type", true, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACHIEVEMENTLORE.getLines()));
-	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "false", false, 19, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ACTIONLEADERONLYLORE.getLines()));
 
 	public ObjectServerAchievementGive(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ACHIEVEMENT_GIVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -40,14 +38,6 @@ public class ObjectServerAchievementGive extends TimerObject {
 		return achievementType.getParsedValue(parser);
 	}
 
-	public PPBoolean getLeaderOnly() {
-		return leaderOnly;
-	}
-
-	public Boolean getLeaderOnly(Player parser) {
-		return leaderOnly.getParsedValue(parser);
-	}
-
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -57,8 +47,7 @@ public class ObjectServerAchievementGive extends TimerObject {
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
 		Achievement achievementType = getAchievementType(leader);
-		Boolean leaderOnly = getLeaderOnly(leader);
-		for (Player player : PCUser.getOnlinePlayers(quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : null))) {
+		for (Player player : PCUser.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
 			if (!player.hasAchievement(achievementType)) {
 				player.awardAchievement(achievementType);
 			}

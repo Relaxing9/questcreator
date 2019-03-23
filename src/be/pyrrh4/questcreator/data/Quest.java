@@ -390,8 +390,7 @@ public class Quest extends DataElement {
 			// initialize branches
 			Player leader = getLeader().getPlayer();
 			for (Branch branch : getModel().getBranches().getElements().values()) {
-				Boolean auto = branch.getAutoStart(leader);
-				if (auto != null && auto) {
+				if (branch.getStartsDirectly(leader)) {
 					BranchProgression activeBranch = new BranchProgression(this, branch);
 					activeBranch.initializeCurrentGroup(false);
 					currentBranches.put(branch.getId(), activeBranch);
@@ -1153,7 +1152,7 @@ public class Quest extends DataElement {
 				} else {
 					if (object instanceof DistanceQObject) {
 						DistanceQObject distanceObject = (DistanceQObject) object;
-						Text msg = objects.getGroupType(leader).equals(ObjectGroup.Type.SINGLE_OBJECT) ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE)
+						Text msg = objects.getObjectsRequired(leader) == 1 ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE)
 								: (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALLSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALL);
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
 						detailedProgression.addAll(msg
@@ -1161,7 +1160,7 @@ public class Quest extends DataElement {
 										"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))));
 					} else {
 						ObjectProgression objectProgress = activeBranch.getObjectProgression(objectId);
-						Text msg = objects.getGroupType(leader).equals(ObjectGroup.Type.SINGLE_OBJECT) ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLE)
+						Text msg = objects.getObjectsRequired(leader) == 1 ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLE)
 								: (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTALLSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTALL);
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
 						detailedProgression.addAll(msg

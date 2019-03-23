@@ -1,0 +1,112 @@
+package be.pyrrh4.questcreator.listeners;
+
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.EntityBlockFormEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPortalEnterEvent;
+import org.bukkit.event.entity.EntityPortalExitEvent;
+import org.bukkit.event.entity.EntityTameEvent;
+import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.entity.HorseJumpEvent;
+import org.spigotmc.event.entity.EntityDismountEvent;
+import org.spigotmc.event.entity.EntityMountEvent;
+
+import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.Quest;
+
+public class EntityEvents implements Listener {
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityDeathEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityMountEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityDismountEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityTameEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityBlockFormEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityPortalEnterEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(EntityPortalExitEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void event(EntityDamageByEntityEvent event) {
+		if (event.getDamager() instanceof Player) {
+			Player player = (Player) event.getDamager();
+			Entity mob = event.getEntity();
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+				if (quest.isMobLinked(mob)) {
+					if (quest.isUser(new PCUser(player))) {
+						return;
+					} else {
+						event.setCancelled(true);
+						QCLocale.MSG_QUESTCREATOR_CANTDAMAGEMOB.send(player);
+					}
+				}
+			}
+			// TODO : PLAYER_MOB_DAMAGE object
+		} else if (event.getEntity() instanceof Player) {
+			Player player = (Player) event.getEntity();
+			Entity mob = event.getDamager();
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+				if (quest.isMobLinked(mob)) {
+					if (quest.isUser(new PCUser(player))) {
+						return;
+					} else {
+						event.setCancelled(true);
+					}
+				}
+			}
+			// TODO : PLAYER_MOB_DAMAGED object
+		}
+	}
+
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void event(EntityTargetEvent event) {
+		if (event.getTarget() instanceof Player) {
+			Player player = (Player) event.getTarget();
+			Entity mob = event.getEntity();
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+				if (quest.isMobLinked(mob)) {
+					event.setCancelled(!quest.isUser(new PCUser(player)));
+					return;
+				}
+			}
+		}
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(HorseJumpEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+}

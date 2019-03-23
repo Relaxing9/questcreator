@@ -27,8 +27,7 @@ public class ObjectServerItemsGive extends TimerObject {
 	// base
 	private LPItem items = addComponent(new LPItem("items", this, true, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "false", false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ACTIONLEADERONLYLORE.getLines()));
-	private PPBoolean preventAbandonment = addComponent(new PPBoolean("prevent_abandonment", this, "false", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PREVENTABANDONMENTLORE.getLines()));
+	private PPBoolean preventAbandonment = addComponent(new PPBoolean("prevent_abandonment", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PREVENTABANDONMENTLORE.getLines()));
 
 	public ObjectServerItemsGive(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ITEMS_GIVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -45,14 +44,6 @@ public class ObjectServerItemsGive extends TimerObject {
 
 	public Integer getAmount(Player parser) {
 		return amount.getParsedValue(parser);
-	}
-
-	public PPBoolean getLeaderOnly() {
-		return leaderOnly;
-	}
-
-	public Boolean getLeaderOnly(Player parser) {
-		return leaderOnly.getParsedValue(parser);
 	}
 
 	public PPBoolean getPreventAbandonment() {
@@ -72,9 +63,8 @@ public class ObjectServerItemsGive extends TimerObject {
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
 		Integer amount = getAmount(leader);
-		Boolean leaderOnly = getLeaderOnly(leader);
 		Boolean preventAbandonment = getPreventAbandonment(leader);
-		for (Player player : PCUser.getOnlinePlayers(quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : null))) {
+		for (Player player : PCUser.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
 			for (int i = 0; i < amount; i++) {
 				QCUtils.giveItems(items, player, player, preventAbandonment ? quest : null);
 			}

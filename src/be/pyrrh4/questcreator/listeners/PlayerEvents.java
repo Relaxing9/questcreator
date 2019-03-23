@@ -9,49 +9,25 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.block.EntityBlockFormEvent;
-import org.bukkit.event.enchantment.EnchantItemEvent;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.event.entity.EntityPortalEnterEvent;
-import org.bukkit.event.entity.EntityPortalExitEvent;
-import org.bukkit.event.entity.EntityTameEvent;
-import org.bukkit.event.entity.EntityTargetEvent;
-import org.bukkit.event.entity.ExpBottleEvent;
-import org.bukkit.event.entity.HorseJumpEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.entity.PotionSplashEvent;
-import org.bukkit.event.entity.ProjectileHitEvent;
-import org.bukkit.event.inventory.FurnaceExtractEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerBedEnterEvent;
 import org.bukkit.event.player.PlayerBedLeaveEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerExpChangeEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
-import org.bukkit.event.vehicle.VehicleEnterEvent;
-import org.bukkit.event.vehicle.VehicleExitEvent;
-import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.inventory.ItemStack;
-import org.spigotmc.event.entity.EntityDismountEvent;
-import org.spigotmc.event.entity.EntityMountEvent;
 
 import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.lib.event.PlayerCraftedItemEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerFireBlockEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerKillEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerSpawnedMobEvent;
@@ -60,7 +36,6 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.api.QuestDivergeEvent;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.StopCause;
@@ -72,12 +47,7 @@ import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
 import be.pyrrh4.questcreator.module.gui.QGui;
 import be.pyrrh4.questcreator.util.ClickType;
 
-public class EventsObjects implements Listener {
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(StructureGrowEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
+public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 	public void event(PlayerSpawnedMobEvent event) {
@@ -103,107 +73,6 @@ public class EventsObjects implements Listener {
 		QuestCreator.inst().getQuestManager().check(event);
 	}
 
-	// journal
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void event(PlayerPickupItemEvent event) {
-		if (QuestCreator.inst().getJournalUtils().isJournal(event.getItem().getItemStack())) {
-			event.setCancelled(true);
-			event.getItem().remove();
-		}
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void eventMonitor(PlayerPickupItemEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void event(PlayerDropItemEvent event) {
-		// quest journal
-		if (QuestCreator.inst().getJournalUtils().isJournal(event.getItemDrop().getItemStack())) {
-			event.setCancelled(true);
-			return;
-		}
-
-		// linked quest item
-		// TODO : add an option that allows the item to be dropped if there's a certain quest object active ?
-		Player player = event.getPlayer();
-		ItemStack item = event.getItemDrop().getItemStack();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
-			if (quest.isItemLinked(item)) {
-				event.setCancelled(true);
-				player.updateInventory();
-				QCLocale.MSG_QUESTCREATOR_CANTABANDONITEM.send(player);
-				return;
-			}
-		}
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void eventMonitor(PlayerDropItemEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR)
-	public void event(PlayerCraftedItemEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EnchantItemEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(FurnaceExtractEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerItemConsumeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerToggleSneakEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityBlockFormEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityPortalEnterEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityPortalExitEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(BlockPlaceEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(BlockBreakEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerFireBlockEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityDeathEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerDeathEvent event) {
 		// linked quest item
@@ -220,6 +89,16 @@ public class EventsObjects implements Listener {
 				}
 			}
 		}
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerFireBlockEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerToggleSneakEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -252,21 +131,6 @@ public class EventsObjects implements Listener {
 			QuestCreator.inst().getData().getBoard().clearRespawnGive(player);
 		}
 		// TODO : respawn object
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityMountEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityDismountEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(EntityTameEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -459,71 +323,6 @@ public class EventsObjects implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(ProjectileHitEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(HorseJumpEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(ExpBottleEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PotionSplashEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerBedEnterEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerBedLeaveEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerBucketFillEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerExpChangeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerFishEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerShearEntityEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(VehicleEnterEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(VehicleExitEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(QuestDivergeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
-	}
-
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(InventoryClickEvent event) {
 		// invalid inventory
@@ -582,7 +381,6 @@ public class EventsObjects implements Listener {
 		 */
 	}
 
-	// update quests
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(InventoryClickEvent event) {
 		QuestCreator.inst().getQuestManager().check(event);
@@ -599,50 +397,34 @@ public class EventsObjects implements Listener {
 		return false;
 	}
 
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void event(EntityDamageByEntityEvent event) {
-		if (event.getDamager() instanceof Player) {
-			Player player = (Player) event.getDamager();
-			Entity mob = event.getEntity();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
-				if (quest.isMobLinked(mob)) {
-					if (quest.isUser(new PCUser(player))) {
-						return;
-					} else {
-						event.setCancelled(true);
-						QCLocale.MSG_QUESTCREATOR_CANTDAMAGEMOB.send(player);
-					}
-				}
-			}
-			// TODO : PLAYER_MOB_DAMAGE object
-		} else if (event.getEntity() instanceof Player) {
-			Player player = (Player) event.getEntity();
-			Entity mob = event.getDamager();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
-				if (quest.isMobLinked(mob)) {
-					if (quest.isUser(new PCUser(player))) {
-						return;
-					} else {
-						event.setCancelled(true);
-					}
-				}
-			}
-			// TODO : PLAYER_MOB_DAMAGED object
-		}
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerBedEnterEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
 	}
 
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void event(EntityTargetEvent event) {
-		if (event.getTarget() instanceof Player) {
-			Player player = (Player) event.getTarget();
-			Entity mob = event.getEntity();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
-				if (quest.isMobLinked(mob)) {
-					event.setCancelled(!quest.isUser(new PCUser(player)));
-					return;
-				}
-			}
-		}
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerBedLeaveEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerBucketFillEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerExpChangeEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerFishEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void event(PlayerShearEntityEvent event) {
+		QuestCreator.inst().getQuestManager().check(event);
 	}
 
 }

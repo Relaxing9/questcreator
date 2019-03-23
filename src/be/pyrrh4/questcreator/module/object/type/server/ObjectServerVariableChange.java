@@ -9,7 +9,6 @@ import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
 import be.pyrrh4.pyrcore.lib.parseable.placeholder.PlaceholderParser;
-import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -29,7 +28,6 @@ public class ObjectServerVariableChange extends TimerObject {
 	private PPString variable = addComponent(new PPString("variable", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE.getLines()));
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 	private PPString value = addComponent(new PPString("value", this, null, true, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VALUELORE.getLines()));
-	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "true", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LEADERONLYLORE.getLines()));
 
 	public ObjectServerVariableChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_VARIABLE_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -60,14 +58,6 @@ public class ObjectServerVariableChange extends TimerObject {
 		return value.getParsedValue(parser);
 	}
 
-	public PPBoolean getLeaderOnly() {
-		return leaderOnly;
-	}
-
-	public Boolean getLeaderOnly(Player parser) {
-		return leaderOnly.getParsedValue(parser);
-	}
-
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -80,8 +70,7 @@ public class ObjectServerVariableChange extends TimerObject {
 		String variable = getVariable(leader);
 		Operation operation = getOperation(leader);
 		String value = getValue(leader);
-		Boolean leaderOnly = getLeaderOnly(leader);
-		for (PCUser pcUser : quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class))) {
+		for (PCUser pcUser : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class))) {
 			// parse value
 			String parsed = PlaceholderParser.parseAll(pcUser.getPlayer(), value);
 			// save it

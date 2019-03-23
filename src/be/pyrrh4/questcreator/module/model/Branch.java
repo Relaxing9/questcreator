@@ -20,9 +20,8 @@ import be.pyrrh4.questcreator.util.parseable.list.LPQObject;
 public class Branch extends ContainerParseable {
 
 	// base
-	// FIXME v5 : rename settings
 	private PPString name = addComponent(new PPString("name", this, null, false, 0, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_NAMELORE.getLines()));
-	private PPBoolean autoStart = addComponent(new PPBoolean("auto_start", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_AUTOSTARTLORE.getLines()));
+	private PPBoolean startsDirectly = addComponent(new PPBoolean("starts_directly", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_AUTOSTARTLORE.getLines()));
 	private PPBoolean mandatory = addComponent(new PPBoolean("mandatory", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_MANDATORYLORE.getLines()));
 	private PPString startsAt = addComponent(new PPString("starts_at", this, null, true, 3, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_STARTSATLORE.getLines()));
 	private LPQObject objects = addComponent(new LPQObject("objects", this, true, 4, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_OBJECTSLORE.getLines()));
@@ -40,12 +39,12 @@ public class Branch extends ContainerParseable {
 		return name.getParsedValue(parser);
 	}
 
-	public PPBoolean getAutoStart() {
-		return autoStart;
+	public PPBoolean getStartsDirectly() {
+		return startsDirectly;
 	}
 
-	public Boolean getAutoStart(Player parser) {
-		return autoStart.getParsedValue(parser);
+	public Boolean getStartsDirectly(Player parser) {
+		return startsDirectly.getParsedValue(parser);
 	}
 
 	public PPBoolean getMandatory() {

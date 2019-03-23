@@ -8,12 +8,10 @@ import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.module.Goto;
-import be.pyrrh4.questcreator.module.object.type.ObjectConditions;
-import be.pyrrh4.questcreator.util.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions;
 import be.pyrrh4.questcreator.util.parseable.primitive.PPGoto;
 
 public class Divergence extends ContainerParseable {
@@ -24,8 +22,7 @@ public class Divergence extends ContainerParseable {
 	private PPString text = addComponent(new PPString("text", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE.getLines()));
 	private PPString redoText = addComponent(new PPString("redo_text", this, null, true, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE.getLines()));
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, true, 2, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE.getLines()));
-	private PPEnum<ObjectConditions.Type> conditionsType = addComponent(new PPEnum<ObjectConditions.Type>("conditions_type", this, "ALL_CORRECT", ObjectConditions.Type.class, "conditions type", false, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSTYPELORE.getLines()));
-	private LPCondition conditions = addComponent(new LPCondition("conditions", this, false, 4, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
+	private CPConditions conditions = addComponent(new CPConditions("conditions", this, false, false, 3, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
 
 	public Divergence(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "divergence choice", mandatory, editorSlot, editorIcon, editorDescription);
@@ -56,15 +53,7 @@ public class Divergence extends ContainerParseable {
 		return goto_.getParsedValue(parser);
 	}
 
-	public PPEnum<ObjectConditions.Type> getConditionsType() {
-		return conditionsType;
-	}
-
-	public ObjectConditions.Type getConditionsType(Player parser) {
-		return conditionsType.getParsedValue(parser);
-	}
-
-	public LPCondition getConditions() {
+	public CPConditions getConditions() {
 		return conditions;
 	}
 

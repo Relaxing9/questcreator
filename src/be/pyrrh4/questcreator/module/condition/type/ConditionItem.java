@@ -46,7 +46,7 @@ public class ConditionItem extends Condition {
 
 	@Override
 	public void take(Player player, Player parser) {
-		items.take(player, parser);
+		items.take(player, parser, true);
 	}
 
 	// operation

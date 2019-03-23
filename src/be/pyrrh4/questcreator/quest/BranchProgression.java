@@ -92,7 +92,7 @@ public class BranchProgression {
 	}
 
 	/**
-	 * @return the current quest bject id
+	 * @return the current quest object id
 	 */
 	public String getCurrentObjectId() {
 		return currentObjectId;
@@ -266,28 +266,19 @@ public class BranchProgression {
 			Bukkit.getPluginManager().callEvent(new QuestObjectCompleteEvent(quest, getBranch(), object));
 		}
 
-		// if group is a SINGLE group and one is completed, return complete
-		ObjectGroup.Type groupType = getCurrentGroup().getGroupType(leader);
-		if (groupType.equals(ObjectGroup.Type.SINGLE_OBJECT) && completed != 0) {
+		// if everything is completed, return complete
+		if (completed == groupObjects.size() || completed >= getCurrentGroup().getObjectsRequired(leader)) {
 			return CallResult.COMPLETE;
 		}
-
-		// if group is a ALL group
-		if (groupType.equals(ObjectGroup.Type.ALL_OBJECTS)) {
-			// if everything is completed, return complete
-			if (completed == groupObjects.size()) {
-				return CallResult.COMPLETE;
-			}
-			// not everything is done
-			else {
-				// send a message for just completed object
-				Boolean send = quest.getModel().getSendObjectUpdateMessage(quest.getLeader().getPlayer());
-				if (send != null && send && !justCompleted.isEmpty()) {
-					QObject object = justCompleted.get(0);
-					String name = object.getName(quest.getLeader().getPlayer());
-					if (name != null) {
-						QCLocale.MSG_QUESTCREATOR_OBJECTCOMPLETE.send(quest.getUsers(), "{objective}", name, quest.getMessageReplacers(true, false));
-					}
+		// not everything is done
+		else {
+			// send a message for just completed object
+			Boolean send = !currentGroupFake && quest.getModel().getSendObjectUpdateMessage(quest.getLeader().getPlayer());
+			if (send != null && send && !justCompleted.isEmpty()) {
+				QObject object = justCompleted.get(0);
+				String name = object.getName(quest.getLeader().getPlayer());
+				if (name != null) {
+					QCLocale.MSG_QUESTCREATOR_OBJECTCOMPLETE.send(quest.getUsers(), "{objective}", name, quest.getMessageReplacers(true, false));
 				}
 			}
 		}
@@ -338,7 +329,6 @@ public class BranchProgression {
 			else {
 				this.currentGroupFake = true;
 				this.currentGroup = actualObject.cloneAs(ObjectGroup.class);
-				currentGroup.getGroupType().setValue(Utils.asList(ObjectGroup.Type.SINGLE_OBJECT.name()));// FIXME v5 : remove this, numbers
 				currentGroup.getGroupObjects().setValue(Utils.asList(actualObject.getId()));
 			}
 			// initialize progress for current objects

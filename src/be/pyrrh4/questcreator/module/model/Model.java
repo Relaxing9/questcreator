@@ -305,7 +305,7 @@ public class Model extends ContainerParseable {
 	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean forStart) {
 		try {
 			for (Condition condition : getStartConditions().getElements().values()) {
-				Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
+				Boolean leaderOnly = condition.getForLeaderOnly(leader);
 				if (leaderOnly == null) return false;
 				if (!(leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader))) {
 					if (forStart) {
@@ -329,7 +329,7 @@ public class Model extends ContainerParseable {
 		try {
 			List<String> errors = Utils.emptyList();
 			for (Condition condition : getStartConditions().getElements().values()) {
-				Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
+				Boolean leaderOnly = condition.getForLeaderOnly(leader);
 				if (leaderOnly != null && !(leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader))) {
 					Text errorText = condition.getErrorMessage(leader);
 					if (errorText != null) errors.addAll(errorText.getLines());
@@ -347,7 +347,7 @@ public class Model extends ContainerParseable {
 		for (Condition condition : getStartConditions().getElements().values()) {
 			Boolean take = condition.getTakeAfterCompletion(leader);
 			if (take != null && take) {
-				Boolean leaderOnly = condition.getCheckLeaderOnly(leader);
+				Boolean leaderOnly = condition.getForLeaderOnly(leader);
 				if (leaderOnly != null) {
 					if (leaderOnly) {
 						condition.take(leader, leader);

@@ -242,7 +242,8 @@ public abstract class Activator extends ContainerParseable {
 	 * Load an element from a configuration
 	 * @return the loaded activator, or null if couldn't instantiate it for some reason
 	 */
-	// FIXME v5 : pour les trucs comme ça (qui se loadent de manière spéciale), faire genre une registration quelque part, pour les load en compact correctement (avec cette méthode)
+	// TODO : pour les trucs comme ça (qui se loadent de manière spéciale), faire genre une registration quelque part, pour les load en compact correctement (avec cette méthode)
+	// (il faudra une interface ou qqch dans le genre)
 	public static Activator load(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// compact
 		ActivatorType type = null;

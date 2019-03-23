@@ -9,7 +9,6 @@ import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
-import be.pyrrh4.pyrcore.lib.parseable.primitive.PPBoolean;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPEnum;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -28,7 +27,6 @@ public class ObjectServerMoneyChange extends TimerObject {
 	// base
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 	private PPInteger value = addComponent(new PPInteger("value", this, "1", 0, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
-	private PPBoolean leaderOnly = addComponent(new PPBoolean("leader_only", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ACTIONLEADERONLYLORE.getLines()));
 
 	public ObjectServerMoneyChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_MONEY_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -51,14 +49,6 @@ public class ObjectServerMoneyChange extends TimerObject {
 		return value.getParsedValue(parser);
 	}
 
-	public PPBoolean getLeaderOnly() {
-		return leaderOnly;
-	}
-
-	public Boolean getLeaderOnly(Player parser) {
-		return leaderOnly.getParsedValue(parser);
-	}
-
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -69,8 +59,7 @@ public class ObjectServerMoneyChange extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		Boolean leaderOnly = getLeaderOnly(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers(leaderOnly ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
+		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
 			if (operation.equals(Operation.ADD)) {
 				if (PyrCore.inst().getVaultIntegration() != null) PyrCore.inst().getVaultIntegration().add(pl, value);
 			} else if (operation.equals(Operation.SET)) {

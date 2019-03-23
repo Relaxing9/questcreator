@@ -23,12 +23,12 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPText;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 
+// FIXME v5 : rename all settings everywhere
 public abstract class Condition extends ContainerParseable {
 
 	// base
 	private ConditionType type;
-	// FIXME v5 : rename settings (not only for condition)
-	private PPBoolean checkLeaderOnly = addComponent(new PPBoolean("check_leader_only", this, "true", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLEADERONLYLORE.getLines()));
+	private PPBoolean forLeaderOnly = addComponent(new PPBoolean("for_leader_only", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE.getLines()));
 	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
 	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
 
@@ -42,12 +42,12 @@ public abstract class Condition extends ContainerParseable {
 		return type;
 	}
 
-	public PPBoolean getCheckLeaderOnly() {
-		return checkLeaderOnly;
+	public PPBoolean getForLeaderOnly() {
+		return forLeaderOnly;
 	}
 
-	public Boolean getCheckLeaderOnly(Player parser) {
-		return checkLeaderOnly.getParsedValue(parser);
+	public Boolean getForLeaderOnly(Player parser) {
+		return forLeaderOnly.getParsedValue(parser);
 	}
 
 	public PPBoolean getTakeAfterCompletion() {

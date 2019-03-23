@@ -1,0 +1,114 @@
+package be.pyrrh4.questcreator.util.parseable.container;
+
+import java.util.Collection;
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
+import be.pyrrh4.pyrcore.lib.parseable.Parseable;
+import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
+import be.pyrrh4.pyrcore.lib.parseable.primitive.PPInteger;
+import be.pyrrh4.questcreator.QCLocale;
+import be.pyrrh4.questcreator.data.Quest;
+import be.pyrrh4.questcreator.module.Goto;
+import be.pyrrh4.questcreator.module.condition.Condition;
+import be.pyrrh4.questcreator.util.parseable.list.LPCondition;
+import be.pyrrh4.questcreator.util.parseable.primitive.PPGoto;
+
+public class CPConditions extends ContainerParseable {
+
+	// base
+	private LPCondition conditions = addComponent(new LPCondition("conditions", this, true, 18, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
+	private PPInteger requiredValid = addComponent(new PPInteger("required_valid", this, "9999", 0, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE.getLines()));
+	private PPInteger requiredNotValid = addComponent(new PPInteger("required_not_valid", this, "0", 0, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE.getLines()));
+	private PPGoto gotoIfNotValid = null;
+
+	public CPConditions(String id, Parseable parent, boolean gotoIfNotValid, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "conditions settings", mandatory, editorSlot, editorIcon, editorDescription);
+		if (gotoIfNotValid) {
+			this.gotoIfNotValid = addComponent(new PPGoto("goto_if_not_valid", this, null, false, 21, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE.getLines()));
+		}
+	}
+
+	// get
+	public LPCondition getConditions() {
+		return conditions;
+	}
+
+	public PPInteger getRequiredValid() {
+		return requiredValid;
+	}
+
+	public Integer getRequiredValid(Player parser) {
+		return requiredValid.getParsedValue(parser);
+	}
+
+	public PPInteger getRequiredNotValid() {
+		return requiredNotValid;
+	}
+
+	public Integer getRequiredNotValid(Player parser) {
+		return requiredNotValid.getParsedValue(parser);
+	}
+
+	public PPGoto getGotoIfNotValid() {
+		return gotoIfNotValid;
+	}
+
+	public Goto getGotoIfNotValid(Player parser) {
+		return gotoIfNotValid != null ? gotoIfNotValid.getParsedValue(parser) : null;
+	}
+
+	// methods
+	public boolean isValid(Quest quest) {
+		return isValid(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()));
+	}
+
+	public boolean isValid(Player leader, Collection<Player> allPlayers) {
+		// no conditions
+		if (conditions.getElements().isEmpty()) {
+			return true;
+		}
+		// check
+		int valid = 0, invalid = 0;
+		for (Condition condition : conditions.getElements().values()) {
+			if (condition.getForLeaderOnly(leader) ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
+				++valid;
+			} else {
+				++invalid;
+			}
+		}
+		// success
+		return valid >= getRequiredValid(leader) && invalid >= getRequiredNotValid(leader);
+	}
+
+	public void take(Quest quest, boolean afterCompletion) {
+		take(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), afterCompletion);
+	}
+
+	public void take(Player leader, Collection<Player> allPlayers, boolean afterCompletion) {
+		for (Condition condition : getConditions().getElements().values()) {
+			if (condition.getTakeAfterCompletion(leader) ? afterCompletion : true) {
+				if (condition.getForLeaderOnly(leader)) {
+					condition.take(leader, leader);
+				} else {
+					condition.take(allPlayers, leader);
+				}
+			}
+		}
+	}
+
+	// clone
+	protected CPConditions() {
+		super();
+	}
+
+	@Override
+	public CPConditions clone() {
+		return (CPConditions) super.clone();
+	}
+
+}

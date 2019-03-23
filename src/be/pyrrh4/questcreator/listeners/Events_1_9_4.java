@@ -7,7 +7,7 @@ import org.bukkit.event.entity.EntityToggleGlideEvent;
 
 import be.pyrrh4.questcreator.QuestCreator;
 
-public class EventsObjects_194 implements Listener {
+public class Events_1_9_4 implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(EntityToggleGlideEvent event) {
