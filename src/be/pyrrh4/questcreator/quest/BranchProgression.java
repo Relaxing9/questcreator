@@ -1,9 +1,7 @@
 package be.pyrrh4.questcreator.quest;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
@@ -17,20 +15,23 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.api.QuestBranchCompleteEvent;
+import be.pyrrh4.questcreator.api.QuestDivergePhysicalEvent;
 import be.pyrrh4.questcreator.api.QuestObjectCompleteEvent;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.CallResult;
 import be.pyrrh4.questcreator.module.ForbiddenActionType;
 import be.pyrrh4.questcreator.module.model.Branch;
+import be.pyrrh4.questcreator.module.object.DivergencePhysical;
 import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.module.object.QObjectType;
 import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
+import be.pyrrh4.questcreator.module.object.type.ObjectDivergePhysical;
 import be.pyrrh4.questcreator.module.object.type.ObjectGroup;
+import be.pyrrh4.questcreator.quest.ActiveBranchObject.Type;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions.TakeContext;
 
-/**
- * Represents an active quest branch and its progress
- */
+/*** Represents an active quest branch and its progress */
 public class BranchProgression {
 
 	// ------------------------------------------------------------
@@ -39,28 +40,20 @@ public class BranchProgression {
 
 	private UUID questUUID;
 	private String branchId;
-	private String currentObjectId;
-	private transient ObjectGroup currentGroup = null;
-	private transient boolean currentGroupFake = false;
-	private Map<String, ObjectProgression> objectProgression = new HashMap<String, ObjectProgression>();
-	private List<ForbiddenActionType> currentForbidden = new ArrayList<ForbiddenActionType>();
-	private long waitingTimeEnd = 0L;
+	private ActiveBranchObject activeObject = null;
 	private String latestCheckpointId = null;
 	private boolean ended = false;
 
 	public BranchProgression(Quest quest, Branch branch) {
 		this.questUUID = quest.getUniqueId();
 		this.branchId = branch.getId();
-		this.currentObjectId = branch.getStartsAt(quest.getLeader().getPlayer());
 	}
 
 	// ------------------------------------------------------------
 	// Getters
 	// ------------------------------------------------------------
 
-	/**
-	 * @return the UUID of the quest
-	 */
+	/*** @return the UUID of the quest */
 	public UUID getQuestUUID() {
 		return questUUID;
 	}
@@ -77,52 +70,27 @@ public class BranchProgression {
 		return quest;
 	}
 
-	/**
-	 * @return the quest branch id
-	 */
+	/*** @return the quest branch id */
 	public String getBranchId() {
 		return branchId;
 	}
 
-	/**
-	 * @return the quest branch
-	 */
+	/*** @return the quest branch */
 	public Branch getBranch() {
 		return getQuest().getValidBranch(branchId);
 	}
 
-	/**
-	 * @return the current quest object id
-	 */
-	public String getCurrentObjectId() {
-		return currentObjectId;
+	/** @return the active object/object group data */
+	public ActiveBranchObject getActiveObject() {
+		return activeObject;
 	}
 
-	/**
-	 * @return the waiting time end (epoch)
-	 */
-	public long getWaitingTimeEnd() {
-		return waitingTimeEnd;
-	}
-
-	/**
-	 * Set the waiting time end
-	 * @param waitingTimeEnd the end in millis (epoch)
-	 */
-	public void setWaitingTimeEnd(long waitingTimeEnd) {
-		this.waitingTimeEnd = waitingTimeEnd;
-	}
-
-	/**
-	 * @return true if the branch is ended
-	 */
+	/*** @return true if the branch is ended */
 	public boolean isEnded() {
 		return ended;
 	}
 
-	/**
-	 * @return the latest object checkpoint id, or null if there's none
-	 */
+	/*** @return the latest object checkpoint id, or null if there's none */
 	public String getLatestCheckpointId() {
 		return latestCheckpointId;
 	}
@@ -135,36 +103,13 @@ public class BranchProgression {
 		this.latestCheckpointId = latestCheckpointId;
 	}
 
-	/**
-	 * End the branch
-	 */
+	/*** End the branch */
 	public void end() {
 		if (!ended) {
 			this.ended = true;
 			Bukkit.getPluginManager().callEvent(new QuestBranchCompleteEvent(getQuest(), getBranch()));
 			QuestCreator.inst().advancedDebug("Ended branch " + getBranchId() + " in quest " + getQuest().getModel().getId() + " (leader " + getQuest().getLeader().getOfflinePlayer().getName() + ")");
 		}
-	}
-
-	public void setCurrentObjectId(String currentObjectId) {
-		this.currentObjectId = currentObjectId;
-		this.currentGroup = null;
-		this.objectProgression.clear();
-	}
-
-	/**
-	 * @return the current forbidden actions types
-	 */
-	public List<ForbiddenActionType> getCurrentForbidden() {
-		return currentForbidden;
-	}
-
-	/**
-	 * @param objectId the quest object id
-	 * @return the object progression for the specified object, or null if the object is not running
-	 */
-	public ObjectProgression getObjectProgression(String objectId) {
-		return objectProgression.get(objectId);
 	}
 
 	// ------------------------------------------------------------
@@ -184,21 +129,21 @@ public class BranchProgression {
 
 		// waiting time
 		Quest quest = getQuest();
-		if (waitingTimeEnd > 0L) {
+		if (activeObject.getWaitingTimeEnd() > 0L) {
 			// still have to wait
-			if (System.currentTimeMillis() < waitingTimeEnd) {
+			if (System.currentTimeMillis() < activeObject.getWaitingTimeEnd()) {
 				return CallResult.NONE;
 			}
 			// waiting time is over so start object
-			waitingTimeEnd = 0L;
-			startCurrentObjects();
+			activeObject.setWaitingTimeEnd(0L);
+			startActiveObjects();
 		}
 
 		// check if it's forbidden
 		if (event != null && player != null) {
 			ForbiddenActionType forbidden = ForbiddenActionType.getByEventClass(event.getClass());
 			if (forbidden != null) {
-				if (currentForbidden.contains(forbidden)) {
+				if (activeObject.getForbidden().contains(forbidden)) {
 					// move
 					if (forbidden.equals(ForbiddenActionType.PLAYER_MOVE)) {
 						PlayerMoveEvent moveEvent = (PlayerMoveEvent) event;
@@ -216,28 +161,27 @@ public class BranchProgression {
 		}
 
 		// check current objects
-		int completed = 0, justProgressed = 0;
+		List<QObject> completed = new ArrayList<QObject>();
+		List<QObject> justProgressed = new ArrayList<QObject>();
 		List<QObject> justCompleted = new ArrayList<QObject>();
-
 		Player leader = quest.getLeader().getPlayer();
-		List<String> groupObjects = getCurrentGroup().getGroupObjects(leader);
-		for (String objectId : groupObjects) {
+		for (String objectId : activeObject.getObjectsIds()) {
 			QObject object = quest.getValidBranchObject(branchId, objectId);
-			ObjectProgression progress = objectProgression.get(objectId);
+			ObjectProgression progress = activeObject.getObjectProgression().get(objectId);
 			// check and progress
 			if (progress.isComplete()) {
-				completed++;
+				completed.add(object);
 			} else {
 				CallResult objectResult = object.progress(quest, this, progress, event, player);
 				if (objectResult.equals(CallResult.COMPLETE)) {
-					completed++;
+					completed.add(object);
 					justCompleted.add(object);
 					if (object.getType().isPlayerRunObject()) {
 						quest.getLastPlayerObject().setA(branchId);
 						quest.getLastPlayerObject().setB(objectId);
 					}
 				} else if (objectResult.equals(CallResult.PROGRESS)) {
-					justProgressed++;
+					justProgressed.add(object);
 					if (object.getType().isPlayerRunObject()) {
 						quest.getLastPlayerObject().setA(branchId);
 						quest.getLastPlayerObject().setB(objectId);
@@ -249,7 +193,7 @@ public class BranchProgression {
 						objectDiverge.sendChoices(quest, this);
 					}
 				}
-				if (getCurrentGroup().getExecutionOrder(leader)) {
+				if (activeObject.isGroupExecutionOrder()) {
 					break;
 				}
 			}
@@ -257,23 +201,51 @@ public class BranchProgression {
 
 		// play post sound/message, add newly completed objects to the followed path and call events
 		for (QObject object : justCompleted) {
-			// post message/sound if there's more than one object
-			if (groupObjects.size() > 1) {
+			// post message/sound if it's a regular group
+			if (activeObject.getType().equals(Type.GROUP)) {
 				object.postMessageSound(quest);
 			}
 			// data and event
 			if (!object.getType().equals(QObjectType.DIVERGE)) quest.getFollowedPath().add(new FollowedObjectData(branchId, object.getId(), null));
-			Bukkit.getPluginManager().callEvent(new QuestObjectCompleteEvent(quest, getBranch(), object));
+			Bukkit.getPluginManager().callEvent(new QuestObjectCompleteEvent(quest, getBranch(), object, player));
+		}
+
+		// physical choice
+		if (activeObject.getType().equals(Type.DIVERGE_PHYSICAL)) {
+			// completed an object
+			QObject completedObject = !completed.isEmpty() ? completed.get(0) : null;
+			if (completedObject != null) {
+				// progress
+				QObject currentObject = quest.getValidBranchObject(branchId, activeObject.getObjectId());
+				ObjectDivergePhysical currentObjectDiverge = Utils.instanceOf(currentObject, ObjectDivergePhysical.class) ? (ObjectDivergePhysical) currentObject : null;
+				DivergencePhysical divergence = currentObjectDiverge != null ? currentObjectDiverge.getChoices().getElement(completedObject.getId()) : null;
+				if (divergence != null) {
+					activeObject.setCustomGoto(divergence.getGoto(quest.getLeader().getPlayer()));
+					quest.getFollowedPath().add(new FollowedObjectData(branchId, activeObject.getObjectId(), completedObject.getId()));
+					Bukkit.getPluginManager().callEvent(new QuestDivergePhysicalEvent(quest, (ObjectDivergePhysical) currentObject, completedObject, player));
+					return CallResult.COMPLETE;
+				}
+			}
+
+			// progressed
+			if (!justProgressed.isEmpty() || !justCompleted.isEmpty()) {
+				quest.setLastUpdate(System.currentTimeMillis());
+				quest.mustSave();
+				return CallResult.PROGRESS;
+			}
+
+			// no progression
+			return CallResult.NONE;
 		}
 
 		// if everything is completed, return complete
-		if (completed == groupObjects.size() || completed >= getCurrentGroup().getObjectsRequired(leader)) {
+		if (completed.size() == activeObject.getObjectsIds().size() || completed.size() >= activeObject.getGroupRequiredObjects()) {
 			return CallResult.COMPLETE;
 		}
 		// not everything is done
 		else {
-			// send a message for just completed object
-			Boolean send = !currentGroupFake && quest.getModel().getSendObjectUpdateMessage(quest.getLeader().getPlayer());
+			// send a message for just completed object if group
+			Boolean send = activeObject.getType().equals(Type.GROUP) && quest.getModel().getSendObjectUpdateMessage(quest.getLeader().getPlayer());
 			if (send != null && send && !justCompleted.isEmpty()) {
 				QObject object = justCompleted.get(0);
 				String name = object.getName(quest.getLeader().getPlayer());
@@ -284,7 +256,7 @@ public class BranchProgression {
 		}
 
 		// progressed
-		if (justProgressed > 0 || !justCompleted.isEmpty()) {
+		if (!justProgressed.isEmpty() || !justCompleted.isEmpty()) {
 			quest.setLastUpdate(System.currentTimeMillis());
 			quest.mustSave();
 			return CallResult.PROGRESS;
@@ -294,102 +266,87 @@ public class BranchProgression {
 		return CallResult.NONE;
 	}
 
-	// ------------------------------------------------------------
-	// Current objects
-	// ------------------------------------------------------------
-
 	/**
-	 * @return an object group containing the running objects
+	 * Set and initialize new branch object
 	 */
-	public ObjectGroup getCurrentGroup() {
-		if (currentGroup == null) {
-			initializeCurrentGroup(false);
-		}
-		return currentGroup;
-	}
-
-	/**
-	 * Initialize current objects in a group if wasn't initialized yet
-	 * @param wasPaused true if this is called from a resume method
-	 */
-	public void initializeCurrentGroup(boolean wasPaused) {
-		if (currentGroup == null || !Utils.equals(currentObjectId, currentGroup.getId())) {
-			Quest quest = getQuest();
-			// last update
-			quest.setLastUpdate(System.currentTimeMillis());
-			quest.mustSave();
-			// initialize current object
-			QObject actualObject = quest.getValidBranchObject(branchId, currentObjectId);
-			// group
-			if (actualObject instanceof ObjectGroup) {
-				this.currentGroupFake = false;
-				this.currentGroup = (ObjectGroup) actualObject;
-			}
-			// fake group
-			else {
-				this.currentGroupFake = true;
-				this.currentGroup = actualObject.cloneAs(ObjectGroup.class);
-				currentGroup.getGroupObjects().setValue(Utils.asList(actualObject.getId()));
-			}
-			// initialize progress for current objects
-			Player leader = quest.getLeader().getPlayer();
-			List<String> groupObjects = getCurrentGroup().getGroupObjects(leader);
-			for (String objectId : groupObjects) {
-				if (!objectProgression.containsKey(objectId)) {
-					QObject object = quest.getValidBranchObject(branchId, objectId);
-					ObjectProgression progress = new ObjectProgression(quest, 0D, 1D);
-					objectProgression.put(objectId, progress);
-					object.initialize(quest, this, progress);
-				}
-			}
-			// remove progress for non-running objects
-			for (String objectId : Utils.asList(objectProgression.keySet())) {
-				if (!groupObjects.contains(objectId)) {
-					objectProgression.remove(objectId);
-				}
-			}
-			// initialize forbidden
-			currentForbidden.clear();
-			List<ForbiddenActionType> forb = getCurrentGroup().getForbidden(leader);
-			if (forb != null) currentForbidden.addAll(forb);
-			// group objects
-			if (!currentGroupFake) {
-				Branch branch = quest.getValidBranch(branchId);
-				for (String objectId : groupObjects) {
-					forb = branch.getObject(objectId).getForbidden(leader);
-					if (forb != null) currentForbidden.addAll(forb);
-				}
-			}
-			// waiting time
-			Integer wait = getCurrentGroup().getWait(leader);
-			if (!wasPaused && wait != null && wait > 0) {
-				this.waitingTimeEnd = System.currentTimeMillis() + Utils.getSecondsInMillis(wait);
-				return;
-			}
-			// start
-			if (!wasPaused) {
-				startCurrentObjects();
-			}
-		}
-	}
-
-	private void startCurrentObjects() {
+	public void initializeActiveObject(String objectId) {
 		Quest quest = getQuest();
-		// for current objects
 		Player leader = quest.getLeader().getPlayer();
-		List<String> groupObjects = getCurrentGroup().getGroupObjects(leader);
-		for (String objectId : groupObjects) {
+		// set last update
+		quest.setLastUpdate(System.currentTimeMillis());
+		quest.mustSave();
+		// initialize active object
+		QObject object = quest.getValidBranchObject(branchId, objectId);
+		// group
+		if (object instanceof ObjectGroup) {
+			ObjectGroup objectGroup = (ObjectGroup) object;
+			// initialize
+			this.activeObject = new ActiveBranchObject(objectId, Type.GROUP, objectGroup.getGroupObjects(leader), objectGroup.getExecutionOrder(leader), objectGroup.getObjectsRequired(leader));
+		}
+		// physical diverge
+		else if (object instanceof ObjectDivergePhysical) {
+			ObjectDivergePhysical objectDiverge = (ObjectDivergePhysical) object;
+			// get objects and choices
+			List<String> objectsIds = new ArrayList<String>();
+			for (DivergencePhysical divergence : objectDiverge.getChoices().getElements().values()) {
+				// player object and valid conditions
+				QObject divergenceObject = quest.getValidBranchObject(branchId, divergence.getObject(leader));
+				if (divergenceObject.getType().isPlayerRunObject() && divergence.getConditions().isValid(quest, false)) {
+					// take conditions and add object
+					divergence.getConditions().take(quest, TakeContext.AFTER_COMPLETION);
+					objectsIds.add(divergence.getObject(leader));
+				}
+			}
+			// initialize
+			this.activeObject = new ActiveBranchObject(objectId, Type.DIVERGE_PHYSICAL, objectsIds, false, 1);
+		}
+		// fake group
+		else {
+			// initialize
+			this.activeObject = new ActiveBranchObject(objectId, Type.FAKE_SINGLE, Utils.asList(object.getId()), false, 1);
+		}
+		// initialize progress for objects
+		for (String objId : activeObject.getObjectsIds()) {
+			QObject obj = quest.getValidBranchObject(branchId, objId);
+			ObjectProgression progression = new ObjectProgression(quest, 0D, 1D);
+			activeObject.getObjectProgression().put(objId, progression);
+			obj.initialize(quest, this, progression);
+		}
+		// initialize forbidden
+		List<ForbiddenActionType> forb = object.getForbidden(leader);
+		if (forb != null) {
+			activeObject.getForbidden().addAll(forb);
+		}
+		if (!activeObject.getType().equals(Type.FAKE_SINGLE)) {
+			Branch branch = quest.getValidBranch(branchId);
+			for (String objId : activeObject.getObjectsIds()) {
+				forb = branch.getObject(objId).getForbidden(leader);
+				if (forb != null) activeObject.getForbidden().addAll(forb);
+			}
+		}
+		// initialize waiting time
+		Integer wait = object.getWait(leader);
+		if (wait != null && wait > 0) {
+			activeObject.setWaitingTimeEnd(System.currentTimeMillis() + Utils.getSecondsInMillis(wait));
+			return;
+		}
+		// start instantly if no waiting time
+		startActiveObjects();
+	}
+
+	private void startActiveObjects() {
+		Quest quest = getQuest();
+		// send message, sound and choices
+		for (String objectId : activeObject.getObjectsIds()) {
 			QObject object = quest.getValidBranchObject(branchId, objectId);
-			// message and sound
 			object.preMessageSound(quest);
-			// choices
 			if (object instanceof ObjectDiverge) {
 				((ObjectDiverge) object).sendChoices(quest, this);
 			}
 		}
 		// for group object itself, message and sound
-		if (!currentGroupFake) {
-			getCurrentGroup().preMessageSound(quest);
+		if (!activeObject.getType().equals(Type.FAKE_SINGLE)) {
+			quest.getValidBranchObject(branchId, activeObject.getObjectId()).preMessageSound(quest);
 		}
 		// last update
 		quest.setLastUpdate(System.currentTimeMillis());

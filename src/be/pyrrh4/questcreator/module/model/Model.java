@@ -24,12 +24,12 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPString;
 import be.pyrrh4.pyrcore.lib.parseable.primitive.PPStringList;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
-import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.module.Cooldown;
 import be.pyrrh4.questcreator.module.QuestSaving;
 import be.pyrrh4.questcreator.module.condition.Condition;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions.TakeContext;
 import be.pyrrh4.questcreator.util.parseable.list.LPBranch;
-import be.pyrrh4.questcreator.util.parseable.list.LPCondition;
 import be.pyrrh4.questcreator.util.parseable.list.LPQObject;
 import be.pyrrh4.questcreator.util.parseable.primitive.PPCooldown;
 
@@ -72,7 +72,7 @@ public class Model extends ContainerParseable {
 	private PPPerm permission = addComponent(new PPPerm("permission", this, null, false, 30, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE.getLines()));
 	private PPStringList restrictedWorlds = addComponent(new PPStringList("restricted_worlds", this, Utils.emptyList(), false, 31, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_RESTRICTEDWORLDSLORE.getLines()));
 
-	private LPCondition startConditions = addComponent(new LPCondition("start_conditions", this, false, 36, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_STARTCONDITIONSLORE.getLines()));
+	private CPConditions startConditions = addComponent(new CPConditions("start_conditions", this, false, false, 36, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_STARTCONDITIONSLORE.getLines()));
 	private LPBranch branches = addComponent(new LPBranch("branches", this, false, 37, EditorGUI.ICON_BRANCH, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_BRANCHESLORE.getLines()));
 	private LPQObject successObjects = addComponent(new LPQObject("success_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SUCCESSOBJECTSLORE.getLines()));
 	private LPQObject failObjects = addComponent(new LPQObject("fail_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_FAILOBJECTSLORE.getLines()));
@@ -260,7 +260,7 @@ public class Model extends ContainerParseable {
 		return restrictedWorlds.getParsedValue(parser);// FIXME v5 : restricted 'blacklist' worlds, + whitelist (like urpg)
 	}
 
-	public LPCondition getStartConditions() {
+	public CPConditions getStartConditions() {
 		return startConditions;
 	}
 
@@ -302,61 +302,23 @@ public class Model extends ContainerParseable {
 		return item != null ? item.getType(parser) : null;
 	}
 
-	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean forStart) {
-		try {
-			for (Condition condition : getStartConditions().getElements().values()) {
-				Boolean leaderOnly = condition.getForLeaderOnly(leader);
-				if (leaderOnly == null) return false;
-				if (!(leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader))) {
-					if (forStart) {
-						Text errorText = condition.getErrorMessage(leader);
-						if (errorText != null) errorText.send(leaderOnly ? leader : allPlayers);
-					}
-					return false;
-				}
-			}
-			return true;
-		} catch (Throwable exception) {
-			if (forStart) {
-				exception.printStackTrace();
-				QuestCreator.inst().error("An unknown error occured while checking start conditions for quest model " + getId());
-			}
-			return false;
-		}
+	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
+		return startConditions.isValid(leader, allPlayers, errorMessage);
 	}
 
 	public List<String> getStartConditionsErrors(Player leader, List<Player> allPlayers) {
-		try {
-			List<String> errors = Utils.emptyList();
-			for (Condition condition : getStartConditions().getElements().values()) {
-				Boolean leaderOnly = condition.getForLeaderOnly(leader);
-				if (leaderOnly != null && !(leaderOnly ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader))) {
-					Text errorText = condition.getErrorMessage(leader);
-					if (errorText != null) errors.addAll(errorText.getLines());
-				}
+		List<String> errors = Utils.emptyList();
+		for (Condition condition : startConditions.getConditions().getElements().values()) {
+			if (condition.getForLeaderOnly(leader) ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
+				Text message = condition.getErrorMessage(leader);
+				if (message != null) errors.addAll(message.getLines());
 			}
-			return errors;
-		} catch (Throwable exception) {
-			exception.printStackTrace();
-			QuestCreator.inst().error("An unknown error occured while checking start conditions for quest model " + getId());
-			return null;
 		}
+		return errors;
 	}
 
 	public void takeStartConditions(Player leader, Collection<Player> allPlayers) {
-		for (Condition condition : getStartConditions().getElements().values()) {
-			Boolean take = condition.getTakeAfterCompletion(leader);
-			if (take != null && take) {
-				Boolean leaderOnly = condition.getForLeaderOnly(leader);
-				if (leaderOnly != null) {
-					if (leaderOnly) {
-						condition.take(leader, leader);
-					} else {
-						condition.take(allPlayers, leader);
-					}
-				}
-			}
-		}
+		startConditions.take(leader, allPlayers, TakeContext.AFTER_COMPLETION);
 	}
 
 }

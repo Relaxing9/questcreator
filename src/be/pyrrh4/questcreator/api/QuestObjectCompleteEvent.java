@@ -1,5 +1,6 @@
 package be.pyrrh4.questcreator.api;
 
+import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
@@ -16,11 +17,13 @@ public class QuestObjectCompleteEvent extends Event {
 	private Quest quest;
 	private Branch branch;
 	private QObject object;
+	private Player player;
 
-	public QuestObjectCompleteEvent(Quest quest, Branch branch, QObject object) {
+	public QuestObjectCompleteEvent(Quest quest, Branch branch, QObject object, Player player) {
 		this.quest = quest;
 		this.branch = branch;
 		this.object = object;
+		this.player = player;
 	}
 
 	// get
@@ -34,6 +37,13 @@ public class QuestObjectCompleteEvent extends Event {
 
 	public QObject getObject() {
 		return object;
+	}
+
+	/**
+	 * @return the player who completed the object (can be null)
+	 */
+	public Player getPlayer() {
+		return player;
 	}
 
 	// handlers

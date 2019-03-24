@@ -28,13 +28,15 @@ import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
 import be.pyrrh4.questcreator.util.parseable.container.CPConditions;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions.TakeContext;
 import be.pyrrh4.questcreator.util.parseable.list.LPDivergence;
 
+// TODO : conditions from the choice should be taken (store if it was already taken (because there's repeat_delay))
 public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 
 	// base
 	private PPInteger repeatDelay = addComponent(new PPInteger("repeat_delay", this, "30", 0, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_REPEATDELAYLORE.getLines()));
-	private LPDivergence choices = addComponent(new LPDivergence("choices", this, true, 19, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE.getLines()));
+	private LPDivergence choices = addComponent(new LPDivergence("choices", this, true, 19, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE.getLines()));
 
 	public ObjectDiverge(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.DIVERGE, QuestDivergeEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -61,7 +63,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuestDivergeEvent event, Player player) {
 		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId())) {
-			activeBranch.getCurrentGroup().setCustomGoto(event.getChoice().getGoto(quest.getLeader().getPlayer()));
+			activeBranch.getActiveObject().setCustomGoto(event.getChoice().getGoto(quest.getLeader().getPlayer()));
 			quest.getFollowedPath().add(new FollowedObjectData(activeBranch.getBranchId(), getId(), event.getChoice().getId()));
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
@@ -75,11 +77,19 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 			List<Player> online = PCUser.getOnlinePlayers(quest.getUsers());
 			Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));
 			String cantChoose = QCLocale.MSG_QUESTCREATOR_ONLYLEADERDIVERGE.getLine("{quest}", quest.getModel().getName(leader));
+			boolean takeConditions = !activeBranch.getActiveObject().isConditionsTaken();
+			if (takeConditions) {
+				activeBranch.getActiveObject().setConditionsTaken(true);
+			}
 			for (Divergence divergence : choices.getElements().values()) {
 				// conditions check
 				CPConditions conditions = divergence.getConditions();
-				if (!conditions.isValid(quest)) {
+				if (!conditions.isValid(quest, false)) {
 					continue;
+				}
+				// take conditions
+				if (takeConditions) {
+					conditions.take(quest, TakeContext.AFTER_COMPLETION);
 				}
 				// check for this quest path
 				boolean redo = false;

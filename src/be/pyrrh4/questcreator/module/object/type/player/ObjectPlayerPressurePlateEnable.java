@@ -69,7 +69,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 				else {
 					Goto failGoto = getFailGoto(leader);
 					if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
-						activeBranch.getCurrentGroup().setCustomGoto(failGoto);
+						activeBranch.getActiveObject().setCustomGoto(failGoto);
 						progress.setCurrent(progress.getGoal());
 						return CallResult.COMPLETE;
 					}

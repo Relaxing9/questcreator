@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.material.Mat;
+import be.pyrrh4.pyrcore.lib.messenger.Text;
 import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -63,11 +64,11 @@ public class CPConditions extends ContainerParseable {
 	}
 
 	// methods
-	public boolean isValid(Quest quest) {
-		return isValid(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()));
+	public boolean isValid(Quest quest, boolean errorMessage) {
+		return isValid(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), errorMessage);
 	}
 
-	public boolean isValid(Player leader, Collection<Player> allPlayers) {
+	public boolean isValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
 		// no conditions
 		if (conditions.getElements().isEmpty()) {
 			return true;
@@ -82,16 +83,30 @@ public class CPConditions extends ContainerParseable {
 			}
 		}
 		// success
-		return valid >= getRequiredValid(leader) && invalid >= getRequiredNotValid(leader);
+		if (valid >= getRequiredValid(leader) && invalid >= getRequiredNotValid(leader)) {
+			return true;
+		}
+		// invalid
+		else {
+			if (errorMessage) {
+				for (Condition condition : conditions.getElements().values()) {
+					Text message = condition.getErrorMessage(leader);
+					if (message != null) {
+						message.send(leader);
+					}
+				}
+			}
+			return false;
+		}
 	}
 
-	public void take(Quest quest, boolean afterCompletion) {
-		take(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), afterCompletion);
+	public void take(Quest quest, TakeContext context) {
+		take(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), context);
 	}
 
-	public void take(Player leader, Collection<Player> allPlayers, boolean afterCompletion) {
+	public void take(Player leader, Collection<Player> allPlayers, TakeContext context) {
 		for (Condition condition : getConditions().getElements().values()) {
-			if (condition.getTakeAfterCompletion(leader) ? afterCompletion : true) {
+			if (context.equals(TakeContext.AFTER_COMPLETION) ? condition.getTakeAfterCompletion(leader) : context.equals(TakeContext.FORCE)) {
 				if (condition.getForLeaderOnly(leader)) {
 					condition.take(leader, leader);
 				} else {
@@ -99,6 +114,11 @@ public class CPConditions extends ContainerParseable {
 				}
 			}
 		}
+	}
+
+	// take context
+	public static enum TakeContext {
+		AFTER_COMPLETION, FORCE;
 	}
 
 	// clone

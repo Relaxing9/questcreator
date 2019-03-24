@@ -15,7 +15,6 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.CallResult;
-import be.pyrrh4.questcreator.module.Goto;
 import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.module.object.QObjectType;
 import be.pyrrh4.questcreator.quest.BranchProgression;
@@ -55,15 +54,6 @@ public class ObjectGroup extends QObject {
 
 	public Boolean getExecutionOrder(Player parser) {
 		return executionOrder.getParsedValue(parser);
-	}
-
-	// base : custom goto
-	private transient Goto customGoto = null;
-	public Goto getCustomGoto() {
-		return customGoto;
-	}
-	public void setCustomGoto(Goto customGoto) {
-		this.customGoto = customGoto;
 	}
 
 	// methods

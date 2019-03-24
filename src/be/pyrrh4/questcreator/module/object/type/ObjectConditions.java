@@ -16,6 +16,7 @@ import be.pyrrh4.questcreator.module.object.TimerObject;
 import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import be.pyrrh4.questcreator.util.parseable.container.CPConditions;
+import be.pyrrh4.questcreator.util.parseable.container.CPConditions.TakeContext;
 
 public class ObjectConditions extends TimerObject {
 
@@ -44,9 +45,9 @@ public class ObjectConditions extends TimerObject {
 			return CallResult.NONE;
 		}
 		// success
-		if (conditions.isValid(quest)) {
+		if (conditions.isValid(quest, false)) {
 			// take
-			conditions.take(quest, true);
+			conditions.take(quest, TakeContext.AFTER_COMPLETION);
 			// complete
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
@@ -55,7 +56,7 @@ public class ObjectConditions extends TimerObject {
 		else {
 			Goto failGoto = conditions.getGotoIfNotValid(leader);
 			if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
-				activeBranch.getCurrentGroup().setCustomGoto(failGoto);
+				activeBranch.getActiveObject().setCustomGoto(failGoto);
 				progress.setCurrent(1D);
 				return CallResult.COMPLETE;
 			}

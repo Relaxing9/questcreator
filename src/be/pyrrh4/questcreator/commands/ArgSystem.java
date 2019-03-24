@@ -79,7 +79,7 @@ public class ArgSystem extends CommandArgument {
 						QObject object = quest.getValidBranchObject(branchId, objectId);
 						if (Utils.instanceOf(object, ObjectDiverge.class)) {
 							ObjectDiverge objectChoice = (ObjectDiverge) object;
-							ObjectProgression progress = quest.getCurrentBranch(branchId).getObjectProgression(objectId);
+							ObjectProgression progress = quest.getCurrentBranch(branchId).getActiveObject().getObjectProgression().get(objectId);
 							// choose
 							LPDivergence divergences = objectChoice.getChoices();
 							Divergence divergence = divergences.getElements().get(divergenceId);

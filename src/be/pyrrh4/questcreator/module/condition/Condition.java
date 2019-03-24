@@ -23,7 +23,6 @@ import be.pyrrh4.pyrcore.lib.parseable.primitive.PPText;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 
-// FIXME v5 : rename all settings everywhere
 public abstract class Condition extends ContainerParseable {
 
 	// base

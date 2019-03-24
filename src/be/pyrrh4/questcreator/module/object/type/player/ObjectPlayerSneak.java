@@ -64,7 +64,7 @@ public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 							}
 						}
 						// not sneaking
-						ObjectProgression progress = initializedBranch.getObjectProgression(getId());
+						ObjectProgression progress = initializedBranch.getActiveObject().getObjectProgression().get(getId());
 						if (!allOk) {
 							progress.setCurrent(0D);
 							currentQuests.remove(quest);

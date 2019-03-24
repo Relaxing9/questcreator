@@ -13,6 +13,7 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.module.object.type.ObjectConditions;
 import be.pyrrh4.questcreator.module.object.type.ObjectDiverge;
+import be.pyrrh4.questcreator.module.object.type.ObjectDivergePhysical;
 import be.pyrrh4.questcreator.module.object.type.ObjectGroup;
 import be.pyrrh4.questcreator.module.object.type.ObjectNoAction;
 import be.pyrrh4.questcreator.module.object.type.ObjectRandom;
@@ -104,6 +105,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	// special
 	public static final QObjectType CONDITIONS = registerType("CONDITIONS", ObjectConditions.class, Category.SPECIAL, CPLocation.Need.OPTIONAL);
 	public static final QObjectType DIVERGE = registerType("DIVERGE", ObjectDiverge.class, Category.SPECIAL, CPLocation.Need.USELESS);
+	public static final QObjectType DIVERGE_PHYSICAL = registerType("DIVERGE_PHYSICAL", ObjectDivergePhysical.class, Category.SPECIAL, CPLocation.Need.USELESS);
 	public static final QObjectType GROUP = registerType("GROUP", ObjectGroup.class, Category.SPECIAL, CPLocation.Need.USELESS);
 	public static final QObjectType NO_ACTION = registerType("NO_ACTION", ObjectNoAction.class, Category.SPECIAL, CPLocation.Need.USELESS);
 	public static final QObjectType RANDOM = registerType("RANDOM", ObjectRandom.class, Category.SPECIAL, CPLocation.Need.USELESS);
@@ -255,7 +257,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public boolean isPlayerRunObject() {
 		return category.equals(Category.PLAYER) || equals(DIVERGE);
 	}
-	
+
 	public CPLocation.Need getLocationNeed() {
 		return locationNeed;
 	}

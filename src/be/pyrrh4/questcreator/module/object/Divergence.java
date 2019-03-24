@@ -16,13 +16,11 @@ import be.pyrrh4.questcreator.util.parseable.primitive.PPGoto;
 
 public class Divergence extends ContainerParseable {
 
-	// FIXME v5 : allow physical actions (PLAYER objects)
-
 	// base
 	private PPString text = addComponent(new PPString("text", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE.getLines()));
 	private PPString redoText = addComponent(new PPString("redo_text", this, null, true, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE.getLines()));
-	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, true, 2, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE.getLines()));
-	private CPConditions conditions = addComponent(new CPConditions("conditions", this, false, false, 3, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
+	private CPConditions conditions = addComponent(new CPConditions("conditions", this, false, false, 2, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
+	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, true, 3, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE.getLines()));
 
 	public Divergence(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "divergence choice", mandatory, editorSlot, editorIcon, editorDescription);

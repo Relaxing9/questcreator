@@ -102,7 +102,7 @@ public class ObjectRandom extends TimerObject {
 			}
 			// found one
 			if (selectedGoto != null) {
-				activeBranch.getCurrentGroup().setCustomGoto(selectedGoto);
+				activeBranch.getActiveObject().setCustomGoto(selectedGoto);
 				progress.setCurrent(1D);
 				return CallResult.COMPLETE;
 			}			

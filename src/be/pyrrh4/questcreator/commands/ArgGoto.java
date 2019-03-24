@@ -81,9 +81,8 @@ public class ArgGoto extends CommandArgument {
 								activeBranch = new BranchProgression(quest, branch);
 								quest.setCurrentBranch(activeBranch);
 							}
-							// start object
-							activeBranch.setCurrentObjectId(object.getId());
-							activeBranch.initializeCurrentGroup(false);
+							// initialize object
+							activeBranch.initializeActiveObject(object.getId());
 							// notify
 							QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 							if (!self) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
@@ -145,8 +144,7 @@ public class ArgGoto extends CommandArgument {
 										activeBranch = new BranchProgression(quest, branch);
 										quest.setCurrentBranch(activeBranch);
 									}
-									activeBranch.setCurrentObjectId(object.getId());
-									activeBranch.initializeCurrentGroup(false);
+									activeBranch.initializeActiveObject(object.getId());
 									// notify
 									QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 									if (!self) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));

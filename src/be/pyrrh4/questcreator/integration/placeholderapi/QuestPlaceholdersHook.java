@@ -96,7 +96,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
 				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
-				if (active != null && System.currentTimeMillis() >= active.getA().getWaitingTimeEnd()) {
+				if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {
 					String name = active.getB().getName(player);
 					if (name != null) return name;
 				}
@@ -108,7 +108,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
 				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
-				if (active != null && System.currentTimeMillis() >= active.getA().getWaitingTimeEnd()) {
+				if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {
 					String name = active.getB().getProgressName(player);
 					if (name != null) return name;
 				}
@@ -120,8 +120,8 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
 				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
-				if (active != null && System.currentTimeMillis() >= active.getA().getWaitingTimeEnd()) {
-					ObjectProgression progress = active.getA().getObjectProgression(active.getB().getId());
+				if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {
+					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) return Utils.round(progress.getCurrent());
 				}
 			}
@@ -132,8 +132,8 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
 				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
-				if (active != null && System.currentTimeMillis() >= active.getA().getWaitingTimeEnd()) {
-					ObjectProgression progress = active.getA().getObjectProgression(active.getB().getId());
+				if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {
+					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) {
 						return Utils.round(progress.calculatePercentage());
 					}
@@ -146,8 +146,8 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
 				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
-				if (active != null && System.currentTimeMillis() >= active.getA().getWaitingTimeEnd()) {
-					ObjectProgression progress = active.getA().getObjectProgression(active.getB().getId());
+				if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {
+					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) return Utils.round(progress.getGoal());
 				}
 			}

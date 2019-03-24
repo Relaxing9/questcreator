@@ -2029,6 +2029,26 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Elenco delle condizioni per la scelta di apparire")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICEOBJECTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICEOBJECTLORE", file,
+			"en_US", Utils.asList("&7Action to do for this divergence"),
+			"fr_FR", Utils.asList("&7Action à faire pour cette divergence")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICECONDITIONSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICECONDITIONSLORE", file,
+			"en_US", Utils.asList("&7List of conditions for the choice to appear"),
+			"fr_FR", Utils.asList("&7Liste de conditions pour que le choix apparaisse"),
+			"zh_CN", Utils.asList("&7出现抉择的条件列表"),
+			"it_IT", Utils.asList("&7Elenco delle condizioni per la scelta di apparire")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICEGOTOLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PHYSICALCHOICEGOTOLORE", file,
+			"en_US", Utils.asList("&7Where should we go when this choice is done"),
+			"fr_FR", Utils.asList("&7Où doit-on aller lorsque ce choix est effectué")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_REPEATDELAYLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_REPEATDELAYLORE", file,
 			"en_US", Utils.asList("&7The choice will resend itself in the chat", "&7 every X seconds"),
@@ -2037,12 +2057,18 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7La scelta sarà rinviata nella chat", "&7 ogni X secondi")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGELORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESLORE", file,
 			"en_US", Utils.asList("&7List of choices that the player can click"),
 			"fr_FR", Utils.asList("&7Liste de choix que ce joueur peut cliquer"),
 			"zh_CN", Utils.asList("&7玩家可点击的抉择列表"),
 			"it_IT", Utils.asList("&7Elenco delle scelte a cui il giocatore può fare click")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE", file,
+			"en_US", Utils.asList("&7List of actions that the player can choose"),
+			"fr_FR", Utils.asList("&7Liste d'actions que le joueur peut choisir")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE = new Text(
