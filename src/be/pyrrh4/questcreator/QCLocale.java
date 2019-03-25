@@ -588,192 +588,157 @@ public class QCLocale {
 			);
 
 	// ----------------------------------------------------------------------
-	// Misc texts
+	// Quest detail
 	// ----------------------------------------------------------------------
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILHEADER = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILHEADER", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_HEADER = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_HEADER", file,
 			"en_US", "&2&l&m      &r &2&l{quest} &m     ",
 			"fr_FR", "&2&l&m      &r &2&l{quest} &m     ",
 			"zh_CN", Utils.asList("&2&l&m      &r &2&l{quest} &m     "),
 			"it_IT", Utils.asList("&2&l&m      &r &2&l{quest} &m     ")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILHEADERADMIN = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILHEADERADMIN", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN", file,
 			"en_US", "&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     ",
 			"fr_FR", "&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     ",
 			"zh_CN", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     "),
 			"it_IT", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     ")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILSTARTED = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILSTARTED", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_STARTED = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_STARTED", file,
 			"en_US", "&7Started : &a{date}",
 			"fr_FR", "&7Démarré : &a{date}",
 			"zh_CN", Utils.asList("&7已开始 : &a{date}"),
 			"it_IT", Utils.asList("&7Iniziata : &a{date}")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILSTARTEDADMIN = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILSTARTEDADMIN", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN", file,
 			"en_US", "&7Started : &a{date} &7(&a{reason}&7)",
 			"fr_FR", "&7Démarré : &a{date} &7(&a{reason}&7)",
 			"zh_CN", Utils.asList("&7已开始 : &a{date} &7(&a{reason}&7)"),
 			"it_IT", Utils.asList("&7Iniziata : &a{date} &7(&a{reason}&7)")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILLASTACTION = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILLASTACTION", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_LASTACTION = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_LASTACTION", file,
 			"en_US", "&7Last action : &a{date}",
 			"fr_FR", "&7Dernière action : &a{date}",
 			"zh_CN", Utils.asList("&7最后行动 : &a{date}"),
 			"it_IT", Utils.asList("&7Ultima azione : &a{date}")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILLEADER = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILLEADER", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_LEADER = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_LEADER", file,
 			"en_US", "&7Leader : &a{leader}",
 			"fr_FR", "&7Meneur : &a{leader}",
 			"zh_CN", Utils.asList("&7队长 : &a{leader}"),
 			"it_IT", Utils.asList("&7Leader : &a{leader}")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILPLAYERS = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILPLAYERS", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_PLAYERS = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_PLAYERS", file,
 			"en_US", "&7Players : &a{players}",
 			"fr_FR", "&7Joueurs : &a{players}",
 			"zh_CN", Utils.asList("&7玩家 : &a{players}"),
 			"it_IT", Utils.asList("&7Giocatori : &a{players}")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILFOLLOWEDPATH = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILFOLLOWEDPATH", file,
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_FOLLOWEDPATH = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_FOLLOWEDPATH", file,
 			"en_US", "&7Followed path : &a{followed_path}",
 			"fr_FR", "&7Chemin suivi : &a{followed_path}",
 			"zh_CN", Utils.asList("&7跟随路径 : &a{followed_path}"),
 			"it_IT", Utils.asList("&7Followed path : &a{followed_path}")
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILBRANCHNAME = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILBRANCHNAME", file,
-			"en_US", "&a&l{branch_name}",
-			"fr_FR", "&a&l{branch_name}",
-			"zh_CN", Utils.asList("&a&l{branch_name}"),
-			"it_IT", Utils.asList("&a&l{branch_name}")
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME", file,
+			"en_US", "&a&l{branch_name}"
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILBRANCHNAMESECRET = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILBRANCHNAMESECRET", file,
-			"en_US", "&a&l???",
-			"fr_FR", "&a&l???",
-			"zh_CN", Utils.asList("&a&l???"),
-			"it_IT", Utils.asList("&a&l???")
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAMESECRET = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAMESECRET", file,
+			"en_US", "&a&l???"
 			);
 
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTALL = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTALL", file,
-			"en_US", "&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"fr_FR", "&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"it_IT", Utils.asList("&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALL = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALL", file,
-			"en_US", "&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)",
-			"fr_FR", "&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)",
-			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&7距离 : &a{objective_detail_progress}&7)"),
-			"it_IT", Utils.asList("&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLE = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLE", file,
-			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"fr_FR", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"zh_CN", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"it_IT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE", file,
-			"en_US", "&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}&7)",
-			"fr_FR", "&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}&7)",
-			"zh_CN", Utils.asList("&a> &7{objective_detail_name} &7(距离 : &a{objective_detail_progress}&7)"),
-			"it_IT", Utils.asList("&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTALLSCOREBOARD = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTALLSCOREBOARD", file,
-			"en_US", "&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)",
-			"fr_FR", "&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)",
-			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"),
-			"it_IT", Utils.asList("&a- &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALLSCOREBOARD = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALLSCOREBOARD", file,
-			"en_US", "&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)",
-			"fr_FR", "&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)",
-			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)"),
-			"it_IT", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLESCOREBOARD = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLESCOREBOARD", file,
-			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)",
-			"fr_FR", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)",
-			"zh_CN", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"),
-			"it_IT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD", file,
-			"en_US", "&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)",
-			"fr_FR", "&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)",
-			"zh_CN", Utils.asList("&a> &7{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
-			"it_IT", Utils.asList("&a> &7{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBAR = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBAR", file,
-			"en_US", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"fr_FR", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"zh_CN", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"it_IT", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEACTIONBAR = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEACTIONBAR", file,
-			"en_US", "&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)",
-			"fr_FR", "&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)",
-			"zh_CN", Utils.asList("&a{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
-			"it_IT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBARSECRET = new Text(
-			"MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBARSECRET", file,
-			"en_US", "&a&l...",
-			"fr_FR", "&a&l...",
-			"zh_CN", Utils.asList("&a&l..."),
-			"it_IT", Utils.asList("&a&l...")
-			);
-
-	public static final Text MISC_QUESTCREATOR_QUESTDETAILOBJECTSECRET = new Text(
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSECRET = new Text(
 			"MISC_QUESTCREATOR_QUESTDETAILOBJECTSECRET", file,
-			"en_US", "&7&l...",
-			"fr_FR", "&7&l...",
-			"zh_CN", Utils.asList("&7&l..."),
-			"it_IT", Utils.asList("&7&l...")
+			"en_US", "&7&l..."
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAILFOOTER = new Text(
 			"MISC_QUESTCREATOR_QUESTDETAILFOOTER", file,
-			"en_US", "&2&l",
-			"fr_FR", "&2&l",
-			"zh_CN", Utils.asList("&2&l"),
-			"it_IT", Utils.asList("&2&l")
+			"en_US", "&2&l"
 			);
+
+	// regular
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECT = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECT", file,
+			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)"
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCE = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCE", file,
+			"en_US", Utils.asList("&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)"),
+			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&7距离 : &a{objective_detail_progress}&7)")
+			);
+
+	// scoreboard
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSCOREBOARD = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSCOREBOARD", file,
+			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCESCOREBOARD = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCESCOREBOARD", file,
+			"en_US", "&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)"
+			);
+
+	// actionbar
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR", file,
+			"en_US", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)"
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR", file,
+			"en_US", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"fr_FR", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"zh_CN", Utils.asList("&a{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
+			"it_IT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBARSECRET = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBARSECRET", file,
+			"en_US", "&a&l..."
+			);
+
+	// bossbar
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBAR = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBAR", file,
+			"en_US", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)"
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR", file,
+			"en_US", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"fr_FR", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"zh_CN", Utils.asList("&a{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
+			"it_IT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
+			);
+
+	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBARSECRET = new Text(
+			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBARSECRET", file,
+			"en_US", "&a&l..."
+			);
+
+	// ----------------------------------------------------------------------
+	// Misc texts
+	// ----------------------------------------------------------------------
 
 	public static final Text MISC_QUESTCREATOR_JOURNALITEM = new Text(
 			"MISC_QUESTCREATOR_JOURNALITEM", file,
@@ -1666,12 +1631,30 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Barra delle azioni visualizzata quando questa missione è in esecuzione")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_BOSSBARLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_BOSSBARLORE", file,
+			"en_US", Utils.asList("&7Boss bar displayed when this quest is running"),
+			"fr_FR", Utils.asList("&7Boss bar affichée quand cette quête est active")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_SENDSTATUSMESSAGELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_SENDSTATUSMESSAGELORE", file,
 			"en_US", Utils.asList("&7Should the default status message", "&7 be sent (on quest stop for example)"),
 			"fr_FR", Utils.asList("&7Est-ce que les messages de status", "&7 par défaut doivent être envoyés (à", "&7 l'arrêt de la quête par exemple)"),
 			"zh_CN", Utils.asList("&7是否发送默认状态消息", "&7(比如在任务停止时发送)"),
 			"it_IT", Utils.asList("&7Dovrebbe essere inviato il messaggio predefinito", "&7 (ad esempio, allo stop)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE", file,
+			"en_US", Utils.asList("&7Should the quest leader be the only one to", "&7 receive the cooldown"),
+			"fr_FR", Utils.asList("&7Est-ce que le leader de la quête doit être le", "&7 seul à recevoir le cooldown")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE", file,
+			"en_US", Utils.asList("&7Should the quest be marked as completed only", "&7 for the quest leader"),
+			"fr_FR", Utils.asList("&7Est-ce que la quête doit être marquée comme", "&7 complétée uniquement pour le leader de la quête")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_SENDOBJECTUPDATELORE = new Text(
@@ -1688,12 +1671,18 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Est-ce le leader/les joueurs d'une quête sont autorisés", "&7 à l'arrêter (si pas de permission spéciale)")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_RESTRICTEDWORLDSLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_MODEL_RESTRICTEDWORLDSLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE", file,
 			"en_US", Utils.asList("&7If not empty, this quest will only be started/progressed", "&7 in these worlds"),
 			"fr_FR", Utils.asList("&7Si non vide, cette quête pourra uniquement être", "&7 démarrée/progressée dans ces mondes"),
 			"zh_CN", Utils.asList("&7如果未留空,这些任务", "&7只能在这些世界内接受"),
 			"it_IT", Utils.asList("&7Se non è pieno, la quest sarà solo iniziata/progredita", "&7 in queste parole")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_WORLDBLACKLISTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_WORLDBLACKLISTLORE", file,
+			"en_US", Utils.asList("&7If not empty, this quest won't be started/progressed", "&7 in these worlds"),
+			"fr_FR", Utils.asList("&7Si non vide, cette quête ne sera pas", "&7 démarrée/progressée dans ces mondes")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE = new Text(

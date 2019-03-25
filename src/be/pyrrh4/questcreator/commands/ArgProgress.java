@@ -71,12 +71,12 @@ public class ArgProgress extends CommandArgument {
 
 	private void showTree(CommandSender sender, Quest quest, boolean admin) {
 		// header
-		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILHEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAILHEADER).send(sender, "{quest}", quest.getModel().getName(quest.getLeader().getPlayer()), "{quest_id}", quest.getModel().getId());
+		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADER).send(sender, "{quest}", quest.getModel().getName(quest.getLeader().getPlayer()), "{quest_id}", quest.getModel().getId());
 		// settings
-		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILSTARTEDADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAILSTARTED).send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getStarted())), "{reason}", quest.getStartCause().toString());
-		QCLocale.MISC_QUESTCREATOR_QUESTDETAILLASTACTION.send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getLastUpdate())));
+		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTED).send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getStarted())), "{reason}", quest.getStartCause().toString());
+		QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_LASTACTION.send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getLastUpdate())));
 		// leader
-		QCLocale.MISC_QUESTCREATOR_QUESTDETAILLEADER.send(sender, "{leader}", getPlayerText(quest.getLeader()));
+		QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_LEADER.send(sender, "{leader}", getPlayerText(quest.getLeader()));
 		// players
 		List<String> coop = Utils.emptyList();
 		for (PCUser coopUser : quest.getCoopUsers()) {
@@ -84,7 +84,7 @@ public class ArgProgress extends CommandArgument {
 		}
 		if (!coop.isEmpty()) {
 			List<String> text = Utils.separateSentence(Utils.asNiceString(coop, true), 45, "§b ");
-			QCLocale.MISC_QUESTCREATOR_QUESTDETAILPLAYERS.send(sender, "{players}", text.get(0));
+			QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_PLAYERS.send(sender, "{players}", text.get(0));
 			for (int i = 1; i < text.size(); i++) {
 				sender.sendMessage(text.get(i));
 			}
@@ -97,7 +97,7 @@ public class ArgProgress extends CommandArgument {
 			}
 			if (!path.isEmpty()) {
 				List<String> text = Utils.separateSentence(Utils.asNiceString(path, true), 45, "§b ");
-				QCLocale.MISC_QUESTCREATOR_QUESTDETAILFOLLOWEDPATH.send(sender, "{followed_path}", text.get(0));
+				QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_FOLLOWEDPATH.send(sender, "{followed_path}", text.get(0));
 				for (int i = 1; i < text.size(); i++) {
 					sender.sendMessage(text.get(i));
 				}

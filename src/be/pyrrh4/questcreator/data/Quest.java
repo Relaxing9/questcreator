@@ -34,6 +34,7 @@ import be.pyrrh4.pyrcore.lib.parseable.placeholder.PlaceholderParser;
 import be.pyrrh4.pyrcore.lib.util.Pair;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.pyrcore.lib.versioncompat.Compat;
+import be.pyrrh4.pyrcore.lib.versioncompat.bossbar.BossBarCompat;
 import be.pyrrh4.pyrcore.libs.de.tr7zw.itemnbtapi.NBTEntity;
 import be.pyrrh4.pyrcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 import be.pyrrh4.questcreator.QCLocale;
@@ -871,9 +872,16 @@ public class Quest extends DataElement {
 		this.ended = System.currentTimeMillis();
 		this.stopCause = stopCause;
 
-		// cooldown
+		// stop gps
 		Player leader = getLeader().getPlayer();
+		Boolean gpsEnable = getModel().getGpsEnable(leader);
+		if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
+			QuestCreator.inst().getIntegrationGPS().stop(PCUser.getOnlinePlayers(users.keySet()));
+		}
+
+		// get cooldown
 		Cooldown cooldown = getModel().getCooldown(leader);
+		boolean cooldownLeaderOnly = getModel().getCooldownForLeaderOnly(leader);
 		long cooldownMillis = -1L;
 		if (cooldown != null) {
 			if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
@@ -881,30 +889,25 @@ public class Quest extends DataElement {
 			}
 		}
 
-		// gps
-		Boolean gpsEnable = getModel().getGpsEnable(leader);
-		if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
-			QuestCreator.inst().getIntegrationGPS().stop(PCUser.getOnlinePlayers(users.keySet()));
-		}
-
 		// players
+		boolean completeLeaderOnly = getModel().getCompleteForLeaderOnly(leader);
 		for (PCUser user : users.keySet()) {
-			// cooldown
 			QCUser qcUser = QCUser.get(user);
 			if (qcUser != null) {
-				if (cooldownMillis > -1L) {
+				// cooldown
+				boolean userIsLeader = user.equals(getLeader());
+				if (cooldownMillis > -1L && (cooldownLeaderOnly ? userIsLeader : true)) {
 					qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis);
 				}
 				// succeed, so set completed
-				if (succeed) {
+				if (succeed && (completeLeaderOnly ? userIsLeader : true)) {
 					qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause));
 				}
 			}
 
 			// message
 			Player player = user.getPlayer();
-			Boolean sendStatus = getModel().getSendStatusMessage(player);
-			if (player != null && sendStatus != null && sendStatus) {
+			if (player != null && getModel().getSendStatusMessage(leader)) {
 				if (succeed) {
 					QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", getModel().getName(player));
 				} else {
@@ -1135,7 +1138,7 @@ public class Quest extends DataElement {
 			if (++count > 0) detailedProgression.add("");
 			Branch branch = getValidBranch(activeBranch.getBranchId());
 			String branchNameSetting = branch.getName(leader);
-			List<String> branchName = branchNameSetting == null && !admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILBRANCHNAMESECRET.getLines() : QCLocale.MISC_QUESTCREATOR_QUESTDETAILBRANCHNAME.getLines("{branch_name}", (branchNameSetting == null ? "Branch '" + branch.getId() + "'" : branchNameSetting) + (activeBranch.isEnded() ? " §c(ENDED)" : ""));
+			List<String> branchName = branchNameSetting == null && !admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAMESECRET.getLines() : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME.getLines("{branch_name}", (branchNameSetting == null ? "Branch '" + branch.getId() + "'" : branchNameSetting) + (activeBranch.isEnded() ? " §c(ENDED)" : ""));
 			if (!Utils.isContentEmpty(branchName)) detailedProgression.addAll(branchName);
 			// objects progress
 			for (String objectId : activeBranch.getActiveObject().getObjectsIds()) {
@@ -1143,26 +1146,24 @@ public class Quest extends DataElement {
 				// object name and progress
 				String progressNameSetting = object.getProgressName(leader);
 				if (progressNameSetting == null && !admin) {
-					detailedProgression.addAll(QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSECRET.getLines());
+					detailedProgression.addAll(QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSECRET.getLines());
 				} else {
-					if (object instanceof DistanceQObject) {// FIXME v5 : QUESTDETAILOBJECT rename messages and also add "diverge physical" prefix
+					if (object instanceof DistanceQObject) {
 						DistanceQObject distanceObject = (DistanceQObject) object;
-						Text msg = activeBranch.getActiveObject().getGroupRequiredObjects() == 1 ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCESINGLE)
-								: (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALLSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEALL);
+						Text msg = scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCE;
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
-						detailedProgression.addAll(msg
-								.getLines("{objective_detail_name}", progressName,
-										"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))));
+						detailedProgression.addAll(msg.getLines(
+								"{objective_detail_name}", progressName,
+								"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))));
 					} else {
 						ObjectProgression objectProgress = activeBranch.getActiveObject().getObjectProgression().get(objectId);
-						Text msg = activeBranch.getActiveObject().getGroupRequiredObjects() == 1 ? (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTSINGLE)
-								: (scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTALLSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTALL);
+						Text msg = scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECT;
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
-						detailedProgression.addAll(msg
-								.getLines("{objective_detail_name}", progressName,
-										"{objective_detail_progress}", Utils.round(Math.abs(objectProgress.getCurrent())),
-										"{objective_detail_goal}", Utils.round(objectProgress.getGoal()),
-										"{objective_detail_percentage}", (int) (objectProgress.calculatePercentage())));
+						detailedProgression.addAll(msg.getLines(
+								"{objective_detail_name}", progressName,
+								"{objective_detail_progress}", Utils.round(Math.abs(objectProgress.getCurrent())),
+								"{objective_detail_goal}", Utils.round(objectProgress.getGoal()),
+								"{objective_detail_percentage}", (int) (objectProgress.calculatePercentage())));
 					}
 				}
 			}
@@ -1172,16 +1173,12 @@ public class Quest extends DataElement {
 		return detailedProgression;
 	}
 
-	/**
-	 * Send the actionbar to quest players
-	 */
+	/*** Send the actionbar to quest players  */
 	public void sendActionbar() {
 		sendActionbar(PCUser.getOnlinePlayers(getUsers()));
 	}
 
-	/**
-	 * Send the actionbar to players
-	 */
+	/** Send the actionbar to players */
 	public void sendActionbar(List<Player> players) {
 		// object
 		String actionbar = getActionbar();
@@ -1194,7 +1191,7 @@ public class Quest extends DataElement {
 				String progressNameSetting = active.getB().getProgressName(leader);
 				// secret detail
 				if (progressNameSetting == null) {
-					detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBARSECRET.getLines().get(0);
+					detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBARSECRET.getLines().get(0);
 				}
 				// named
 				else {
@@ -1202,11 +1199,11 @@ public class Quest extends DataElement {
 					if (objectProgress != null) {// has progression
 						if (active.getB() instanceof DistanceQObject) {// distance object
 							DistanceQObject distanceObject = (DistanceQObject) active.getB();
-							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTDISTANCEACTIONBAR.getLines(
+							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
 									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))).get(0);
 						} else {// regular object
-							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAILOBJECTACTIONBAR.getLines(
+							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
 									"{objective_detail_progress}", Utils.round(Math.abs(objectProgress.getCurrent())),
 									"{objective_detail_goal}", Utils.round(objectProgress.getGoal()),
@@ -1228,6 +1225,61 @@ public class Quest extends DataElement {
 		Player leader = getLeader().getPlayer();
 		String actionbar = getModel().getActionbar(leader);
 		return actionbar != null && !Utils.unformat(actionbar.replace(" ", "")).isEmpty() ? actionbar : null;
+	}
+
+	/*** Send the bossbar to quest players  */
+	public void sendBossbar() {
+		sendBossbar(PCUser.getOnlinePlayers(getUsers()));
+	}
+
+	/** Send the bossbar to players */
+	public void sendBossbar(List<Player> players) {
+		// object
+		String bossbar = getBossbar();
+		if (bossbar != null) {
+			// get progression
+			String detailedProgression = "/";
+			Pair<BranchProgression, QObject> active = getActivePlayerObject();
+			float barProgress = 0f;
+			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
+				Player leader = getLeader().getPlayer();
+				String progressNameSetting = active.getB().getProgressName(leader);
+				// secret detail
+				if (progressNameSetting == null) {
+					detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBARSECRET.getLines().get(0);
+				}
+				// named
+				else {
+					ObjectProgression objectProgress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
+					if (objectProgress != null) {// has progression
+						if (active.getB() instanceof DistanceQObject) {// distance object
+							DistanceQObject distanceObject = (DistanceQObject) active.getB();
+							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR.getLines(
+									"{objective_detail_name}", progressNameSetting,
+									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))).get(0);
+						} else {// regular object
+							double percentage = objectProgress.calculatePercentage();
+							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBAR.getLines(
+									"{objective_detail_name}", progressNameSetting,
+									"{objective_detail_progress}", Utils.round(Math.abs(objectProgress.getCurrent())),
+									"{objective_detail_goal}", Utils.round(objectProgress.getGoal()),
+									"{objective_detail_percentage}", (int) (percentage)).get(0);
+							barProgress = new Double(percentage / 100d).floatValue();
+						}
+					}
+				}
+			}
+
+			// send bar
+			String bar = new Replacer("{detailed_progression}", detailedProgression, getMessageReplacers(true, true)).apply(bossbar);
+			BossBarCompat.sendBossbar(players, bar, 1, barProgress);
+		}
+	}
+
+	public String getBossbar() {
+		Player leader = getLeader().getPlayer();
+		String bossbar = getModel().getBossbar(leader);
+		return bossbar != null && !Utils.unformat(bossbar.replace(" ", "")).isEmpty() ? bossbar : null;
 	}
 
 	public static enum CheckResult {

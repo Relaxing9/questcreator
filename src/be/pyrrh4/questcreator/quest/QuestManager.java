@@ -186,10 +186,10 @@ public class QuestManager {
 			// event check
 			if (event != null && actor != null) {
 				if (quest.isUser(actorUser)) {
-					// player is not in a restricted world so don't update
+					// player world isn't allowed so don't update
 					Model model = quest.getModel();
-					List<String> restricted = model.getRestrictedWorlds(actor);
-					if (restricted != null && !restricted.isEmpty() && !restricted.contains(actor.getWorld().getName())) {
+					Player leader = quest.getLeader().getPlayer();
+					if (!model.isWorldAllowed(actor.getWorld().getName(), leader)) {
 						continue;
 					}
 					// check
@@ -334,8 +334,7 @@ public class QuestManager {
 		}
 
 		// world
-		List<String> restricted = model.getRestrictedWorlds(leader);
-		if (restricted != null && !restricted.isEmpty() && !restricted.contains(leader.getWorld().getName())) {
+		if (!model.isWorldAllowed(leader.getWorld().getName(), leader)) {
 			if (forStart) logQuestStartError(model.getId(), leader, CheckResult.DISALLOWED_WORLD);
 			return CheckResult.DISALLOWED_WORLD;
 		}
