@@ -12,7 +12,8 @@ import java.util.Map;
 import java.util.Set;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
+import be.pyrrh4.pyrcore.data.UserNpcData;
 import be.pyrrh4.pyrcore.lib.data.DataElement;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -31,19 +32,20 @@ public class QCUser extends DataElement {
 	}
 
 	// base
-	private PCUser user;
+	private UserInfo user;
 	private List<QuestHistoryElement> questHistory = new ArrayList<QuestHistoryElement>();
 	private Map<String, Long> questCooldownEnd = new HashMap<String, Long>();
 	private Map<String, String> variables = new HashMap<String, String>();
+	private Map<Integer, UserNpcData> npcs = new HashMap<Integer, UserNpcData>();
 	private List<JournalEntry> journal = new ArrayList<JournalEntry>();
 	private Boolean journalToggle = false, scoreboardToggle = true;
 
-	QCUser(PCUser user) {
+	QCUser(UserInfo user) {
 		this.user = user;
 	}
 
 	// get
-	public PCUser getUser() {
+	public UserInfo getUser() {
 		return user;
 	}
 
@@ -260,6 +262,43 @@ public class QCUser extends DataElement {
 	}
 
 	/**
+	 * Get all the modified values for NPCs for this user
+	 * @return a map containing the npcs by id
+	 */
+	public Map<Integer, UserNpcData> getNpcs() {
+		return Collections.unmodifiableMap(npcs);
+	}
+
+	/**
+	 * Get an user-modified NPC by its id
+	 * @param id the npc id
+	 * @return the npc if has at least one modified value for this user
+	 */
+	public UserNpcData getNpc(Integer id) {
+		return npcs.get(id);
+	}
+
+	/**
+	 * Update the user-modified NPC
+	 * @param id the npc id
+	 * @param npc the npc data (null or no modified value = remove)
+	 */
+	public void updateNpc(Integer id, UserNpcData npc) {
+		// remove
+		if (npc == null || npc.isEmpty()) {
+			if (npcs.containsKey(id)) {
+				npcs.remove(id);
+				pushAsync();
+			}
+		}
+		// update
+		else {
+			npcs.put(id, npc);
+			pushAsync();
+		}
+	}
+
+	/**
 	 * @return the journal entries
 	 */
 	public List<JournalEntry> getJournal() {
@@ -348,12 +387,14 @@ public class QCUser extends DataElement {
 		private final Map<String, Long> questCooldownEnd;
 		private final Map<String, String> variables;
 		private final List<JournalEntry> journal;
+		private final Map<Integer, UserNpcData> npcs;
 		private final Boolean journalToggle, scoreboardToggle;
 		private JsonData(QCUser user) {
 			this.questHistory = user.questHistory;
 			this.questCooldownEnd = user.questCooldownEnd;
 			this.variables = user.variables;
 			this.journal = user.journal;
+			this.npcs = user.npcs;
 			this.journalToggle = user.journalToggle;
 			this.scoreboardToggle = user.scoreboardToggle;
 		}
@@ -364,16 +405,20 @@ public class QCUser extends DataElement {
 		File file = getBoard().getJsonFile(this);
 		JsonData data = Utils.loadFromGson(JsonData.class, file, true, QuestCreator.GSON);
 		if (data != null) {
+			// make sure values exist
+			if (npcs == null) npcs = new HashMap<Integer, UserNpcData>();
 			// reset cache
 			this.questHistory.clear();
 			this.questCooldownEnd.clear();
 			this.variables.clear();
+			this.npcs.clear();
 			this.journal.clear();
 			this.journalToggle = false;
 			// replace
 			this.questHistory.addAll(data.questHistory);
 			this.questCooldownEnd.putAll(data.questCooldownEnd);
 			this.variables.putAll(data.variables);
+			if (data.npcs != null) this.npcs.putAll(data.npcs);
 			this.journal.addAll(data.journal);
 			this.journalToggle = data.journalToggle;
 			if (data.scoreboardToggle != null) this.scoreboardToggle = data.scoreboardToggle;
@@ -404,21 +449,32 @@ public class QCUser extends DataElement {
 		this.journal.clear();
 		this.journalToggle = false;
 		// replace
+		// quest history
 		QuestHistoryElement[] questHistory = PyrCore.UNPRETTY_GSON.fromJson(set.getString("quest_history"), new QuestHistoryElement[0].getClass());
 		for (QuestHistoryElement element : questHistory) {
 			this.questHistory.add(element);
 		}
+		// quest cooldown end
 		Map<String, String> questCooldownEnd = PyrCore.UNPRETTY_GSON.fromJson(set.getString("quest_cooldown_end"), new HashMap<String, String>().getClass());
 		for (String str : questCooldownEnd.keySet()) {
 			this.questCooldownEnd.put(str, Long.parseLong(questCooldownEnd.get(str)));
 		}
+		// variables
 		Map<String, String> variables = PyrCore.UNPRETTY_GSON.fromJson(set.getString("variables"), this.variables.getClass());
 		this.variables.putAll(variables);
+		// npcs
+		UserNpcData[] npcs = PyrCore.UNPRETTY_GSON.fromJson(set.getString("npcs"), new UserNpcData[0].getClass());
+		for (UserNpcData npc : npcs) {
+			this.npcs.put(npc.getId(), npc);
+		}
+		// journal
 		JournalEntry[] journal = PyrCore.UNPRETTY_GSON.fromJson(set.getString("journal"), new JournalEntry[0].getClass());
 		for (JournalEntry entry : journal) {
 			this.journal.add(entry);
 		}
+		// booleans
 		this.journalToggle = set.getInt("journal_toggle") == 1 ? true : false;
+		this.scoreboardToggle = set.getInt("scoreboard_toggle") == 1 ? true : false;
 	}
 
 	@Override
@@ -428,6 +484,7 @@ public class QCUser extends DataElement {
 
 	@Override
 	protected final Query getMySQLPushQuery() {
+		// prepare string parameters
 		String questHistory = PyrCore.UNPRETTY_GSON.toJson(this.questHistory.toArray(new QuestHistoryElement[this.questHistory.size()]));
 		Map<String, String> copy = new HashMap<String, String>();
 		for (String id : this.questCooldownEnd.keySet()) {
@@ -435,10 +492,14 @@ public class QCUser extends DataElement {
 		}
 		String questCooldownEnd = PyrCore.UNPRETTY_GSON.toJson(copy);
 		String variables = PyrCore.UNPRETTY_GSON.toJson(this.variables);
+		String npcs = PyrCore.UNPRETTY_GSON.toJson(this.npcs.values().toArray(new UserNpcData[this.npcs.size()]));
 		String journal = PyrCore.UNPRETTY_GSON.toJson(this.journal.toArray(new JournalEntry[this.journal.size()]));
 		String journalToggle = this.journalToggle ? "1" : "0";
-		return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`quest_history`,`quest_cooldown_end`,`variables`,"
-				+ "`journal`,`journal_toggle`) VALUES(?,?,?,?,?," + journalToggle + ");", getDataId(), questHistory, questCooldownEnd, variables, journal);
+		String scoreboardToggle = this.scoreboardToggle ? "1" : "0";
+		// create query
+		return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`quest_history`,`quest_cooldown_end`,`variables`,`npcs`,"
+				+ "`journal`,`journal_toggle`,`scoreboard_toggle`) VALUES(?,?,?,?,?,?,?,?);",
+				getDataId(), questHistory, questCooldownEnd, variables, npcs, journal, journalToggle, scoreboardToggle);
 	}
 
 	@Override

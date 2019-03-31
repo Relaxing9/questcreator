@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.MessageSpecial;
 import be.pyrrh4.pyrcore.lib.messenger.MessageSpecial.JComp;
@@ -74,7 +74,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 	public void sendChoices(Quest quest, BranchProgression activeBranch) {
 		Player leader = quest.getLeader().getPlayer();
 		if (leader != null) {
-			List<Player> online = PCUser.getOnlinePlayers(quest.getUsers());
+			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 			Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));
 			String cantChoose = QCLocale.MSG_QUESTCREATOR_ONLYLEADERDIVERGE.getLine("{quest}", quest.getModel().getName(leader));
 			boolean takeConditions = !activeBranch.getActiveObject().isConditionsTaken();

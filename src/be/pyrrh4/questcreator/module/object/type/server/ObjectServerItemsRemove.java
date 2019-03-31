@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -52,7 +52,7 @@ public class ObjectServerItemsRemove extends TimerObject {
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
 		Integer amount = getAmount(leader);
-		for (Player player : PCUser.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
+		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
 			for (int i = 0; i < amount; ++i) {
 				items.take(player, leader, true);
 			}

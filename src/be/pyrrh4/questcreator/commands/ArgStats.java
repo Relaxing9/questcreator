@@ -5,7 +5,7 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
@@ -33,7 +33,7 @@ public class ArgStats extends CommandArgument {
 			// show stats
 			QCUser data =QCUser.get(target);
 			List<String> activeNames = Utils.emptyList(), completedNames = Utils.emptyList();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(target))) {
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target))) {
 				activeNames.add(quest.getModel().getName(target));
 			}
 			for (String completedId : data.getQuestHistoryModelsIds()) {

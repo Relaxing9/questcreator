@@ -8,7 +8,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.messenger.Messenger;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
@@ -124,7 +124,7 @@ public class QuestAwaiting {
 		// take the start conditions
 		model.takeStartConditions(leader, allPlayers);
 		// quest
-		Quest quest = new Quest(model, new PCUser(leader), PCUser.getUsers(coopPlayers));
+		Quest quest = new Quest(model, new UserInfo(leader), UserInfo.getUsers(coopPlayers));
 		// message
 		if (!coopPlayers.isEmpty()) QCLocale.MSG_QUESTCREATOR_COOPSTART.send(getPlayers(), "{quest}", modelName);
 		// stats

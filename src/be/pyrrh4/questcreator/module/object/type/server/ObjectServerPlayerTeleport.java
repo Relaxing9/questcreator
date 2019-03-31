@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.questcreator.data.Quest;
@@ -32,8 +32,8 @@ public class ObjectServerPlayerTeleport extends TimerObject {
 		// teleport
 		if (getLocation().canGetRandom()) {
 			Player leader = quest.getLeader().getPlayer();
-			for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
-				pl.teleport(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader));
+			for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+				pl.teleport(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader));
 			}
 		}
 		progress.setCurrent(1D);

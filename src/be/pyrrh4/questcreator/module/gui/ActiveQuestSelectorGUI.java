@@ -3,7 +3,7 @@ package be.pyrrh4.questcreator.module.gui;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.gui.ClickTolerance;
 import be.pyrrh4.pyrcore.lib.gui.ClickeableItem;
 import be.pyrrh4.pyrcore.lib.gui.GUI;
@@ -19,7 +19,7 @@ public abstract class ActiveQuestSelectorGUI extends GUI {
 		super(QuestCreator.inst(), name, 54, 53, true, ClickTolerance.ONLY_TOP);
 
 		// add items
-		for (final Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(target))) {
+		for (final Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target))) {
 			setRegularItem(new ClickeableItem(new ItemData("quest_" + quest.getUniqueId(), -1, Mat.PAPER, 1, "§a" + quest.getModel().getName(target), null)) {
 				@Override
 				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {

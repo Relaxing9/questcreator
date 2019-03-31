@@ -10,7 +10,7 @@ import java.util.UUID;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataBoard;
 import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
@@ -33,8 +33,8 @@ public class UserBoard extends DataBoard<QCUser> {
 			return online.get(((Player) param).getUniqueId());
 		} else if (param instanceof UUID) {
 			return online.get((UUID) param);
-		} else if (param instanceof PCUser) {
-			PCUser user = (PCUser) param;
+		} else if (param instanceof UserInfo) {
+			UserInfo user = (UserInfo) param;
 			return user.isCurrentProfile() && user.getPlayer() != null ? online.get(user.getUniqueId()) : null;// TODO : in some way, allow manipulations on offline players
 		}
 		throw new IllegalArgumentException("param type " + param.getClass() + " isn't allowed");
@@ -44,7 +44,7 @@ public class UserBoard extends DataBoard<QCUser> {
 		for (Player pl : Utils.getOnlinePlayers()) {
 			UUID uuid = pl.getUniqueId();
 			if (!online.containsKey(uuid)) {
-				online.put(uuid, new QCUser(new PCUser(pl.getUniqueId())));
+				online.put(uuid, new QCUser(new UserInfo(pl.getUniqueId())));
 			}
 		}
 		pullAsync(online.values(), new Callback() { @Override public void callback() {
@@ -98,15 +98,29 @@ public class UserBoard extends DataBoard<QCUser> {
 
 	@Override
 	protected final Query getMySQLInitQuery() {
-		return new Query("CREATE TABLE IF NOT EXISTS `" + getMySQLTable() + "`("
+		return new Query(
+				// create table if not exists
+				"CREATE TABLE IF NOT EXISTS `" + getMySQLTable() + "`("
 				+ "id VARCHAR(100) NOT NULL,"
 				+ "quest_history LONGTEXT NOT NULL,"
 				+ "quest_cooldown_end TEXT NOT NULL,"
 				+ "variables TEXT NOT NULL,"
+				+ "npcs LONGTEXT NOT NULL,"
 				+ "journal LONGTEXT NOT NULL,"
 				+ "journal_toggle TINYINT(1) NOT NULL,"
 				+ "PRIMARY KEY(id)"
-				+ ") ENGINE=InnoDB DEFAULT CHARSET=?;", "utf8");
+				+ ") ENGINE=InnoDB DEFAULT CHARSET=?;"
+				// create NPC column if doesn't exist yet (https://stackoverflow.com/a/45548042) TODO : remove this later
+				+ "DROP PROCEDURE IF EXISTS `addNpcRow`;" 
+				+ "DELIMITER //" 
+				+ "CREATE PROCEDURE `addNpcRow`()" 
+				+ "BEGIN" 
+				+ "  DECLARE CONTINUE HANDLER FOR SQLEXCEPTION BEGIN END;" 
+				+ "  ALTER TABLE `" + getMySQLTable() + "` ADD COLUMN `npcs` INTEGER;" 
+				+ "END //" 
+				+ "DELIMITER ;" 
+				+ "CALL `addNpcRow`();" 
+				+ "DROP PROCEDURE `addNpcRow`;", "utf8");
 	}
 
 	@Override

@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -70,7 +70,7 @@ public class ObjectServerVariableChange extends TimerObject {
 		String variable = getVariable(leader);
 		Operation operation = getOperation(leader);
 		String value = getValue(leader);
-		for (PCUser pcUser : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class))) {
+		for (UserInfo pcUser : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class))) {
 			// parse value
 			String parsed = PlaceholderParser.parseAll(pcUser.getPlayer(), value);
 			// save it

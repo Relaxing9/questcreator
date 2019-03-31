@@ -16,7 +16,7 @@ import org.bukkit.event.entity.HorseJumpEvent;
 import org.spigotmc.event.entity.EntityDismountEvent;
 import org.spigotmc.event.entity.EntityMountEvent;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.Quest;
@@ -65,7 +65,7 @@ public class EntityEvents implements Listener {
 			Entity mob = event.getEntity();
 			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
 				if (quest.isMobLinked(mob)) {
-					if (quest.isUser(new PCUser(player))) {
+					if (quest.isUser(new UserInfo(player))) {
 						return;
 					} else {
 						event.setCancelled(true);
@@ -79,7 +79,7 @@ public class EntityEvents implements Listener {
 			Entity mob = event.getDamager();
 			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
 				if (quest.isMobLinked(mob)) {
-					if (quest.isUser(new PCUser(player))) {
+					if (quest.isUser(new UserInfo(player))) {
 						return;
 					} else {
 						event.setCancelled(true);
@@ -97,7 +97,7 @@ public class EntityEvents implements Listener {
 			Entity mob = event.getEntity();
 			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
 				if (quest.isMobLinked(mob)) {
-					event.setCancelled(!quest.isUser(new PCUser(player)));
+					event.setCancelled(!quest.isUser(new UserInfo(player)));
 					return;
 				}
 			}

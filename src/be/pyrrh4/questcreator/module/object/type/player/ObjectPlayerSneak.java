@@ -8,7 +8,7 @@ import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -57,7 +57,7 @@ public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 						// check if all sneaking
 						boolean allOk = true;
 						Player leader = quest.getLeader().getPlayer();
-						for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+						for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 							if (!pl.isSneaking() || !getLocation().isValid(pl, leader)) {
 								allOk = false;
 								break;

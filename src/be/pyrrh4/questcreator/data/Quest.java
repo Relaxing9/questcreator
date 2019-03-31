@@ -24,8 +24,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
-import be.pyrrh4.pyrcore.data.Statistics;
+import be.pyrrh4.pyrcore.data.UserInfo;
+import be.pyrrh4.pyrcore.data.StatisticsBoard;
 import be.pyrrh4.pyrcore.lib.data.DataElement;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
@@ -81,7 +81,7 @@ public class Quest extends DataElement {
 	private transient boolean mustSave = false;
 	private StartCause startCause = null;
 	private StopCause stopCause = null;
-	private Map<PCUser, QuestUserRole> users = new HashMap<PCUser, QuestUserRole>();
+	private Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
 
 	// branches and objects
 	private Map<String, BranchProgression> currentBranches = new HashMap<String, BranchProgression>();
@@ -102,13 +102,13 @@ public class Quest extends DataElement {
 		this.uuid = questUUID;
 	}
 
-	public Quest(Model model, PCUser leader, List<PCUser> coopPlayers) {
+	public Quest(Model model, UserInfo leader, List<UserInfo> coopPlayers) {
 		this.model = model;
 		this.modelId = model.getId();
 		this.uuid = UUID.randomUUID();
 		this.users.put(leader, QuestUserRole.LEADER);
 		if (coopPlayers != null) {
-			for (PCUser coop : coopPlayers) {
+			for (UserInfo coop : coopPlayers) {
 				this.users.put(coop, QuestUserRole.PLAYER);
 			}
 		}
@@ -263,7 +263,7 @@ public class Quest extends DataElement {
 	 */
 	public void setCameraMode(boolean cameraMode) {
 		this.cameraMode = cameraMode;
-		for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+		for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 			// update fly settings
 			pl.setAllowFlight(pl.getGameMode().equals(GameMode.CREATIVE) ? true : cameraMode);
 			pl.setFlying(cameraMode);
@@ -285,7 +285,7 @@ public class Quest extends DataElement {
 	 */
 	public void updateCameraModeLocations() {
 		if (cameraMode) {
-			for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 				// flying
 				if (!pl.isFlying()) pl.setFlying(true);
 				// validate location
@@ -397,7 +397,7 @@ public class Quest extends DataElement {
 				}
 			}
 			// scoreboard
-			for (Player player : PCUser.getOnlinePlayers(getUsers())) {
+			for (Player player : UserInfo.getOnlinePlayers(getUsers())) {
 				QuestCreator.inst().getQuestManager().updateScoreboard(player);
 			}
 		}
@@ -463,7 +463,7 @@ public class Quest extends DataElement {
 		}
 
 		// quest is active but shouldn't be
-		for (PCUser user : users.keySet()) {
+		for (UserInfo user : users.keySet()) {
 			if (user.getPlayer() == null || !user.isCurrentProfile()) {
 				pauseQuest();
 				return CheckResult.PAUSED;
@@ -530,17 +530,17 @@ public class Quest extends DataElement {
 				Location center = locSetting.getClosestLocationFor(leader, leader);
 				// create GPS
 				if (center != null && (lastGps == null || (!lastGps.getA().equals(gpsObj.getA().getBranchId()) || !lastGps.getB().equals(gpsObj.getB().getId())))) {
-					QuestCreator.inst().getIntegrationGPS().setTarget(PCUser.getOnlinePlayers(users.keySet()), center);
+					QuestCreator.inst().getIntegrationGPS().setTarget(UserInfo.getOnlinePlayers(users.keySet()), center);
 					lastGps = new Pair<String, String>(gpsObj.getA().getBranchId(), gpsObj.getB().getId());
 				}
 				// ensure is valid for everyone
-				for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+				for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 					if (!QuestCreator.inst().getIntegrationGPS().isActive(pl) && !locSetting.isValid(pl, leader)) {
 						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);// TODO per player gps
 					}
 				}
 			} else {
-				QuestCreator.inst().getIntegrationGPS().stop(PCUser.getOnlinePlayers(users.keySet()));
+				QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
 				lastGps = null;
 			}
 		}
@@ -695,7 +695,7 @@ public class Quest extends DataElement {
 
 		// camera mode settings
 		if (isCameraMode()) {
-			for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 				// update fly settings
 				pl.setAllowFlight(pl.getGameMode().equals(GameMode.CREATIVE) ? true : cameraMode);
 				pl.setFlying(cameraMode);
@@ -720,9 +720,9 @@ public class Quest extends DataElement {
 	 */
 	public boolean resumeQuest() {
 		// can't resume because everybody is not online
-		for (PCUser user : users.keySet()) {
+		for (UserInfo user : users.keySet()) {
 			if (user.getPlayer() == null) {
-				QCLocale.MSG_QUESTCREATOR_CANTRESUMECOOP.send(PCUser.getOnlinePlayers(users.keySet()), "{player}", user.getOfflinePlayer().getName(), getMessageReplacers(false, false));
+				QCLocale.MSG_QUESTCREATOR_CANTRESUMECOOP.send(UserInfo.getOnlinePlayers(users.keySet()), "{player}", user.getOfflinePlayer().getName(), getMessageReplacers(false, false));
 				return false;
 			}
 		}
@@ -733,7 +733,7 @@ public class Quest extends DataElement {
 
 		// camera mode settings
 		if (isCameraMode()) {
-			for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 				// update fly settings
 				pl.setAllowFlight(pl.getGameMode().equals(GameMode.CREATIVE) ? true : cameraMode);
 				pl.setFlying(cameraMode);
@@ -826,7 +826,7 @@ public class Quest extends DataElement {
 
 		// camera mode settings
 		if (isCameraMode()) {
-			for (Player pl : PCUser.getOnlinePlayers(users.keySet())) {
+			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 				// update fly settings
 				pl.setAllowFlight(pl.getGameMode().equals(GameMode.CREATIVE) ? true : false);
 				pl.setFlying(false);
@@ -876,7 +876,7 @@ public class Quest extends DataElement {
 		Player leader = getLeader().getPlayer();
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
-			QuestCreator.inst().getIntegrationGPS().stop(PCUser.getOnlinePlayers(users.keySet()));
+			QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
 		}
 
 		// get cooldown
@@ -891,7 +891,7 @@ public class Quest extends DataElement {
 
 		// players
 		boolean completeLeaderOnly = getModel().getCompleteForLeaderOnly(leader);
-		for (PCUser user : users.keySet()) {
+		for (UserInfo user : users.keySet()) {
 			QCUser qcUser = QCUser.get(user);
 			if (qcUser != null) {
 				// cooldown
@@ -925,7 +925,7 @@ public class Quest extends DataElement {
 					"questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_ended"
 					: (stopCause.equals(StopCause.END_FAIL) ? "questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_failed" : null);
 			if (stat != null) {
-				Statistics stats = PyrCore.inst().getData().getStatistics();
+				StatisticsBoard stats = PyrCore.inst().getData().getStatistics();
 				stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
 			}
 
@@ -943,7 +943,7 @@ public class Quest extends DataElement {
 		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));
 
 		// log
-		Set<PCUser> coop = getCoopUsers();
+		Set<UserInfo> coop = getCoopUsers();
 		QuestCreator.inst().advancedDebug("Stopped quest " + model.getName(leader) + " for leader " + getLeader().toStringName() + (coop != null && !coop.isEmpty() ? " and " + coop.size() + " coop players" + Utils.getPlural(coop.size()): "") + " (" + stopCause.toString() + ")");
 	}
 
@@ -966,7 +966,7 @@ public class Quest extends DataElement {
 	 * Get users
 	 * @param roles if you want to select only specific roles
 	 */
-	public Set<PCUser> getUsers(QuestUserRole... roles) {
+	public Set<UserInfo> getUsers(QuestUserRole... roles) {
 		return getUsers(roles == null || roles.length == 0 || roles[0] == null ? null : Utils.asList(roles));
 	}
 
@@ -974,12 +974,12 @@ public class Quest extends DataElement {
 	 * Get users
 	 * @param roles if you want to select only specific roles
 	 */
-	public Set<PCUser> getUsers(Collection<QuestUserRole> roles) {
+	public Set<UserInfo> getUsers(Collection<QuestUserRole> roles) {
 		if (roles == null || roles.isEmpty() || roles.iterator().next() == null) {
 			return Collections.unmodifiableSet(users.keySet());
 		} else {
-			Set<PCUser> result = new HashSet<PCUser>();
-			for (PCUser user : users.keySet()) {
+			Set<UserInfo> result = new HashSet<UserInfo>();
+			for (UserInfo user : users.keySet()) {
 				if (roles.contains(users.get(user))) {
 					result.add(user);
 				}
@@ -991,23 +991,23 @@ public class Quest extends DataElement {
 	/**
 	 * Get leader
 	 */
-	public PCUser getLeader() {
-		Set<PCUser> result = getUsers(QuestUserRole.LEADER);
+	public UserInfo getLeader() {
+		Set<UserInfo> result = getUsers(QuestUserRole.LEADER);
 		return result.isEmpty() ? null : result.iterator().next();
 	}
 
 	/**
 	 * Get coop users
 	 */
-	public Set<PCUser> getCoopUsers() {
+	public Set<UserInfo> getCoopUsers() {
 		return getUsers(QuestUserRole.PLAYER);
 	}
 
 	/**
 	 * @return true if the specified user is in this quest
 	 */
-	public boolean isUser(PCUser user) {
-		for (PCUser us : users.keySet()) {
+	public boolean isUser(UserInfo user) {
+		for (UserInfo us : users.keySet()) {
 			if (us.equals(user)) {
 				return true;
 			}
@@ -1018,9 +1018,9 @@ public class Quest extends DataElement {
 	/**
 	 * @return true if one of the specified users is in this quest
 	 */
-	public boolean isAtLeastOneUser(List<PCUser> usrs) {
-		for (PCUser us : users.keySet()) {
-			for (PCUser u : usrs) {
+	public boolean isAtLeastOneUser(List<UserInfo> usrs) {
+		for (UserInfo us : users.keySet()) {
+			for (UserInfo u : usrs) {
 				if (us.equals(u)) {
 					return true;
 				}
@@ -1032,8 +1032,8 @@ public class Quest extends DataElement {
 	/**
 	 * @return true if the user has the specified role
 	 */
-	public boolean hasRole(PCUser user, QuestUserRole role) {
-		for (PCUser us : users.keySet()) {
+	public boolean hasRole(UserInfo user, QuestUserRole role) {
+		for (UserInfo us : users.keySet()) {
 			if (us.equals(user)) {
 				return users.get(us).equals(role);
 			}
@@ -1175,7 +1175,7 @@ public class Quest extends DataElement {
 
 	/*** Send the actionbar to quest players  */
 	public void sendActionbar() {
-		sendActionbar(PCUser.getOnlinePlayers(getUsers()));
+		sendActionbar(UserInfo.getOnlinePlayers(getUsers()));
 	}
 
 	/** Send the actionbar to players */
@@ -1229,7 +1229,7 @@ public class Quest extends DataElement {
 
 	/*** Send the bossbar to quest players  */
 	public void sendBossbar() {
-		sendBossbar(PCUser.getOnlinePlayers(getUsers()));
+		sendBossbar(UserInfo.getOnlinePlayers(getUsers()));
 	}
 
 	/** Send the bossbar to players */
@@ -1316,7 +1316,7 @@ public class Quest extends DataElement {
 		private final long started, lastUpdate, ended;
 		private final StartCause startCause;
 		private final StopCause stopCause;
-		private final Map<PCUser, QuestUserRole> users;
+		private final Map<UserInfo, QuestUserRole> users;
 		// branches and objects
 		private final Map<String, BranchProgression> currentBranches;
 		private final List<FollowedObjectData> followedPath;

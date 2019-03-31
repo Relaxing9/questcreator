@@ -6,7 +6,7 @@ import java.util.Set;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
@@ -68,8 +68,8 @@ public class ObjectServerCommandsPerform extends TimerObject {
 		Boolean leaderOnly = getForLeaderOnly(leader);
 		List<String> commands = getCommands(leader);
 		if (executionType != null && leaderOnly != null && commands != null) {
-			Set<PCUser> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
-			for (Player player : PCUser.getOnlinePlayers(players)) {
+			Set<UserInfo> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
+			for (Player player : UserInfo.getOnlinePlayers(players)) {
 				for (String command : commands) {
 					boolean allowed = true;
 					for (String disallowed : disallowedCommands) {

@@ -17,6 +17,9 @@ import be.pyrrh4.questcreator.module.object.type.ObjectDivergePhysical;
 import be.pyrrh4.questcreator.module.object.type.ObjectGroup;
 import be.pyrrh4.questcreator.module.object.type.ObjectNoAction;
 import be.pyrrh4.questcreator.module.object.type.ObjectRandom;
+import be.pyrrh4.questcreator.module.object.type.npc.ObjectPlayerNpcAttack;
+import be.pyrrh4.questcreator.module.object.type.npc.ObjectPlayerNpcInteract;
+import be.pyrrh4.questcreator.module.object.type.npc.ObjectServerNpcShow;
 import be.pyrrh4.questcreator.module.object.type.player.ObjectPlayerAchievementAward;
 import be.pyrrh4.questcreator.module.object.type.player.ObjectPlayerBedEnter;
 import be.pyrrh4.questcreator.module.object.type.player.ObjectPlayerBedLeave;
@@ -99,6 +102,7 @@ import be.pyrrh4.questcreator.module.object.type.server.ObjectServerTitleSend;
 import be.pyrrh4.questcreator.module.object.type.server.ObjectServerVariableChange;
 import be.pyrrh4.questcreator.module.object.type.server.ObjectServerXpChange;
 import be.pyrrh4.questcreator.util.parseable.container.CPLocation;
+import be.pyrrh4.questcreator.util.parseable.container.CPLocation.Need;
 
 public final class QObjectType implements Comparable<QObjectType> {
 
@@ -144,6 +148,8 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_MOB_SHEAR = registerType("PLAYER_MOB_SHEAR", ObjectPlayerMobShear.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_MOB_SPAWN_EGG = registerType("PLAYER_MOB_SPAWN_EGG", ObjectPlayerMobSpawnEgg.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_MOB_TAME = registerType("PLAYER_MOB_TAME", ObjectPlayerMobTame.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_NPC_ATTACK = registerType("PLAYER_NPC_ATTACK", ObjectPlayerNpcAttack.class, Category.PLAYER, Need.OPTIONAL, "ProtocolLib");
+	public static final QObjectType PLAYER_NPC_INTERACT = registerType("PLAYER_NPC_INTERACT", ObjectPlayerNpcInteract.class, Category.PLAYER, Need.OPTIONAL, "ProtocolLib");
 	public static final QObjectType PLAYER_PLAYER_KILL = registerType("PLAYER_PLAYER_KILL", ObjectPlayerPlayerKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PORTAL_ENTER = registerType("PLAYER_PORTAL_ENTER", ObjectPlayerPortalEnter.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PORTAL_EXIT = registerType("PLAYER_PORTAL_EXIT", ObjectPlayerPortalExit.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -184,6 +190,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType SERVER_MOB_SPAWN = registerType("SERVER_MOB_SPAWN", ObjectServerMobSpawn.class, Category.SERVER, CPLocation.Need.REQUIRED);
 	public static final QObjectType SERVER_MOB_TELEPORT = registerType("SERVER_MOB_TELEPORT", ObjectServerMobTeleport.class, Category.SERVER, CPLocation.Need.REQUIRED);
 	public static final QObjectType SERVER_MONEY_CHANGE = registerType("SERVER_MONEY_CHANGE", ObjectServerMoneyChange.class, Category.SERVER, CPLocation.Need.USELESS);
+	public static final QObjectType SERVER_NPC_SHOW = registerType("SERVER_NPC_SHOW", ObjectServerNpcShow.class, Category.SERVER, CPLocation.Need.USELESS, "ProtocolLib");
 	public static final QObjectType SERVER_PARTICLES_DISPLAY = registerType("SERVER_PARTICLES_DISPLAY", ObjectServerParticlesDisplay.class, Category.SERVER, CPLocation.Need.REQUIRED);
 	public static final QObjectType SERVER_PLAYER_CLEAR = registerType("SERVER_PLAYER_CLEAR", ObjectServerPlayerClear.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_PLAYER_DAMAGE = registerType("SERVER_PLAYER_DAMAGE", ObjectServerPlayerDamage.class, Category.SERVER, CPLocation.Need.USELESS);

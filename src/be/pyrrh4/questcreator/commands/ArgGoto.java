@@ -3,7 +3,7 @@ package be.pyrrh4.questcreator.commands;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
@@ -41,7 +41,7 @@ public class ArgGoto extends CommandArgument {
 				Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
 				if (model != null) {
 					// not active quest
-					Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(target), model.getId());
+					Quest quest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(target), model.getId());
 					if (quest == null) {
 						QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
 						return;
@@ -93,7 +93,7 @@ public class ArgGoto extends CommandArgument {
 			// must select a quest in the GUI
 			else {
 				// no quests
-				if (QuestCreator.inst().getData().getQuests().getElements(new PCUser(target)).isEmpty()) {
+				if (QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target)).isEmpty()) {
 					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(call.getSenderAsPlayer(), "{player}", target.getName());
 					return;
 				}

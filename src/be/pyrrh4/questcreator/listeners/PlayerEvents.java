@@ -27,7 +27,7 @@ import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.event.PlayerFireBlockEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerKillEvent;
 import be.pyrrh4.pyrcore.lib.event.PlayerSpawnedMobEvent;
@@ -58,7 +58,7 @@ public class PlayerEvents implements Listener {
 	public void event(PlayerToggleFlightEvent event) {
 		// camera mode settings
 		Player player = event.getPlayer();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (quest.isCameraMode()) {
 				if (!event.isFlying()) {
 					event.setCancelled(true);
@@ -81,7 +81,7 @@ public class PlayerEvents implements Listener {
 			Iterator<ItemStack> iterator = event.getDrops().iterator();
 			while (iterator.hasNext()) {
 				ItemStack item = iterator.next();
-				for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+				for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 					if (quest.isItemLinked(item)) {
 						iterator.remove();
 						QuestCreator.inst().getData().getBoard().addRespawnGive(player, item);
@@ -339,7 +339,7 @@ public class PlayerEvents implements Listener {
 		// linked quest item
 		// TODO : add an option that allows the item to be moved if there's a certain quest object active ?
 		Player player = (Player) event.getWhoClicked();
-		List<Quest> quests = QuestCreator.inst().getData().getQuests().getElements(new PCUser(player));
+		List<Quest> quests = QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player));
 		ItemStack currentItem = event.getCurrentItem(), cursor = event.getCursor();
 		boolean currentLinked = isLinked(quests, currentItem), cursorLinked = isLinked(quests, cursor);
 		// clicked on bottom

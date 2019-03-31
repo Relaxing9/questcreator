@@ -5,7 +5,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
 import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
@@ -65,7 +65,7 @@ public class CPConditions extends ContainerParseable {
 
 	// methods
 	public boolean isValid(Quest quest, boolean errorMessage) {
-		return isValid(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), errorMessage);
+		return isValid(quest.getLeader().getPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), errorMessage);
 	}
 
 	public boolean isValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
@@ -101,7 +101,7 @@ public class CPConditions extends ContainerParseable {
 	}
 
 	public void take(Quest quest, TakeContext context) {
-		take(quest.getLeader().getPlayer(), PCUser.getOnlinePlayers(quest.getUsers()), context);
+		take(quest.getLeader().getPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), context);
 	}
 
 	public void take(Player leader, Collection<Player> allPlayers, TakeContext context) {

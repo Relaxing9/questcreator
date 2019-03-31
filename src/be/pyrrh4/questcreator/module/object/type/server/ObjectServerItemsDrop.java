@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.container.CPItem;
@@ -51,7 +51,7 @@ public class ObjectServerItemsDrop extends TimerObject {
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
 		for (CPItem item : items.getElements().values()) {
-			item.drop(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader), leader);
+			item.drop(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader), leader);
 		}
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

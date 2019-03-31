@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 
 import com.gmail.nossr50.api.ExperienceAPI;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -68,7 +68,7 @@ public class ObjectServerMcMMOLevelChange extends TimerObject {
 		String skillName = getSkillName(leader);
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			if (operation.equals(Operation.ADD)) {
 				ExperienceAPI.addLevel(pl, skillName, value);
 			} else if (operation.equals(Operation.SET)) {

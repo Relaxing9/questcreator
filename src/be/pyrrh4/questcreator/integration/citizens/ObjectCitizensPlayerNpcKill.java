@@ -18,13 +18,13 @@ import be.pyrrh4.questcreator.quest.ObjectProgression;
 import net.citizensnpcs.api.event.NPCDeathEvent;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectPlayerNpcKill extends EventObject<NPCDeathEvent> {
+public class ObjectCitizensPlayerNpcKill extends EventObject<NPCDeathEvent> {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
 
-	public ObjectPlayerNpcKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_PLAYER_NPC_KILL, NPCDeathEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ObjectCitizensPlayerNpcKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_PLAYER_CITIZENS_NPC_KILL, NPCDeathEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get

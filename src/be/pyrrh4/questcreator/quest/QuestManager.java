@@ -15,7 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
 import be.pyrrh4.pyrcore.PCLocale;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.Perm;
 import be.pyrrh4.pyrcore.lib.util.Handler;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -103,7 +103,7 @@ public class QuestManager {
 			}
 			lastProgressedQuests.remove(player);
 		}
-		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (q.getState().isActive()) {
 				lastProgressedQuests.put(player, q);
 				return q;
@@ -123,7 +123,7 @@ public class QuestManager {
 			}
 			lastProgressedQuests.remove(player);
 		}
-		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (q.getState().isActive() && q.getModel().getScoreboardEnable(player)) {
 				lastProgressedQuests.put(player, q);
 				return q;
@@ -144,7 +144,7 @@ public class QuestManager {
 			}
 			lastProgressedQuests.remove(player);
 		}
-		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			String actionbar = q.getModel().getActionbar(player);
 			if (q.getState().isActive() && actionbar != null && !actionbar.isEmpty()) {
 				lastProgressedQuests.put(player, q);
@@ -179,7 +179,7 @@ public class QuestManager {
 	public boolean check(Event event, Player mainPlayer) {
 		// get actor so we check if he's a member of the quest before checking it, so prevent useless check
 		Player actor = event == null ? null : (mainPlayer == null ? Utils.getEventActor(event) : mainPlayer);
-		PCUser actorUser = actor == null ? null : new PCUser(actor.getUniqueId());
+		UserInfo actorUser = actor == null ? null : new UserInfo(actor.getUniqueId());
 
 		Quest lastTimer = null;
 		for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
@@ -197,7 +197,7 @@ public class QuestManager {
 					if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
 						lastProgressedQuests.put(quest.getLeader().getPlayer(), quest);
 						// actionbar and scoreboard
-						List<Player> pls = PCUser.getOnlinePlayers(quest.getUsers());
+						List<Player> pls = UserInfo.getOnlinePlayers(quest.getUsers());
 						quest.sendActionbar(pls);
 						for (Player pl : pls) {
 							updateScoreboard(pl);
@@ -221,7 +221,7 @@ public class QuestManager {
 		// has at least one timer quest updated
 		if (lastTimer != null) {
 			// actionbar and scoreboard for timer
-			List<Player> pls = PCUser.getOnlinePlayers(lastTimer.getUsers());
+			List<Player> pls = UserInfo.getOnlinePlayers(lastTimer.getUsers());
 			lastTimer.sendActionbar(pls);
 			for (Player pl : pls) {
 				updateScoreboard(pl);
@@ -306,11 +306,11 @@ public class QuestManager {
 		}
 
 		// users
-		PCUser leaderUser = new PCUser(leader);
-		List<PCUser> coopUsers = new ArrayList<PCUser>();
+		UserInfo leaderUser = new UserInfo(leader);
+		List<UserInfo> coopUsers = new ArrayList<UserInfo>();
 		if (coopPlayers != null) {
 			for (Player player : coopPlayers) {
-				coopUsers.add(new PCUser(player));
+				coopUsers.add(new UserInfo(player));
 			}
 		}
 
@@ -540,7 +540,7 @@ public class QuestManager {
 	 * @param player the player
 	 */
 	public void autoStartQuests(Player player) {
-		PCUser pcUser = new PCUser(player);
+		UserInfo pcUser = new UserInfo(player);
 		QCUser qcUser = (QCUser) QCUser.get(player);
 		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(pcUser);
 		// iterate models
@@ -647,7 +647,7 @@ public class QuestManager {
 	 */
 	public void pauseQuests(Player player) {
 		List<Quest> toSave = new ArrayList<Quest>(), toDelete = new ArrayList<Quest>();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			PauseResult result = quest.pauseQuest();
 			if (result.equals(PauseResult.MUST_DELETE)) {
 				toDelete.add(quest);
@@ -681,7 +681,7 @@ public class QuestManager {
 	 */
 	public void resumeQuests(Player player) {
 		List<Quest> toSave = new ArrayList<Quest>();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (quest.resumeQuest()) {
 				toSave.add(quest);
 			}

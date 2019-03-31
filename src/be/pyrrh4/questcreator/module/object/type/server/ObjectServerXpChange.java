@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -55,7 +55,7 @@ public class ObjectServerXpChange extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		Operation operation = getOperation(leader);
 		Integer amount = getAmount(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			if (operation.equals(Operation.ADD)) {
 				pl.giveExp(amount);
 			} else if (operation.equals(Operation.SET)) {

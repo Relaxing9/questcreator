@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -70,7 +70,7 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 		String entryId = getEntryId(leader);
 		String entryTitle = getEntryTitle(leader);
 		String entryDetail = getEntryDetail(leader);
-		for (PCUser user : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
+		for (UserInfo user : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
 			QCUser qcUser = QCUser.get(user);
 			qcUser.addJournalEntry(new JournalEntry(entryId, Utils.format(entryTitle), Utils.format(entryDetail)));
 			if (qcUser.isJournalToggle()) {

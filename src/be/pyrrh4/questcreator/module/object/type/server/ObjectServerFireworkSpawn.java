@@ -12,7 +12,7 @@ import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -124,7 +124,7 @@ public class ObjectServerFireworkSpawn extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		FireworkEffect effect = FireworkEffect.builder().with(getFireworkType(leader)).withColor(COLORS.get(getFireworkColor(leader)))
 				.withFade(COLORS.get(getFireworkFadeColor(leader))).flicker(getFireworkFlicker(leader)).trail(getFireworkTrail(leader)).build();
-		Collection<Player> allPlayers = PCUser.getOnlinePlayers(quest.getUsers());
+		Collection<Player> allPlayers = UserInfo.getOnlinePlayers(quest.getUsers());
 		Integer power = getFireworkPower(leader);
 		for (int i = 0; i < getAmount(leader); i++) {
 			Location location = getLocation().getLocationOrRandom(leader, allPlayers, leader);

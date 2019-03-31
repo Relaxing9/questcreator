@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.container.CPTab;
@@ -39,7 +39,7 @@ public class ObjectServerTabChange extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		tab.getParsed(leader).send(PCUser.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
+		tab.getParsed(leader).send(UserInfo.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
 	}

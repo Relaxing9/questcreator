@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -57,7 +57,7 @@ public class ObjectServerMcRPGAbilityPointsChange extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			McRPGPlayer user = PlayerManager.getPlayer(pl.getUniqueId());
 			int points = user.getAbilityPoints();
 			if (operation.equals(Operation.ADD)) {

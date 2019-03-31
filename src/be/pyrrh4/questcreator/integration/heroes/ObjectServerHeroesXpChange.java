@@ -8,7 +8,7 @@ import com.herocraftonline.heroes.Heroes;
 import com.herocraftonline.heroes.characters.Hero;
 import com.herocraftonline.heroes.characters.classes.HeroClass;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -70,7 +70,7 @@ public class ObjectServerHeroesXpChange extends TimerObject {
 		String className = getClassName(leader);
 		Operation operation = getOperation(leader);
 		Double value = getValue(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			Hero hero = Heroes.getInstance().getCharacterManager().getHero(pl);
 			HeroClass heroClass = className != null ? Heroes.getInstance().getClassManager().getClass(className) : hero.getHeroClass();
 			if (operation.equals(Operation.ADD)) {

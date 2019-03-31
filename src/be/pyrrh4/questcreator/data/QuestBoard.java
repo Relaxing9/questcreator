@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataBoard;
 import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
@@ -86,7 +86,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	/**
 	 * @return a list containing the active quests for the specified user
 	 */
-	public List<Quest> getElements(PCUser user) {
+	public List<Quest> getElements(UserInfo user) {
 		List<Quest> quests = new ArrayList<Quest>();
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user)) {
@@ -99,7 +99,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	/**
 	 * @return a list containing the active quests for the specified user and group
 	 */
-	public List<Quest> getElements(PCUser user, Group group) {
+	public List<Quest> getElements(UserInfo user, Group group) {
 		List<Quest> quests = new ArrayList<Quest>();
 		List<String> groupQuests = group.getQuests(user.getPlayer());
 		for (Quest quest : activeQuests.values()) {
@@ -129,7 +129,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	 * @param modelId the model id
 	 * @return a list containing the active quests with the specified model id for the specified user
 	 */
-	public Quest getElement(PCUser user, String modelId) {
+	public Quest getElement(UserInfo user, String modelId) {
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user) && quest.getModel().getId().equalsIgnoreCase(modelId)) {
 				return quest;
@@ -141,7 +141,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	/**
 	 * @return a list containing the models ids of the active quests for the specified user
 	 */
-	public List<String> getModels(PCUser user) {
+	public List<String> getModels(UserInfo user) {
 		List<String> ids = new ArrayList<String>();
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user) && !ids.contains(quest.getModel().getId())) {
@@ -155,7 +155,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	 * @param modelId the model id
 	 * @return true if the user has an active quest with the specified model id
 	 */
-	public boolean has(PCUser user, String modelId) {
+	public boolean has(UserInfo user, String modelId) {
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user) && quest.getModel().getId().equalsIgnoreCase(modelId)) {
 				return true;
@@ -191,10 +191,10 @@ public class QuestBoard extends DataBoard<Quest> {
 		return QuestCreator.inst().getData();
 	}
 
-	private List<PCUser> worthwhileQuestsUsers = null;
-	public void pullAsync(List<PCUser> forUsers, final Callback callback) {
+	private List<UserInfo> worthwhileQuestsUsers = null;
+	public void pullAsync(List<UserInfo> forUsers, final Callback callback) {
 		worthwhileQuestsUsers = forUsers;
-		QuestCreator.inst().advancedDebug("Pulling quest board for users " + Utils.asNiceString(PCUser.getPlayerNames(forUsers), true));
+		QuestCreator.inst().advancedDebug("Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
 		pullAsync(callback);
 	}
 
@@ -227,7 +227,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					// set as active
 					else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
 						activeQuests.put(uuid, quest);
-						QuestCreator.inst().advancedDebug("Pulled quest " + quest.getUniqueId().toString() + ", users " + Utils.asNiceString(PCUser.getPlayerNames(quest.getUsers()), true));
+						QuestCreator.inst().advancedDebug("Pulled quest " + quest.getUniqueId().toString() + ", users " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
 					}
 				}
 			}

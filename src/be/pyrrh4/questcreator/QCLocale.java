@@ -17,22 +17,6 @@ public class QCLocale {
 	// Messages
 	// ----------------------------------------------------------------------
 
-	public static final Text MSG_QUESTCREATOR_NONPCPLUGIN = new Text(
-			"MSG_QUESTCREATOR_NONPCPLUGIN", file,
-			"en_US", "&6QuestCreator >> &7Citizens isn't installed on this server.",
-			"fr_FR", "&6QuestCreator >> &7Citizens n'est pas installé sur ce serveur.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7服务器未安装Citizens."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Citizens non è installato in questo server.")
-			);
-
-	public static final Text MSG_QUESTCREATOR_NOTNPCQUEST = new Text(
-			"MSG_QUESTCREATOR_NOTNPCQUEST", file,
-			"en_US", "&6QuestCreator >> &7This quest isn't configured in the NPCs configuration file.",
-			"fr_FR", "&6QuestCreator >> &7Cette quête n'est pas configurée dans le fichier de configuration NPC",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7这个任务未设置NPC."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Questa quest non è configurata nel config di NPC.")
-			);
-
 	public static final Text MSG_QUESTCREATOR_INVALIDMODELPARAM = new Text(
 			"MSG_QUESTCREATOR_INVALIDMODELPARAM", file,
 			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest model.",
@@ -151,14 +135,6 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas faire abandonner cet item de quête.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能丢弃这个任务物品."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi abbandonare questi item delle quest.")
-			);
-
-	public static final Text MSG_QUESTCREATOR_REQUIRENPC = new Text(
-			"MSG_QUESTCREATOR_REQUIRENPC", file,
-			"en_US", "&6Quest {quest} >> &7You need to speak to &a{npc} &7to start the quest.",
-			"fr_FR", "&6Quest {quest} >> &7Vous devez parler à &a{npc} &7pour démarrer la quête.",
-			"zh_CN", Utils.asList("&6Quest {quest} >> &7你需要和&a{npc}&7交流才能接受任务."),
-			"it_IT", Utils.asList("&6Quest {quest} >> &7Devi parlare con &a{npc} &7per iniziare la quest.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTRESUMECOOP = new Text(
@@ -1426,8 +1402,8 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Id della region di WorldGuard")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_NPCIDLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CONDITION_NPCIDLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_CITIZENSNPCIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_CITIZENSNPCIDLORE", file,
 			"en_US", Utils.asList("&7Id of Citizens NPS"),
 			"fr_FR", Utils.asList("&7Id du NPC Citizens"),
 			"zh_CN", Utils.asList("&7Citizens的NPC的id"),
@@ -2742,11 +2718,19 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tipo di classe Heroes")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE", file,
 			"en_US", Utils.asList("&7Id of Citizens NPC"),
 			"fr_FR", Utils.asList("&7Id du NPC Citizens"),
 			"zh_CN", Utils.asList("&7Citizens NPC的id"),
+			"it_IT", Utils.asList("&7Id delle Citizens NPC")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE", file,
+			"en_US", Utils.asList("&7Id of NPC"),
+			"fr_FR", Utils.asList("&7Id du NPC"),
+			"zh_CN", Utils.asList("&7NPC的id"),
 			"it_IT", Utils.asList("&7Id dell'NPC")
 			);
 

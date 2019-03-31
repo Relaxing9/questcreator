@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
@@ -48,7 +48,7 @@ public class ObjectServerActionbarSend extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		String actionbar = getActionbar(leader);
 		String line = Utils.fillPlaceholderAPI(quest.getLeader().getPlayer(), new Replacer(quest.getMessageReplacers(true, true)).apply(actionbar));
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			Compat.INSTANCE.sendActionBar(pl, line);
 		}
 		progress.setCurrent(1D);

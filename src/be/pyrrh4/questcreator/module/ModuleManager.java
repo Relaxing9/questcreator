@@ -8,11 +8,12 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.Perm;
 import be.pyrrh4.pyrcore.lib.configuration.YMLConfiguration;
 import be.pyrrh4.pyrcore.lib.gui.GUI;
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
+import be.pyrrh4.pyrcore.lib.npc.NpcData;
 import be.pyrrh4.pyrcore.lib.parseable.data.CompactDataLink;
 import be.pyrrh4.pyrcore.lib.parseable.data.DataLink;
 import be.pyrrh4.pyrcore.lib.parseable.data.RegularDataLink;
@@ -51,6 +52,7 @@ public class ModuleManager {
 	private Map<String, Group> groups = new HashMap<String, Group>();// LOWER CASE KEY
 	private Map<String, RegModel> modelsRegistration = new HashMap<String, RegModel>();// LOWER CASE KEY
 	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
+	private Map<Integer, NpcData> npcs = new HashMap<Integer, NpcData>();
 
 	public ModuleManager() {
 	}
@@ -143,6 +145,14 @@ public class ModuleManager {
 		return id == null ? null : guis.get(id.toLowerCase());
 	}
 
+	public Map<Integer, NpcData> getNpcs() {
+		return npcs;
+	}
+
+	public NpcData getNpc(Integer id) {
+		return npcs.get(id);
+	}
+
 	// methods
 	public void reloadConfig() {
 		// clear
@@ -206,6 +216,26 @@ public class ModuleManager {
 		}
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
+		// load npcs
+		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/npcs.yml"), "npcs.yml", true, true);
+		for (String rawId : config.getKeysForSection("npcs", false)) {
+			Integer id = Utils.integerOrNull(rawId);
+			if (id == null || id <= 0 || id > 10000) {
+				QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
+				continue;
+			}
+			DataLink data = config.isConfigurationSection("npcs." + id) ? new RegularDataLink(null, QuestCreator.inst(), "npc " + id, config, "npcs." + id) : new CompactDataLink(null, QuestCreator.inst(), "npc " + id, config, "npcs." + id);
+			NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
+			data.setComponent(npc);
+			npc.load(data);
+			npcs.put(id, npc);
+			// log
+			if (npc.getLastData().getLastError() == null) {
+				QuestCreator.inst().success("Loaded npc data " + id);
+			} else {
+				QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
+			}
+		}
 	}
 
 	public void loadModels(File file) {
@@ -326,7 +356,7 @@ public class ModuleManager {
 						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
 							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
 						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
-						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) || (quest.isUser(new PCUser(player)) && !quest.getModel().getAllowStop(parser))) {// can't stop
+						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) || (quest.isUser(new UserInfo(player)) && !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel
 							quest.stop(StopCause.GUI_CANCEL, false, false, true);
@@ -390,7 +420,7 @@ public class ModuleManager {
 							if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 							} else if (clickTypeStart != null && ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
-								Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(parser), model.getId());
+								Quest quest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(parser), model.getId());
 								if (quest != null) {// running
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission

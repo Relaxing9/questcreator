@@ -16,7 +16,7 @@ import org.bukkit.event.inventory.InventoryType.SlotType;
 import org.bukkit.inventory.ItemStack;
 
 import be.pyrrh4.pyrcore.PCLocale;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
@@ -69,7 +69,7 @@ public class ArgSystem extends CommandArgument {
 			Player player = paramPlayer.has(call) ? paramPlayer.getPlayer(call, false) : null;
 			// diverge (here "player" is the guy who chooses)
 			if (action.equalsIgnoreCase("diverge")) {
-				PCUser user = new PCUser(player);
+				UserInfo user = new UserInfo(player);
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user, paramQuest.getString(call));
 				String branchId = paramBranch.getString(call);
 				String objectId = paramObject.getString(call);

@@ -12,7 +12,7 @@ import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.StopCause;
 import be.pyrrh4.questcreator.module.activator.PlayerStatus;
-import be.pyrrh4.questcreator.module.activator.type.ActivatorNPC;
+import be.pyrrh4.questcreator.module.activator.type.ActivatorCitizensNPC;
 import be.pyrrh4.questcreator.module.gui.ConfirmGUI;
 import be.pyrrh4.questcreator.module.gui.QGui;
 import be.pyrrh4.questcreator.util.ClickType;
@@ -47,7 +47,7 @@ public class EventsCitizens implements Listener {
 		// an activator is linked to this NPC
 		final Player player = event.getClicker();
 		final NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(event.getNPC());
-		for (final ActivatorNPC activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorNPC.class).values()) {
+		for (final ActivatorCitizensNPC activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorCitizensNPC.class).values()) {
 			if (activator.getLastData().getLastError() != null) continue;
 			if (activator.getNpcId(player) != npc.getId()) continue;
 			if (!clickType.equals(activator.getInteractionClick(player))) return;

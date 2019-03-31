@@ -5,7 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataManager;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -60,7 +60,7 @@ public class QCDataManager extends DataManager {
 		this.questBoard = new QuestBoard();
 		questBoard.enable();
 		questBoard.initAsync(new Callback() { @Override public void callback() {
-			questBoard.pullAsync(PCUser.getUsers(Utils.getOnlinePlayers()), new Callback() {
+			questBoard.pullAsync(UserInfo.getUsers(Utils.getOnlinePlayers()), new Callback() {
 				@Override
 				public void callback() {
 					// resume quests
@@ -86,7 +86,7 @@ public class QCDataManager extends DataManager {
 		diskBoard.pullAsync(null);
 		questQueue.pullAsync();
 		userBoard.pullOnline();
-		questBoard.pullAsync(PCUser.getUsers(Utils.getOnlinePlayers()), null);
+		questBoard.pullAsync(UserInfo.getUsers(Utils.getOnlinePlayers()), null);
 	}
 
 	@Override

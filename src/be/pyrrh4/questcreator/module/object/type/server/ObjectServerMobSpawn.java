@@ -5,7 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.container.CPMob;
@@ -64,7 +64,7 @@ public class ObjectServerMobSpawn extends TimerObject {
 		Integer amount = getAmount(leader);
 		Boolean questLimitedMob = getQuestLimitedMob(leader);
 		for (int i = 0; i < amount; i++) {
-			Entity entity = mob.spawn(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader), leader);
+			Entity entity = mob.spawn(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader), leader);
 			if (questLimitedMob) {
 				quest.linkMob(entity);
 			}

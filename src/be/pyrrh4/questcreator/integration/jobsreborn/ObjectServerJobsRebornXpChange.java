@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 import com.gamingmesh.jobs.Jobs;
 import com.gamingmesh.jobs.container.Job;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -74,7 +74,7 @@ public class ObjectServerJobsRebornXpChange extends TimerObject {
 			QuestCreator.inst().error("Couldn't decode job " + jobName + " in object " + getId() + " in quest " + quest.getModel().getId() + " for " + leader.getName());
 			return CallResult.NONE;
 		}
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			if (operation.equals(Operation.ADD)) {
 				Jobs.getPlayerManager().getJobsPlayer(pl).getJobProgression(job).addExperience(value);
 			} else if (operation.equals(Operation.TAKE)) {

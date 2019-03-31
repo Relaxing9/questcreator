@@ -23,10 +23,10 @@ import be.pyrrh4.questcreator.module.activator.ParticleAssignable;
 import be.pyrrh4.questcreator.module.activator.PlayerStatus;
 import be.pyrrh4.questcreator.util.ClickType;
 
-public class ActivatorNPC extends Activator implements ParticleAssignable {
+public class ActivatorCitizensNPC extends Activator implements ParticleAssignable {
 
 	// base
-	private PPInteger id = addComponent(new PPInteger("id", this, null, 0, Integer.MAX_VALUE, true, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_NPCIDLORE.getLines()));
+	private PPInteger id = addComponent(new PPInteger("id", this, null, 0, Integer.MAX_VALUE, true, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CITIZENSNPCIDLORE.getLines()));
 	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quest_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
 	private PPEnum<ClickType> interactionClick = addComponent(new PPEnum<ClickType>("interaction_click", this, "false", ClickType.class, "click type", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE.getLines()));
 	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 4, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
@@ -45,7 +45,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
 	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
-	public ActivatorNPC(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public ActivatorCitizensNPC(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ActivatorType.NPC, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 

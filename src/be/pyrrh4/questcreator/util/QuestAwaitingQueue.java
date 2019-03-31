@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.module.StartCause;
 
@@ -13,16 +13,16 @@ public class QuestAwaitingQueue {
 	// base
 	private UUID uuid;
 	private String modelId;
-	private PCUser leader;
-	private List<PCUser> coopPlayers;
+	private UserInfo leader;
+	private List<UserInfo> coopPlayers;
 	private StartCause startCause;
 	private int priority = 0;
 
-	public QuestAwaitingQueue(UUID uuid, String modelId, PCUser leader, List<PCUser> coopPlayers, StartCause startCause, int priority) {
+	public QuestAwaitingQueue(UUID uuid, String modelId, UserInfo leader, List<UserInfo> coopPlayers, StartCause startCause, int priority) {
 		this.uuid = uuid;
 		this.modelId = modelId;
 		this.leader = leader;
-		this.coopPlayers = coopPlayers == null ? new ArrayList<PCUser>() : coopPlayers;
+		this.coopPlayers = coopPlayers == null ? new ArrayList<UserInfo>() : coopPlayers;
 		this.startCause = startCause;
 		this.priority = priority;
 	}
@@ -36,11 +36,11 @@ public class QuestAwaitingQueue {
 		return modelId;
 	}
 
-	public PCUser getLeader() {
+	public UserInfo getLeader() {
 		return leader;
 	}
 
-	public List<PCUser> getCoopPlayers() {
+	public List<UserInfo> getCoopPlayers() {
 		return coopPlayers;
 	}
 
@@ -61,7 +61,7 @@ public class QuestAwaitingQueue {
 	}
 
 	public boolean isOnline() {
-		return leader.getPlayer() != null && PCUser.getOnlinePlayers(coopPlayers).size() == coopPlayers.size();
+		return leader.getPlayer() != null && UserInfo.getOnlinePlayers(coopPlayers).size() == coopPlayers.size();
 	}
 
 	// methods

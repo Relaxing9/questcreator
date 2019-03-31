@@ -8,7 +8,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
@@ -43,7 +43,7 @@ public class ArgProgress extends CommandArgument {
 				Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
 				if (model != null) {
 					// not active quest
-					Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(target), model.getId());
+					Quest quest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(target), model.getId());
 					if (quest == null) {
 						QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
 						return;
@@ -55,13 +55,13 @@ public class ArgProgress extends CommandArgument {
 			// all quests
 			else {
 				// no quests
-				if (QuestCreator.inst().getData().getQuests().getElements(new PCUser(target)).isEmpty()) {
+				if (QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target)).isEmpty()) {
 					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(call.getSender(), "{player}", target.getName());
 					return;
 				}
 				// show all
 				else {
-					for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(target))) {
+					for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target))) {
 						showTree(sender, quest, admin);
 					}
 				}
@@ -79,7 +79,7 @@ public class ArgProgress extends CommandArgument {
 		QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_LEADER.send(sender, "{leader}", getPlayerText(quest.getLeader()));
 		// players
 		List<String> coop = Utils.emptyList();
-		for (PCUser coopUser : quest.getCoopUsers()) {
+		for (UserInfo coopUser : quest.getCoopUsers()) {
 			coop.add(getPlayerText(coopUser));
 		}
 		if (!coop.isEmpty()) {
@@ -112,7 +112,7 @@ public class ArgProgress extends CommandArgument {
 		QCLocale.MISC_QUESTCREATOR_QUESTDETAILFOOTER.send(sender);
 	}
 
-	private String getPlayerText(PCUser user) {
+	private String getPlayerText(UserInfo user) {
 		OfflinePlayer pl = user.getOfflinePlayer();
 		return "§b" + pl.getName() + (pl.isOnline() ? " §a(●)" : " §c(⨯)") + "§7";
 	}

@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataSingleton;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -41,7 +41,7 @@ public class QuestQueue extends DataSingleton {
 		return queue.containsKey(model) ? Collections.unmodifiableList(queue.get(model)) : new ArrayList<QuestAwaitingQueue>();
 	}
 
-	public QuestAwaitingQueue get(String modelId, PCUser leader, List<PCUser> coopUsers) {
+	public QuestAwaitingQueue get(String modelId, UserInfo leader, List<UserInfo> coopUsers) {
 		List<QuestAwaitingQueue> queue = this.queue.get(modelId);
 		if (queue != null) {
 			for (QuestAwaitingQueue awaiting : queue) {
@@ -87,7 +87,7 @@ public class QuestQueue extends DataSingleton {
 			List<QuestAwaitingQueue> toDelete = new ArrayList<QuestAwaitingQueue>();
 			final int initialSize = queue.size();
 			for (QuestAwaitingQueue awaiting : Utils.asList(queue)) {
-				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, awaiting.getStartCause(), awaiting.getLeader().getPlayer(), PCUser.getOnlinePlayers(awaiting.getCoopPlayers())).equals(CheckResult.STARTED)) {
+				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, awaiting.getStartCause(), awaiting.getLeader().getPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers())).equals(CheckResult.STARTED)) {
 					queue.remove(awaiting);
 					toDelete.add(awaiting);
 				}
@@ -172,11 +172,11 @@ public class QuestQueue extends DataSingleton {
 				UUID id = UUID.fromString(set.getString("id"));
 				String modelId = set.getString("model_id");
 				String[] leaderRaw = set.getString("leader_id").split("_");
-				PCUser leader = new PCUser(UUID.fromString(leaderRaw[0]), leaderRaw[1]);
-				List<PCUser> coopPlayers = new ArrayList<PCUser>();
+				UserInfo leader = new UserInfo(UUID.fromString(leaderRaw[0]), leaderRaw[1]);
+				List<UserInfo> coopPlayers = new ArrayList<UserInfo>();
 				for (String raw : Utils.split(",", set.getString("players_ids"), false)) {
 					String split[] = raw.split("_");
-					coopPlayers.add(new PCUser(UUID.fromString(split[0]), split[1]));
+					coopPlayers.add(new UserInfo(UUID.fromString(split[0]), split[1]));
 				}
 				StartCause startCause = Utils.valueOfOrNull(StartCause.class, set.getString("start_cause"));
 				int priority = set.getInt("priority");

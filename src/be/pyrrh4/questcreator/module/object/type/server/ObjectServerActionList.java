@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
@@ -104,7 +104,7 @@ public class ObjectServerActionList extends TimerObject {
 			// action 'MESSAGE [message]'
 			if (action.equals("MESSAGE")) {
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
-				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
+				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(UserInfo.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'COMMAND [execution_type] [leader_only] [command]'
@@ -124,8 +124,8 @@ public class ObjectServerActionList extends TimerObject {
 				Replacer replacer = new Replacer(messageReplacers.get(quest));
 				// perform
 				if (executionType != null && leaderOnly != null && command != null && !disallowedCommands.contains(command)) {
-					Set<PCUser> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
-					for (Player player : PCUser.getOnlinePlayers(players)) {
+					Set<UserInfo> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
+					for (Player player : UserInfo.getOnlinePlayers(players)) {
 						Bukkit.dispatchCommand(executionType.equals(ExecutionType.AS_PLAYER) ? player : Bukkit.getConsoleSender(), replacer.apply(command.replace("{player}", player.getName())));
 					}
 				}
@@ -142,7 +142,7 @@ public class ObjectServerActionList extends TimerObject {
 				String[] split = params[3].split(",");
 				String title = split[0];
 				String subtitle = split[1];
-				new Title(title, subtitle, fadeIn, duration, fadeOut).send(PCUser.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
+				new Title(title, subtitle, fadeIn, duration, fadeOut).send(UserInfo.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'SOUND [type] [volume] [pitch]'
@@ -151,7 +151,7 @@ public class ObjectServerActionList extends TimerObject {
 				Sound sound = Sound.from(params[0]);
 				float volume = params.length > 1 ? Float.parseFloat(params[1]) : 1F;
 				float pitch = params.length > 1 ? Float.parseFloat(params[2]) : 1F;
-				sound.play(PCUser.getOnlinePlayers(quest.getUsers()), volume, pitch);
+				sound.play(UserInfo.getOnlinePlayers(quest.getUsers()), volume, pitch);
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'PARTICLES [type] [amount] [quest players only] [world,x,y,z]'
@@ -162,7 +162,7 @@ public class ObjectServerActionList extends TimerObject {
 				boolean questPlayersOnly = Boolean.parseBoolean(params[2]);
 				Location location = Utils.unserializeWXYZLocation(params[3]);
 				for (int i = 0; i < amount; i++) {
-					ParticleManager.INSTANCE.send(particleType, location, 1.0F, 1, questPlayersOnly ? PCUser.getOnlinePlayers(quest.getUsers()) : location.getWorld().getPlayers());
+					ParticleManager.INSTANCE.send(particleType, location, 1.0F, 1, questPlayersOnly ? UserInfo.getOnlinePlayers(quest.getUsers()) : location.getWorld().getPlayers());
 				}
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
@@ -173,7 +173,7 @@ public class ObjectServerActionList extends TimerObject {
 				int level = Integer.parseInt(params[1]);
 				int duration = Integer.parseInt(params[2]);
 				PotionEffect effect = new PotionEffect(effectType, duration, level == 0 ? 0 : level - 1);
-				for (Player player : PCUser.getOnlinePlayers(quest.getUsers())) {
+				for (Player player : UserInfo.getOnlinePlayers(quest.getUsers())) {
 					player.addPotionEffect(effect);
 				}
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;

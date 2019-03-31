@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -49,7 +49,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 	@Override
 	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player) {
 		// quest player and correct event
-		if (player != null && quest.isUser(new PCUser(player)) && Utils.instanceOf(rawEvent, eventClass)) {
+		if (player != null && quest.isUser(new UserInfo(player)) && Utils.instanceOf(rawEvent, eventClass)) {
 			// leader only
 			Player leader = quest.getLeader().getPlayer();
 			if (getForLeaderOnly(leader) && !player.equals(leader)) {

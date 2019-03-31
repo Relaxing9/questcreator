@@ -5,7 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -59,7 +59,7 @@ public class ObjectServerMoneyChange extends TimerObject {
 		Player leader = quest.getLeader().getPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		for (Player pl : PCUser.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
 			if (operation.equals(Operation.ADD)) {
 				if (PyrCore.inst().getVaultIntegration() != null) PyrCore.inst().getVaultIntegration().add(pl, value);
 			} else if (operation.equals(Operation.SET)) {

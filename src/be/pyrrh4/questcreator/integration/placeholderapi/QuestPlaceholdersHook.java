@@ -2,7 +2,7 @@ package be.pyrrh4.questcreator.integration.placeholderapi;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.util.Pair;
 import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -25,7 +25,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		// %questcreator_status_<model id>%
 		if (params.toLowerCase().startsWith("status_")) {
 			String modelId = params.substring("status_".length());
-			Quest quest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(player), modelId);
+			Quest quest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(player), modelId);
 			if (quest != null) {
 				return quest.getState().toString().toLowerCase();
 			}

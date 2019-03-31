@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.gui.FilledGUI;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
@@ -236,7 +236,7 @@ public class QGui extends ContainerParseable {
 	public static FilledGUI buildActiveQuests(final Player parser, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
 		// get content
 		final List<QGuiItem> content = new ArrayList<QGuiItem>();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(parser))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(parser))) {
 			addQuest(quest.getModel(), content);
 		}
 		// create GUI

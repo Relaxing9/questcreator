@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 import com.sucy.skill.SkillAPI;
 import com.sucy.skill.api.player.PlayerData;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -71,7 +71,7 @@ public class ObjectServerSkillAPIPointsChange extends TimerObject {
 		Integer value = getValue(leader);
 		if (SkillAPI.getClasses().containsKey(className)) {
 			String group = SkillAPI.getClasses().get(className).getGroup();
-			for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+			for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 				PlayerData data = SkillAPI.getPlayerData(pl);
 				if (data.hasClass(group)) {
 					if (operation.equals(Operation.ADD)) {

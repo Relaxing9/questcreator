@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.container.CPPotionEffect;
@@ -40,7 +40,7 @@ public class ObjectServerPlayerEffectsRemove extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().getPlayer();
-		for (Player player : PCUser.getOnlinePlayers(quest.getUsers())) {
+		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			for (CPPotionEffect effect : effects.getElements().values()) {
 				effect.remove(player, leader);
 			}

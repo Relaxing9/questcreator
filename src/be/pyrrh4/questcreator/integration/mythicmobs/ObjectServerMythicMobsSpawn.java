@@ -5,7 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -73,7 +73,7 @@ public class ObjectServerMythicMobsSpawn extends TimerObject {
 		try {
 			BukkitAPIHelper api = MythicMobs.inst().getAPIHelper();
 			for (int i = 0; i < amount; i++) {
-				Entity entity = api.spawnMythicMob(mobId, getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader));
+				Entity entity = api.spawnMythicMob(mobId, getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader));
 				if (questLimitedMob) {
 					quest.linkMob(entity);
 				}

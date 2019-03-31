@@ -1,0 +1,25 @@
+#----------------------------------------------------------------------------------------------------
+# Client-side NPCs for QuestCreator
+#----------------------------------------------------------------------------------------------------
+
+npcs:
+
+  # Example NPC
+  1: # This is the NPC id, must be between 1 and 10000
+    name: 'My NPC' # Name of the NPC
+    skin: 6833a1c9-95a5-4c79-bc1f-45341ec0ff40 # Skin of the NPC (must be an UUID)
+    location: world,0,0,0 # Default location
+    target_distance: 5.0 # The NPC will look at the player if he's below that distance
+    status: [] # List of status ; can be ON_FIRE, CROUCHED, SPRINTING, INTERACT, INVISIBLE, GLOWING, ELYTRA
+    held_item: # Held item
+      type: DIAMOND_SWORD
+    held_item_off: # Held item in off-hand (1.9+)
+      type: SHIELD
+    boots: # Boots
+      type: DIAMOND_BOOTS
+    leggings: # Leggings
+      type: DIAMOND_LEGGINGS
+    chestplate: # Chestplate
+      type: DIAMOND_CHESTPLATE
+    helmet: # Helmet
+      type: DIAMOND_HELMET

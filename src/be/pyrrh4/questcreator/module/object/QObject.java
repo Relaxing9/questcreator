@@ -7,7 +7,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.inventory.ClickType;
 
 import be.pyrrh4.pyrcore.PCLocale;
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.messenger.Text;
 import be.pyrrh4.pyrcore.lib.parseable.ContainerParseable;
@@ -176,7 +176,7 @@ public abstract class QObject extends ContainerParseable {
 	public void preMessageSound(Quest quest) {
 		Player leader = quest.getLeader().getPlayer();
 		if (leader == null) return;
-		List<Player> players = PCUser.getOnlinePlayers(quest.getUsers());
+		List<Player> players = UserInfo.getOnlinePlayers(quest.getUsers());
 		// message
 		Text message = getMessage(leader);
 		if (message != null) {
@@ -189,7 +189,7 @@ public abstract class QObject extends ContainerParseable {
 	public void postMessageSound(Quest quest) {
 		Player leader = quest.getLeader().getPlayer();
 		if (leader == null) return;
-		List<Player> players = PCUser.getOnlinePlayers(quest.getUsers());
+		List<Player> players = UserInfo.getOnlinePlayers(quest.getUsers());
 		// message
 		Text postMessage = getPostMessage(leader);
 		if (postMessage != null) {

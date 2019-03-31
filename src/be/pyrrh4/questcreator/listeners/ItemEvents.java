@@ -11,7 +11,7 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.event.PlayerCraftedItemEvent;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QuestCreator;
@@ -44,7 +44,7 @@ public class ItemEvents implements Listener {
 		// TODO : add an option that allows the item to be dropped if there's a certain quest object active ?
 		Player player = event.getPlayer();
 		ItemStack item = event.getItemDrop().getItemStack();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new PCUser(player))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (quest.isItemLinked(item)) {
 				event.setCancelled(true);
 				player.updateInventory();

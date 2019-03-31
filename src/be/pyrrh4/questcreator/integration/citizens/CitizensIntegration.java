@@ -19,10 +19,10 @@ import net.citizensnpcs.api.npc.NPC;
 public class CitizensIntegration extends PluginIntegration {
 
 	// base
-	public QObjectType OBJECT_PLAYER_NPC_INTERACT;
-	public QObjectType OBJECT_PLAYER_NPC_KILL;
-	public QObjectType OBJECT_SERVER_NPC_DISPLAY_CHANGE;
-	public QObjectType OBJECT_SERVER_NPC_MOVE;
+	public QObjectType OBJECT_PLAYER_CITIZENS_NPC_INTERACT;
+	public QObjectType OBJECT_PLAYER_CITIZENS_NPC_KILL;
+	public QObjectType OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE;
+	public QObjectType OBJECT_SERVER_CITIZENS_NPC_MOVE;
 	private Map<Integer, NpcData> knownNpcs = new HashMap<Integer, NpcData>();
 
 	public CitizensIntegration(String pluginName) {
@@ -60,10 +60,10 @@ public class CitizensIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_PLAYER_NPC_INTERACT = QObjectType.registerType("PLAYER_NPC_INTERACT", ObjectPlayerNpcInteract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
-		this.OBJECT_PLAYER_NPC_KILL = QObjectType.registerType("PLAYER_NPC_KILL", ObjectPlayerNpcKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
-		this.OBJECT_SERVER_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_NPC_DISPLAY_CHANGE", ObjectServerNpcDisplayChange.class, Category.SERVER, CPLocation.Need.USELESS, "Citizens");
-		this.OBJECT_SERVER_NPC_MOVE = QObjectType.registerType("SERVER_NPC_MOVE", ObjectServerNpcMove.class, Category.SERVER, CPLocation.Need.REQUIRED, "Citizens");
+		this.OBJECT_PLAYER_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_CITIZENS_NPC_INTERACT", ObjectCitizensPlayerNpcInteract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_PLAYER_CITIZENS_NPC_KILL = QObjectType.registerType("PLAYER_CITIZENS_NPC_KILL", ObjectCitizensPlayerNpcKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_CITIZENS_NPC_DISPLAY_CHANGE", ObjectCitizensServerNpcDisplayChange.class, Category.SERVER, CPLocation.Need.USELESS, "Citizens");
+		this.OBJECT_SERVER_CITIZENS_NPC_MOVE = QObjectType.registerType("SERVER_CITIZENS_NPC_MOVE", ObjectCitizensServerNpcMove.class, Category.SERVER, CPLocation.Need.REQUIRED, "Citizens");
 		// events
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsCitizens(), QuestCreator.inst());
 		// register
@@ -77,10 +77,10 @@ public class CitizensIntegration extends PluginIntegration {
 			npc.getGoals().clear();
 		}
 		// object types
-		this.OBJECT_PLAYER_NPC_INTERACT = OBJECT_PLAYER_NPC_INTERACT.unregister();
-		this.OBJECT_PLAYER_NPC_KILL = OBJECT_PLAYER_NPC_KILL.unregister();
-		this.OBJECT_SERVER_NPC_DISPLAY_CHANGE = OBJECT_SERVER_NPC_DISPLAY_CHANGE.unregister();
-		this.OBJECT_SERVER_NPC_MOVE = OBJECT_SERVER_NPC_MOVE.unregister();
+		this.OBJECT_PLAYER_CITIZENS_NPC_INTERACT = OBJECT_PLAYER_CITIZENS_NPC_INTERACT.unregister();
+		this.OBJECT_PLAYER_CITIZENS_NPC_KILL = OBJECT_PLAYER_CITIZENS_NPC_KILL.unregister();
+		this.OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE = OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE.unregister();
+		this.OBJECT_SERVER_CITIZENS_NPC_MOVE = OBJECT_SERVER_CITIZENS_NPC_MOVE.unregister();
 		// unregister events
 		if (listeners != null) {
 			HandlerList.unregisterAll(listeners);

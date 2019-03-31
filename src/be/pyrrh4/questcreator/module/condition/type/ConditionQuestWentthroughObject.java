@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -89,7 +89,7 @@ public class ConditionQuestWentthroughObject extends Condition {
 
 	public static boolean has(Player player, Model model, Branch branch, QObject object, boolean lastCompletionOnly) {
 		// active quest
-		Quest activeQuest = QuestCreator.inst().getData().getQuests().getElement(new PCUser(player), model.getId());
+		Quest activeQuest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(player), model.getId());
 		if (activeQuest != null) {
 			for (FollowedObjectData followed : activeQuest.getFollowedPath()) {
 				if (followed.equals(branch.getId(), object.getId())) {

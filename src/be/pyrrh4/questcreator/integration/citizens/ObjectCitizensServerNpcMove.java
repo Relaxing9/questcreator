@@ -8,7 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -23,14 +23,14 @@ import be.pyrrh4.questcreator.quest.BranchProgression;
 import be.pyrrh4.questcreator.quest.ObjectProgression;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectServerNpcMove extends TimerObject {
+public class ObjectCitizensServerNpcMove extends TimerObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "WALK_TO", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 
-	public ObjectServerNpcMove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_NPC_MOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ObjectCitizensServerNpcMove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_CITIZENS_NPC_MOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
@@ -82,7 +82,7 @@ public class ObjectServerNpcMove extends TimerObject {
 			Location loc = npc.getLocation();
 			// was never spawned, so just teleport him there regardless of the operation
 			if (loc == null) {
-				ent.spawn(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader));
+				ent.spawn(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader));
 				progress.setCurrent(1D);
 				return CallResult.COMPLETE;
 			} else {
@@ -92,13 +92,13 @@ public class ObjectServerNpcMove extends TimerObject {
 		// teleport
 		Operation operation = getOperation(leader);
 		if (operation.equals(Operation.TELEPORT)) {
-			ent.teleport(getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader), TeleportCause.PLUGIN);
+			ent.teleport(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader), TeleportCause.PLUGIN);
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
 		}
 		// move
 		else if (operation.equals(Operation.WALK_TO) || operation.equals(Operation.WALK_TO_WAIT_COMPLETION)) {
-			Location loc = getLocation().getLocationOrRandom(leader, PCUser.getOnlinePlayers(quest.getUsers()), leader);
+			Location loc = getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader);
 			// navigator
 			ent.getNavigator().setTarget(loc);
 			// goal

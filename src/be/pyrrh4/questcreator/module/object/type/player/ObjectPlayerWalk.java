@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import be.pyrrh4.pyrcore.data.PCUser;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -59,7 +59,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 			if (walkType.equals(WalkType.WALK_TO)) {
 				// check remaining distance
 				double remaining = 0D;
-				for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+				for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 					if (!getLocation().isValid(pl, leader)) {
 						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {
@@ -76,7 +76,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 			else if (walkType.equals(WalkType.WALK_AWAY_FROM)) {
 				// check remaining distance
 				double remaining = 0D;
-				for (Player pl : PCUser.getOnlinePlayers(quest.getUsers())) {
+				for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 					if (getLocation().isValid(pl, leader)) {
 						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {
