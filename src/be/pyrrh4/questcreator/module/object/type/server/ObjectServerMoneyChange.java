@@ -56,7 +56,7 @@ public class ObjectServerMoneyChange extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
 		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
@@ -73,7 +73,7 @@ public class ObjectServerMoneyChange extends TimerObject {
 				double balance = PyrCore.inst().getVaultIntegration().get(pl);
 				if (balance < value) {
 					if (PyrCore.inst().getVaultIntegration() != null) PyrCore.inst().getVaultIntegration().take(pl, balance);
-					QuestCreator.inst().warning("Player " + pl.getName() + " hasn't enough money so only took " + Utils.round(balance) + " for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					QuestCreator.inst().warning("Player " + pl.getName() + " hasn't enough money so only took " + Utils.round(balance) + " for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 				} else {
 					if (PyrCore.inst().getVaultIntegration() != null) PyrCore.inst().getVaultIntegration().take(pl, value);
 				}

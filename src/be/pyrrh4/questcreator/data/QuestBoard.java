@@ -101,7 +101,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	 */
 	public List<Quest> getElements(UserInfo user, Group group) {
 		List<Quest> quests = new ArrayList<Quest>();
-		List<String> groupQuests = group.getQuests(user.getPlayer());
+		List<String> groupQuests = group.getQuests(user.toPlayer());
 		for (Quest quest : activeQuests.values()) {
 			if (groupQuests.contains(quest.getModel().getId()) && quest.isUser(user)) {
 				quests.add(quest);

@@ -121,7 +121,7 @@ public class ObjectServerFireworkSpawn extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		FireworkEffect effect = FireworkEffect.builder().with(getFireworkType(leader)).withColor(COLORS.get(getFireworkColor(leader)))
 				.withFade(COLORS.get(getFireworkFadeColor(leader))).flicker(getFireworkFlicker(leader)).trail(getFireworkTrail(leader)).build();
 		Collection<Player> allPlayers = UserInfo.getOnlinePlayers(quest.getUsers());

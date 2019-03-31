@@ -73,7 +73,7 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			// min length
 			int min = getMinLength(leader);

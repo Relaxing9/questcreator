@@ -2,61 +2,227 @@ package be.pyrrh4.questcreator.data;
 
 import java.io.File;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import be.pyrrh4.pyrcore.PyrCore;
 import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataBoard;
 import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
+import be.pyrrh4.pyrcore.lib.event.UserDataProfileChangedEvent;
 import be.pyrrh4.pyrcore.lib.util.Utils;
+import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.Quest.PauseResult;
+import be.pyrrh4.questcreator.quest.QuestAwaiting;
 
-public class UserBoard extends DataBoard<QCUser> {
+public class UserBoard extends DataBoard<QCUser> implements Listener {
 
 	// fields
-	Map<UUID, QCUser> online = new HashMap<UUID, QCUser>();
+	private Map<UserInfo, QCUser> cache = new HashMap<UserInfo, QCUser>();
 
-	// methods
-	public Map<UUID, QCUser> getAll() {
-		return Collections.unmodifiableMap(online);
+	// get
+	public Map<UserInfo, QCUser> getCache() {
+		return Collections.unmodifiableMap(cache);
 	}
 
 	@Override
 	public QCUser getElement(Object param) {
-		if (param instanceof Player) {
-			return online.get(((Player) param).getUniqueId());
+		if (param instanceof OfflinePlayer) {
+			return cache.get(new UserInfo((OfflinePlayer) param));
 		} else if (param instanceof UUID) {
-			return online.get((UUID) param);
+			return cache.get(new UserInfo((UUID) param));
 		} else if (param instanceof UserInfo) {
-			UserInfo user = (UserInfo) param;
-			return user.isCurrentProfile() && user.getPlayer() != null ? online.get(user.getUniqueId()) : null;// TODO : in some way, allow manipulations on offline players
+			return cache.get((UserInfo) param);
 		}
 		throw new IllegalArgumentException("param type " + param.getClass() + " isn't allowed");
 	}
 
+	// methods
 	public void pullOnline() {
+		// get users
+		final List<QCUser> toPull = new ArrayList<QCUser>();
 		for (Player pl : Utils.getOnlinePlayers()) {
-			UUID uuid = pl.getUniqueId();
-			if (!online.containsKey(uuid)) {
-				online.put(uuid, new QCUser(new UserInfo(pl.getUniqueId())));
-			}
+			UserInfo info = new UserInfo(pl);
+			QCUser user = cache.get(info);
+			if (user == null) cache.put(info, user = new QCUser(info));// add to cache
+			toPull.add(user);// add to pull
 		}
-		pullAsync(online.values(), new Callback() { @Override public void callback() {
-			for (Player player : Utils.getOnlinePlayers()) {
-				QCUser user = online.get(player.getUniqueId());
-				if (user.isJournalToggle()) {
-					QuestCreator.inst().getJournalUtils().give(player);
-				} else if (QuestCreator.inst().getJournalUtils().has(player)) {
-					QuestCreator.inst().getJournalUtils().remove(player);
+		// pull users
+		pullAsync(toPull, new Callback() {
+			@Override
+			public void callback() {
+				for (QCUser user : toPull) {
+					Player player = user.getInfo().toPlayer();
+					if (player != null) {
+						// update journal
+						if (user.isJournalToggle()) {
+							QuestCreator.inst().getJournalUtils().give(player);
+						} else if (QuestCreator.inst().getJournalUtils().has(player)) {
+							QuestCreator.inst().getJournalUtils().remove(player);
+						}
+					}
 				}
 			}
-		}});
+		});
+	}
+
+	/**
+	 * Loads an user, overwriting the current cached data if any is present.
+	 * @param info the user info
+	 * @param finalCallback final callback (or null)
+	 */
+	public void loadUser(final UserInfo info, final Callback finalCallback) {
+		// get user or add to cache
+		QCUser user;
+		if (cache.containsKey(info)) {
+			user = cache.get(info);
+		} else {
+			cache.put(info, user = new QCUser(info));
+		}
+		// pull user
+		user.pullAsync(new Callback() {
+			@Override
+			public void callback() {
+				// not online
+				final Player player = info.toPlayer();
+				if (player == null) {
+					// final callback (early)
+					if (finalCallback != null) finalCallback.callback();
+					return;
+				}
+				// notify model loading errors
+				if (QCPerm.QUESTCREATOR_COMMAND_EDIT.has(player) || QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+					QuestCreator.inst().getModuleManager().notifyLoadingErrors(player);
+				}
+				// pull quests
+				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(info), new Callback() {
+					@Override
+					public void callback() {
+						// resume and auto start quests
+						QuestCreator.inst().getQuestManager().resumeQuests(player);
+						QuestCreator.inst().getQuestManager().autoStartQuests(player);
+
+						// add journal
+						if (QCUser.get(player).isJournalToggle()) {
+							QuestCreator.inst().getJournalUtils().give(player);
+						}
+
+						// camera mode settings
+						for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+							if (quest.isCameraMode()) {
+								// update fly settings
+								player.setAllowFlight(true);
+								player.setFlying(true);
+								// show and fly speed
+								Utils.hideFromAll(player);
+								player.setFlySpeed(0.005F);
+								break;
+							}
+						}
+
+						// scoreboard
+						QuestCreator.inst().getQuestManager().updateScoreboard(player);
+
+						// final callback
+						if (finalCallback != null) finalCallback.callback();
+					}
+				});
+			}
+		});
+	}
+
+	/**
+	 * Use this with caution, you shouldn't unload an online player. This is called automatically when an user switches profile.
+	 * @param info the user info
+	 */
+	public void unloadUser(UserInfo info) {
+		// loaded
+		QCUser user = cache.remove(info);
+		if (user != null) {
+			// pause quests
+			List<Quest> toSave = new ArrayList<Quest>(), toDelete = new ArrayList<Quest>();
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(user.getInfo())) {
+				PauseResult result = quest.pauseQuest();
+				if (result.equals(PauseResult.MUST_DELETE)) {
+					toDelete.add(quest);
+				} else if (result.equals(PauseResult.MUST_SAVE)) {
+					toSave.add(quest);
+				}
+				QuestCreator.inst().getData().getQuests().clean(quest);
+			}
+			QuestCreator.inst().getData().getQuests().pushAsync(toSave);
+			QuestCreator.inst().getData().getQuests().deleteAsync(toDelete);
+
+			// not online
+			Player player = info.toPlayer();
+			if (player == null) {
+				return;
+			}
+
+			// leave awaiting quests
+			QuestAwaiting awaiting = QuestCreator.inst().getQuestManager().getAwaitingQuest(player);
+			if (awaiting != null) {
+				awaiting.leave(player);
+			}
+
+			// remove journal
+			QuestCreator.inst().getJournalUtils().remove(player);
+
+			// reset camera mode settings
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(user.getInfo())) {
+				if (quest.isCameraMode()) {
+					// update fly settings
+					player.setAllowFlight(false);
+					player.setFlying(false);
+					// show and speed
+					Utils.showToAll(player);
+					Utils.resetFlySpeed(player);
+					Utils.resetWalkSpeed(player);
+					break;
+				}
+			}
+
+			// remove scoreboard
+			if (QuestCreator.inst().getQuestManager().getScoreboards().containsKey(player)) {
+				QuestCreator.inst().getQuestManager().getScoreboards().remove(player).deactivate();
+			}
+		}
+	}
+
+	// events
+	@EventHandler(priority = EventPriority.LOW)
+	public void event(PlayerJoinEvent event) {
+		loadUser(new UserInfo(event.getPlayer()), null);
+	}
+
+	@EventHandler(priority = EventPriority.LOW)
+	public void event(UserDataProfileChangedEvent event) {
+		// unload
+		UserInfo user = event.getUser();
+		unloadUser(user);
+		// load if online
+		if (user.toPlayer() != null) {
+			loadUser(user, null);
+		}
+	}
+
+	@EventHandler(priority = EventPriority.HIGH)
+	public void event(PlayerQuitEvent event) {
+		unloadUser(new UserInfo(event.getPlayer()));
 	}
 
 	// data
@@ -93,7 +259,7 @@ public class UserBoard extends DataBoard<QCUser> {
 	// MySQL
 	@Override
 	protected final String getMySQLTable() {
-		return "questcreator_users";
+		return "questcreator_users_v2";
 	}
 
 	@Override
@@ -102,25 +268,9 @@ public class UserBoard extends DataBoard<QCUser> {
 				// create table if not exists
 				"CREATE TABLE IF NOT EXISTS `" + getMySQLTable() + "`("
 				+ "id VARCHAR(100) NOT NULL,"
-				+ "quest_history LONGTEXT NOT NULL,"
-				+ "quest_cooldown_end TEXT NOT NULL,"
-				+ "variables TEXT NOT NULL,"
-				+ "npcs LONGTEXT NOT NULL,"
-				+ "journal LONGTEXT NOT NULL,"
-				+ "journal_toggle TINYINT(1) NOT NULL,"
+				+ "data LONGTEXT NOT NULL,"
 				+ "PRIMARY KEY(id)"
-				+ ") ENGINE=InnoDB DEFAULT CHARSET=?;"
-				// create NPC column if doesn't exist yet (https://stackoverflow.com/a/45548042) TODO : remove this later
-				+ "DROP PROCEDURE IF EXISTS `addNpcRow`;" 
-				+ "DELIMITER //" 
-				+ "CREATE PROCEDURE `addNpcRow`()" 
-				+ "BEGIN" 
-				+ "  DECLARE CONTINUE HANDLER FOR SQLEXCEPTION BEGIN END;" 
-				+ "  ALTER TABLE `" + getMySQLTable() + "` ADD COLUMN `npcs` INTEGER;" 
-				+ "END //" 
-				+ "DELIMITER ;" 
-				+ "CALL `addNpcRow`();" 
-				+ "DROP PROCEDURE `addNpcRow`;", "utf8");
+				+ ") ENGINE=InnoDB DEFAULT CHARSET=?;", "utf8");
 	}
 
 	@Override

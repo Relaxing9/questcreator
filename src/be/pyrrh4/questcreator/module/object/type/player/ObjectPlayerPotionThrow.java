@@ -51,13 +51,13 @@ public class ObjectPlayerPotionThrow extends EventObject<PotionSplashEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PotionSplashEvent event, Player player) {
 		ThrownPotion potion = event.getPotion();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		PotionEffectType effect = getEffect(leader);
 		if (getLocation().isValid(potion.getLocation(), player, leader) && (effect != null ? hasEffect(potion, effect) : true)) {
 			progress.alterCurrent(1D);

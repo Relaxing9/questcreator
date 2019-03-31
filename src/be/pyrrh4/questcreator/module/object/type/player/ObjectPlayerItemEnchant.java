@@ -44,14 +44,14 @@ public class ObjectPlayerItemEnchant extends EventObject<EnchantItemEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EnchantItemEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEnchantBlock() == null ? player.getLocation() : event.getEnchantBlock().getLocation(), player, leader) && item.isValid(event.getItem(), false, leader)) {
 			progress.alterCurrent(event.getItem().getAmount());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;

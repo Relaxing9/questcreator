@@ -48,7 +48,7 @@ public class ObjectServerNpcShow extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
 		Integer npcId = Utils.integerOrNull(npcData.getId());
 		// unknown npc

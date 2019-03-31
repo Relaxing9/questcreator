@@ -63,7 +63,7 @@ public class ObjectServerMobTeleport extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		if (getLocation().isValid()) {
-			Player leader = quest.getLeader().getPlayer();
+			Player leader = quest.getLeader().toPlayer();
 			World world = getLocation().isWorld() ? getLocation().getWorld(leader) : getLocation().getBase(leader).getWorld();
 			Location teleportTo = getTeleportTo(leader);
 			Integer amount = getAmount(leader);

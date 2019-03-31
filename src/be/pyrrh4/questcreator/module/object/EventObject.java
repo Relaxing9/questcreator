@@ -51,7 +51,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 		// quest player and correct event
 		if (player != null && quest.isUser(new UserInfo(player)) && Utils.instanceOf(rawEvent, eventClass)) {
 			// leader only
-			Player leader = quest.getLeader().getPlayer();
+			Player leader = quest.getLeader().toPlayer();
 			if (getForLeaderOnly(leader) && !player.equals(leader)) {
 				return CallResult.NONE;
 			}
@@ -59,7 +59,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 			T event = (T) rawEvent;
 			CallResult result = progressInner(quest, activeBranch, progress, event, player);
 			// cancel event eventually
-			if (result.isAtLeast(CallResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().getPlayer())) {
+			if (result.isAtLeast(CallResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {
 				((Cancellable) event).setCancelled(true);
 			}
 			return result;

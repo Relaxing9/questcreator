@@ -55,7 +55,7 @@ public class ObjectRandom extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		List<String> setting = getRandom(leader);
 		if (setting != null) {
 			// get all done goto
@@ -93,7 +93,7 @@ public class ObjectRandom extends TimerObject {
 						break;
 					}
 				} catch (Throwable ignored) {
-					QuestCreator.inst().error("Couldn't decode option '" + random + "' of object " + getId() + " in branch " + activeBranch.getBranchId() + " of quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					QuestCreator.inst().error("Couldn't decode option '" + random + "' of object " + getId() + " in branch " + activeBranch.getBranchId() + " of quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 				}
 			}
 			// no goto, maybe the all_done one if specified ?

@@ -3,7 +3,6 @@ package be.pyrrh4.questcreator.module.object.type.server;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -57,7 +56,7 @@ public class ObjectServerActionList extends TimerObject {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		List<String> actions = getActions(quest.getLeader().getPlayer());
+		List<String> actions = getActions(quest.getLeader().toPlayer());
 		int goal = actions.size();
 		if (goal != 0) {
 			String last = actions.get(goal - 1);
@@ -82,7 +81,7 @@ public class ObjectServerActionList extends TimerObject {
 			}
 		}
 		// complete
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		List<String> rawActions = getActions(leader);
 		int index = (int) progress.getCurrent();
 		if (index >= rawActions.size()) {
@@ -124,8 +123,7 @@ public class ObjectServerActionList extends TimerObject {
 				Replacer replacer = new Replacer(messageReplacers.get(quest));
 				// perform
 				if (executionType != null && leaderOnly != null && command != null && !disallowedCommands.contains(command)) {
-					Set<UserInfo> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
-					for (Player player : UserInfo.getOnlinePlayers(players)) {
+					for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null))) {
 						Bukkit.dispatchCommand(executionType.equals(ExecutionType.AS_PLAYER) ? player : Bukkit.getConsoleSender(), replacer.apply(command.replace("{player}", player.getName())));
 					}
 				}
@@ -184,11 +182,11 @@ public class ObjectServerActionList extends TimerObject {
 				Branch branch = quest.getModel().getBranch(params[0]);
 				QObject object = branch.getObject(params[1]);
 				if (!object.getType().getCategory().equals(Category.SERVER)) {
-					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (not a SERVER object) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (not a SERVER object) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 					return progressInner(quest, activeBranch, progress);
 				}
 				if (object.getType().equals(QObjectType.SERVER_ACTION_LIST)) {
-					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (can't run a SERVER_ACTION_LIST in an object of same type) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (can't run a SERVER_ACTION_LIST in an object of same type) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 					return progressInner(quest, activeBranch, progress);
 				}
 				object.progress(quest, null, new ObjectProgression(quest), null, null);
@@ -219,13 +217,13 @@ public class ObjectServerActionList extends TimerObject {
 				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// unknown action, skip it
-			QuestCreator.inst().error("Unknown action type for '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+			QuestCreator.inst().error("Unknown action type for '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			return CallResult.NONE;
 		}
 		// can't decode action
 		catch (Throwable exception) {
 			exception.printStackTrace();
-			QuestCreator.inst().error("Couldn't decode action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+			QuestCreator.inst().error("Couldn't decode action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			return CallResult.NONE;
 		}
 	}

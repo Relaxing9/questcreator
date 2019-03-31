@@ -193,7 +193,7 @@ public class QGui extends ContainerParseable {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);
-				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 				ClickType clickTypeInfo = getClickTypeInfo(parser);
 				ClickType clickTypeStart = getClickTypeStart(parser);
 				ClickType clickTypeStop = getClickTypeStop(parser);
@@ -246,7 +246,7 @@ public class QGui extends ContainerParseable {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);
-				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 				// content
 				for (QGuiItem item : content) {
 					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
@@ -273,7 +273,7 @@ public class QGui extends ContainerParseable {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);
-				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 				// content
 				for (QGuiItem item : content) {
 					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);

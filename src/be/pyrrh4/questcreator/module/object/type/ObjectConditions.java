@@ -40,7 +40,7 @@ public class ObjectConditions extends TimerObject {
 	@Override
 	public CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// location setting
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (!getLocation().isValid(leader, leader)) {
 			return CallResult.NONE;
 		}

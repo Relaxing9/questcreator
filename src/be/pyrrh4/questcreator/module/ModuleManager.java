@@ -342,7 +342,7 @@ public class ModuleManager {
 	// gui
 	public QClickeableItem getGUIQuestItem(final Player parser, final QCUser user, final List<Quest> userQuests, final StartCause startCause, final Model model, final int slot, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
 		// in progress
-		final Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getUser(), model.getId());
+		final Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 		if (quest != null) {
 			if (!showQuestProgress) return null;
 			ItemData item = model.getItemProgress().getParsedValue(parser);

@@ -49,12 +49,12 @@ public class ObjectPlayerAchievementAward extends EventObject<PlayerAchievementA
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerAchievementAwardedEvent event, Player player) {
-		Achievement type = getAchievementType(quest.getLeader().getPlayer());
+		Achievement type = getAchievementType(quest.getLeader().toPlayer());
 		if (type == null) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;

@@ -24,8 +24,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.data.StatisticsBoard;
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataElement;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
 import be.pyrrh4.pyrcore.lib.messenger.Replacer;
@@ -209,7 +209,7 @@ public class Quest extends DataElement {
 
 	/** @return a pair containing the active object (branch, object), or null if none */
 	public Pair<BranchProgression, QObject> getActivePlayerObject() {
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 		// last progressed
 		Pair<String, String> last = getLastPlayerObject();
 		if (last.getA() != null && last.getB() != null) {
@@ -387,7 +387,7 @@ public class Quest extends DataElement {
 			this.mustSave();
 			QuestCreator.inst().getData().getQuests().add(this);
 			// initialize branches
-			Player leader = getLeader().getPlayer();
+			Player leader = getLeader().toPlayer();
 			for (Branch branch : getModel().getBranches().getElements().values()) {
 				if (branch.getStartsDirectly(leader)) {
 					BranchProgression activeBranch = new BranchProgression(this, branch);
@@ -463,15 +463,13 @@ public class Quest extends DataElement {
 		}
 
 		// quest is active but shouldn't be
-		for (UserInfo user : users.keySet()) {
-			if (user.getPlayer() == null || !user.isCurrentProfile()) {
-				pauseQuest();
-				return CheckResult.PAUSED;
-			}
+		Player leader = getLeader().toPlayer();
+		if (leader == null || !getLeader().isCurrentProfile()) {
+			pauseQuest();
+			return CheckResult.PAUSED;
 		}
 
 		// took too much time
-		Player leader = getLeader().getPlayer();
 		int maxMinutes = getModel().getTimeLimit(leader);
 		if (maxMinutes > 0 && System.currentTimeMillis() - started > (long) (maxMinutes * 60 * 1000)) {
 			stop(StopCause.TIME_LIMIT, false, true, false);
@@ -572,7 +570,7 @@ public class Quest extends DataElement {
 	private ApplyGotoResult applyGoto(BranchProgression activeBranch, Goto objectGoto) {
 		if (objectGoto != null) {
 			// goes to object
-			Player leader = getLeader().getPlayer();
+			Player leader = getLeader().toPlayer();
 			if (objectGoto.getType().equals(Goto.Type.OBJECT)) {
 				// check for chance
 				QObject nextObj = getValidBranchObject(activeBranch.getBranchId(), objectGoto.getSetting());
@@ -710,7 +708,7 @@ public class Quest extends DataElement {
 		QuestCreator.inst().advancedDebug("Paused quest " + uuid + " (model " + modelId + ")");
 
 		// save
-		QuestSaving saving = getModel().getSaving(getLeader().getPlayer());
+		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
 		return saving == null || saving.equals(QuestSaving.PLAYER_EPHEMERIAL) ? PauseResult.MUST_DELETE : PauseResult.MUST_SAVE;
 	}
 
@@ -719,12 +717,10 @@ public class Quest extends DataElement {
 	 * @return true if the quest was resumed and must be saved
 	 */
 	public boolean resumeQuest() {
-		// can't resume because everybody is not online
-		for (UserInfo user : users.keySet()) {
-			if (user.getPlayer() == null) {
-				QCLocale.MSG_QUESTCREATOR_CANTRESUMECOOP.send(UserInfo.getOnlinePlayers(users.keySet()), "{player}", user.getOfflinePlayer().getName(), getMessageReplacers(false, false));
-				return false;
-			}
+		// can't resume because leader isn't online
+		Player leader = getLeader().toPlayer();
+		if (leader == null || !getLeader().isCurrentProfile()) {
+			return false;
 		}
 
 		// state
@@ -745,7 +741,6 @@ public class Quest extends DataElement {
 		}
 
 		// reinitialize current branches
-		Player leader = getLeader().getPlayer();
 		List<BranchProgression> checkpointBranches = new ArrayList<BranchProgression>();
 		for (final BranchProgression activeBranch : currentBranches.values()) {
 			// ended
@@ -873,7 +868,7 @@ public class Quest extends DataElement {
 		this.stopCause = stopCause;
 
 		// stop gps
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
 			QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
@@ -906,7 +901,7 @@ public class Quest extends DataElement {
 			}
 
 			// message
-			Player player = user.getPlayer();
+			Player player = user.toPlayer();
 			if (player != null && getModel().getSendStatusMessage(leader)) {
 				if (succeed) {
 					QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", getModel().getName(player));
@@ -1057,7 +1052,7 @@ public class Quest extends DataElement {
 
 		// vars
 		List<Object> replacers = new ArrayList<Object>();
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 
 		// variables
 		if (includeVariables && leader.isOnline()) {
@@ -1127,7 +1122,7 @@ public class Quest extends DataElement {
 		List<String> detailedProgression = Utils.emptyList();
 
 		// branches
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 		int count = -1;
 		for (BranchProgression activeBranch : currentBranches.values()) {
 			// ended
@@ -1187,7 +1182,7 @@ public class Quest extends DataElement {
 			String detailedProgression = "/";
 			Pair<BranchProgression, QObject> active = getActivePlayerObject();
 			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
-				Player leader = getLeader().getPlayer();
+				Player leader = getLeader().toPlayer();
 				String progressNameSetting = active.getB().getProgressName(leader);
 				// secret detail
 				if (progressNameSetting == null) {
@@ -1222,7 +1217,7 @@ public class Quest extends DataElement {
 	}
 
 	public String getActionbar() {
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 		String actionbar = getModel().getActionbar(leader);
 		return actionbar != null && !Utils.unformat(actionbar.replace(" ", "")).isEmpty() ? actionbar : null;
 	}
@@ -1242,7 +1237,7 @@ public class Quest extends DataElement {
 			Pair<BranchProgression, QObject> active = getActivePlayerObject();
 			float barProgress = 0f;
 			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
-				Player leader = getLeader().getPlayer();
+				Player leader = getLeader().toPlayer();
 				String progressNameSetting = active.getB().getProgressName(leader);
 				// secret detail
 				if (progressNameSetting == null) {
@@ -1277,7 +1272,7 @@ public class Quest extends DataElement {
 	}
 
 	public String getBossbar() {
-		Player leader = getLeader().getPlayer();
+		Player leader = getLeader().toPlayer();
 		String bossbar = getModel().getBossbar(leader);
 		return bossbar != null && !Utils.unformat(bossbar.replace(" ", "")).isEmpty() ? bossbar : null;
 	}
@@ -1345,57 +1340,18 @@ public class Quest extends DataElement {
 		}
 	}
 
+	@Override
 	protected final void jsonPull() {
 		File file = getBoard().getJsonFile(this);
 		if (file.exists()) {
 			JsonData data = Utils.loadFromGson(JsonData.class, file, true, QuestCreator.GSON);
 			if (data != null) {
-				// clear cache
-				this.users.clear();
-				this.currentBranches.clear();
-				this.followedPath.clear();
-				this.items.clear();
-				this.mobs.clear();
-				// replace
-				this.modelId = data.modelId;
-				this.state = data.state;
-				this.started = data.started;
-				this.lastUpdate = data.lastUpdate;
-				this.ended = data.ended;
-				this.startCause = data.startCause;
-				this.stopCause = data.stopCause;
-				this.users.putAll(data.users);
-				this.currentBranches.putAll(data.currentBranches);
-				this.followedPath.addAll(data.followedPath);
-				this.lastPlayerObject = data.lastPlayerObject != null ? data.lastPlayerObject.clone() : null;
-				if (data.lastProgressedObject != null) this.lastPlayerObject = data.lastProgressedObject.clone();
-				this.cameraMode = data.cameraMode;
-				this.items.addAll(data.items);
-				this.mobs.addAll(data.mobs);
+				readJsonData(data);
 			}
 		}
 	}
 
-	protected final void jsonPush() {
-		QuestSaving saving = getModel().getSaving(getLeader().getPlayer());
-		if (saving != null && saving.equals(QuestSaving.ENABLED) && mustSave) {
-			File file = getBoard().getJsonFile(this);
-			if (Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON)) {
-				mustSave = false;
-			}
-		}
-	}
-
-	protected final void jsonDelete() {
-		File file = getBoard().getJsonFile(this);
-		if (file.exists()) {
-			file.delete();
-		}
-	}
-
-	// MySQL
-	protected final void mysqlPull(ResultSet set) throws SQLException {
-		JsonData data = PyrCore.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
+	private void readJsonData(JsonData data) {
 		// clear cache
 		this.users.clear();
 		this.currentBranches.clear();
@@ -1420,12 +1376,42 @@ public class Quest extends DataElement {
 		this.mobs.addAll(data.mobs);
 	}
 
+	@Override
+	protected final void jsonPush() {
+		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
+		if (saving != null && saving.equals(QuestSaving.ENABLED) && mustSave) {
+			File file = getBoard().getJsonFile(this);
+			if (Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON)) {
+				mustSave = false;
+			}
+		}
+	}
+
+	@Override
+	protected final void jsonDelete() {
+		File file = getBoard().getJsonFile(this);
+		if (file.exists()) {
+			file.delete();
+		}
+	}
+
+	// MySQL
+	@Override
+	protected final void mysqlPull(ResultSet set) throws SQLException {
+		JsonData data = PyrCore.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
+		if (data != null) {
+			readJsonData(data);
+		}
+	}
+
+	@Override
 	protected final Query getMySQLPullQuery() {
 		return new Query("SELECT * FROM `" + getBoard().getMySQLTable() + "` WHERE `id`=?", getDataId());
 	}
 
+	@Override
 	protected final Query getMySQLPushQuery() {
-		QuestSaving saving = getModel().getSaving(getLeader().getPlayer());
+		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
 		if (saving != null && saving.equals(QuestSaving.ENABLED) && mustSave) {
 			mustSave = false;
 			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), PyrCore.UNPRETTY_GSON.toJson(new JsonData(this)));
@@ -1434,6 +1420,7 @@ public class Quest extends DataElement {
 		}
 	}
 
+	@Override
 	protected final Query getMySQLDeleteQuery() {
 		return new Query("DELETE FROM `" + getBoard().getMySQLTable() + "` WHERE `id`=?;", getDataId());
 	}

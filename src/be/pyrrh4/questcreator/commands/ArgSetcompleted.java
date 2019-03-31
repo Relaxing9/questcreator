@@ -51,7 +51,7 @@ public class ArgSetcompleted extends CommandArgument {
 			}
 			// must select a quest in the GUI
 			else {
-				final QCUser data =QCUser.get(target);
+				final QCUser data = QCUser.get(target);
 				LinkedList<String> historyModelsIds = data.getQuestHistoryModelsIds();
 				// no quests
 				if (historyModelsIds.isEmpty()) {

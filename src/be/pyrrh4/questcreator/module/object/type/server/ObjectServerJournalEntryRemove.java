@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.UserInfo;
+import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -47,21 +48,39 @@ public class ObjectServerJournalEntryRemove extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set
-		Player leader = quest.getLeader().getPlayer();
-		String entryId = getEntryId(leader);
-		for (UserInfo user : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
-			QCUser qcUser = QCUser.get(user);
-			qcUser.removeJournalEntries(entryId);
-			if (qcUser.isJournalToggle()) {
-				Player pl = user.getPlayer();
-				if (pl.isOnline()) {
-					QuestCreator.inst().getJournalUtils().give(pl.getPlayer());
-				}
+		Player leader = quest.getLeader().toPlayer();
+		final String entryId = getEntryId(leader);
+		for (final UserInfo info : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
+			final QCUser user = QCUser.get(info);
+			// online
+			if (user != null) {
+				removeEntry(user, entryId);
+			}
+			// pull
+			else {
+				QuestCreator.inst().getData().getUsers().loadUser(info, new Callback() {
+					@Override
+					public void callback() {
+						removeEntry(user, entryId);
+					}
+				});
 			}
 		}
 		// return
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
+	}
+
+	private void removeEntry(QCUser user, String entryId) {
+		// remove entries
+		user.removeJournalEntries(entryId);
+		// take if toggled and online
+		if (user.isJournalToggle()) {
+			Player pl = user.getInfo().toPlayer();
+			if (pl != null) {
+				QuestCreator.inst().getJournalUtils().give(pl.getPlayer());
+			}
+		}
 	}
 
 }

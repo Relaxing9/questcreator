@@ -46,7 +46,7 @@ public class ObjectServerCheckpointCreate extends TimerObject {
 		// set checkpoing
 		activeBranch.setLatestCheckpointId(this.getId());
 		// log
-		QuestCreator.inst().advancedDebug("Set latest checkpoint to object " + this.getId() + " for branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().getOfflinePlayer().getName() + ")");
+		QuestCreator.inst().advancedDebug("Set latest checkpoint to object " + this.getId() + " for branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 		// return
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

@@ -174,7 +174,7 @@ public abstract class QObject extends ContainerParseable {
 
 	// methods
 	public void preMessageSound(Quest quest) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (leader == null) return;
 		List<Player> players = UserInfo.getOnlinePlayers(quest.getUsers());
 		// message
@@ -187,7 +187,7 @@ public abstract class QObject extends ContainerParseable {
 	}
 
 	public void postMessageSound(Quest quest) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (leader == null) return;
 		List<Player> players = UserInfo.getOnlinePlayers(quest.getUsers());
 		// message

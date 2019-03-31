@@ -59,12 +59,12 @@ public class ObjectPlayerQuantumRPGItemPickup extends EventObject<QuantumEntityI
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()));
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumEntityItemPickupEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		EModule module = getModule(leader);
 		String itemName = getItemName(leader);
 		if ((module != null ? module.equals(event.getModule()) : true)) {

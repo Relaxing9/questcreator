@@ -137,14 +137,6 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi abbandonare questi item delle quest.")
 			);
 
-	public static final Text MSG_QUESTCREATOR_CANTRESUMECOOP = new Text(
-			"MSG_QUESTCREATOR_CANTRESUMECOOP", file,
-			"en_US", "&6Quest {quest} >> &7Could not resume quest the quest because {player} is not online.",
-			"fr_FR", "&6Quest {quest} >> &7Impossible de reprendre la quête car {player} n'est pas connecté.",
-			"zh_CN", Utils.asList("&6Quest {quest} >> &7由于玩家{player}不在线所以无法暂停任务."),
-			"it_IT", Utils.asList("&6Quest {quest} >> &7Non puoi riprendere questa quest poichè {player} non è online.")
-			);
-
 	public static final Text MSG_QUESTCREATOR_QUESTALREADY = new Text(
 			"MSG_QUESTCREATOR_QUESTALREADY", file,
 			"en_US", "&6QuestCreator >> &7You're already following this quest.",

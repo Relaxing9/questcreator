@@ -19,7 +19,7 @@ public class QCScoreboardHandler implements ScoreboardHandler {
 		Quest toSend = QuestCreator.inst().getQuestManager().getScoreboardQuest(player);
 		// update
 		if (toSend != null) {
-			Player leader = toSend.getLeader().getPlayer();
+			Player leader = toSend.getLeader().toPlayer();
 			if (leader != null) {
 				String name = toSend.getModel().getName(player);
 				String title = QCLocale.MISC_QUESTCREATOR_SCOREBOARDNAME.getLine("{quest}", name);

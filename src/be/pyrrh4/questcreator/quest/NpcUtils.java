@@ -9,7 +9,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.UserNpcData;
+import be.pyrrh4.pyrcore.data.ModifiedNpcData;
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
 import be.pyrrh4.pyrcore.lib.npc.Npc;
 import be.pyrrh4.pyrcore.lib.npc.NpcData;
@@ -31,7 +31,7 @@ public class NpcUtils {
 		}
 		// not shown
 		QCUser user = QCUser.get(player);
-		UserNpcData userNpcData = user.getNpc(id);
+		ModifiedNpcData userNpcData = user.getNpc(id);
 		if ((userNpcData != null && !userNpcData.isShown()) || !npcData.getShown(player)) {
 			// force show, so change user data
 			if (forceShowUser) {

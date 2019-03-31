@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.data.UserInfo;
+import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.material.Mat;
 import be.pyrrh4.pyrcore.lib.parseable.Parseable;
 import be.pyrrh4.pyrcore.lib.parseable.editor.EditorGUI;
@@ -66,23 +67,41 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set
-		Player leader = quest.getLeader().getPlayer();
-		String entryId = getEntryId(leader);
-		String entryTitle = getEntryTitle(leader);
-		String entryDetail = getEntryDetail(leader);
-		for (UserInfo user : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
-			QCUser qcUser = QCUser.get(user);
-			qcUser.addJournalEntry(new JournalEntry(entryId, Utils.format(entryTitle), Utils.format(entryDetail)));
-			if (qcUser.isJournalToggle()) {
-				Player pl = user.getPlayer();
-				if (pl != null) {
-					QuestCreator.inst().getJournalUtils().give(pl);
-				}
+		Player leader = quest.getLeader().toPlayer();
+		final String entryId = getEntryId(leader);
+		final String entryTitle = getEntryTitle(leader);
+		final String entryDetail = getEntryDetail(leader);
+		for (final UserInfo info : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
+			final QCUser user = QCUser.get(info);
+			// online
+			if (user != null) {
+				addEntry(user, entryId, entryTitle, entryDetail);
+			}
+			// pull
+			else {
+				QuestCreator.inst().getData().getUsers().loadUser(info, new Callback() {
+					@Override
+					public void callback() {
+						addEntry(user, entryId, entryTitle, entryDetail);
+					}
+				});
 			}
 		}
 		// return
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
+	}
+
+	private void addEntry(QCUser user, String entryId, String entryTitle, String entryDetail) {
+		// add to journal
+		user.addJournalEntry(new JournalEntry(entryId, entryTitle, entryDetail));
+		// give if toggled and online
+		if (user.isJournalToggle()) {
+			Player pl = user.getInfo().toPlayer();
+			if (pl != null) {
+				QuestCreator.inst().getJournalUtils().give(pl);
+			}
+		}
 	}
 
 }

@@ -63,7 +63,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuestDivergeEvent event, Player player) {
 		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId())) {
-			activeBranch.getActiveObject().setCustomGoto(event.getChoice().getGoto(quest.getLeader().getPlayer()));
+			activeBranch.getActiveObject().setCustomGoto(event.getChoice().getGoto(quest.getLeader().toPlayer()));
 			quest.getFollowedPath().add(new FollowedObjectData(activeBranch.getBranchId(), getId(), event.getChoice().getId()));
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
@@ -72,7 +72,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 	}
 
 	public void sendChoices(Quest quest, BranchProgression activeBranch) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (leader != null) {
 			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 			Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));

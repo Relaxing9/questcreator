@@ -55,7 +55,7 @@ public class ObjectCitizensServerNpcDisplayChange extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getNpc(leader));
 		NPC ent = npc.getNpc();
 		// unknown npc

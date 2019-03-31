@@ -61,13 +61,13 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()));
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
 		Projectile entity = event.getEntity();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
 		ProjectileType projectileType = getProjectileType(leader);
 		if (getLocation().isValid(entity.getLocation(), player, leader) && (blockType != null ? blockType.isMat(event.getHitBlock()) : true) && (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)) {

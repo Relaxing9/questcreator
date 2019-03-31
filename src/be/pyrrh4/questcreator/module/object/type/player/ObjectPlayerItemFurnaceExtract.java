@@ -44,15 +44,15 @@ public class ObjectPlayerItemFurnaceExtract extends EventObject<FurnaceExtractEv
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, FurnaceExtractEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
-		if (getLocation().isValid(event.getBlock() == null ? player.getLocation() : event.getBlock().getLocation(), player, leader) && item.isValid(event.getItemType(), quest.getLeader().getPlayer())) {
+		Player leader = quest.getLeader().toPlayer();
+		if (getLocation().isValid(event.getBlock() == null ? player.getLocation() : event.getBlock().getLocation(), player, leader) && item.isValid(event.getItemType(), quest.getLeader().toPlayer())) {
 			progress.alterCurrent(event.getItemAmount());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

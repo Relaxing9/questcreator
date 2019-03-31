@@ -49,7 +49,7 @@ public class ObjectServerItemsDrop extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		for (CPItem item : items.getElements().values()) {
 			item.drop(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader), leader);
 		}

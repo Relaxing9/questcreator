@@ -64,7 +64,7 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Type itemType = getItemType(leader);
 		String itemId = getItemId(leader);
 		Integer amount = getAmount(leader);
@@ -73,7 +73,7 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 			if (item.getAmount() != amount) {
 				item.setAmount(amount);
 			}
-			give(quest.getLeader().getPlayer(), item);
+			give(quest.getLeader().toPlayer(), item);
 		} catch (Throwable ignored) {
 			QuestCreator.inst().error("Could not give MMOItems item " + itemId + " (type : " + itemType + ")");
 		}

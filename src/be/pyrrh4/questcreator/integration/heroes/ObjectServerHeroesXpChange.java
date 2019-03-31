@@ -66,7 +66,7 @@ public class ObjectServerHeroesXpChange extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		String className = getClassName(leader);
 		Operation operation = getOperation(leader);
 		Double value = getValue(leader);

@@ -54,12 +54,12 @@ public class ObjectPlayerNpcAttack extends EventObject<NpcAttackEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NpcAttackEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Npc npc = event.getNpc();
 		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader) && items.contains(player, leader)) {
 			progress.alterCurrent(1D);

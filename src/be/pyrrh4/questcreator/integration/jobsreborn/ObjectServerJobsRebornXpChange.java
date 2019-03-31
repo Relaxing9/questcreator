@@ -65,7 +65,7 @@ public class ObjectServerJobsRebornXpChange extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Operation operation = getOperation(leader);
 		Double value = getValue(leader);
 		String jobName = getJobName(leader);

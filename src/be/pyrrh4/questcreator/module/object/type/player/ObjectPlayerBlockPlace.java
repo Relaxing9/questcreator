@@ -50,13 +50,13 @@ public class ObjectPlayerBlockPlace extends EventObject<BlockPlaceEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()));
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, BlockPlaceEvent event, Player player) {
 		Block block = event.getBlock();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
 		if (getLocation().isValid(block.getLocation(), player, leader) && (blockType != null ? blockType.isMat(block) : true)) {
 			progress.alterCurrent(1D);

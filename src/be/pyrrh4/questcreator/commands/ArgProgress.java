@@ -71,7 +71,7 @@ public class ArgProgress extends CommandArgument {
 
 	private void showTree(CommandSender sender, Quest quest, boolean admin) {
 		// header
-		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADER).send(sender, "{quest}", quest.getModel().getName(quest.getLeader().getPlayer()), "{quest_id}", quest.getModel().getId());
+		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADER).send(sender, "{quest}", quest.getModel().getName(quest.getLeader().toPlayer()), "{quest_id}", quest.getModel().getId());
 		// settings
 		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTED).send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getStarted())), "{reason}", quest.getStartCause().toString());
 		QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_LASTACTION.send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getLastUpdate())));
@@ -113,7 +113,7 @@ public class ArgProgress extends CommandArgument {
 	}
 
 	private String getPlayerText(UserInfo user) {
-		OfflinePlayer pl = user.getOfflinePlayer();
+		OfflinePlayer pl = user.toOfflinePlayer();
 		return "§b" + pl.getName() + (pl.isOnline() ? " §a(●)" : " §c(⨯)") + "§7";
 	}
 

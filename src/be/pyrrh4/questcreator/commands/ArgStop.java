@@ -31,6 +31,7 @@ public class ArgStop extends CommandArgument {
 		super(QuestCreator.inst(), Utils.asList("stop", "cancel"), "cancel a quest", QCPerm.QUESTCREATOR_COMMAND_STOP, false, paramAll, paramQuest, paramPlayer);
 	}
 
+	// FIXME v5 : all commands can be used on offline players
 	@Override
 	protected void perform(CommandCall call) {
 		final CommandSender sender = call.getSender();

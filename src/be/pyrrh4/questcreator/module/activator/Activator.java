@@ -52,7 +52,7 @@ public abstract class Activator extends ContainerParseable {
 		List<Model> completed = new ArrayList<Model>();
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
-		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 		// check all registrations
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getActivators(player).contains(this.getId())) {
@@ -68,7 +68,7 @@ public abstract class Activator extends ContainerParseable {
 					}
 				}
 				// in progress
-				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getUser(), model.getId());
+				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 				if (quest != null) {
 					progress.add(quest);
 				} else {

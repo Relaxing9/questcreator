@@ -43,14 +43,14 @@ public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerCraftedItemEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			// check for object end
 			int amount = item.getValidAmount(event.getCrafted().values(), player);

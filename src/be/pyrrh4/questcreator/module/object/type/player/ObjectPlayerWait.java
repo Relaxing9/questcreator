@@ -38,13 +38,13 @@ public class ObjectPlayerWait extends TimerObject {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getTime(quest.getLeader().getPlayer()));
+		progress.setGoal(getTime(quest.getLeader().toPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// not everybody is in a valid zone
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			if (!getLocation().isValid(pl, leader)) {
 				return CallResult.NONE;

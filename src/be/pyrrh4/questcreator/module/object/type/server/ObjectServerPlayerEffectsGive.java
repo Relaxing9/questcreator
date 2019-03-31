@@ -39,7 +39,7 @@ public class ObjectServerPlayerEffectsGive extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			for (CPPotionEffect effect : effects.getElements().values()) {
 				effect.give(player, leader);

@@ -60,7 +60,7 @@ public class EventsCitizens implements Listener {
 						PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT);
 						for (Quest quest : status.getProgress()) {
 							// can't stop
-							Player leader = quest.getLeader().getPlayer();
+							Player leader = quest.getLeader().toPlayer();
 							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
 								return;

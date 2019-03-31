@@ -61,7 +61,7 @@ public class QuestAwaitingQueue {
 	}
 
 	public boolean isOnline() {
-		return leader.getPlayer() != null && UserInfo.getOnlinePlayers(coopPlayers).size() == coopPlayers.size();
+		return leader.toPlayer() != null && UserInfo.getOnlinePlayers(coopPlayers).size() == coopPlayers.size();
 	}
 
 	// methods

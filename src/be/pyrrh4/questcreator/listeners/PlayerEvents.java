@@ -163,7 +163,7 @@ public class PlayerEvents implements Listener {
 						PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
 						for (Quest quest : status.getProgress()) {
 							// can't stop
-							Player leader = quest.getLeader().getPlayer();
+							Player leader = quest.getLeader().toPlayer();
 							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
 								return;
@@ -210,7 +210,7 @@ public class PlayerEvents implements Listener {
 						PlayerStatus status = activator.getStatus(player, StartCause.ENTITY_INTERACT);
 						for (Quest quest : status.getProgress()) {
 							// can't stop
-							Player leader = quest.getLeader().getPlayer();
+							Player leader = quest.getLeader().toPlayer();
 							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
 								return;
@@ -285,7 +285,7 @@ public class PlayerEvents implements Listener {
 							PlayerStatus status = activator.getStatus(player, StartCause.BLOCK_INTERACT);
 							for (Quest quest : status.getProgress()) {
 								// can't stop
-								Player leader = quest.getLeader().getPlayer();
+								Player leader = quest.getLeader().toPlayer();
 								if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
 									return;

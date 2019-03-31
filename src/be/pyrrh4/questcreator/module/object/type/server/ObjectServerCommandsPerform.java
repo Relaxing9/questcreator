@@ -1,7 +1,6 @@
 package be.pyrrh4.questcreator.module.object.type.server;
 
 import java.util.List;
-import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -63,13 +62,12 @@ public class ObjectServerCommandsPerform extends TimerObject {
 			disallowedCommands.add(command.toLowerCase());
 		}
 		Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		ExecutionType executionType = getExecutionType(leader);
 		Boolean leaderOnly = getForLeaderOnly(leader);
 		List<String> commands = getCommands(leader);
 		if (executionType != null && leaderOnly != null && commands != null) {
-			Set<UserInfo> players = quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null);
-			for (Player player : UserInfo.getOnlinePlayers(players)) {
+			for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null))) {
 				for (String command : commands) {
 					boolean allowed = true;
 					for (String disallowed : disallowedCommands) {

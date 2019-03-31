@@ -87,7 +87,7 @@ public class QuestQueue extends DataSingleton {
 			List<QuestAwaitingQueue> toDelete = new ArrayList<QuestAwaitingQueue>();
 			final int initialSize = queue.size();
 			for (QuestAwaitingQueue awaiting : Utils.asList(queue)) {
-				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, awaiting.getStartCause(), awaiting.getLeader().getPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers())).equals(CheckResult.STARTED)) {
+				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, awaiting.getStartCause(), awaiting.getLeader().toPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers())).equals(CheckResult.STARTED)) {
 					queue.remove(awaiting);
 					toDelete.add(awaiting);
 				}
@@ -97,7 +97,7 @@ public class QuestQueue extends DataSingleton {
 				for (int priority = 1; priority <= queue.size(); priority++) {
 					QuestAwaitingQueue awaiting = queue.get(priority - 1);
 					awaiting.setPriority(priority);
-					QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", model.getName(awaiting.getLeader().getPlayer()), "{queue_place}", priority, "{queue_size}", queue.size());
+					QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", model.getName(awaiting.getLeader().toPlayer()), "{queue_place}", priority, "{queue_size}", queue.size());
 				}
 				pushAsync(queue);
 				deleteAsync(toDelete);

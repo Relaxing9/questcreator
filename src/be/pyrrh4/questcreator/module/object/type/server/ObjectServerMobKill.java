@@ -51,12 +51,12 @@ public class ObjectServerMobKill extends TimerObject {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		if (getLocation().isValid()) {
-			Player leader = quest.getLeader().getPlayer();
+			Player leader = quest.getLeader().toPlayer();
 			Integer amount = getAmount(leader);
 			World world = getLocation().isWorld() ? getLocation().getWorld(leader) : getLocation().getBase(leader).getWorld();
 			int current = 0;
 			for (LivingEntity ent : Utils.asList(world.getLivingEntities())) {
-				if (mob.isValid(ent, leader) && getLocation().isValid(ent.getLocation(), quest.getLeader().getPlayer(), leader)) {
+				if (mob.isValid(ent, leader) && getLocation().isValid(ent.getLocation(), quest.getLeader().toPlayer(), leader)) {
 					ent.remove();
 					current++;
 				}

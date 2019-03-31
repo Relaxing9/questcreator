@@ -50,12 +50,12 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerKillEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		String playerName = getPlayerName(leader);
 		if (getLocation().isValid(player, leader) && (playerName != null ? event.getKilled().getName().equals(playerName) : true)) {
 			progress.alterCurrent(1D);

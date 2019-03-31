@@ -60,7 +60,7 @@ public class ObjectServerMobSpawn extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer amount = getAmount(leader);
 		Boolean questLimitedMob = getQuestLimitedMob(leader);
 		for (int i = 0; i < amount; i++) {

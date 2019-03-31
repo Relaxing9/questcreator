@@ -64,12 +64,12 @@ public class ObjectPlayerContainerManipulate extends EventObject<InventoryClickE
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, InventoryClickEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		InventoryType inventoryType = getInventoryType(leader);
 		ManipulationType manipulationType = getManipulationType(leader);
 		CPItem item = getItem();

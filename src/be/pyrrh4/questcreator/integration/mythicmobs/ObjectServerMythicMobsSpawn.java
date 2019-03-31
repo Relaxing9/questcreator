@@ -66,7 +66,7 @@ public class ObjectServerMythicMobsSpawn extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		String mobId = getMobId(leader);
 		Integer amount = getAmount(leader);
 		Boolean questLimitedMob = getQuestLimitedMob(leader);

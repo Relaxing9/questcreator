@@ -44,12 +44,12 @@ public class ObjectPlayerDungeonsXLMobKill extends EventObject<DMobDeathEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, DMobDeathEvent event, Player player) {
-		if (mob.isValid(event.getDMob().getEntity(), quest.getLeader().getPlayer())) {
+		if (mob.isValid(event.getDMob().getEntity(), quest.getLeader().toPlayer())) {
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

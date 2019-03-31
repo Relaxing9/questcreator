@@ -52,7 +52,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 
 	@Override
 	public double getDistance(Quest quest) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		WalkType walkType = getWalkType(leader);
 		if (walkType != null) {
 			// walk to

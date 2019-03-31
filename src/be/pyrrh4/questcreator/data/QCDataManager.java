@@ -17,7 +17,6 @@ public class QCDataManager extends DataManager {
 	private QuestQueue questQueue = null;
 	private UserBoard userBoard = null;
 	private QuestBoard questBoard = null;
-	private UserEvents userEvents = null;
 
 	public QCDataManager(BackEnd backend) {
 		super(QuestCreator.inst(), backend);
@@ -44,20 +43,20 @@ public class QCDataManager extends DataManager {
 	@Override
 	protected void innerEnable() {
 		// disk board
-		this.diskBoard = new DiskBoard();
+		diskBoard = new DiskBoard();
 		diskBoard.pullAsync(null);
 		// quest queue
-		this.questQueue = new QuestQueue();
+		questQueue = new QuestQueue();
 		questQueue.initAsync(new Callback() { @Override public void callback() {
 			questQueue.pullAsync();
 		}});
 		// users
-		this.userBoard = new UserBoard();
+		Bukkit.getPluginManager().registerEvents(userBoard = new UserBoard(), getPlugin());
 		userBoard.initAsync(new Callback() { @Override public void callback() {
 			userBoard.pullOnline();
 		}});
 		// quests
-		this.questBoard = new QuestBoard();
+		questBoard = new QuestBoard();
 		questBoard.enable();
 		questBoard.initAsync(new Callback() { @Override public void callback() {
 			questBoard.pullAsync(UserInfo.getUsers(Utils.getOnlinePlayers()), new Callback() {
@@ -77,8 +76,6 @@ public class QCDataManager extends DataManager {
 				}
 			});
 		}});
-		// events
-		Bukkit.getPluginManager().registerEvents(this.userEvents = new UserEvents(), getPlugin());
 	}
 
 	@Override
@@ -100,17 +97,15 @@ public class QCDataManager extends DataManager {
 	@Override
 	protected void innerDisable() {
 		// disk board
-		this.diskBoard = null;
+		diskBoard = null;
 		// queue queue
-		this.questQueue = null;
+		questQueue = null;
 		// user board
-		this.userBoard = null;
+		HandlerList.unregisterAll(userBoard);
+		userBoard = null;
 		// quest board
 		questBoard.disable();
-		this.questBoard = null;
-		// events
-		HandlerList.unregisterAll(userEvents);
-		this.userEvents = null;
+		questBoard = null;
 	}
 
 }

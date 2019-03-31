@@ -51,7 +51,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
@@ -59,7 +59,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 		if (event.getClickedBlock() != null && event.getAction().equals(Action.PHYSICAL) ) {
 			Block block = event.getClickedBlock();
 			if (block.getType().toString().contains("PLATE")) {
-				Player leader = quest.getLeader().getPlayer();
+				Player leader = quest.getLeader().toPlayer();
 				// correct plate
 				if (getLocation().isValid(player, leader)) {
 					progress.alterCurrent(1D);

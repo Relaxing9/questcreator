@@ -3,12 +3,14 @@ package be.pyrrh4.questcreator.commands;
 import java.util.List;
 import java.util.Set;
 
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
+import be.pyrrh4.pyrcore.lib.data.DataManager.Callback;
 import be.pyrrh4.pyrcore.lib.messenger.Messenger;
 import be.pyrrh4.pyrcore.lib.messenger.Messenger.Level;
 import be.pyrrh4.pyrcore.lib.util.Utils;
@@ -33,84 +35,98 @@ public class ArgVariable extends CommandArgument {
 	}
 
 	@Override
-	public void perform(CommandCall call) {
-		CommandSender sender = call.getSender();
-		Player target = paramPlayer.getPlayer(call, true);
+	public void perform(final CommandCall call) {
+		final CommandSender sender = call.getSender();
+		final OfflinePlayer target = paramPlayer.getOfflinePlayer(call, true);
 		if (target != null) {
-			// operation
-			if (paramSet.has(call)) {
-				String variable = paramVariable.getString(call);
-				String value = paramSet.getString(call);
-				if (variable != null && value != null) {
-					operateVariable(sender, target, variable, Operation.SET, value);
-				}
-			} else if (paramAdd.has(call)) {
-				String variable = paramVariable.getString(call);
-				String value = paramAdd.getString(call);
-				if (variable != null && value != null) {
-					operateVariable(sender, target, variable, Operation.ADD, value);
-				}
-			} else if (paramTake.has(call)) {
-				String variable = paramVariable.getString(call);
-				String value = paramTake.getString(call);
-				if (variable != null && value != null) {
-					operateVariable(sender, target, variable, Operation.TAKE, value);
-				}
-			} else if (paramAddnum.has(call)) {
-				String variable = paramVariable.getString(call);
-				String value = paramAddnum.getString(call);
-				if (variable != null && value != null) {
-					operateVariable(sender, target, variable, Operation.ADD_NUMBER, value);
-				}
-			} else if (paramTakenum.has(call)) {
-				String variable = paramVariable.getString(call);
-				String value = paramTakenum.getString(call);
-				if (variable != null && value != null) {
-					operateVariable(sender, target, variable, Operation.TAKE_NUMBER, value);
-				}
+			// get user
+			QCUser user = QCUser.get(target);
+			if (user != null) {
+				process(call, sender, target, user);
+			} else {
+				QuestCreator.inst().getData().getUsers().loadUser(new UserInfo(target), new Callback() {
+					@Override
+					public void callback() {
+						process(call, sender, target, QCUser.get(target));
+					}
+				});
 			}
-			// delete
-			else if (paramDel.has(call)) {
+
+		}
+	}
+
+	private void process(CommandCall call, CommandSender sender, OfflinePlayer target, QCUser user) {
+		// operation
+		if (paramSet.has(call)) {
+			String variable = paramVariable.getString(call);
+			String value = paramSet.getString(call);
+			if (variable != null && value != null) {
+				operateVariable(sender, user, variable, Operation.SET, value);
+			}
+		} else if (paramAdd.has(call)) {
+			String variable = paramVariable.getString(call);
+			String value = paramAdd.getString(call);
+			if (variable != null && value != null) {
+				operateVariable(sender, user, variable, Operation.ADD, value);
+			}
+		} else if (paramTake.has(call)) {
+			String variable = paramVariable.getString(call);
+			String value = paramTake.getString(call);
+			if (variable != null && value != null) {
+				operateVariable(sender, user, variable, Operation.TAKE, value);
+			}
+		} else if (paramAddnum.has(call)) {
+			String variable = paramVariable.getString(call);
+			String value = paramAddnum.getString(call);
+			if (variable != null && value != null) {
+				operateVariable(sender, user, variable, Operation.ADD_NUMBER, value);
+			}
+		} else if (paramTakenum.has(call)) {
+			String variable = paramVariable.getString(call);
+			String value = paramTakenum.getString(call);
+			if (variable != null && value != null) {
+				operateVariable(sender, user, variable, Operation.TAKE_NUMBER, value);
+			}
+		}
+		// delete
+		else if (paramDel.has(call)) {
+			String variable = paramVariable.getString(call);
+			if (variable != null) {
+				user.deleteVariable(variable);
+				Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has been deleted for <" + target.getName() + ">.");
+			}
+		}
+		// see
+		else {
+			// specific variable
+			if (paramVariable.has(call)) {
 				String variable = paramVariable.getString(call);
 				if (variable != null) {
-					QCUser.get(target).deleteVariable(variable);
-					Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has been deleted for <" + target.getName() + ">.");
+					Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has value <" + user.getVariable(variable) + "> for <" + target.getName() + ">.");
 				}
 			}
-			// see
+			// all variables
 			else {
-				// specific variable
-				QCUser user = QCUser.get(target);
-				if (paramVariable.has(call)) {
-					String variable = paramVariable.getString(call);
-					if (variable != null) {
-						Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has value <" + user.getVariable(variable) + "> for <" + target.getName() + ">.");
-					}
+				// no variables
+				Set<String> variables = user.getVariables();
+				if (variables.isEmpty()) {
+					Messenger.send(sender, Level.NORMAL_INFO, null, "<" + target.getName() + "> has no specific variable values.");
 				}
-				// all variables
+				// has variables
 				else {
-					// no variables
-					Set<String> variables = user.getVariables();
-					if (variables.isEmpty()) {
-						Messenger.send(sender, Level.NORMAL_INFO, null, "<" + target.getName() + "> has no specific variable values.");
+					List<String> list = Utils.emptyList();
+					for (String variable : variables) {
+						list.add("Variable <" + variable + "> has value <" + user.getVariable(variable) + ">");
 					}
-					// has variables
-					else {
-						List<String> list = Utils.emptyList();
-						for (String variable : variables) {
-							list.add("Variable <" + variable + "> has value <" + user.getVariable(variable) + ">");
-						}
-						Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Known variables values for <" + target.getName() + "> :");
-						Messenger.send(sender, Level.NORMAL_INFO, " ", list);
-					}
+					Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Known variables values for <" + target.getName() + "> :");
+					Messenger.send(sender, Level.NORMAL_INFO, " ", list);
 				}
 			}
 		}
 	}
 
-	private void operateVariable(CommandSender sender, Player target, String variable, Operation operation, String value) {
+	private void operateVariable(CommandSender sender, QCUser user, String variable, Operation operation, String value) {
 		// operate
-		QCUser user = QCUser.get(target);
 		if (operation.equals(Operation.SET)) {
 			user.setVariable(variable, value);
 		} else if (operation.equals(Operation.ADD)) {
@@ -138,7 +154,7 @@ public class ArgVariable extends CommandArgument {
 			user.setVariable(variable, String.valueOf(Integer.parseInt(current) - Integer.parseInt(value)));
 		}
 		// message
-		Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has been set to value <" + user.getVariable(variable) + "> for <" + user.getUser().getOfflinePlayer().getName() + ">.");
+		Messenger.send(sender, Level.NORMAL_INFO, QuestCreator.inst().getName(), "Variable <" + variable + "> has been set to value <" + user.getVariable(variable) + "> for <" + user.getInfo().toOfflinePlayer().getName() + ">.");
 	}
 
 }

@@ -45,7 +45,7 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
@@ -53,7 +53,7 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerDropItemEvent event, Player player) {
 		Item drop = event.getItemDrop();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(drop.getLocation(), false, player, leader) && item.isValid(drop.getItemStack(), false, leader)) {
 			progress.alterCurrent(drop.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

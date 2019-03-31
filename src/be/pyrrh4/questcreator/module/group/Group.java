@@ -63,7 +63,7 @@ public class Group extends ContainerParseable {
 	public List<String> getQuests(Player parser) {
 		List<String> quests = new ArrayList<String>();
 		for (RegModel model : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
-			if (model.getGroup(parser).equals(getId())) {
+			if (getId().equals(model.getGroup(parser))) {
 				quests.add(model.getId());
 			}
 		}
@@ -77,7 +77,7 @@ public class Group extends ContainerParseable {
 		List<Model> completed = new ArrayList<Model>();
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
-		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getUser());
+		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 		// check all quests
 		for (String modelId : getQuests(player)) {
 			RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(modelId);
@@ -86,7 +86,7 @@ public class Group extends ContainerParseable {
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
 				if (model == null) continue;
 				// in progress
-				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getUser(), model.getId());
+				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 				if (quest != null) {
 					progress.add(quest);
 				} else {

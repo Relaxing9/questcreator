@@ -64,7 +64,7 @@ public class ObjectServerMcMMOXpChange extends TimerObject {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);

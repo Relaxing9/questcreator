@@ -188,14 +188,14 @@ public class QuestManager {
 				if (quest.isUser(actorUser)) {
 					// player world isn't allowed so don't update
 					Model model = quest.getModel();
-					Player leader = quest.getLeader().getPlayer();
+					Player leader = quest.getLeader().toPlayer();
 					if (!model.isWorldAllowed(actor.getWorld().getName(), leader)) {
 						continue;
 					}
 					// check
 					Quest.CheckResult result = quest.check(event, actor);
 					if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
-						lastProgressedQuests.put(quest.getLeader().getPlayer(), quest);
+						lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
 						// actionbar and scoreboard
 						List<Player> pls = UserInfo.getOnlinePlayers(quest.getUsers());
 						quest.sendActionbar(pls);
@@ -213,7 +213,7 @@ public class QuestManager {
 				Quest.CheckResult result = quest.check(null, null);
 				if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
 					lastTimer = quest;
-					lastProgressedQuests.put(quest.getLeader().getPlayer(), quest);
+					lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
 				}
 			}
 		}

@@ -47,7 +47,7 @@ public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 
 	@Override
 	public void initialize(Quest quest, final BranchProgression initializedBranch, ObjectProgression progress) {
-		progress.setGoal(getTime(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getTime(quest.getLeader().toPlayer()).doubleValue());
 		// initialize task
 		if (currentTask == null) {
 			this.currentTask = new BukkitRunnable() {
@@ -56,7 +56,7 @@ public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 					for (Quest quest : Utils.asList(currentQuests)) {
 						// check if all sneaking
 						boolean allOk = true;
-						Player leader = quest.getLeader().getPlayer();
+						Player leader = quest.getLeader().toPlayer();
 						for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 							if (!pl.isSneaking() || !getLocation().isValid(pl, leader)) {
 								allOk = false;
@@ -80,7 +80,7 @@ public class ObjectPlayerSneak extends EventObject<PlayerToggleSneakEvent> {
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerToggleSneakEvent event, Player player) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			if (!currentQuests.contains(quest)) {
 				currentQuests.add(quest);

@@ -46,7 +46,7 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
@@ -54,7 +54,7 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerPickupItemEvent event, Player player) {
 		Item pickup = event.getItem();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(pickup.getLocation(), false, player, leader) && item.isValid(pickup.getItemStack(), false, leader)) {
 			progress.alterCurrent(pickup.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

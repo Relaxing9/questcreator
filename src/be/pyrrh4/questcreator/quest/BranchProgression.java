@@ -108,7 +108,7 @@ public class BranchProgression {
 		if (!ended) {
 			this.ended = true;
 			Bukkit.getPluginManager().callEvent(new QuestBranchCompleteEvent(getQuest(), getBranch()));
-			QuestCreator.inst().advancedDebug("Ended branch " + getBranchId() + " in quest " + getQuest().getModel().getId() + " (leader " + getQuest().getLeader().getOfflinePlayer().getName() + ")");
+			QuestCreator.inst().advancedDebug("Ended branch " + getBranchId() + " in quest " + getQuest().getModel().getId() + " (leader " + getQuest().getLeader().toPlayer().getName() + ")");
 		}
 	}
 
@@ -164,7 +164,7 @@ public class BranchProgression {
 		List<QObject> completed = new ArrayList<QObject>();
 		List<QObject> justProgressed = new ArrayList<QObject>();
 		List<QObject> justCompleted = new ArrayList<QObject>();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		for (String objectId : activeObject.getObjectsIds()) {
 			QObject object = quest.getValidBranchObject(branchId, objectId);
 			ObjectProgression progress = activeObject.getObjectProgression().get(objectId);
@@ -220,7 +220,7 @@ public class BranchProgression {
 				ObjectDivergePhysical currentObjectDiverge = Utils.instanceOf(currentObject, ObjectDivergePhysical.class) ? (ObjectDivergePhysical) currentObject : null;
 				DivergencePhysical divergence = currentObjectDiverge != null ? currentObjectDiverge.getChoices().getElement(completedObject.getId()) : null;
 				if (divergence != null) {
-					activeObject.setCustomGoto(divergence.getGoto(quest.getLeader().getPlayer()));
+					activeObject.setCustomGoto(divergence.getGoto(quest.getLeader().toPlayer()));
 					quest.getFollowedPath().add(new FollowedObjectData(branchId, activeObject.getObjectId(), completedObject.getId()));
 					Bukkit.getPluginManager().callEvent(new QuestDivergePhysicalEvent(quest, (ObjectDivergePhysical) currentObject, completedObject, player));
 					return CallResult.COMPLETE;
@@ -245,10 +245,10 @@ public class BranchProgression {
 		// not everything is done
 		else {
 			// send a message for just completed object if group
-			Boolean send = activeObject.getType().equals(Type.GROUP) && quest.getModel().getSendObjectUpdateMessage(quest.getLeader().getPlayer());
+			Boolean send = activeObject.getType().equals(Type.GROUP) && quest.getModel().getSendObjectUpdateMessage(quest.getLeader().toPlayer());
 			if (send != null && send && !justCompleted.isEmpty()) {
 				QObject object = justCompleted.get(0);
-				String name = object.getName(quest.getLeader().getPlayer());
+				String name = object.getName(quest.getLeader().toPlayer());
 				if (name != null) {
 					QCLocale.MSG_QUESTCREATOR_OBJECTCOMPLETE.send(quest.getUsers(), "{objective}", name, quest.getMessageReplacers(true, false));
 				}
@@ -271,7 +271,7 @@ public class BranchProgression {
 	 */
 	public void initializeActiveObject(String objectId) {
 		Quest quest = getQuest();
-		Player leader = quest.getLeader().getPlayer();
+		Player leader = quest.getLeader().toPlayer();
 		// set last update
 		quest.setLastUpdate(System.currentTimeMillis());
 		quest.mustSave();

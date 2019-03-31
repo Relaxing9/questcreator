@@ -40,13 +40,13 @@ public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
 		if (event.getClickedBlock() != null && event.getAction().equals(Action.RIGHT_CLICK_BLOCK) ) {
-			Player leader = quest.getLeader().getPlayer();
+			Player leader = quest.getLeader().toPlayer();
 			Block block = event.getClickedBlock();
 			if (block.getType().toString().contains("BUTTON") && getLocation().isValid(block.getLocation(), player, leader)) {
 				progress.alterCurrent(1D);

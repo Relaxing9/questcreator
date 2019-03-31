@@ -51,15 +51,15 @@ public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getDistance(quest.getLeader().getPlayer()));
+		progress.setGoal(getDistance(quest.getLeader().toPlayer()));
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		Entity vehicle = player.getVehicle();
 		if (vehicle != null) {
-			VehicleType vehicleType = getVehicleType(quest.getLeader().getPlayer());
-			Player leader = quest.getLeader().getPlayer();
+			VehicleType vehicleType = getVehicleType(quest.getLeader().toPlayer());
+			Player leader = quest.getLeader().toPlayer();
 			if ((vehicleType == null ? true : vehicleType.equals(VehicleType.get(vehicle))) && getLocation().isValid(event.getFrom(), player, leader)) {
 				double distance = Utils.distance(event.getFrom(), event.getTo());
 				if (distance > 0D) {

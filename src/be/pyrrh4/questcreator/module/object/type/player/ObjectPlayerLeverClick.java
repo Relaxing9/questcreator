@@ -40,14 +40,14 @@ public class ObjectPlayerLeverClick extends EventObject<PlayerInteractEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().getPlayer()).doubleValue());
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
 		if (event.getClickedBlock() != null && event.getAction().equals(Action.RIGHT_CLICK_BLOCK) ) {
 			Block block = event.getClickedBlock();
-			Player leader = quest.getLeader().getPlayer();
+			Player leader = quest.getLeader().toPlayer();
 			if (block.getType().toString().contains("LEVER") && getLocation().isValid(block.getLocation(), player, leader)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
