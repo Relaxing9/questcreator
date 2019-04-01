@@ -14,8 +14,8 @@ import be.pyrrh4.questcreator.data.QCUser;
 
 public class ArgJournal extends CommandArgument {
 
-	private static final Param paramReset = new Param(Utils.asList("reset"), null, QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET, true, false);
-	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET_OTHERS, true, false);
+	private static final Param paramReset = new Param(Utils.asList("reset"), null, QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET, false, false);
+	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET_OTHERS, false, false);
 
 	public ArgJournal() {
 		super(QuestCreator.inst(), Utils.asList("journal", "j"), "toggle your quest journal", QCPerm.QUESTCREATOR_COMMAND_JOURNAL, false, paramReset, paramPlayer);

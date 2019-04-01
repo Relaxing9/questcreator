@@ -16,9 +16,12 @@ import be.pyrrh4.pyrcore.lib.util.Utils;
 import be.pyrrh4.questcreator.QCLocale;
 import be.pyrrh4.questcreator.QCPerm;
 import be.pyrrh4.questcreator.QuestCreator;
+import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.data.Quest;
 import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
+import be.pyrrh4.questcreator.util.QCUtils;
+import be.pyrrh4.questcreator.util.QuestOperator;
 
 public class ArgProgress extends CommandArgument {
 
@@ -32,46 +35,54 @@ public class ArgProgress extends CommandArgument {
 	}
 
 	@Override
-	public void perform(CommandCall call) {
+	public void perform(final CommandCall call) {
 		// var
-		CommandSender sender = call.getSender();
-		Player target = paramPlayer.getPlayer(call, true);
+		final CommandSender sender = call.getSender();
+		final OfflinePlayer target = paramPlayer.getOfflinePlayer(call, true);
 		if (target != null) {
-			boolean admin = paramAdmin.has(call);
-			// specified model
-			if (paramQuest.has(call)) {
-				Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
-				if (model != null) {
-					// not active quest
-					Quest quest = QuestCreator.inst().getData().getQuests().getElement(new UserInfo(target), model.getId());
-					if (quest == null) {
-						QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
-						return;
+			// get quests
+			final UserInfo info = new UserInfo(target);
+			new QuestOperator(info) {
+				@Override
+				protected void process(QCUser user, List<Quest> quests) {
+					boolean admin = paramAdmin.has(call);
+					// specified model
+					if (paramQuest.has(call)) {
+						Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
+						if (model != null) {
+							// not active quest
+							Quest quest = QCUtils.getActiveQuest(quests, model.getId());
+							if (quest == null) {
+								QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target.isOnline() ? target.getPlayer() : null));
+								return;
+							}
+							// show tree
+							showTree(sender, quest, admin);
+						}
 					}
-					// show tree
-					showTree(sender, quest, admin);
-				}
-			}
-			// all quests
-			else {
-				// no quests
-				if (QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target)).isEmpty()) {
-					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(call.getSender(), "{player}", target.getName());
-					return;
-				}
-				// show all
-				else {
-					for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target))) {
-						showTree(sender, quest, admin);
+					// all quests
+					else {
+						// no quests
+						if (quests.isEmpty()) {
+							QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(call.getSender(), "{player}", target.getName());
+							return;
+						}
+						// show all
+						else {
+							for (Quest quest : quests) {
+								showTree(sender, quest, admin);
+							}
+						}
 					}
 				}
-			}
+			}.operate();
 		}
 	}
 
 	private void showTree(CommandSender sender, Quest quest, boolean admin) {
 		// header
-		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADER).send(sender, "{quest}", quest.getModel().getName(quest.getLeader().toPlayer()), "{quest_id}", quest.getModel().getId());
+		Player leader = quest.getLeader().toPlayer();
+		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_HEADER).send(sender, "{quest}", quest.getModel().getName(leader), "{quest_id}", quest.getModel().getId());
 		// settings
 		(admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_STARTED).send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getStarted())), "{reason}", quest.getStartCause().toString());
 		QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_LASTACTION.send(sender, "{date}", DateFormat.getInstance().format(new Date(quest.getLastUpdate())));

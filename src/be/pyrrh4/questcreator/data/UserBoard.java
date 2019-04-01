@@ -81,7 +81,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	}
 
 	/**
-	 * Loads an user, overwriting the current cached data if any is present.
+	 * Loads an user, overwriting the current cached data if any is present - also loads user quests if is an online player
 	 * @param info the user info
 	 * @param finalCallback final callback (or null)
 	 */
@@ -146,7 +146,8 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	}
 
 	/**
-	 * Use this with caution, you shouldn't unload an online player. This is called automatically when an user switches profile.
+	 * Unloads an user from the cache, pause his quests (where leader), and if online : remove the quest journal, reset camera mode, remove scoreboard
+	 * <br>Use this with caution, you shouldn't unload an online player. This is called automatically when an user switches profile.
 	 * @param info the user info
 	 */
 	public void unloadUser(UserInfo info) {
@@ -155,7 +156,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		if (user != null) {
 			// pause quests
 			List<Quest> toSave = new ArrayList<Quest>(), toDelete = new ArrayList<Quest>();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(user.getInfo())) {
+			for (Quest quest : QuestCreator.inst().getData().getQuests().getElementsLeader(user.getInfo())) {
 				PauseResult result = quest.pauseQuest();
 				if (result.equals(PauseResult.MUST_DELETE)) {
 					toDelete.add(quest);

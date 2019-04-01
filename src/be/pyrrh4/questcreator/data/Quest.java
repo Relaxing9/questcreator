@@ -126,7 +126,7 @@ public class Quest extends DataElement {
 	 * @return the quest model
 	 * @throws QuestError if the model doesn't exist anymore
 	 */
-	public Model getModel() {
+	public Model getModel() throws QuestError {
 		if (model == null) {
 			this.model = QuestCreator.inst().getModuleManager().getModel(modelId);
 		}

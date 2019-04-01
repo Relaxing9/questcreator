@@ -37,6 +37,18 @@ public class QuestBoard extends DataBoard<Quest> {
 	}
 
 	/**
+	 * Remove a list of quests from the cache
+	 * @param quests the quests to remove
+	 */
+	public void unload(List<Quest> quests) {
+		for (UUID uuid : activeQuests.keySet()) {
+			if (quests.contains(activeQuests.get(uuid))) {
+				activeQuests.remove(uuid);
+			}
+		}
+	}
+
+	/**
 	 * Register and save a quest
 	 */
 	public void add(Quest quest) {
@@ -90,6 +102,19 @@ public class QuestBoard extends DataBoard<Quest> {
 		List<Quest> quests = new ArrayList<Quest>();
 		for (Quest quest : activeQuests.values()) {
 			if (quest.isUser(user)) {
+				quests.add(quest);
+			}
+		}
+		return quests;
+	}
+
+	/**
+	 * @return a list containing the active quests for the specified user where he's the leader
+	 */
+	public List<Quest> getElementsLeader(UserInfo user) {
+		List<Quest> quests = new ArrayList<Quest>();
+		for (Quest quest : activeQuests.values()) {
+			if (quest.getLeader().equals(user)) {
 				quests.add(quest);
 			}
 		}

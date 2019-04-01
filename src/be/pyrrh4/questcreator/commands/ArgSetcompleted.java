@@ -1,13 +1,13 @@
 package be.pyrrh4.questcreator.commands;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
 
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
+import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.command.CommandArgument;
 import be.pyrrh4.pyrcore.lib.command.CommandCall;
 import be.pyrrh4.pyrcore.lib.command.Param;
@@ -18,12 +18,12 @@ import be.pyrrh4.questcreator.QuestCreator;
 import be.pyrrh4.questcreator.data.QCUser;
 import be.pyrrh4.questcreator.module.StartCause;
 import be.pyrrh4.questcreator.module.StopCause;
-import be.pyrrh4.questcreator.module.gui.ModelSelectGUI;
 import be.pyrrh4.questcreator.module.model.Branch;
 import be.pyrrh4.questcreator.module.model.Model;
 import be.pyrrh4.questcreator.module.object.QObject;
 import be.pyrrh4.questcreator.util.FollowedObjectData;
 import be.pyrrh4.questcreator.util.QuestHistoryElement;
+import be.pyrrh4.questcreator.util.UserOperator;
 
 public class ArgSetcompleted extends CommandArgument {
 
@@ -36,49 +36,29 @@ public class ArgSetcompleted extends CommandArgument {
 	}
 
 	@Override
-	protected void perform(CommandCall call) {
+	protected void perform(final CommandCall call) {
 		final CommandSender sender = call.getSender();
-		final Player target = paramPlayer.getPlayer(call, true);
+		final OfflinePlayer target = paramPlayer.getOfflinePlayer(call, true);
 		if (target != null) {
-			final boolean self = sender.getName().equalsIgnoreCase(target.getName());
-			// specified model
-			if (paramQuest.has(call)) {
-				Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
-				int amount = paramAmount.has(call) ? paramAmount.getInt(call) : 1;
-				if (model != null && amount != Integer.MIN_VALUE) {
-					set(sender, target, self, amount, model);
+			// get quests
+			final UserInfo info = new UserInfo(target);
+			new UserOperator(info) {
+				@Override
+				protected void process(QCUser user) {
+					final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+					// specified model
+					Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
+					int amount = paramAmount.has(call) ? paramAmount.getInt(call) : 1;
+					if (model != null && amount != Integer.MIN_VALUE) {
+						set(sender, user, target, self, amount, model);
+					}
 				}
-			}
-			// must select a quest in the GUI
-			else {
-				final QCUser data = QCUser.get(target);
-				LinkedList<String> historyModelsIds = data.getQuestHistoryModelsIds();
-				// no quests
-				if (historyModelsIds.isEmpty()) {
-					QCLocale.MSG_QUESTCREATOR_NOTCOMPLETEDQUEST.send(sender, "{player}", target.getName());
-					return;
-				}
-				// invalid amount
-				final int amount = paramAmount.has(call) ? paramAmount.getInt(call) : 1;
-				if (amount == Integer.MIN_VALUE) {
-					return;
-				}
-				// open quest selector
-				if (call.ensureSenderIsPlayer()) {
-					new ModelSelectGUI(target, QuestCreator.inst().getModuleManager().getModels().values()) {
-						@Override
-						public void onSelect(Model model) {
-							set(sender, target, self, amount, model);
-						}
-					}.open(call.getSenderAsPlayer());
-				}
-			}
+			}.operate();
 		}
 	}
 
-	private void set(CommandSender sender, Player target, boolean self, int amount, Model model) {
+	private void set(CommandSender sender, QCUser user, OfflinePlayer target, boolean self, int amount, Model model) {
 		// reset
-		QCUser user = QCUser.get(target);
 		user.removeQuestHistory(model.getId(), false);
 		// set
 		List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
@@ -91,8 +71,9 @@ public class ArgSetcompleted extends CommandArgument {
 		for (int i = 0; i < amount; ++i) {
 			user.addQuestHistory(new QuestHistoryElement(UUID.randomUUID(), model.getId(), followedPath, now, now, now, StartCause.COMMAND_ADMIN, StopCause.END_SUCCESS));
 		}
-		QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{amount}", amount, "{plural}", Utils.getPlural(amount));
-		if (!self) QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUESTBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{amount}", amount, "{plural}", Utils.getPlural(amount));
+		String modelName = model.getName(target.getPlayer());
+		QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUEST.send(sender, "{player}", target.getName(), "{quest}", modelName, "{amount}", amount, "{plural}", Utils.getPlural(amount));
+		if (!self) QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUESTBY.send(target, "{player}", sender.getName(), "{quest}", modelName, "{amount}", amount, "{plural}", Utils.getPlural(amount));
 	}
 
 }

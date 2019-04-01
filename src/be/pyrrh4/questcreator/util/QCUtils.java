@@ -1,11 +1,14 @@
 package be.pyrrh4.questcreator.util;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import be.pyrrh4.pyrcore.lib.parseable.container.CPItem;
 import be.pyrrh4.pyrcore.lib.parseable.list.LPItem;
 import be.pyrrh4.questcreator.data.Quest;
+import be.pyrrh4.questcreator.quest.QuestError;
 
 public class QCUtils {
 
@@ -27,6 +30,20 @@ public class QCUtils {
 				player.updateInventory();
 			}
 		}
+	}
+
+	// get active quests
+	public static Quest getActiveQuest(List<Quest> quests, String modelId) {
+		for (Quest quest : quests) {
+			try {
+				if (quest.getModel().getId().equals(modelId)) {
+					return quest;
+				}
+			} catch (QuestError e) {
+				e.printStackTrace();
+			}
+		}
+		return null;
 	}
 
 }

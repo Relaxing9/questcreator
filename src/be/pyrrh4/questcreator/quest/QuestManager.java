@@ -642,12 +642,12 @@ public class QuestManager {
 	}
 
 	/**
-	 * Attempt to pause the quests of the specified player
+	 * Attempt to pause the quests of the specified player, where he's the leader
 	 * @param player the player
 	 */
 	public void pauseQuests(Player player) {
 		List<Quest> toSave = new ArrayList<Quest>(), toDelete = new ArrayList<Quest>();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElementsLeader(new UserInfo(player))) {
 			PauseResult result = quest.pauseQuest();
 			if (result.equals(PauseResult.MUST_DELETE)) {
 				toDelete.add(quest);
