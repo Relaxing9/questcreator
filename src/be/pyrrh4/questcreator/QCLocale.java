@@ -2726,4 +2726,10 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Id dell'NPC")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETLOCATIONLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETLOCATIONLORE", file,
+			"en_US", Utils.asList("&7Target location"),
+			"fr_FR", Utils.asList("&7Location cible")
+			);
+
 }

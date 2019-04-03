@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 
 import be.pyrrh4.pyrcore.PyrCore;
-import be.pyrrh4.pyrcore.data.ModifiedNpcData;
 import be.pyrrh4.pyrcore.data.UserInfo;
 import be.pyrrh4.pyrcore.lib.data.DataElement;
 import be.pyrrh4.pyrcore.lib.data.mysql.Query;
@@ -36,7 +35,6 @@ public class QCUser extends DataElement {
 	private List<QuestHistoryElement> questHistory = new ArrayList<QuestHistoryElement>();
 	private Map<String, Long> questCooldownEnd = new HashMap<String, Long>();
 	private Map<String, String> variables = new HashMap<String, String>();
-	private Map<Integer, ModifiedNpcData> npcs = new HashMap<Integer, ModifiedNpcData>();
 	private List<JournalEntry> journal = new ArrayList<JournalEntry>();
 	private Boolean journalToggle = false, scoreboardToggle = true;
 
@@ -261,43 +259,6 @@ public class QCUser extends DataElement {
 	}
 
 	/**
-	 * Get all the modified values for NPCs for this user
-	 * @return a map containing the npcs by id
-	 */
-	public Map<Integer, ModifiedNpcData> getNpcs() {
-		return Collections.unmodifiableMap(npcs);
-	}
-
-	/**
-	 * Get an user-modified NPC by its id
-	 * @param id the npc id
-	 * @return the npc if has at least one modified value for this user
-	 */
-	public ModifiedNpcData getNpc(Integer id) {
-		return npcs.get(id);
-	}
-
-	/**
-	 * Update the user-modified NPC
-	 * @param id the npc id
-	 * @param npc the npc data (null or no modified value = remove)
-	 */
-	public void updateNpc(Integer id, ModifiedNpcData npc) {
-		// remove
-		if (npc == null || npc.isEmpty()) {
-			if (npcs.containsKey(id)) {
-				npcs.remove(id);
-				pushAsync();
-			}
-		}
-		// update
-		else {
-			npcs.put(id, npc);
-			pushAsync();
-		}
-	}
-
-	/**
 	 * @return the journal entries
 	 */
 	public List<JournalEntry> getJournal() {
@@ -386,14 +347,12 @@ public class QCUser extends DataElement {
 		private final Map<String, Long> questCooldownEnd;
 		private final Map<String, String> variables;
 		private final List<JournalEntry> journal;
-		private final Map<Integer, ModifiedNpcData> npcs;
 		private final Boolean journalToggle, scoreboardToggle;
 		private JsonData(QCUser user) {
 			this.questHistory = user.questHistory;
 			this.questCooldownEnd = user.questCooldownEnd;
 			this.variables = user.variables;
 			this.journal = user.journal;
-			this.npcs = user.npcs;
 			this.journalToggle = user.journalToggle;
 			this.scoreboardToggle = user.scoreboardToggle;
 		}
@@ -404,14 +363,12 @@ public class QCUser extends DataElement {
 		this.questHistory.clear();
 		this.questCooldownEnd.clear();
 		this.variables.clear();
-		this.npcs.clear();
 		this.journal.clear();
 		this.journalToggle = false;
 		// replace
 		this.questHistory.addAll(data.questHistory);
 		this.questCooldownEnd.putAll(data.questCooldownEnd);
 		this.variables.putAll(data.variables);
-		if (data.npcs != null) this.npcs.putAll(data.npcs);
 		this.journal.addAll(data.journal);
 		this.journalToggle = data.journalToggle;
 		if (data.scoreboardToggle != null) this.scoreboardToggle = data.scoreboardToggle;

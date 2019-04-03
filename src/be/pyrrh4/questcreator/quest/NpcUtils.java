@@ -10,12 +10,12 @@ import org.bukkit.entity.Player;
 
 import be.pyrrh4.pyrcore.PyrCore;
 import be.pyrrh4.pyrcore.data.ModifiedNpcData;
+import be.pyrrh4.pyrcore.data.PCUser;
 import be.pyrrh4.pyrcore.lib.gui.ItemData;
 import be.pyrrh4.pyrcore.lib.npc.Npc;
 import be.pyrrh4.pyrcore.lib.npc.NpcData;
 import be.pyrrh4.pyrcore.lib.npc.NpcStatus;
 import be.pyrrh4.questcreator.QuestCreator;
-import be.pyrrh4.questcreator.data.QCUser;
 
 public class NpcUtils {
 
@@ -30,19 +30,29 @@ public class NpcUtils {
 			return;
 		}
 		// not shown
-		QCUser user = QCUser.get(player);
+		PCUser user = PCUser.get(player);
 		ModifiedNpcData userNpcData = user.getNpc(id);
+		boolean updateUserNpcData = false;
 		if ((userNpcData != null && !userNpcData.isShown()) || !npcData.getShown(player)) {
 			// force show, so change user data
 			if (forceShowUser) {
 				userNpcData.setShown(true);
-				user.updateNpc(id, userNpcData);
-				user.pushAsync();
+				updateUserNpcData = true;
 			}
 			// don't show
 			else {
 				return;
 			}
+		}
+		// update forced location
+		if (forcedLocation != null) {
+			if (userNpcData == null) userNpcData = new ModifiedNpcData(id, true);
+			userNpcData.setLocation(forcedLocation);
+			updateUserNpcData = true;
+		}	
+		// update user npc data
+		if (updateUserNpcData) {
+			user.updateNpc(id, userNpcData);
 		}
 		// build npc data
 		String name = userNpcData != null && userNpcData.getName() != null ? userNpcData.getName() : npcData.getName(player);
@@ -70,6 +80,15 @@ public class NpcUtils {
 		// create npc
 		Npc npc = new Npc(player, id, name, skin, location, targetDistance, status, items);
 		PyrCore.inst().getNpcManager().addNpc(player, npc);
+	}
+
+	public static void teleportOrSpawnNpc(Player player, int id, Location location) {
+		Npc npc = PyrCore.inst().getNpcManager().getNpc(player, id);
+		if (npc == null) {// spawn
+			spawnNpc(player, id, true, location);
+		} else {// teleport
+			npc.teleport(location);
+		}
 	}
 
 }
