@@ -1,0 +1,56 @@
+package be.guillaumevdn.questcreator.module.object.type.server;
+
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.CallResult;
+import be.guillaumevdn.questcreator.module.object.QObjectType;
+import be.guillaumevdn.questcreator.module.object.TimerObject;
+import be.guillaumevdn.questcreator.quest.BranchProgression;
+import be.guillaumevdn.questcreator.quest.ObjectProgression;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+
+public class ObjectServerCameraModeToggle extends TimerObject {
+
+	// base
+	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
+
+	public ObjectServerCameraModeToggle(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_CAMERA_MODE_TOGGLE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPBoolean getToggle() {
+		return toggle;
+	}
+
+	public Boolean getToggle(Player parser) {
+		return toggle.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	}
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		// set camera mode
+		Player leader = quest.getLeader().toPlayer();
+		Boolean toggle = getToggle(leader);
+		quest.setCameraMode(toggle);
+		// log
+		QuestCreator.inst().advancedDebug((toggle ? "Enabling" : "Disabling") + " camera mode in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+		// return
+		progress.setCurrent(1D);
+		return CallResult.COMPLETE;
+	}
+
+}

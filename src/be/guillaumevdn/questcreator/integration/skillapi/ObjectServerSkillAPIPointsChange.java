@@ -1,0 +1,98 @@
+package be.guillaumevdn.questcreator.integration.skillapi;
+
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import com.sucy.skill.SkillAPI;
+import com.sucy.skill.api.player.PlayerData;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.CallResult;
+import be.guillaumevdn.questcreator.module.object.TimerObject;
+import be.guillaumevdn.questcreator.quest.BranchProgression;
+import be.guillaumevdn.questcreator.quest.ObjectProgression;
+import be.guillaumevdn.gcore.data.UserInfo;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+
+public class ObjectServerSkillAPIPointsChange extends TimerObject {
+
+	// base
+	private PPString className = addComponent(new PPString("class_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPICLASSLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPInteger value = addComponent(new PPInteger("value", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE.getLines()));
+
+	public ObjectServerSkillAPIPointsChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationSkillAPI().OBJECT_SERVER_SKILLAPI_POINTS_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getClassName() {
+		return className;
+	}
+
+	public String getClassName(Player parser) {
+		return className.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public PPInteger getValue() {
+		return value;
+	}
+
+	public Integer getValue(Player parser) {
+		return value.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	}
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		Player leader = quest.getLeader().toPlayer();
+		String className = getClassName(leader);
+		Operation operation = getOperation(leader);
+		Integer value = getValue(leader);
+		if (SkillAPI.getClasses().containsKey(className)) {
+			String group = SkillAPI.getClasses().get(className).getGroup();
+			for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+				PlayerData data = SkillAPI.getPlayerData(pl);
+				if (data.hasClass(group)) {
+					if (operation.equals(Operation.ADD)) {
+						data.getClass(group).givePoints(value);
+					} else if (operation.equals(Operation.SET)) {
+						data.getClass(group).setPoints(value);
+					} else if (operation.equals(Operation.TAKE)) {
+						int newAmount = data.getClass(group).getPoints() - value;
+						if (newAmount < 0) newAmount = 0;
+						data.getClass(group).setPoints(newAmount);
+					}
+				}
+			}
+		}
+		progress.setCurrent(1D);
+		return CallResult.COMPLETE;
+	}
+
+	// operation
+	public static enum Operation {
+		ADD, SET, TAKE;
+	}
+
+}

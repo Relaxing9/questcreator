@@ -1,0 +1,76 @@
+package be.guillaumevdn.questcreator.module.object.type.server;
+
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.CallResult;
+import be.guillaumevdn.questcreator.module.QuestUserRole;
+import be.guillaumevdn.questcreator.module.object.QObjectType;
+import be.guillaumevdn.questcreator.module.object.TimerObject;
+import be.guillaumevdn.questcreator.quest.BranchProgression;
+import be.guillaumevdn.questcreator.quest.ObjectProgression;
+import be.guillaumevdn.questcreator.util.QCUtils;
+import be.guillaumevdn.gcore.data.UserInfo;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.list.LPItem;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import be.guillaumevdn.gcore.lib.util.Utils;
+
+public class ObjectServerItemsGive extends TimerObject {
+
+	// base
+	private LPItem items = addComponent(new LPItem("items", this, true, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPBoolean preventAbandonment = addComponent(new PPBoolean("prevent_abandonment", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PREVENTABANDONMENTLORE.getLines()));
+
+	public ObjectServerItemsGive(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_ITEMS_GIVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public LPItem getItems() {
+		return items;
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
+	}
+
+	public PPBoolean getPreventAbandonment() {
+		return preventAbandonment;
+	}
+
+	public Boolean getPreventAbandonment(Player parser) {
+		return preventAbandonment.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	}
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		Player leader = quest.getLeader().toPlayer();
+		Integer amount = getAmount(leader);
+		Boolean preventAbandonment = getPreventAbandonment(leader);
+		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
+			for (int i = 0; i < amount; i++) {
+				QCUtils.giveItems(items, player, player, preventAbandonment ? quest : null);
+			}
+		}
+		progress.setCurrent(1D);
+		return CallResult.COMPLETE;
+	}
+
+}

@@ -1,13 +1,13 @@
 # Display
 name: QuestCreator
 description: 'The post powerful questing plugin ever seen for Spigot !'
-author: PYRRH4
-website: www.pyrrh4.be
+author: GuillaumeVDN
+website: www.guillaumevdn.be
 # Techy
 version: 5.0.0-BETA
 api-version: 1.13
-main: be.pyrrh4.questcreator.QuestCreator
-depend: [PyrCore]
+main: be.guillaumevdn.questcreator.QuestCreator
+depend: [GCore]
 softdepend: [Citizens,PlaceholderAPI,dynmap,WorldEdit,MythicMobs,mcMMO,SkillAPI,Heroes,PhatLoots,GPS,QuantumRPG,RacesOfThana,Magic]
 # Commands
 commands:

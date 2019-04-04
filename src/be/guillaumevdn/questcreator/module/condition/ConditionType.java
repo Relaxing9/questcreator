@@ -1,0 +1,173 @@
+package be.guillaumevdn.questcreator.module.condition;
+
+import java.lang.reflect.Constructor;
+import java.util.List;
+
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionItem;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionPermission;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompleted;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompletedTime;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionQuestWentthroughObject;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionVariable;
+import be.guillaumevdn.questcreator.module.condition.type.ConditionXpLevel;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
+import be.guillaumevdn.gcore.lib.parseable.data.DataLink;
+import be.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
+import be.guillaumevdn.gcore.lib.util.ServerVersion;
+import be.guillaumevdn.gcore.lib.util.Utils;
+
+public final class ConditionType implements Comparable<ConditionType> {
+
+	// special
+	public static final ConditionType ITEM = registerType("ITEM", ConditionItem.class, true);
+	public static final ConditionType MONEY = registerType("MONEY", ConditionMoney.class, true);
+	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class, false);
+	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class, true);
+	public static final ConditionType QUEST_COMPLETED_TIME = registerType("QUEST_COMPLETED_TIME", ConditionQuestCompletedTime.class, true);
+	public static final ConditionType QUEST_WENTTHROUGH_OBJECT = registerType("QUEST_WENTTHROUGH_OBJECT", ConditionQuestWentthroughObject.class, false);
+	public static final ConditionType VARIABLE = registerType("VARIABLE", ConditionVariable.class, false);
+	public static final ConditionType XP_LEVEL = registerType("XP_LEVEL", ConditionXpLevel.class, true);
+
+	// registration
+	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
+		return registerType(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
+	}
+
+	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
+		id = id.toUpperCase();
+		ConditionType type = new ConditionType(id, conditionClass, canTakeAfterCompletion, minVersion, maxVersion, requiredPlugins);
+		QuestCreator.inst().getModuleManager().getConditionTypes().put(id, type);
+		return type;
+	}
+
+	public static ConditionType valueOf(String id) {
+		return QuestCreator.inst().getModuleManager().getConditionTypes().get(id.toUpperCase());
+	}
+
+	public static List<ConditionType> values() {
+		return Utils.asList(QuestCreator.inst().getModuleManager().getConditionTypes().values());
+	}
+
+	// base
+	private String id;
+	private Class<? extends Condition> conditionClass;
+	private boolean canTakeAfterCompletion;
+	private ServerVersion minVersion, maxVersion;
+	private List<String> requiredPlugins;
+
+	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
+		this(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
+	}
+
+	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
+		this.id = id;
+		this.conditionClass = conditionClass;
+		this.canTakeAfterCompletion = canTakeAfterCompletion;
+		this.minVersion = minVersion;
+		this.maxVersion = maxVersion;
+		this.requiredPlugins = requiredPlugins == null ? Utils.emptyList() : Utils.asList(requiredPlugins);
+	}
+
+	// get
+	public String getId() {
+		return id;
+	}
+
+	public Class<? extends Condition> getConditionClass() {
+		return conditionClass;
+	}
+
+	public boolean canTakeAfterCompletion() {
+		return canTakeAfterCompletion;
+	}
+
+	public ServerVersion getMinVersion() {
+		return minVersion;
+	}
+
+	public ServerVersion getMaxVersion() {
+		return maxVersion;
+	}
+
+	public List<String> getRequiredPlugins() {
+		return requiredPlugins;
+	}
+
+	// methods
+	/**
+	 * Unregister the condition type
+	 * @return null
+	 */
+	public ConditionType unregister() {
+		QuestCreator.inst().getModuleManager().getConditionTypes().remove(id.toUpperCase());
+		return null;
+	}
+
+	public Condition createNew(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		// invalid version
+		if (!ServerVersion.CURRENT.isAtLeast(getMinVersion())) {
+			data.log("condition type " + getId() + " requires at least server version " + getMinVersion().getName());
+			return null;
+		}
+		if (!ServerVersion.CURRENT.isLessThan(getMaxVersion())) {
+			data.log("condition type " + getId() + " supports at max server version " + getMaxVersion().getName());
+			return null;
+		}
+		// invalid plugins
+		for (String requiredPlugin : this.getRequiredPlugins()) {
+			if (!Utils.isPluginEnabled(requiredPlugin)) {
+				data.log("condition type " + getId() + " requires plugin " + requiredPlugin + " to be enabled");
+				return null;
+			}
+		}
+		// create
+		try {
+			// create instance
+			Constructor<? extends Condition> constructor = getConditionClass().getConstructor(String.class, Parseable.class, boolean.class, int.class, Mat.class, List.class);
+			Condition component = constructor.newInstance(id, parent, mandatory, editorSlot, editorIcon, editorDescription);
+			// load data
+			data.setComponent(component);
+			component.setLastData(data);
+			if (data instanceof CompactDataLink) {
+				CompactDataLink compact = (CompactDataLink) data;
+				if (compact.getParameters() != null) {
+					component.load(compact);
+				}
+			} else if (data instanceof RegularDataLink) {
+				RegularDataLink regular = (RegularDataLink) data;
+				if (regular.getConfig() != null) {
+					component.load(regular);
+				}
+			}
+			// return
+			return component;
+		}
+		// couldn't create
+		catch (Throwable exception) {
+			data.log("unknown error when creating condition " + id + " (" + getConditionClass().getName() + ") with type " + getId());
+			exception.printStackTrace();
+			return null;
+		}
+	}
+
+	// overriden methods
+	@Override
+	public boolean equals(Object obj) {
+		return Utils.instanceOf(obj, ConditionType.class) && getId().equalsIgnoreCase(((ConditionType) obj).getId());
+	}
+
+	@Override
+	public String toString() {
+		return getId();
+	}
+
+	@Override
+	public int compareTo(ConditionType o) {
+		return String.CASE_INSENSITIVE_ORDER.compare(getId(), o.getId());
+	}
+
+}

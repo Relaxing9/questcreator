@@ -1,0 +1,96 @@
+package be.guillaumevdn.questcreator.integration.citizens;
+
+import java.util.List;
+
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.CallResult;
+import be.guillaumevdn.questcreator.module.object.TimerObject;
+import be.guillaumevdn.questcreator.quest.BranchProgression;
+import be.guillaumevdn.questcreator.quest.ObjectProgression;
+import be.guillaumevdn.gcore.data.UserInfo;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import net.citizensnpcs.api.event.DespawnReason;
+import net.citizensnpcs.api.npc.NPC;
+
+public class ObjectCitizensServerNpcDisplayChange extends TimerObject {
+
+	// base
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "SHOW", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+
+	public ObjectCitizensServerNpcDisplayChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPInteger getNpc() {
+		return npc;
+	}
+
+	public Integer getNpc(Player parser) {
+		return npc.getParsedValue(parser);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression branch, ObjectProgression progress) {
+	}
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		Player leader = quest.getLeader().toPlayer();
+		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getNpc(leader));
+		NPC ent = npc.getNpc();
+		// unknown npc
+		if (ent == null) {
+			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			return CallResult.NONE;
+		}
+		// hide
+		Operation operation = getOperation(leader);
+		if (operation.equals(Operation.HIDE)) {
+			if (ent.isSpawned()) {
+				ent.despawn(DespawnReason.PLUGIN);
+			}
+		}
+		// show
+		else if (operation.equals(Operation.SHOW)) {
+			if (!ent.isSpawned()) {
+				Location loc = npc.getLocation();
+				if (loc == null) {
+					loc = getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader);
+				}
+				if (loc == null) {
+					QuestCreator.inst().error("Could not show npc with id " + npc.getId() + " because he was never spawned and there are no valid location settings for this object (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+				} else {
+					ent.spawn(loc);
+				}
+			}
+		}
+		progress.setCurrent(1D);
+		return CallResult.COMPLETE;
+	}
+
+	// operation
+	public static enum Operation {
+		HIDE, SHOW;
+	}
+
+}

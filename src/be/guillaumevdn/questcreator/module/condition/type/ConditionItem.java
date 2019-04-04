@@ -1,0 +1,57 @@
+package be.guillaumevdn.questcreator.module.condition.type;
+
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.module.condition.Condition;
+import be.guillaumevdn.questcreator.module.condition.ConditionType;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.list.LPItem;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import be.guillaumevdn.gcore.lib.util.Utils;
+
+public class ConditionItem extends Condition {
+
+	// base
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 9, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, true, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE.getLines()));
+
+	public ConditionItem(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.ITEM, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	public PPEnum<Operation> getOperation() {
+		return operation;
+	}
+
+	public Operation getOperation(Player parser) {
+		return operation.getParsedValue(parser);
+	}
+
+	public LPItem getItems() {
+		return items;
+	}
+
+	// methods
+	@Override
+	public boolean isValid(Player player, Player parser) {
+		Operation operation = getOperation(parser);
+		if (operation == null) return false;
+		return Utils.equals(operation, items.contains(player, parser) ? Operation.HAS : Operation.HAS_NOT);
+	}
+
+	@Override
+	public void take(Player player, Player parser) {
+		items.take(player, parser, true);
+	}
+
+	// operation
+	public static enum Operation {
+		HAS, HAS_NOT;
+	}
+
+}

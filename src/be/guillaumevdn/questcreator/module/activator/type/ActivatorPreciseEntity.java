@@ -1,0 +1,232 @@
+package be.guillaumevdn.questcreator.module.activator.type;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.module.StartCause;
+import be.guillaumevdn.questcreator.module.activator.Activator;
+import be.guillaumevdn.questcreator.module.activator.ActivatorType;
+import be.guillaumevdn.questcreator.module.activator.ParticleAssignable;
+import be.guillaumevdn.questcreator.module.activator.PlayerStatus;
+import be.guillaumevdn.questcreator.util.ClickType;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPUUID;
+import be.guillaumevdn.gcore.lib.util.Utils;
+import be.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
+
+public class ActivatorPreciseEntity extends Activator implements ParticleAssignable {
+
+	// base
+	private PPUUID uuid = addComponent(new PPUUID("uuid", this, null, true, 1, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ENTITYUUIDLORE.getLines()));
+	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quest_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
+	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
+	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "2", Double.MIN_VALUE, Double.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 5, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleProgress = addComponent(new PPEnum<ParticleManager.Type>("particle_progress", this, null, ParticleManager.Type.class, "particle type", false, 6, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEPROGRESSLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 7, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 8, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 11, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 12, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
+	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 14, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
+	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 15, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
+	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
+	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
+	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
+
+	public ActivatorPreciseEntity(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ActivatorType.PRECISE_ENTITY, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPUUID getUUID() {
+		return uuid;
+	}
+
+	public UUID getUUID(Player parser) {
+		return uuid.getParsedValue(parser);
+	}
+
+	public PPInteger getMinQuestsForGui() {
+		return minQuestsForGui;
+	}
+
+	public Integer getMinQuestsForGui(Player parser) {
+		return minQuestsForGui.getParsedValue(parser);
+	}
+
+	public PPBoolean getSneakClickCancel() {
+		return sneakClickCancel;
+	}
+
+	public Boolean getSneakClickCancel(Player parser) {
+		return sneakClickCancel.getParsedValue(parser);
+	}
+
+	public PPDouble getOffY() {
+		return offy;
+	}
+
+	public Double getOffY(Player parser) {
+		return offy.getParsedValue(parser);
+	}
+
+	public PPEnum<ParticleManager.Type> getParticleAvailable() {
+		return particleAvailable;
+	}
+
+	public ParticleManager.Type getParticleAvailable(Player parser) {
+		return particleAvailable.getParsedValue(parser);
+	}
+
+	public PPEnum<ParticleManager.Type> getParticleProgress() {
+		return particleProgress;
+	}
+
+	public ParticleManager.Type getParticleProgress(Player parser) {
+		return particleProgress.getParsedValue(parser);
+	}
+
+	public PPEnum<ParticleManager.Type> getParticleCooldown() {
+		return particleCooldown;
+	}
+
+	public ParticleManager.Type getParticleCooldown(Player parser) {
+		return particleCooldown.getParsedValue(parser);
+	}
+
+	public PPEnum<ParticleManager.Type> getParticleCompleted() {
+		return particleCompleted;
+	}
+
+	public ParticleManager.Type getParticleCompleted(Player parser) {
+		return particleCompleted.getParsedValue(parser);
+	}
+
+	public PPEnum<ParticleManager.Type> getParticleUnavailable() {
+		return particleUnavailable;
+	}
+
+	public ParticleManager.Type getParticleUnavailable(Player parser) {
+		return particleUnavailable.getParsedValue(parser);
+	}
+
+	public PPEnum<ClickType> getGuiClickTypeInfo() {
+		return guiClickTypeInfo;
+	}
+
+	public ClickType getGuiClickTypeInfo(Player parser) {
+		return guiClickTypeInfo.getParsedValue(parser);
+	}
+
+	public PPEnum<ClickType> getGuiClickTypeStart() {
+		return guiClickTypeStart;
+	}
+
+	public ClickType getGuiClickTypeStart(Player parser) {
+		return guiClickTypeStart.getParsedValue(parser);
+	}
+
+	public PPEnum<ClickType> getGuiClickTypeStop() {
+		return guiClickTypeStop;
+	}
+
+	public ClickType getGuiClickTypeStop(Player parser) {
+		return guiClickTypeStop.getParsedValue(parser);
+	}
+
+	public PPBoolean getGuiShowQuestAvailable() {
+		return guiShowQuestAvailable;
+	}
+
+	public Boolean getGuiShowQuestAvailable(Player parser) {
+		return guiShowQuestAvailable.getParsedValue(parser);
+	}
+
+	public PPBoolean getGuiShowQuestProgress() {
+		return guiShowQuestProgress;
+	}
+
+	public Boolean getGuiShowQuestProgress(Player parser) {
+		return guiShowQuestProgress.getParsedValue(parser);
+	}
+
+	public PPBoolean getGuiShowQuestCooldown() {
+		return guiShowQuestCooldown;
+	}
+
+	public Boolean getGuiShowQuestCooldown(Player parser) {
+		return guiShowQuestCooldown.getParsedValue(parser);
+	}
+
+	public PPBoolean getGuiShowQuestCompleted() {
+		return guiShowQuestCompleted;
+	}
+
+	public Boolean getGuiShowQuestCompleted(Player parser) {
+		return guiShowQuestCompleted.getParsedValue(parser);
+	}
+
+	public PPBoolean getGuiShowQuestUnavailable() {
+		return guiShowQuestUnavailable;
+	}
+
+	public Boolean getGuiShowQuestUnavailable(Player parser) {
+		return guiShowQuestUnavailable.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void displayParticles(Player player) {
+		// entity
+		Entity entity = Utils.getEntityByUUID(getUUID(player));
+		if (entity == null) {
+			return;
+		}
+
+		// location
+		Location location = entity.getLocation();
+		if (!(player.getWorld().equals(location.getWorld()))) {
+			return;
+		}
+
+		// offset
+		Double offy = getOffY(player);
+		if (offy == null) {
+			return;
+		}
+
+		// search for particle
+		PlayerStatus status = getStatus(player, StartCause.BLOCK_INTERACT);
+		ParticleManager.Type effect = null;
+		if (!status.getProgress().isEmpty()) {
+			effect = getParticleProgress(player);
+		} else if (!status.getAvailable().isEmpty()) {
+			effect = getParticleAvailable(player);
+		} else if (!status.getCooldown().isEmpty()) {
+			effect = getParticleCooldown(player);
+		} else if (!status.getUnavailable().isEmpty()){
+			effect = getParticleUnavailable(player);
+		} else if (!status.getCompleted().isEmpty()){
+			effect = getParticleCompleted(player);
+		}
+
+		// play particle
+		if (effect != null) {
+			ParticleManager.INSTANCE.send(effect, location.clone().add(0D, offy, 0D), 0F, 1, player);
+		}
+	}
+
+}

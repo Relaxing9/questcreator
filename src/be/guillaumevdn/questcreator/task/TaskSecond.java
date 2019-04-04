@@ -1,0 +1,43 @@
+package be.guillaumevdn.questcreator.task;
+
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.activator.Activator;
+import be.guillaumevdn.questcreator.module.activator.ParticleAssignable;
+import be.guillaumevdn.gcore.lib.util.Utils;
+
+public class TaskSecond extends BukkitRunnable {
+
+	@Override
+	public void run() {
+		// npcs
+		if (QuestCreator.inst().getIntegrationCitizens() != null) {
+			QuestCreator.inst().getIntegrationCitizens().cleanupNpcGoals(false);
+		}
+		// update quests with timer
+		QuestCreator.inst().getQuestManager().check(null);
+		// camera mode
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+			quest.updateCameraModeLocations();
+		}
+		// actionbar
+		for (Player player : Utils.getOnlinePlayers()) {
+			Quest toSend = QuestCreator.inst().getQuestManager().getActionbarQuest(player);
+			if (toSend != null) {
+				toSend.sendActionbar(Utils.asList(player));
+			}
+		}
+		// show activators particles
+		for (Activator activator : QuestCreator.inst().getModuleManager().getActivators().values()) {
+			if (activator.getLastData().getLastError() == null && activator instanceof ParticleAssignable) {
+				for (Player player : Utils.getOnlinePlayers()) {
+					((ParticleAssignable) activator).displayParticles(player);
+				}
+			}
+		}
+	}
+
+}

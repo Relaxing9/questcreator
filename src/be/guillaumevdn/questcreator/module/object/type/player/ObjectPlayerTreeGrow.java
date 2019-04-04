@@ -1,0 +1,67 @@
+package be.guillaumevdn.questcreator.module.object.type.player;
+
+import java.util.List;
+
+import org.bukkit.TreeType;
+import org.bukkit.entity.Player;
+import org.bukkit.event.world.StructureGrowEvent;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.data.Quest;
+import be.guillaumevdn.questcreator.module.CallResult;
+import be.guillaumevdn.questcreator.module.object.EventObject;
+import be.guillaumevdn.questcreator.module.object.QObjectType;
+import be.guillaumevdn.questcreator.quest.BranchProgression;
+import be.guillaumevdn.questcreator.quest.ObjectProgression;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+
+public class ObjectPlayerTreeGrow extends EventObject<StructureGrowEvent> {
+
+	// base
+	private PPEnum<TreeType> treeType = addComponent(new PPEnum<TreeType>("tree_type", this, null, TreeType.class, "tree type", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TREETYPELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+
+	public ObjectPlayerTreeGrow(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.PLAYER_TREE_GROW, StructureGrowEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPEnum<TreeType> getTreeType() {
+		return treeType;
+	}
+
+	public TreeType getTreeType(Player parser) {
+		return treeType.getParsedValue(parser);
+	}
+
+	public PPInteger getAmount() {
+		return amount;
+	}
+
+	public Integer getAmount(Player parser) {
+		return amount.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
+	}
+
+
+	@Override
+	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, StructureGrowEvent event, Player player) {
+		Player leader = quest.getLeader().toPlayer();
+		TreeType treeType = getTreeType(leader);
+		if (getLocation().isValid(event.getLocation(), player, leader) && (treeType == null ? true : treeType.equals(event.getSpecies()))) {
+			progress.alterCurrent(1D);
+			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		}
+		return CallResult.NONE;
+	}
+
+}

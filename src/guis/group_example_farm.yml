@@ -19,7 +19,7 @@ content:
       lore:
         - '&7Just for beauty purposes'
     commands: # all items can have this, the commands will be performed on click
-      - 'say PYRRH4 is handsome !'
+      - 'say GuillaumeVDN is handsome !'
 
 # List of quests that'll be added to the GUI in the available space, after the GUI content was added
 quests:

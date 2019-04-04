@@ -1,0 +1,49 @@
+package be.guillaumevdn.questcreator.integration.racesofthana;
+
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import com.zthana.racesofthana.Race;
+import com.zthana.racesofthana.RacesOfThana;
+
+import be.guillaumevdn.questcreator.QCLocale;
+import be.guillaumevdn.questcreator.QuestCreator;
+import be.guillaumevdn.questcreator.module.condition.Condition;
+import be.guillaumevdn.gcore.lib.material.Mat;
+import be.guillaumevdn.gcore.lib.parseable.Parseable;
+import be.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import be.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import be.guillaumevdn.gcore.lib.util.Utils;
+
+public class ConditionRacesOfThanaRace extends Condition {
+
+	// base
+	private PPString raceName = addComponent(new PPString("race_name", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RACENAMELORE.getLines()));
+
+	public ConditionRacesOfThanaRace(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QuestCreator.inst().getIntegrationRacesOfThana().CONDITION_RACESOFTHANA_RACE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// get
+	public PPString getRaceName() {
+		return raceName;
+	}
+
+	public String getRaceName(Player parser) {
+		return raceName.getParsedValue(parser);
+	}
+
+	// methods
+	@Override
+	public boolean isValid(Player player, Player parser) {
+		String raceName = getRaceName(parser);
+		Race race = ((RacesOfThana) Utils.getPlugin("RacesOfThana")).getRaceHandler().getRace(null);
+		return race == null ? false : race.getName().equals(raceName);
+	}
+
+	@Override
+	public void take(Player player, Player parser) {
+	}
+
+}
