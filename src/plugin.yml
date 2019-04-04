@@ -6,7 +6,7 @@ website: www.guillaumevdn.be
 # Techy
 version: 5.0.0-BETA
 api-version: 1.13
-main: be.guillaumevdn.questcreator.QuestCreator
+main: com.guillaumevdn.questcreator.QuestCreator
 depend: [GCore]
 softdepend: [Citizens,PlaceholderAPI,dynmap,WorldEdit,MythicMobs,mcMMO,SkillAPI,Heroes,PhatLoots,GPS,QuantumRPG,RacesOfThana,Magic]
 # Commands
