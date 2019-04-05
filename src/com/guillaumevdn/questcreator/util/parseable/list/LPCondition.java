@@ -2,14 +2,12 @@ package com.guillaumevdn.questcreator.util.parseable.list;
 
 import java.util.List;
 
-import com.guillaumevdn.questcreator.module.condition.Condition;
-import com.guillaumevdn.questcreator.module.condition.ConditionType;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
+import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
 public class LPCondition extends ListParseable<Condition> {
 
@@ -22,22 +20,13 @@ public class LPCondition extends ListParseable<Condition> {
 	@Override
 	public Condition createElement(String elementId) {
 		// create data
-		DataLink data;
-		if (getLastData() instanceof RegularDataLink) {
-			RegularDataLink compact = (RegularDataLink) getLastData();
-			data = new RegularDataLink(null, compact.getPlugin(), compact.getSuperId(), compact.getConfig(), compact.getPath() + "." + elementId);
-		} else if (getLastData() instanceof RegularDataLink) {
-			RegularDataLink compact = (RegularDataLink) getLastData();
-			data = new RegularDataLink(null, compact.getPlugin(), compact.getSuperId(), compact.getConfig(), compact.getPath() + "." + elementId);
-		} else {
-			return null;
-		}
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
 		// create
-		return ConditionType.MONEY.createNew(elementId, getParent(), data, false, -1, getEditorIcon(), null);
+		return ConditionType.MONEY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
 	}
 
 	@Override
-	public Condition loadElement(String elementId, DataLink data) {
+	public Condition loadElement(String elementId, ConfigData data) {
 		Condition element = Condition.load(elementId, this, data, false, -1, getEditorIcon(), null);
 		if (element != null) {
 			addElement(element);

@@ -6,18 +6,17 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 /**
  * Represents a quest object that reacts to an event call (non-null event and player, and event of specific type)

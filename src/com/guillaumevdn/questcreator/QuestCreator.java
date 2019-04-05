@@ -13,6 +13,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
+import com.guillaumevdn.gcore.lib.GPlugin;
+import com.guillaumevdn.gcore.lib.command.CommandRoot;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.command.ParamParser;
+import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
+import com.guillaumevdn.gcore.lib.data.DataManager.BackEnd;
+import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
+import com.guillaumevdn.gcore.lib.parseable.placeholder.SimplePlaceholderParser;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
+import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.libs.com.google.gson.Gson;
+import com.guillaumevdn.gcore.libs.me.cybermaxke.enderbox.api.resource.ResourceExtractor;
 import com.guillaumevdn.questcreator.commands.ArgEdit;
 import com.guillaumevdn.questcreator.commands.ArgGoto;
 import com.guillaumevdn.questcreator.commands.ArgInvite;
@@ -75,19 +87,6 @@ import com.guillaumevdn.questcreator.util.AdapterObjectProgression;
 import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.JournalUtils;
-
-import com.guillaumevdn.gcore.lib.GPlugin;
-import com.guillaumevdn.gcore.lib.command.CommandRoot;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.command.ParamParser;
-import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
-import com.guillaumevdn.gcore.lib.data.DataManager.BackEnd;
-import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
-import com.guillaumevdn.gcore.lib.parseable.placeholder.SimplePlaceholderParser;
-import com.guillaumevdn.gcore.lib.util.ServerVersion;
-import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.gcore.libs.com.google.gson.Gson;
-import com.guillaumevdn.gcore.libs.me.cybermaxke.enderbox.api.resource.ResourceExtractor;
 
 // TODO : later for NPCs, particles patterns (such as GParticles)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
@@ -424,7 +423,7 @@ public class QuestCreator extends GPlugin {
 		return dataManager;
 	}
 
-	public File getQuestsFolder() {
+	public File getQuestModelsFolder() {
 		return new File(getDataFolder() + "/quests/models/");
 	}
 
@@ -527,7 +526,7 @@ public class QuestCreator extends GPlugin {
 	@Override
 	protected boolean enable() {
 		// write default files
-		File questsFolder = getQuestsFolder();
+		File questsFolder = new File(getDataFolder() + "/quests/");
 		if (!questsFolder.exists()) questsFolder.mkdirs();
 		ResourceExtractor extractor = new ResourceExtractor(QuestCreator.inst(), questsFolder, "quests", null);
 		try {
@@ -536,7 +535,9 @@ public class QuestCreator extends GPlugin {
 			exception.printStackTrace();
 			error("Could not extract the default quest files");
 		}
-		extractor = new ResourceExtractor(QuestCreator.inst(), questsFolder, "guis", null);
+		File guisFolder = new File(getDataFolder() + "/guis/");
+		if (!guisFolder.exists()) guisFolder.mkdirs();
+		extractor = new ResourceExtractor(QuestCreator.inst(), guisFolder, "guis", null);
 		try {
 			extractor.extract(false, true);
 		} catch (IOException exception) {

@@ -18,8 +18,7 @@ description:
 
 # Maximum different instances of this quest that can be run at the same time
 # One instance = one running quest (so 2 players doing this quest cooperating is one instance, same goes for one player doing this quest on his own)
-# This is kind of experimental. It's definitely not a good idea to set it to more than 1 if the quest has Objects that affects NPCs : SERVER_NPC_DISPLAY_CHANGE
-#  and SERVER_NPC_MOVE. The NPCs are NOT on the client-side, everybody has the same NPCs (with Citizens), so it might be messy if multiple instances of the quest are manipulating the same NPCs at the same time.
+# It's definitely not a good idea to set it to more than 1 if the quest has Objects that affects Citizens NPCs. It might be messy if multiple instances of the quest are manipulating the same Citizens NPCs at the same time.
 # Default : 1
 max_concurrent_instances: -1
 
@@ -33,7 +32,10 @@ max_players: 1
 
 # Maximum times the player can complete the quest
 # Default : 1
-max_completions: -1
+max_completions: 1
+
+# Allow the quest leader to stop the quest ?
+allow_stop: true
 
 # Maximum time (in minutes) the player has to do the quest, otherwise the quest is cancelled
 # Default : 0 (disabled)
@@ -43,6 +45,10 @@ time_limit: 0
 # Available options : 'DISABLED', 'ENABLED [minutes amount]', 'ENABLED_SUCCESS [minutes amount]' (so the cooldown will only apply if the player succeeds the quest)
 # Default : DISABLED
 cooldown: DISABLED
+
+# Should the cooldown be given to leader only ?
+# Default : false
+cooldown_for_leader_only: false
 
 # Action bar displayed during the quest
 # Default : '&a{quest} &7- Objective : &a{detailed_progression}'
@@ -56,27 +62,35 @@ send_status_message: true
 # Default : true
 send_objective_update_message: true
 
-# The quest can only be started/progressed in those worlds
-# Default : empty (disabled)
-restricted_worlds: []
-
 # The player will need this permission to start the quest
 # Default : empty (disabled)
 permission: ''
+
+# Should the quest leader be the only one to have the quest marked as completed ?
+# Default : false
+complete_for_leader_only: false
 
 # Running quest progression saving method
 # - ENABLED (save on disk/database when player leave, on server stop/reload and with delay)
 # - SERVER_EPHEMERIAL (will be saved when player leaves but when the server is stopped or reloaded all the progression will be erased)
 # - PLAYER_EPHEMERIAL (running quests will not be saved when player leaves or when the server is stopped or reloaded)
-saving: ENABLED
+saving: SERVER_EPHEMERIAL
+
+# The quest can only be started/progressed in those worlds
+# Default : empty (disabled)
+world_whitelist: []
+
+# The quest can't be started/progressed in those worlds
+# Default : empty (disabled)
+world_blacklist: []
 
 # Integration for 'GPS' plugin ?
 # Default : true (but will only work if the GPS plugin is enabled)
-gps_enable: false
+gps_enable: true
 
 # Integration for 'Dynmap' plugin ?
-# Default : true (but will only work if the Dynmap and the Citizens plugin is enabled, and if this quest is linked with a NPC)
-dynmap_marker: false
+# Default : null (disabled)
+dynmap_marker_location: null
 
 # --------------------------------------------------
 # GUI
@@ -138,7 +152,7 @@ branches:
     # Branch name (optionnal)
     name: 'Farm stone (I)'
     # Auto start because it's the main branch
-    auto_start: true
+    starts_directly: true
     # This branch starts at object named MY_OBJECTIVE
     starts_at: MY_OBJECTIVE
     # Objects (content of this branch)
@@ -148,14 +162,14 @@ branches:
         # settings
         type: PLAYER_BLOCK_BREAK
         message: '&2[ExampleFarmQuestI] &aHi there {player}, this is a very simple farm quest example. Please, farm some stone !'
-        sound: VILLAGER_IDLE
+        sound:
+          type: VILLAGER_IDLE
         name: 'Farm {math:{gvariable:quest_example_farm_baseamount}} stones'
         progress_name: 'Mine stone'
         # objective
         type: PLAYER_BLOCK_BREAK
-        block:
-          type: STONE
-          amount: '{gvariable:quest_example_farm_baseamount}'
+        block_type: STONE
+        amount: '{gvariable:quest_example_farm_baseamount}'
         ignore_silk_touch: true
         # ended : when this object is completed, we go to the quest end
         goto: QUEST_SUCCESS

@@ -8,6 +8,15 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.Perm;
+import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
+import com.guillaumevdn.gcore.lib.gui.GUI;
+import com.guillaumevdn.gcore.lib.gui.ItemData;
+import com.guillaumevdn.gcore.lib.npc.NpcData;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -18,25 +27,13 @@ import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem;
-import com.guillaumevdn.questcreator.module.gui.QGui;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem.Type;
+import com.guillaumevdn.questcreator.module.gui.QGui;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.quest.QuestManager.CheckResult;
 import com.guillaumevdn.questcreator.util.ClickType;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.Perm;
-import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
-import com.guillaumevdn.gcore.lib.gui.GUI;
-import com.guillaumevdn.gcore.lib.gui.ItemData;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
-import com.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ModuleManager {
 
@@ -119,7 +116,17 @@ public class ModuleManager {
 	}
 
 	public <T extends Activator> Map<String, T> getActivators(Class<T> activatorClass) {
-		return (Map<String, T>) activatorsByClass.get(activatorClass);
+		Map<String, T> result = new HashMap<String, T>();
+		if (activatorsByClass.containsKey(activatorClass)) {
+			Map<String, Activator> activators = activatorsByClass.get(activatorClass);
+			for (String key : activators.keySet()) {
+				Activator activator = activators.get(key);
+				if (Utils.instanceOf(activator, activatorClass)) {
+					result.put(key, (T) activator);
+				}
+			}
+		}
+		return result;
 	}
 
 	public Map<String, Group> getGroups() {
@@ -168,7 +175,7 @@ public class ModuleManager {
 		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
 			id = id.toLowerCase();
-			DataLink data = config.isConfigurationSection("activators." + id) ? new RegularDataLink(null, QuestCreator.inst(), "activator " + id, config, "activators." + id) : new CompactDataLink(null, QuestCreator.inst(), "activator " + id, config, "activators." + id);
+			ConfigData data = new ConfigData(QuestCreator.inst(), "activator " + id, config, "activators." + id);
 			Activator activator = Activator.load(id, null, data, false, -1, EditorGUI.ICON_TECHNICAL, null);
 			if (activator != null) {
 				activators.put(id, activator);
@@ -176,7 +183,7 @@ public class ModuleManager {
 				if (byClass == null) activatorsByClass.put(activator.getClass(), byClass = new HashMap<String, Activator>());
 				byClass.put(id, activator);
 				// log
-				if (activator.getLastData().getLastError() == null) {
+				if (!activator.hasErrors()) {
 					QuestCreator.inst().success("Loaded quest activator " + id);
 				} else {
 					QuestCreator.inst().warning("Loaded quest activator " + id + " but some parts failed to load");
@@ -187,13 +194,13 @@ public class ModuleManager {
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
 			id = id.toLowerCase();
-			DataLink data = config.isConfigurationSection("groups." + id) ? new RegularDataLink(null, QuestCreator.inst(), "quest group " + id, config, "groups." + id) : new CompactDataLink(null, QuestCreator.inst(), "quest group " + id, config, "groups." + id);
+			ConfigData data = new ConfigData(QuestCreator.inst(), "group " + id, config, "groups." + id);
 			Group group = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);
 			data.setComponent(group);
 			group.load(data);
 			groups.put(id, group);
 			// log
-			if (group.getLastData().getLastError() == null) {
+			if (!group.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest group " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded quest group " + id + " but some parts failed to load");
@@ -201,15 +208,15 @@ public class ModuleManager {
 		}
 		// load registration
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-		for (String id : config.getKeysForSection("activators", false)) {
+		for (String id : config.getKeysForSection("quests", false)) {
 			id = id.toLowerCase();
-			DataLink data = config.isConfigurationSection("quests." + id) ? new RegularDataLink(null, QuestCreator.inst(), "registered quest " + id, config, "quests." + id) : new CompactDataLink(null, QuestCreator.inst(), "registered quest " + id, config, "quests." + id);
+			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
 			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
 			data.setComponent(regModel);
 			regModel.load(data);
 			modelsRegistration.put(id, regModel);
 			// log
-			if (regModel.getLastData().getLastError() == null) {
+			if (!regModel.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest model registration " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
@@ -225,13 +232,13 @@ public class ModuleManager {
 				QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
 				continue;
 			}
-			DataLink data = config.isConfigurationSection("npcs." + id) ? new RegularDataLink(null, QuestCreator.inst(), "npc " + id, config, "npcs." + id) : new CompactDataLink(null, QuestCreator.inst(), "npc " + id, config, "npcs." + id);
+			ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
 			NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
 			data.setComponent(npc);
 			npc.load(data);
 			npcs.put(id, npc);
 			// log
-			if (npc.getLastData().getLastError() == null) {
+			if (!npc.hasErrors()) {
 				QuestCreator.inst().success("Loaded npc data " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
@@ -256,11 +263,11 @@ public class ModuleManager {
 					YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
 					// load
 					Model model = new Model(id, file, null, false, -1, EditorGUI.ICON_QUEST, null);
-					RegularDataLink data = new RegularDataLink(model, QuestCreator.inst(), "quest model " + id, config, "");
+					ConfigData data = new ConfigData(QuestCreator.inst(), "quest model " + id, config, "");
 					model.load(data);
 					models.put(id, model);
 					// log
-					if (model.getLastData().getLastError() == null) {
+					if (!model.hasErrors()) {
 						QuestCreator.inst().success("Loaded quest model " + id);
 					} else {
 						QuestCreator.inst().warning("Loaded quest model " + id + " but some parts failed to load");
@@ -290,11 +297,11 @@ public class ModuleManager {
 					YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), file, null, false, true);
 					// load
 					QGui gui = new QGui(id, file, null, false, -1, EditorGUI.ICON_ITEM, null);
-					RegularDataLink data = new RegularDataLink(gui, QuestCreator.inst(), "gui " + id, config, "");
+					ConfigData data = new ConfigData(QuestCreator.inst(), "gui " + id, config, "");
 					gui.load(data);
 					guis.put(id, gui);
 					// log
-					if (gui.getLastData().getLastError() == null) {
+					if (!gui.hasErrors()) {
 						QuestCreator.inst().success("Loaded gui " + id);
 					} else {
 						QuestCreator.inst().warning("Loaded gui " + id + " but some parts failed to load");
@@ -317,14 +324,14 @@ public class ModuleManager {
 		List<String> questRegistrationUnknown = Utils.emptyList();
 		List<String> questActivatorUnknown = Utils.emptyList();
 		for (Activator activator : getActivators().values()) {
-			if (activator.getLastData().getLastError() != null) activatorLoadingError.add(activator.getId());
+			if (activator.hasErrors()) activatorLoadingError.add(activator.getId());
 		}
 		for (Group group : getGroups().values()) {
-			if (group.getLastData().getLastError() != null) groupLoadingError.add(group.getId());
+			if (group.hasErrors()) groupLoadingError.add(group.getId());
 		}
 		for (Model model : models.values()) {
 			if (exampleQuests.contains(model.getId())) continue;
-			if (model.getLastData().getLastError() != null) questLoadingError.add(model.getId());
+			if (model.hasErrors()) questLoadingError.add(model.getId());
 			RegModel reg = getModelRegistration(model.getId());
 			if (reg == null) questRegistrationUnknown.add(model.getId());
 			else if (reg.getActivators().getValue() == null || reg.getActivators().getValue().isEmpty()) questActivatorUnknown.add(model.getId());

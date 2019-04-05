@@ -60,15 +60,15 @@ public class Model extends ContainerParseable {
 	private CPItem itemUnavailable = addComponent(new CPItem("gui.item_unavailable", this, false, 13, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMUNAVAILABLELORE.getLines()));
 
 	private PPEnum<QuestSaving> saving = addComponent(new PPEnum<QuestSaving>("saving", this, "ENABLED", QuestSaving.class, "quest saving", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SAVINGLORE.getLines()));
-	private PPInteger maxConcurrentInstances = addComponent(new PPInteger("max_concurrent_instances", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCONCURRENTINSTANCESLORE.getLines()));
+	private PPInteger maxConcurrentInstances = addComponent(new PPInteger("max_concurrent_instances", this, "1", -1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCONCURRENTINSTANCESLORE.getLines()));
 	private PPBoolean maxConcurrentInstancesQueue = addComponent(new PPBoolean("max_concurrent_instances_queue", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCONCURRENTINSTANCESQUEUELORE.getLines()));
 	private PPInteger minPlayers = addComponent(new PPInteger("min_players", this, "1", 1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MINPLAYERSLORE.getLines()));
 	private PPInteger maxPlayers = addComponent(new PPInteger("max_players", this, "1", 1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXPLAYERSLORE.getLines()));
-	private PPInteger maxCompletions = addComponent(new PPInteger("max_completions", this, "1", 1, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCOMPLETIONSLORE.getLines()));
+	private PPInteger maxCompletions = addComponent(new PPInteger("max_completions", this, "1", -1, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCOMPLETIONSLORE.getLines()));
 	private PPBoolean allowStop = addComponent(new PPBoolean("allow_stop", this, "true", false, 24, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ALLOWSTOPLORE.getLines()));
 	private PPCooldown cooldown = addComponent(new PPCooldown("cooldown", this, "DISABLED", false, 25, EditorGUI.ICON_COOLDOWN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNLORE.getLines()));
 	private PPBoolean cooldownForLeaderOnly = addComponent(new PPBoolean("cooldown_for_leader_only", this, "false", false, 26, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE.getLines()));
-	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", 0, Integer.MAX_VALUE, false, 27, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_TIMELIMITLORE.getLines()));
+	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 27, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_TIMELIMITLORE.getLines()));
 	private PPBoolean sendStatusMessage = addComponent(new PPBoolean("send_status_message", this, "true", false, 28, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SENDSTATUSMESSAGELORE.getLines()));
 	private PPBoolean sendObjectUpdateMessage = addComponent(new PPBoolean("send_object_update_message", this, "true", false, 29, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SENDOBJECTUPDATELORE.getLines()));
 	private PPBoolean completeForLeaderOnly = addComponent(new PPBoolean("complete_for_leader_only", this, "false", false, 30, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE.getLines()));

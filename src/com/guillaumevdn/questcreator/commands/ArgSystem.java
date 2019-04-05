@@ -136,7 +136,7 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
-								QObject inst = type.createNew("object", null, null, false, -1, null, null);
+								QObject inst = type.createNew("object", null, null, false, false, -1, null, null);
 								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add(type.isPlayerRunObject() ? "This object is something that the quest players will have to do.\n" : "This object is something that the server will do for the quest players.\n");
@@ -162,7 +162,7 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
 							try {
-								Condition inst = type.createNew("condition", null, null, false, -1, null, null);
+								Condition inst = type.createNew("condition", null, null, false, false, -1, null, null);
 								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add("```YAML");

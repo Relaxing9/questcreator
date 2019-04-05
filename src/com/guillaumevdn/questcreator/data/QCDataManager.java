@@ -1,15 +1,16 @@
 package com.guillaumevdn.questcreator.data;
 
+import java.util.List;
+
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataManager;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
 
 public class QCDataManager extends DataManager {
 
@@ -60,22 +61,25 @@ public class QCDataManager extends DataManager {
 		questBoard = new QuestBoard();
 		questBoard.enable();
 		questBoard.initAsync(new Callback() { @Override public void callback() {
-			questBoard.pullAsync(UserInfo.getUsers(Utils.getOnlinePlayers()), new Callback() {
-				@Override
-				public void callback() {
-					// resume quests
-					QuestCreator.inst().getQuestManager().resumeQuests();
-					// scoreboard
-					new BukkitRunnable() {
-						@Override
-						public void run() {
-							for (Player player : Utils.getOnlinePlayers()) {
-								QuestCreator.inst().getQuestManager().updateScoreboard(player);
+			List<UserInfo> online = UserInfo.getUsers(Utils.getOnlinePlayers());
+			if (!online.isEmpty()) {
+				questBoard.pullAsync(online, new Callback() {
+					@Override
+					public void callback() {
+						// resume quests
+						QuestCreator.inst().getQuestManager().resumeQuests();
+						// scoreboard
+						new BukkitRunnable() {
+							@Override
+							public void run() {
+								for (Player player : Utils.getOnlinePlayers()) {
+									QuestCreator.inst().getQuestManager().updateScoreboard(player);
+								}
 							}
-						}
-					}.runTask(QuestCreator.inst());
-				}
-			});
+						}.runTask(QuestCreator.inst());
+					}
+				});
+			}
 		}});
 	}
 

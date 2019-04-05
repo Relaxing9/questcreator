@@ -11,6 +11,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestBranchCompleteEvent;
@@ -29,8 +30,6 @@ import com.guillaumevdn.questcreator.module.object.type.ObjectGroup;
 import com.guillaumevdn.questcreator.quest.ActiveBranchObject.Type;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
-
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 /*** Represents an active quest branch and its progress */
 public class BranchProgression {

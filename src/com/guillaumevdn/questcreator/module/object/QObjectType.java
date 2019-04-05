@@ -3,6 +3,11 @@ package com.guillaumevdn.questcreator.module.object;
 import java.lang.reflect.Constructor;
 import java.util.List;
 
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.object.type.ObjectConditions;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
@@ -105,14 +110,6 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerVaria
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerXpChange;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation.Need;
-
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
-import com.guillaumevdn.gcore.lib.util.ServerVersion;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public final class QObjectType implements Comparable<QObjectType> {
 
@@ -310,13 +307,13 @@ public final class QObjectType implements Comparable<QObjectType> {
 		return null;
 	}
 
-	public QObject createNew(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public QObject createNew(String id, Parseable parent, ConfigData data, boolean loadOrSave, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// invalid version
 		if (!ServerVersion.CURRENT.isAtLeast(getMinVersion())) {
 			data.log("quest object type " + getId() + " requires at least server version " + getMinVersion().getName());
 			return null;
 		}
-		if (!ServerVersion.CURRENT.isLessThan(getMaxVersion())) {
+		if (!ServerVersion.CURRENT.isOrLess(getMaxVersion())) {
 			data.log("quest object type " + getId() + " supports at max server version " + getMaxVersion().getName());
 			return null;
 		}
@@ -332,19 +329,11 @@ public final class QObjectType implements Comparable<QObjectType> {
 			// create instance
 			Constructor<? extends QObject> constructor = getObjectClass().getConstructor(String.class, Parseable.class, boolean.class, int.class, Mat.class, List.class);
 			QObject component = constructor.newInstance(id, parent, mandatory, editorSlot, editorIcon, editorDescription);
-			// load data
-			data.setComponent(component);
-			component.setLastData(data);
-			if (data instanceof CompactDataLink) {
-				CompactDataLink compact = (CompactDataLink) data;
-				if (compact.getParameters() != null) {
-					component.load(compact);
-				}
-			} else if (data instanceof RegularDataLink) {
-				RegularDataLink regular = (RegularDataLink) data;
-				if (regular.getConfig() != null) {
-					component.load(regular);
-				}
+			// load or save data
+			if (loadOrSave) {
+				component.load(data);
+			} else {
+				component.save(data);
 			}
 			// return
 			return component;

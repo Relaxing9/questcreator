@@ -3,6 +3,10 @@ package com.guillaumevdn.questcreator.module.activator;
 import java.lang.reflect.Constructor;
 import java.util.List;
 
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorAuto;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorBlock;
@@ -15,13 +19,6 @@ import com.guillaumevdn.questcreator.module.activator.type.ActivatorEntity;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorFirstConnect;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorPreciseEntity;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorWGRegion;
-
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public final class ActivatorType implements Comparable<ActivatorType> {
 
@@ -109,7 +106,7 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 		return null;
 	}
 
-	public Activator createNew(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public Activator createNew(String id, Parseable parent, ConfigData data, boolean loadOrSave, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// invalid plugins
 		for (String requiredPlugin : this.getRequiredPlugins()) {
 			if (!Utils.isPluginEnabled(requiredPlugin)) {
@@ -122,19 +119,11 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 			// create instance
 			Constructor<? extends Activator> constructor = getActivatorClass().getConstructor(String.class, Parseable.class, boolean.class, int.class, Mat.class, List.class);
 			Activator component = constructor.newInstance(id, parent, mandatory, editorSlot, editorIcon, editorDescription);
-			// load data
-			data.setComponent(component);
-			component.setLastData(data);
-			if (data instanceof CompactDataLink) {
-				CompactDataLink compact = (CompactDataLink) data;
-				if (compact.getParameters() != null) {
-					component.load(compact);
-				}
-			} else if (data instanceof RegularDataLink) {
-				RegularDataLink regular = (RegularDataLink) data;
-				if (regular.getConfig() != null) {
-					component.load(regular);
-				}
+			// load or save data
+			if (loadOrSave) {
+				component.load(data);
+			} else {
+				component.save(data);
 			}
 			// return
 			return component;

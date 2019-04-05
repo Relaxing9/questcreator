@@ -5,6 +5,16 @@ import java.io.File;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
+import com.guillaumevdn.gcore.GLocale;
+import com.guillaumevdn.gcore.lib.GPlugin;
+import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
+import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.activator.Activator;
@@ -12,17 +22,6 @@ import com.guillaumevdn.questcreator.module.activator.type.ActivatorEnabled;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
-
-import com.guillaumevdn.gcore.GLocale;
-import com.guillaumevdn.gcore.lib.GPlugin;
-import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
-import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class EditorRegistrationGUI extends EditorGUI {
 
@@ -67,7 +66,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 							@Override
 							public void callback(EditorGUI from, Player player) {
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, false);
-								element.save(new RegularDataLink(element, QuestCreator.inst(), "model registration " + element.getId(), config, element.getId()));
+								element.save(new ConfigData(QuestCreator.inst(), "model registration " + element.getId(), config, "quests." + element.getId()));
 								config.save();
 							}
 						}).open(player);
@@ -76,7 +75,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					protected void createElement(String id) {
 						RegModel element = new RegModel(id, null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, false);
-						element.save(new RegularDataLink(element, QuestCreator.inst(), "model registration " + element.getId(), config, element.getId()));
+						element.save(new ConfigData(QuestCreator.inst(), "model registration " + element.getId(), config, "quests." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getModelRegistration().put(id, element);
 					}
@@ -117,7 +116,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 							@Override
 							public void callback(EditorGUI from, Player player) {
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, false);
-								element.save(new RegularDataLink(element, QuestCreator.inst(), "activator " + element.getId(), config, element.getId()));
+								element.save(new ConfigData(QuestCreator.inst(), "activator " + element.getId(), config, "activators." + element.getId()));
 								config.save();
 							}
 						}).open(player);
@@ -126,7 +125,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					protected void createElement(String id) {
 						Activator element = new ActivatorEnabled(id, null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, false);
-						element.save(new RegularDataLink(element, QuestCreator.inst(), "activator " + element.getId(), config, element.getId()));
+						element.save(new ConfigData(QuestCreator.inst(), "activator " + element.getId(), config, "activators." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getActivators().put(id, element);
 					}
@@ -167,7 +166,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 							@Override
 							public void callback(EditorGUI from, Player player) {
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, false);
-								element.save(new RegularDataLink(element, QuestCreator.inst(), "group " + element.getId(), config, element.getId()));
+								element.save(new ConfigData(QuestCreator.inst(), "group " + element.getId(), config, "groups." + element.getId()));
 								config.save();
 							}
 						}).open(player);
@@ -176,7 +175,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					protected void createElement(String id) {
 						Group element = new Group(id, null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, false);
-						element.save(new RegularDataLink(element, QuestCreator.inst(), "group " + element.getId(), config, element.getId()));
+						element.save(new ConfigData(QuestCreator.inst(), "group " + element.getId(), config, "groups." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getGroups().put(id, element);
 					}

@@ -17,11 +17,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-import com.guillaumevdn.questcreator.QCPerm;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest.PauseResult;
-import com.guillaumevdn.questcreator.quest.QuestAwaiting;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataBoard;
@@ -29,6 +24,10 @@ import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.event.UserDataProfileChangedEvent;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCPerm;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest.PauseResult;
+import com.guillaumevdn.questcreator.quest.QuestAwaiting;
 
 public class UserBoard extends DataBoard<QCUser> implements Listener {
 
@@ -67,15 +66,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			@Override
 			public void callback() {
 				for (QCUser user : toPull) {
-					Player player = user.getInfo().toPlayer();
-					if (player != null) {
-						// update journal
-						if (user.isJournalToggle()) {
-							QuestCreator.inst().getJournalUtils().give(player);
-						} else if (QuestCreator.inst().getJournalUtils().has(player)) {
-							QuestCreator.inst().getJournalUtils().remove(player);
-						}
-					}
+					pulledUsed(user, null);
 				}
 			}
 		});
@@ -88,7 +79,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	 */
 	public void loadUser(final UserInfo info, final Callback finalCallback) {
 		// get user or add to cache
-		QCUser user;
+		final QCUser user;
 		if (cache.containsKey(info)) {
 			user = cache.get(info);
 		} else {
@@ -98,50 +89,54 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		user.pullAsync(new Callback() {
 			@Override
 			public void callback() {
-				// not online
-				final Player player = info.toPlayer();
-				if (player == null) {
-					// final callback (early)
-					if (finalCallback != null) finalCallback.callback();
-					return;
-				}
-				// notify model loading errors
-				if (QCPerm.QUESTCREATOR_COMMAND_EDIT.has(player) || QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-					QuestCreator.inst().getModuleManager().notifyLoadingErrors(player);
-				}
-				// pull quests
-				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(info), new Callback() {
-					@Override
-					public void callback() {
-						// resume and auto start quests
-						QuestCreator.inst().getQuestManager().resumeQuests(player);
-						QuestCreator.inst().getQuestManager().autoStartQuests(player);
+				pulledUsed(user, finalCallback);
+			}
+		});
+	}
 
-						// add journal
-						if (QCUser.get(player).isJournalToggle()) {
-							QuestCreator.inst().getJournalUtils().give(player);
-						}
+	private void pulledUsed(final QCUser user, final Callback finalCallback) {
+		// not online
+		final Player player = user.getInfo().toPlayer();
+		if (player == null) {
+			// final callback (early)
+			if (finalCallback != null) finalCallback.callback();
+			return;
+		}
+		// notify model loading errors
+		if (QCPerm.QUESTCREATOR_COMMAND_EDIT.has(player) || QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+			QuestCreator.inst().getModuleManager().notifyLoadingErrors(player);
+		}
 
-						// camera mode settings
-						for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
-							if (quest.isCameraMode()) {
-								// update fly settings
-								player.setAllowFlight(true);
-								player.setFlying(true);
-								// show and fly speed
-								Utils.hideFromAll(player);
-								player.setFlySpeed(0.005F);
-								break;
-							}
-						}
+		// add journal
+		if (QCUser.get(player).isJournalToggle()) {
+			QuestCreator.inst().getJournalUtils().give(player);
+		}
+		// pull quests
+		QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
+			@Override
+			public void callback() {
+				// resume and auto start quests
+				QuestCreator.inst().getQuestManager().resumeQuests(player);
+				QuestCreator.inst().getQuestManager().autoStartQuests(player);
 
-						// scoreboard
-						QuestCreator.inst().getQuestManager().updateScoreboard(player);
-
-						// final callback
-						if (finalCallback != null) finalCallback.callback();
+				// camera mode settings
+				for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+					if (quest.isCameraMode()) {
+						// update fly settings
+						player.setAllowFlight(true);
+						player.setFlying(true);
+						// show and fly speed
+						Utils.hideFromAll(player);
+						player.setFlySpeed(0.005F);
+						break;
 					}
-				});
+				}
+
+				// scoreboard
+				QuestCreator.inst().getQuestManager().updateScoreboard(player);
+
+				// final callback
+				if (finalCallback != null) finalCallback.callback();
 			}
 		});
 	}

@@ -5,17 +5,17 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.model.Model;
-
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ParseResult;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.model.Model;
 
 public class PPModel extends PrimitiveParseable<Model> {
 
@@ -26,8 +26,12 @@ public class PPModel extends PrimitiveParseable<Model> {
 
 	// parse
 	@Override
-	public Model parseValue(List<String> value, Player parsing) throws Throwable {
-		return !value.isEmpty() ? QuestCreator.inst().getModuleManager().getModel(value.get(0)) : null;
+	public ParseResult<Model> parseValue(List<String> value, Player parsing) throws Throwable {
+		if (value.isEmpty()) {
+			return new ParseResult<Model>(null);
+		}
+		Model model = QuestCreator.inst().getModuleManager().getModel(value.get(0));
+		return model != null ? new ParseResult<Model>(model) : null;
 	}
 
 	// editor

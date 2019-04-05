@@ -2,13 +2,11 @@ package com.guillaumevdn.questcreator.util.parseable.list;
 
 import java.util.List;
 
-import com.guillaumevdn.questcreator.module.gui.QGuiItem;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
+import com.guillaumevdn.questcreator.module.gui.QGuiItem;
 
 public class LPQGuiItem extends ListParseable<QGuiItem> {
 
@@ -21,16 +19,7 @@ public class LPQGuiItem extends ListParseable<QGuiItem> {
 	@Override
 	public QGuiItem createElement(String elementId) {
 		// create data
-		DataLink data;
-		if (getLastData() instanceof RegularDataLink) {
-			RegularDataLink compact = (RegularDataLink) getLastData();
-			data = new RegularDataLink(null, compact.getPlugin(), compact.getSuperId(), compact.getConfig(), compact.getPath() + "." + elementId);
-		} else if (getLastData() instanceof RegularDataLink) {
-			RegularDataLink compact = (RegularDataLink) getLastData();
-			data = new RegularDataLink(null, compact.getPlugin(), compact.getSuperId(), compact.getConfig(), compact.getPath() + "." + elementId);
-		} else {
-			return null;
-		}
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
 		// create
 		QGuiItem element = new QGuiItem(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
 		data.setComponent(element);
@@ -40,7 +29,7 @@ public class LPQGuiItem extends ListParseable<QGuiItem> {
 	}
 
 	@Override
-	public QGuiItem loadElement(String elementId, DataLink data) {
+	public QGuiItem loadElement(String elementId, ConfigData data) {
 		// create
 		QGuiItem element = new QGuiItem(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
 		data.setComponent(element);

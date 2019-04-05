@@ -5,12 +5,10 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.module.Cooldown;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ParseResult;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -19,6 +17,8 @@ import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.Cooldown;
 
 public class PPCooldown extends PrimitiveParseable<Cooldown> {
 
@@ -29,13 +29,13 @@ public class PPCooldown extends PrimitiveParseable<Cooldown> {
 
 	// parse
 	@Override
-	public Cooldown parseValue(List<String> value, Player parsing) throws Throwable {
-		if (!value.isEmpty()) {
-			List<String> split = Utils.split(" ", value.get(0), false);
-			Cooldown.Type type = Utils.valueOfOrNull(Cooldown.Type.class, split.get(0));
-			return type == null ? null : new Cooldown(type, split.size() == 2 ? split.get(1) : null);
+	public ParseResult<Cooldown> parseValue(List<String> value, Player parsing) throws Throwable {
+		if (value.isEmpty()) {
+			return new ParseResult<Cooldown>(null);
 		}
-		return null;
+		List<String> split = Utils.split(" ", value.get(0), false);
+		Cooldown.Type type = Utils.valueOfOrNull(Cooldown.Type.class, split.get(0));
+		return type == null ? null : new ParseResult<Cooldown>(new Cooldown(type, split.size() == 2 ? split.get(1) : null));
 	}
 
 	// editor

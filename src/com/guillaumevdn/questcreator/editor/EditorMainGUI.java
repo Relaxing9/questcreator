@@ -6,22 +6,21 @@ import java.util.UUID;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.gui.QGui;
-import com.guillaumevdn.questcreator.module.model.Model;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.gui.QGui;
+import com.guillaumevdn.questcreator.module.model.Model;
 
 public class EditorMainGUI extends EditorGUI {
 
@@ -61,16 +60,16 @@ public class EditorMainGUI extends EditorGUI {
 							@Override
 							public void callback(EditorGUI from, Player player) {
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, false);
-								element.save(new RegularDataLink(element, QuestCreator.inst(), "quest model " + element.getId(), config, ""));
+								element.save(new ConfigData(QuestCreator.inst(), "quest model " + element.getId(), config, ""));
 								config.save();
 							}
 						}).open(player);
 					}
 					@Override
 					protected void createElement(String id) {
-						Model model = new Model(id, new File(QuestCreator.inst().getQuestsFolder() + "/" + id + ".yml"), null, false, -1, null, null);
+						Model model = new Model(id, new File(QuestCreator.inst().getQuestModelsFolder() + id + ".yml"), null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), model.getFile(), null, true, false);
-						model.save(new RegularDataLink(model, QuestCreator.inst(), "quest model " + model.getId(), config, ""));
+						model.save(new ConfigData(QuestCreator.inst(), "quest model " + model.getId(), config, ""));
 						config.save();
 						QuestCreator.inst().getModuleManager().getModels().put(id, model);
 					}
@@ -182,7 +181,7 @@ public class EditorMainGUI extends EditorGUI {
 							@Override
 							public void callback(EditorGUI from, Player player) {
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, false);
-								element.save(new RegularDataLink(element, QuestCreator.inst(), "gui " + element.getId(), config, ""));
+								element.save(new ConfigData(QuestCreator.inst(), "gui " + element.getId(), config, ""));
 								config.save();
 							}
 						}).open(player);
@@ -191,7 +190,7 @@ public class EditorMainGUI extends EditorGUI {
 					protected void createElement(String id) {
 						QGui gui = new QGui(id, new File(QuestCreator.inst().getGuisFolder() + "/" + id + ".yml"), null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), gui.getFile(), null, true, false);
-						gui.save(new RegularDataLink(gui, QuestCreator.inst(), "gui " + gui.getId(), config, ""));
+						gui.save(new ConfigData(QuestCreator.inst(), "gui " + gui.getId(), config, ""));
 						config.save();
 						QuestCreator.inst().getModuleManager().getGuis().put(id, gui);
 					}

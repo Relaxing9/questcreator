@@ -6,23 +6,20 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.questcreator.QCLocale;
-
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Text;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
 
 public abstract class Condition extends ContainerParseable {
 
@@ -119,15 +116,9 @@ public abstract class Condition extends ContainerParseable {
 
 	// save
 	@Override
-	public void save(DataLink data) {
+	public void save(ConfigData data) {
 		super.save(data);
-		if (data instanceof CompactDataLink) {
-			CompactDataLink compact = (CompactDataLink) data;
-			compact.setRaw(type.getId() + " " + compact.getRaw());
-		} else if (data instanceof RegularDataLink) {
-			RegularDataLink regular = (RegularDataLink) data;
-			regular.getConfig().set(regular.getPath() + ".type", type.getId());
-		}
+		data.getConfig().set(data.getPath() + ".type", type.getId());
 	}
 
 	// editor
@@ -168,7 +159,7 @@ public abstract class Condition extends ContainerParseable {
 												@Override
 												protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 													Condition curr = Condition.this;
-													final Condition result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
+													final Condition result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), false, curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
 													// error loading
 													if (result == null) {
 														player.sendMessage("§cAn unknown error occured, check the console for more details.");
@@ -240,40 +231,23 @@ public abstract class Condition extends ContainerParseable {
 	 * Load an element from a configuration
 	 * @return the loaded condition, or null if couldn't instantiate it for some reason
 	 */
-	public static Condition load(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public static Condition load(String id, Parseable parent, ConfigData data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// compact
 		ConditionType type = null;
-		if (data instanceof CompactDataLink) {
-			CompactDataLink compact = (CompactDataLink) data;
-			// missing type setting
-			if (!compact.getParameters().containsKey("type")) {
-				data.log("missing mandatory primitive setting of type condition type");
-				return null;
-			}
-			// invalid type
-			type = ConditionType.valueOf(compact.getParameters().get("type"));
-			if (type == null) {
-				data.log("invalid primitive setting of type condition type");
-				return null;
-			}
-		} else if (data instanceof RegularDataLink) {
-			RegularDataLink regular = (RegularDataLink) data;
-			// missing type setting
-			if (!regular.getConfig().contains(regular.getPath() + ".type")) {
-				data.log("missing mandatory primitive setting of type condition type");
-				return null;
-			}
-			// invalid type
-			type = ConditionType.valueOf(regular.getConfig().getString(regular.getPath() + ".type", ""));
-			if (type == null) {
-				data.log("invalid primitive setting of type condition type");
-				return null;
-			}
-		} else {
+		// missing type setting
+		data.setContains(data.getConfig().contains(data.getPath() + ".type"));
+		if (!data.contains()) {
+			data.log("missing primitive setting 'type' (must be a condition type)");
+			return null;
+		}
+		// invalid type
+		type = ConditionType.valueOf(data.getConfig().getString(data.getPath() + ".type", ""));
+		if (type == null) {
+			data.log("invalid primitive setting 'type' (must be a condition type)");
 			return null;
 		}
 		// create
-		return type.createNew(id, parent, data, mandatory, editorSlot, editorIcon, editorDescription);
+		return type.createNew(id, parent, data, true, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 }

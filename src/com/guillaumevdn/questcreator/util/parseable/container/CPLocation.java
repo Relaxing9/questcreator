@@ -7,13 +7,10 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPLocation;
@@ -21,6 +18,8 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPWorld;
 import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 
 public class CPLocation extends ContainerParseable {
 
@@ -92,10 +91,26 @@ public class CPLocation extends ContainerParseable {
 
 	// load
 	@Override
-	public void load(DataLink data) {
+	public void load(ConfigData data) {
 		super.load(data);
 		if (!isValid()) {
-			data.log("invalid combination of settings detected");
+			data.log("invalid combination of settings detected (known info :"
+					+ "\nempty " + isEmpty()
+					+ "\nworld " + isWorld()
+					+ "\nbase " + isBase()
+					+ "\nbase with near " + isBaseWithNear()
+					+ "\nbase with away " + isBaseWithAway()
+					+ "\nbase with bound " + isBaseWithBound()
+					+ "\nworldguard region " + (isWorldGuardRegion() && QuestCreator.inst().getIntegrationWorldGuard() != null)
+					+ "\nplayer relative base " + isPlayerRelativeBase()
+					+ "\nbase value " + base.getValue()
+					+ "\nnear value " + near.getValue()
+					+ "\naway value " + away.getValue()
+					+ "\nbound value " + bound.getValue()
+					+ "\nworld value " + world
+					+ "\nworldguard region value " + worldguardRegion.getValue()
+					+ "\nplayer relative base data " + playerRelativeBase.getLastData() + ", contain " + (playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains())
+					+ ")");
 		}
 	}
 
@@ -105,7 +120,7 @@ public class CPLocation extends ContainerParseable {
 				&& (near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& (away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() == null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& !(playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}
@@ -125,7 +140,7 @@ public class CPLocation extends ContainerParseable {
 				&& (near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& (away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() == null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& !(playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}
@@ -135,7 +150,7 @@ public class CPLocation extends ContainerParseable {
 				&& !(near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& (away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() == null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& !(playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}
@@ -145,7 +160,7 @@ public class CPLocation extends ContainerParseable {
 				&& (near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& !(away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() == null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& !(playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}
@@ -155,7 +170,7 @@ public class CPLocation extends ContainerParseable {
 				&& (near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& (away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() != null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& !(playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}
@@ -175,7 +190,7 @@ public class CPLocation extends ContainerParseable {
 				&& (near.getValue() == null || near.getValue().isEmpty() || near.getValue().get(0).equals("0"))
 				&& (away.getValue() == null || away.getValue().isEmpty() || away.getValue().get(0).equals("0"))
 				&& bound.getValue() == null
-				&& world == null
+				&& world.getValue() == null
 				&& worldguardRegion.getValue() == null
 				&& (playerRelativeBase.getLastData() != null && playerRelativeBase.getLastData().contains());
 	}

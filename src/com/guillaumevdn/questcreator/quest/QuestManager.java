@@ -14,6 +14,13 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
+import com.guillaumevdn.gcore.GLocale;
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.Perm;
+import com.guillaumevdn.gcore.lib.util.Handler;
+import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.Scoreboard;
+import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.SimpleScoreboard;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -34,14 +41,6 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.util.QCScoreboardHandler;
 import com.guillaumevdn.questcreator.util.QuestAwaitingQueue;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
-
-import com.guillaumevdn.gcore.GLocale;
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.Perm;
-import com.guillaumevdn.gcore.lib.util.Handler;
-import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.Scoreboard;
-import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.SimpleScoreboard;
 
 public class QuestManager {
 
@@ -541,9 +540,9 @@ public class QuestManager {
 	 * @param player the player
 	 */
 	public void autoStartQuests(Player player) {
-		UserInfo pcUser = new UserInfo(player);
-		QCUser qcUser = (QCUser) QCUser.get(player);
-		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(pcUser);
+		UserInfo info = new UserInfo(player);
+		QCUser user = QCUser.get(player);
+		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(info);
 		// iterate models
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getLastData().getLastError() != null) continue;
@@ -562,7 +561,7 @@ public class QuestManager {
 			if (activeQuestsIds.contains(model.getId())) continue;
 			// max completions
 			Integer max = model.getMaxCompletions(player);
-			if (max == null || (max <= 0 ? false : qcUser.getQuestHistorySize(model.getId()) >= max)) {
+			if (max == null || (max <= 0 ? false : user.getQuestHistorySize(model.getId()) >= max)) {
 				continue;
 			}
 			// unavailable (group)
@@ -570,7 +569,7 @@ public class QuestManager {
 				List<String> groupQuests = group.getQuests(player);
 				// max concurrent reached
 				int curr = 0;
-				for (Quest qu : QuestCreator.inst().getData().getQuests().getElements(pcUser)) {
+				for (Quest qu : QuestCreator.inst().getData().getQuests().getElements(info)) {
 					if (groupQuests.contains(qu.getModel().getId())) {
 						++curr;
 					}
@@ -581,7 +580,7 @@ public class QuestManager {
 				// previous quest not done
 				if (group.getExecutionOrder(player)) {
 					int index = groupQuests.indexOf(model.getId());
-					if (index == -1 || (index > 0 && qcUser.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
+					if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
 						continue;
 					}
 				}
@@ -618,7 +617,7 @@ public class QuestManager {
 						ActivatorDelay activatorDelay = (ActivatorDelay) activator;
 						Integer delay = activatorDelay.getDelay(player);
 						if (delay != null) {
-							QuestHistoryElement last = qcUser.getLastQuestHistory(model.getId());
+							QuestHistoryElement last = user.getLastQuestHistory(model.getId());
 							if (last == null || System.currentTimeMillis() - last.getEnded() >= (delay.longValue() * 60L * 1000L)) {
 								attemptQuestAwaiting(model, StartCause.AUTO_START, player, null);
 							}
@@ -630,7 +629,7 @@ public class QuestManager {
 						ActivatorDaily activatorDaily = (ActivatorDaily) activator;
 						Integer hourOfDay = activatorDaily.getHourOfDay(player);
 						if (hourOfDay != null) {
-							QuestHistoryElement last = qcUser.getLastQuestHistory(model.getId());
+							QuestHistoryElement last = user.getLastQuestHistory(model.getId());
 							if (Calendar.getInstance().get(Calendar.HOUR_OF_DAY) == hourOfDay && (last == null || System.currentTimeMillis() - last.getEnded() >= (2L * 60L * 60L * 1000L))) {
 								attemptQuestAwaiting(model, StartCause.AUTO_START, player, null);
 							}

@@ -6,6 +6,24 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.inventory.ClickType;
 
+import com.guillaumevdn.gcore.GLocale;
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.Text;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
+import com.guillaumevdn.gcore.lib.parseable.ListParseable;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
+import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -16,27 +34,6 @@ import com.guillaumevdn.questcreator.quest.BranchProgression;
 import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
-
-import com.guillaumevdn.gcore.GLocale;
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.messenger.Text;
-import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
-import com.guillaumevdn.gcore.lib.parseable.ListParseable;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
-import com.guillaumevdn.gcore.lib.parseable.data.CompactDataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.DataLink;
-import com.guillaumevdn.gcore.lib.parseable.data.RegularDataLink;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
-import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 /**
  * Represents the configuration and data of a quest object
@@ -230,15 +227,9 @@ public abstract class QObject extends ContainerParseable {
 
 	// save
 	@Override
-	public void save(DataLink data) {
+	public void save(ConfigData data) {
 		super.save(data);
-		if (data instanceof CompactDataLink) {
-			CompactDataLink compact = (CompactDataLink) data;
-			compact.setRaw(type.getId() + " " + compact.getRaw());
-		} else if (data instanceof RegularDataLink) {
-			RegularDataLink regular = (RegularDataLink) data;
-			regular.getConfig().set(regular.getPath() + ".type", type.getId());
-		}
+		data.getConfig().set(data.getPath() + ".type", type.getId());
 	}
 
 	// editor
@@ -279,7 +270,7 @@ public abstract class QObject extends ContainerParseable {
 												@Override
 												protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 													QObject curr = QObject.this;
-													final QObject result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
+													final QObject result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), false, curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
 													// error loading
 													if (result == null) {
 														player.sendMessage("§cAn unknown error occured, check the console for more details.");
@@ -351,40 +342,23 @@ public abstract class QObject extends ContainerParseable {
 	 * Load an element from a configuration
 	 * @return the loaded quest object, or null if couldn't instantiate it for some reason
 	 */
-	public static QObject load(String id, Parseable parent, DataLink data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public static QObject load(String id, Parseable parent, ConfigData data, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		// compact
 		QObjectType type = null;
-		if (data instanceof CompactDataLink) {
-			CompactDataLink compact = (CompactDataLink) data;
-			// missing type setting
-			if (!compact.getParameters().containsKey("type")) {
-				data.log("missing mandatory primitive setting of type quest object type");
-				return null;
-			}
-			// invalid type
-			type = QObjectType.valueOf(compact.getParameters().get("type"));
-			if (type == null) {
-				data.log("invalid primitive setting of type quest object type");
-				return null;
-			}
-		} else if (data instanceof RegularDataLink) {
-			RegularDataLink regular = (RegularDataLink) data;
-			// missing type setting
-			if (!regular.getConfig().contains(regular.getPath() + ".type")) {
-				data.log("missing mandatory primitive setting of type quest object type");
-				return null;
-			}
-			// invalid type
-			type = QObjectType.valueOf(regular.getConfig().getString(regular.getPath() + ".type", ""));
-			if (type == null) {
-				data.log("invalid primitive setting of type quest object type");
-				return null;
-			}
-		} else {
+		// missing type setting
+		data.setContains(data.getConfig().contains(data.getPath() + ".type"));
+		if (!data.contains()) {
+			data.log("missing primitive setting 'type' (must be a quest object type)");
+			return null;
+		}
+		// invalid type
+		type = QObjectType.valueOf(data.getConfig().getString(data.getPath() + ".type", ""));
+		if (type == null) {
+			data.log("invalid primitive setting 'type' (must be a quest object type)");
 			return null;
 		}
 		// create
-		return type.createNew(id, parent, data, mandatory, editorSlot, editorIcon, editorDescription);
+		return type.createNew(id, parent, data, true, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 }
