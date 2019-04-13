@@ -21,9 +21,9 @@ content:
     commands: # all items can have this, the commands will be performed on click
       - 'say GuillaumeVDN is handsome !'
 
-# List of quests that'll be added to the GUI in the available space, after the GUI content was added
+# List of quests that'll be added to the GUI in the available space, after the GUI content was added (each line can be either 'model_id' or 'group:group id')
 quests:
-  - group:example_farm # add quests from group 'example_farm'
+  - 'group:example_farm' # add quests from group 'example_farm'
 
 # Which quests should be displayed
 show_quest_available: true

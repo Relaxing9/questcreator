@@ -6,14 +6,12 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
-import org.bukkit.inventory.meta.BookMeta.Generation;
-
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.QCUser;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.QCUser;
 
 public class JournalUtils {
 
@@ -54,7 +52,6 @@ public class JournalUtils {
 		meta.setTitle(Utils.unformat(itemName));
 		meta.setAuthor(player.getName());
 		meta.setPages(buildJournalPages(player));
-		meta.setGeneration(Generation.ORIGINAL);
 		meta.setDisplayName(itemName);
 		meta.setLore(itemLore);
 		journal.setItemMeta(meta);

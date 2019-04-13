@@ -4,24 +4,21 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectServerJournalEntryRemove extends TimerObject {
 
@@ -51,7 +48,7 @@ public class ObjectServerJournalEntryRemove extends TimerObject {
 		// set
 		Player leader = quest.getLeader().toPlayer();
 		final String entryId = getEntryId(leader);
-		for (final UserInfo info : quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null)) {
+		for (final UserInfo info : quest.getUsers(getOnlyForRole(leader))) {
 			final QCUser user = QCUser.get(info);
 			// online
 			if (user != null) {

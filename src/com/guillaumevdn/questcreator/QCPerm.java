@@ -56,6 +56,7 @@ public class QCPerm {
 
 	public static final Perm QUESTCREATOR_COMMAND_START = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.start");
 	public static final Perm QUESTCREATOR_COMMAND_START_OTHERS = new Perm(QUESTCREATOR_COMMAND_START, "questcreator.command.start.others");
+	public static final Perm QUESTCREATOR_COMMAND_START_ONLINE = new Perm(QUESTCREATOR_COMMAND_START, "questcreator.command.start.online");
 
 	public static final Perm QUESTCREATOR_COMMAND_INVITE = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.invite");
 

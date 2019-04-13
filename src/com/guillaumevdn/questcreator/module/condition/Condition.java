@@ -17,15 +17,17 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
 
 public abstract class Condition extends ContainerParseable {
 
 	// base
 	private ConditionType type;
-	private PPBoolean forLeaderOnly = addComponent(new PPBoolean("for_leader_only", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE.getLines()));
+	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 1, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE.getLines()));
 	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
 	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
 
@@ -39,12 +41,12 @@ public abstract class Condition extends ContainerParseable {
 		return type;
 	}
 
-	public PPBoolean getForLeaderOnly() {
-		return forLeaderOnly;
+	public PPEnum<QuestUserRole> getOnlyForRole() {
+		return onlyForRole;
 	}
 
-	public Boolean getForLeaderOnly(Player parser) {
-		return forLeaderOnly.getParsedValue(parser);
+	public QuestUserRole getOnlyForRole(Player parser) {
+		return onlyForRole.getParsedValue(parser);
 	}
 
 	public PPBoolean getTakeAfterCompletion() {

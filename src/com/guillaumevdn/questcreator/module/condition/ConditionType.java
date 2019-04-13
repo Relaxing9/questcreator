@@ -9,24 +9,30 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionDayOfWeek;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionGameTime;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionItem;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionPermission;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompleted;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompletedTime;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestWentthroughObject;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionTimeOfDay;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionVariable;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionXpLevel;
 
 public final class ConditionType implements Comparable<ConditionType> {
 
 	// special
+	public static final ConditionType DAY_OF_WEEK = registerType("DAY_OF_WEEK", ConditionDayOfWeek.class, false);
+	public static final ConditionType GAME_TIME = registerType("GAME_TIME", ConditionGameTime.class, false);
 	public static final ConditionType ITEM = registerType("ITEM", ConditionItem.class, true);
 	public static final ConditionType MONEY = registerType("MONEY", ConditionMoney.class, true);
 	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class, false);
 	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class, true);
 	public static final ConditionType QUEST_COMPLETED_TIME = registerType("QUEST_COMPLETED_TIME", ConditionQuestCompletedTime.class, true);
 	public static final ConditionType QUEST_WENTTHROUGH_OBJECT = registerType("QUEST_WENTTHROUGH_OBJECT", ConditionQuestWentthroughObject.class, false);
+	public static final ConditionType TIME_OF_DAY = registerType("TIME_OF_DAY", ConditionTimeOfDay.class, false);
 	public static final ConditionType VARIABLE = registerType("VARIABLE", ConditionVariable.class, false);
 	public static final ConditionType XP_LEVEL = registerType("XP_LEVEL", ConditionXpLevel.class, true);
 

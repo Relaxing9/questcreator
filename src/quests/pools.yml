@@ -1,0 +1,31 @@
+#----------------------------------------------------------------------------------------------------
+# Quest pools registration file for QuestCreator
+#----------------------------------------------------------------------------------------------------
+
+# Register your quest pools here
+# Check the wiki understand in depth how this works
+
+pools:
+
+  # Example of weekly pool
+  example_weekly:
+    # Time frames during which the quests attempt to start - the pool will make one attempt per time frame part
+    # In our example, the pool will make one attempt, as soon as the player connects during the week
+    time_frames:
+      1: # 1 is the time frame id - we only need one time frame in this example, a weekly one
+        type: WEEKLY
+        first_day_of_week: MONDAY
+    # What quests should be stopped if active on attempt (each line can be either 'model_id' or 'group:group id')
+    stop_quests: []
+    # What quests should be reset on attempt (each line can be either 'model_id' or 'group:group id')
+    reset_quests: []
+    # How should we start the quests ?
+    start_type: IN_ORDER # Either IN_ORDER or RANDOM
+    # Keep attempting to start a new quest as long as there're still available quests in the list until how many quests in the list are active ?
+    # A quest that is already active before attempting will be counted as active
+    # If you just wish the quest to restart if it's not finished, then put it in stop_quests first.
+    active_amount: 1
+    # What quests should be potentially started, depending on the above settings (each line can be either 'model_id' or 'group:group id')
+    start_quests:
+      - example_farm_1 # If this one can't be started, then the next one will be tried
+      - example_farm_2 # If this one can't be started as well, then no quest shall be started

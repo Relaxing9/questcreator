@@ -4,16 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-import com.guillaumevdn.questcreator.util.QCUtils;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -21,7 +11,14 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.util.QCUtils;
 
 public class ObjectServerItemsGive extends TimerObject {
 
@@ -65,7 +62,7 @@ public class ObjectServerItemsGive extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		Integer amount = getAmount(leader);
 		Boolean preventAbandonment = getPreventAbandonment(leader);
-		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : null))) {
+		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
 			for (int i = 0; i < amount; i++) {
 				QCUtils.giveItems(items, player, player, preventAbandonment ? quest : null);
 			}

@@ -26,7 +26,7 @@ import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
-import com.guillaumevdn.questcreator.quest.QuestManager.CheckResult;
+import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 
 public abstract class Activator extends ContainerParseable {
 
@@ -101,7 +101,7 @@ public abstract class Activator extends ContainerParseable {
 							}
 						}
 						// unavailable (preconditions)
-						CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
+						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
 						if (!result.isValid()) {
 							unavailable.add(model);
 						}

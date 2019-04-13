@@ -11,18 +11,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.Cooldown;
-import com.guillaumevdn.questcreator.module.group.Group;
-import com.guillaumevdn.questcreator.module.model.Model;
-import com.guillaumevdn.questcreator.util.JournalEntry;
-import com.guillaumevdn.questcreator.util.QuestHistoryElement;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataElement;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.Cooldown;
+import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.module.pool.PoolHistory;
+import com.guillaumevdn.questcreator.util.JournalEntry;
+import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 
 public class QCUser extends DataElement {
 
@@ -38,6 +38,7 @@ public class QCUser extends DataElement {
 	private Map<String, String> variables = new HashMap<String, String>();
 	private List<JournalEntry> journal = new ArrayList<JournalEntry>();
 	private Boolean journalToggle = false, scoreboardToggle = true;
+	private Map<String, PoolHistory> poolHistories = new HashMap<String, PoolHistory>();
 
 	QCUser(UserInfo user) {
 		this.user = user;
@@ -137,9 +138,11 @@ public class QCUser extends DataElement {
 	/**
 	 * Remove a model from the quest history
 	 * @param modelId the quest model id
+	 * @param push true if we should push the data
+	 * @return the removal count
 	 */
-	public void removeQuestHistory(String modelId, boolean push) {
-		removeQuestHistory(modelId, Integer.MAX_VALUE, false, push);
+	public int removeQuestHistory(String modelId, boolean push) {
+		return removeQuestHistory(modelId, Integer.MAX_VALUE, false, push);
 	}
 
 	/**
@@ -147,8 +150,10 @@ public class QCUser extends DataElement {
 	 * @param modelId the quest model id
 	 * @param limit the maximum amount of times it can be removed
 	 * @param reverseOrder true if we should start by the end
+	 * @param push true if we should push the data
+	 * @return the removal count
 	 */
-	public void removeQuestHistory(String modelId, int limit, boolean reverseOrder, boolean push) {
+	public int removeQuestHistory(String modelId, int limit, boolean reverseOrder, boolean push) {
 		int count = 0;
 		boolean save = false;
 		for (QuestHistoryElement data : (reverseOrder ? Utils.asReverseList(questHistory) : Utils.asList(questHistory))) {
@@ -167,6 +172,7 @@ public class QCUser extends DataElement {
 		if (save && push) {
 			pushAsync();
 		}
+		return count;
 	}
 
 	/**
@@ -332,6 +338,31 @@ public class QCUser extends DataElement {
 		pushAsync();
 	}
 
+	public Map<String, PoolHistory> getPoolHistories() {
+		return Collections.unmodifiableMap(poolHistories);
+	}
+
+	public PoolHistory getPoolHistory(String poolId) {
+		return poolHistories.get(poolId.toLowerCase());
+	}
+
+	public void updatePoolHistory(String id, PoolHistory pool) {
+		if (pool == null) {
+			if (poolHistories.containsKey(id)) {
+				poolHistories.remove(id);
+				pushAsync();
+			}
+		} else {
+			poolHistories.put(id, pool);
+			pushAsync();
+		}
+	}
+
+	public void clearPoolHistory() {
+		poolHistories.clear();
+		pushAsync();
+	}
+
 	// data
 	@Override
 	protected final UserBoard getBoard() {
@@ -349,6 +380,7 @@ public class QCUser extends DataElement {
 		private final Map<String, String> variables;
 		private final List<JournalEntry> journal;
 		private final Boolean journalToggle, scoreboardToggle;
+		private final Map<String, PoolHistory> poolHistories;
 		private JsonData(QCUser user) {
 			this.questHistory = user.questHistory;
 			this.questCooldownEnd = user.questCooldownEnd;
@@ -356,6 +388,7 @@ public class QCUser extends DataElement {
 			this.journal = user.journal;
 			this.journalToggle = user.journalToggle;
 			this.scoreboardToggle = user.scoreboardToggle;
+			this.poolHistories = user.poolHistories;
 		}
 	}
 
@@ -366,6 +399,7 @@ public class QCUser extends DataElement {
 		this.variables.clear();
 		this.journal.clear();
 		this.journalToggle = false;
+		this.poolHistories.clear();
 		// replace
 		this.questHistory.addAll(data.questHistory);
 		this.questCooldownEnd.putAll(data.questCooldownEnd);
@@ -373,6 +407,7 @@ public class QCUser extends DataElement {
 		this.journal.addAll(data.journal);
 		this.journalToggle = data.journalToggle;
 		if (data.scoreboardToggle != null) this.scoreboardToggle = data.scoreboardToggle;
+		if (data.poolHistories != null) this.poolHistories.putAll(data.poolHistories);
 	}
 
 	@Override

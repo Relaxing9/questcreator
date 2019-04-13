@@ -3,6 +3,10 @@ package com.guillaumevdn.questcreator.commands;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.lib.command.CommandArgument;
+import com.guillaumevdn.gcore.lib.command.CommandCall;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -10,15 +14,11 @@ import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.quest.QuestAwaiting;
 
-import com.guillaumevdn.gcore.lib.command.CommandArgument;
-import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.util.Utils;
-
 public class ArgStart extends CommandArgument {
 
 	private static final Param paramQuest = new Param(Utils.asList("quest", "q"), "id", null, false, true);
 	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_START_OTHERS, false, false);
+	private static final Param paramOnline = new Param(Utils.asList("online"), null, QCPerm.QUESTCREATOR_COMMAND_START_ONLINE, false, false);
 
 	public ArgStart() {
 		super(QuestCreator.inst(), Utils.asList("start", "begin", "follow"), "start a new quest", QCPerm.QUESTCREATOR_COMMAND_START, false, paramQuest, paramPlayer);
@@ -29,12 +29,27 @@ public class ArgStart extends CommandArgument {
 		// first start
 		if (paramQuest.has(call)) {
 			CommandSender sender = call.getSender();
-			Player target = paramPlayer.getPlayer(call, true);
 			Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
-			if (target != null && model != null) {
-				boolean self = sender.getName().equalsIgnoreCase(target.getName());
-				// attempt start
-				QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, null);
+			// invalid model
+			if (model == null) {
+				return;
+			}
+			// online players
+			if (paramOnline.has(call)) {
+				for (Player target : Utils.getOnlinePlayers()) {
+					// attempt start
+					boolean self = sender.getName().equalsIgnoreCase(target.getName());
+					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, null);
+				}
+			}
+			// target
+			else {
+				Player target = paramPlayer.getPlayer(call, true);
+				if (target != null) {
+					// attempt start
+					boolean self = sender.getName().equalsIgnoreCase(target.getName());
+					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, null);
+				}
 			}
 		}
 		// confirm

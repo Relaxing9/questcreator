@@ -4,16 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -22,6 +12,14 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectServerMoneyChange extends TimerObject {
 
@@ -60,7 +58,7 @@ public class ObjectServerMoneyChange extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers(getForLeaderOnly(leader) ? Utils.asList(QuestUserRole.LEADER) : Utils.emptyList(QuestUserRole.class)))) {
+		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
 			if (operation.equals(Operation.ADD)) {
 				if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().add(pl, value);
 			} else if (operation.equals(Operation.SET)) {

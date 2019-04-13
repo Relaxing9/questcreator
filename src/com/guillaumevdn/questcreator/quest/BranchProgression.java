@@ -20,6 +20,7 @@ import com.guillaumevdn.questcreator.api.QuestObjectCompleteEvent;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
+import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.model.Branch;
 import com.guillaumevdn.questcreator.module.object.DivergencePhysical;
 import com.guillaumevdn.questcreator.module.object.QObject;
@@ -129,14 +130,36 @@ public class BranchProgression {
 
 		// waiting time
 		Quest quest = getQuest();
-		if (activeObject.getWaitingTimeEnd() > 0L) {
+		int wait = activeObject.getWaitingTime();
+		if (wait > 0) {
 			// still have to wait
-			if (System.currentTimeMillis() < activeObject.getWaitingTimeEnd()) {
+			activeObject.setWaitingTime(--wait);
+			if (wait > 0) {
 				return CallResult.NONE;
 			}
 			// waiting time is over so start object
-			activeObject.setWaitingTimeEnd(0L);
 			startActiveObjects();
+		}
+
+		// time limit
+		int limit = activeObject.getTimeLimit();
+		Player leader = quest.getLeader().toPlayer();
+		if (limit > 0) {
+			// limit is passed
+			activeObject.setTimeLimit(--limit);
+			if (limit == 0) {
+				// has fail goto
+				QObject obj = quest.getValidBranchObject(branchId, activeObject.getObjectId());
+				Goto failGoto = obj.getTimeLimitFailGoto(leader);
+				if (failGoto != null) {
+					activeObject.setCustomGoto(failGoto);
+					return CallResult.COMPLETE;
+				}
+				// no custom goto, error
+				else {
+					QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
+				}
+			}
 		}
 
 		// check if it's forbidden
@@ -164,7 +187,6 @@ public class BranchProgression {
 		List<QObject> completed = new ArrayList<QObject>();
 		List<QObject> justProgressed = new ArrayList<QObject>();
 		List<QObject> justCompleted = new ArrayList<QObject>();
-		Player leader = quest.getLeader().toPlayer();
 		for (String objectId : activeObject.getObjectsIds()) {
 			QObject object = quest.getValidBranchObject(branchId, objectId);
 			ObjectProgression progress = activeObject.getObjectProgression().get(objectId);
@@ -324,10 +346,15 @@ public class BranchProgression {
 				if (forb != null) activeObject.getForbidden().addAll(forb);
 			}
 		}
+		// initialize time limit
+		Integer timeLimit = object.getTimeLimit(leader);
+		if (timeLimit != null && timeLimit > 0) {
+			activeObject.setTimeLimit(timeLimit);
+		}
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
-			activeObject.setWaitingTimeEnd(System.currentTimeMillis() + Utils.getSecondsInMillis(wait));
+			activeObject.setWaitingTime(wait);
 			return;
 		}
 		// start instantly if no waiting time

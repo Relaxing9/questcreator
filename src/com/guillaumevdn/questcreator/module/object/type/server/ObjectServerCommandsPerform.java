@@ -5,16 +5,6 @@ import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
@@ -23,6 +13,14 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectServerCommandsPerform extends TimerObject {
 
@@ -65,10 +63,9 @@ public class ObjectServerCommandsPerform extends TimerObject {
 		Replacer replacer = new Replacer(quest.getMessageReplacers(true, true));
 		Player leader = quest.getLeader().toPlayer();
 		ExecutionType executionType = getExecutionType(leader);
-		Boolean leaderOnly = getForLeaderOnly(leader);
 		List<String> commands = getCommands(leader);
-		if (executionType != null && leaderOnly != null && commands != null) {
-			for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(leaderOnly ? QuestUserRole.LEADER : null))) {
+		if (executionType != null && commands != null) {
+			for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
 				for (String command : commands) {
 					boolean allowed = true;
 					for (String disallowed : disallowedCommands) {

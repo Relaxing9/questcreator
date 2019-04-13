@@ -5,13 +5,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.Goto;
-import com.guillaumevdn.questcreator.module.condition.Condition;
-import com.guillaumevdn.questcreator.util.parseable.list.LPCondition;
-import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Text;
@@ -19,6 +12,14 @@ import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.Goto;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.util.parseable.list.LPCondition;
+import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
 public class CPConditions extends ContainerParseable {
 
@@ -75,9 +76,12 @@ public class CPConditions extends ContainerParseable {
 			return true;
 		}
 		// check
+		List<Player> coopPlayers = Utils.asList(allPlayers);
+		allPlayers.remove(leader);
 		int valid = 0, invalid = 0;
 		for (Condition condition : conditions.getElements().values()) {
-			if (condition.getForLeaderOnly(leader) ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
+			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
+			if (restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader))) {
 				++valid;
 			} else {
 				++invalid;
@@ -106,12 +110,17 @@ public class CPConditions extends ContainerParseable {
 	}
 
 	public void take(Player leader, Collection<Player> allPlayers, TakeContext context) {
+		List<Player> coopPlayers = Utils.asList(allPlayers);
+		allPlayers.remove(leader);
 		for (Condition condition : getConditions().getElements().values()) {
 			if (context.equals(TakeContext.AFTER_COMPLETION) ? condition.getTakeAfterCompletion(leader) : context.equals(TakeContext.FORCE)) {
-				if (condition.getForLeaderOnly(leader)) {
+				QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
+				if (restrictedRole == null) {
+					condition.take(allPlayers, leader);
+				} else if (restrictedRole.equals(QuestUserRole.LEADER)) {
 					condition.take(leader, leader);
 				} else {
-					condition.take(allPlayers, leader);
+					condition.take(coopPlayers, leader);
 				}
 			}
 		}

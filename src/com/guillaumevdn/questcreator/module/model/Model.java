@@ -7,16 +7,6 @@ import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.module.Cooldown;
-import com.guillaumevdn.questcreator.module.QuestSaving;
-import com.guillaumevdn.questcreator.module.condition.Condition;
-import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
-import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
-import com.guillaumevdn.questcreator.util.parseable.list.LPBranch;
-import com.guillaumevdn.questcreator.util.parseable.list.LPQObject;
-import com.guillaumevdn.questcreator.util.parseable.primitive.PPCooldown;
-
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -33,6 +23,16 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPPerm;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.Cooldown;
+import com.guillaumevdn.questcreator.module.QuestSaving;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
+import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
+import com.guillaumevdn.questcreator.util.parseable.list.LPBranch;
+import com.guillaumevdn.questcreator.util.parseable.list.LPQObject;
+import com.guillaumevdn.questcreator.util.parseable.primitive.PPCooldown;
 
 /**
  * Represents the configuration and data of a quest
@@ -67,11 +67,11 @@ public class Model extends ContainerParseable {
 	private PPInteger maxCompletions = addComponent(new PPInteger("max_completions", this, "1", -1, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCOMPLETIONSLORE.getLines()));
 	private PPBoolean allowStop = addComponent(new PPBoolean("allow_stop", this, "true", false, 24, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ALLOWSTOPLORE.getLines()));
 	private PPCooldown cooldown = addComponent(new PPCooldown("cooldown", this, "DISABLED", false, 25, EditorGUI.ICON_COOLDOWN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNLORE.getLines()));
-	private PPBoolean cooldownForLeaderOnly = addComponent(new PPBoolean("cooldown_for_leader_only", this, "false", false, 26, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE.getLines()));
+	private PPEnum<QuestUserRole> cooldownOnlyForRole = addComponent(new PPEnum<QuestUserRole>("cooldown_only_for_role", this, null, QuestUserRole.class, "quest user role", false, 26, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
 	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 27, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_TIMELIMITLORE.getLines()));
 	private PPBoolean sendStatusMessage = addComponent(new PPBoolean("send_status_message", this, "true", false, 28, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SENDSTATUSMESSAGELORE.getLines()));
 	private PPBoolean sendObjectUpdateMessage = addComponent(new PPBoolean("send_object_update_message", this, "true", false, 29, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SENDOBJECTUPDATELORE.getLines()));
-	private PPBoolean completeForLeaderOnly = addComponent(new PPBoolean("complete_for_leader_only", this, "false", false, 30, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE.getLines()));
+	private PPEnum<QuestUserRole> completeOnlyForRole = addComponent(new PPEnum<QuestUserRole>("complete_only_for_role", this, null, QuestUserRole.class, "quest user role", false, 30, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COMPLETEONLYFORROLELORE.getLines()));
 	private PPPerm permission = addComponent(new PPPerm("permission", this, null, false, 31, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE.getLines()));
 	private PPStringList worldWhitelist = addComponent(new PPStringList("world_whitelist", this, Utils.emptyList(), false, 32, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE.getLines()));
 	private PPStringList worldBlacklist = addComponent(new PPStringList("world_blacklist", this, Utils.emptyList(), false, 33, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_WORLDBLACKLISTLORE.getLines()));
@@ -232,12 +232,12 @@ public class Model extends ContainerParseable {
 		return cooldown.getParsedValue(parser);
 	}
 
-	public PPBoolean getCooldownForLeaderOnly() {
-		return cooldownForLeaderOnly;
+	public PPEnum<QuestUserRole> getCooldownOnlyForRole() {
+		return cooldownOnlyForRole;
 	}
 
-	public Boolean getCooldownForLeaderOnly(Player parser) {
-		return cooldownForLeaderOnly.getParsedValue(parser);
+	public QuestUserRole getCooldownOnlyForRole(Player parser) {
+		return cooldownOnlyForRole.getParsedValue(parser);
 	}
 
 	public PPInteger getTimeLimit() {
@@ -264,12 +264,12 @@ public class Model extends ContainerParseable {
 		return sendObjectUpdateMessage.getParsedValue(parser);
 	}
 
-	public PPBoolean getCompleteForLeaderOnly() {
-		return completeForLeaderOnly;
+	public PPEnum<QuestUserRole> getCompleteOnlyForRole() {
+		return completeOnlyForRole;
 	}
 
-	public Boolean getCompleteForLeaderOnly(Player parser) {
-		return completeForLeaderOnly.getParsedValue(parser);
+	public QuestUserRole getCompleteOnlyForRole(Player parser) {
+		return completeOnlyForRole.getParsedValue(parser);
 	}
 
 	public PPPerm getPermission() {
@@ -358,9 +358,12 @@ public class Model extends ContainerParseable {
 	}
 
 	public List<String> getStartConditionsErrors(Player leader, List<Player> allPlayers) {
+		List<Player> coopPlayers = Utils.asList(allPlayers);
+		coopPlayers.remove(leader);
 		List<String> errors = Utils.emptyList();
 		for (Condition condition : startConditions.getConditions().getElements().values()) {
-			if (condition.getForLeaderOnly(leader) ? condition.isValid(leader, leader) : condition.isValid(allPlayers, leader)) {
+			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
+			if (restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader))) {
 				Text message = condition.getErrorMessage(leader);
 				if (message != null) errors.addAll(message.getLines());
 			}
@@ -370,6 +373,23 @@ public class Model extends ContainerParseable {
 
 	public void takeStartConditions(Player leader, Collection<Player> allPlayers) {
 		startConditions.take(leader, allPlayers, TakeContext.AFTER_COMPLETION);
+	}
+
+	// overriden methods
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == null) return false;
+		if (this == obj) return true;
+		if (!(obj instanceof Model)) return false;
+		return ((Model) obj).getId().equals(getId());
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((getId() == null) ? 0 : getId().hashCode());
+		return result;
 	}
 
 }

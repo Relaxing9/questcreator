@@ -23,6 +23,20 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.data.StatisticsBoard;
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.data.DataElement;
+import com.guillaumevdn.gcore.lib.data.mysql.Query;
+import com.guillaumevdn.gcore.lib.messenger.Replacer;
+import com.guillaumevdn.gcore.lib.messenger.Text;
+import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
+import com.guillaumevdn.gcore.lib.util.Pair;
+import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.lib.versioncompat.Compat;
+import com.guillaumevdn.gcore.lib.versioncompat.bossbar.BossBarCompat;
+import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTEntity;
+import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestStopEvent;
@@ -49,21 +63,6 @@ import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QCUtils;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
-
-import com.guillaumevdn.gcore.GCore;
-import com.guillaumevdn.gcore.data.StatisticsBoard;
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.data.DataElement;
-import com.guillaumevdn.gcore.lib.data.mysql.Query;
-import com.guillaumevdn.gcore.lib.messenger.Replacer;
-import com.guillaumevdn.gcore.lib.messenger.Text;
-import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
-import com.guillaumevdn.gcore.lib.util.Pair;
-import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.gcore.lib.versioncompat.Compat;
-import com.guillaumevdn.gcore.lib.versioncompat.bossbar.BossBarCompat;
-import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTEntity;
-import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 
 /**
  * Represents an active quest
@@ -875,9 +874,9 @@ public class Quest extends DataElement {
 			QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
 		}
 
-		// get cooldown
+		// parse cooldown
 		Cooldown cooldown = getModel().getCooldown(leader);
-		boolean cooldownLeaderOnly = getModel().getCooldownForLeaderOnly(leader);
+		QuestUserRole cooldownRole = getModel().getCooldownOnlyForRole(leader);
 		long cooldownMillis = -1L;
 		if (cooldown != null) {
 			if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
@@ -886,17 +885,16 @@ public class Quest extends DataElement {
 		}
 
 		// players
-		boolean completeLeaderOnly = getModel().getCompleteForLeaderOnly(leader);
+		QuestUserRole completeRole = getModel().getCompleteOnlyForRole(leader);
 		for (UserInfo user : users.keySet()) {
 			QCUser qcUser = QCUser.get(user);
 			if (qcUser != null) {
 				// cooldown
-				boolean userIsLeader = user.equals(getLeader());
-				if (cooldownMillis > -1L && (cooldownLeaderOnly ? userIsLeader : true)) {
+				if (cooldownMillis > -1L && (cooldownRole == null ? true : hasRole(user, cooldownRole))) {
 					qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis);
 				}
 				// succeed, so set completed
-				if (succeed && (completeLeaderOnly ? userIsLeader : true)) {
+				if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
 					qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause));
 				}
 			}
@@ -1003,23 +1001,16 @@ public class Quest extends DataElement {
 	 * @return true if the specified user is in this quest
 	 */
 	public boolean isUser(UserInfo user) {
-		for (UserInfo us : users.keySet()) {
-			if (us.equals(user)) {
-				return true;
-			}
-		}
-		return false;
+		return users.containsKey(user);
 	}
 
 	/**
 	 * @return true if one of the specified users is in this quest
 	 */
 	public boolean isAtLeastOneUser(List<UserInfo> usrs) {
-		for (UserInfo us : users.keySet()) {
-			for (UserInfo u : usrs) {
-				if (us.equals(u)) {
-					return true;
-				}
+		for (UserInfo user : users.keySet()) {
+			if (usrs.contains(user)) {
+				return true;
 			}
 		}
 		return false;
@@ -1029,12 +1020,8 @@ public class Quest extends DataElement {
 	 * @return true if the user has the specified role
 	 */
 	public boolean hasRole(UserInfo user, QuestUserRole role) {
-		for (UserInfo us : users.keySet()) {
-			if (us.equals(user)) {
-				return users.get(us).equals(role);
-			}
-		}
-		return false;
+		QuestUserRole r = users.get(user);
+		return r != null && r.equals(role);
 	}
 
 	// ----------------------------------------------------------------------

@@ -1174,6 +1174,61 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Un giocatore random potrebbe essere", "&7 scelto invece del leader delle quest")
 			);
 
+	// editor : quest pool
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE", file,
+			"en_US", Utils.asList("&7Time frames during which the quests", "&7 attempt to start"),
+			"fr_FR", Utils.asList("&7Périodes durant lesquelles les quêtes", "&7 essaient de démarrer")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STOPQUESTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STOPQUESTSLORE", file,
+			"en_US", Utils.asList("&7What quests should be stopped if active", "&7 on attempt (use &egroup:ID &7for groups)"),
+			"fr_FR", Utils.asList("&7Quelles quêtes doivent être arrêtées si", "&7 actives lors de la tentative", "&7 (utilisez &egroup:ID &7pour les groupes)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE", file,
+			"en_US", Utils.asList("&7What quests should be reset (completions count)", "&7 on attempt (use &egroup:ID &7for groups)"),
+			"fr_FR", Utils.asList("&7Quelles quêtes doivent être reset (nombre de", "&7 complétions) actives lors de la tentative", "&7 (utilisez &egroup:ID &7pour les groupes)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE", file,
+			"en_US", Utils.asList("&7In what order should the quest attempt to start", "&7 (random or in list order)"),
+			"fr_FR", Utils.asList("&7Dans quel ordre est-ce que les quêtes doivent", "&7 essayer de démarrer (aléatoirement ou dans l'ordre de la liste)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE", file,
+			"en_US", Utils.asList("&7Keep attempting to start a new quest as long ", "&7 as there're still available quests in the list", "&7 and until X quests in the list are active", "&7 or completed. A quest that is already active when attempting", "&7 will be counted - if you wish the quest to", "&7 restart, then put it in &estop_quests &7first."),
+			"fr_FR", Utils.asList("&7Continuer d'essayer de démarrer une nouvelle", "&7 quête tant qu'il y en a toujours de disponibles", "&7 dans la liste et jusqu'à ce que X quêtes dans", "&7 la liste soivnet actives ou complétées. Une quête qui est", "&7 déjà active lors de la tentative sera comptée - si", "&7 vous voulez que la quête soit redémarrée, mettez-là", "&7 dans &estop_quests &7d'abord.")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE", file,
+			"en_US", Utils.asList("&7What quests should be started (depending on", "&7 all the other settings) (use &egroup:ID &7for groups)"),
+			"fr_FR", Utils.asList("&7Quelles quêtes doivent être démarrées (en", "&7 fonction de tous les autres paramètres)", "&7 (utilisez &egroup:ID &7pour les groupes)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTDATELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTDATELORE", file,
+			"en_US", Utils.asList("&7Start date"),
+			"fr_FR", Utils.asList("&7Date de début")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ENDDATELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ENDDATELORE", file,
+			"en_US", Utils.asList("&7End date"),
+			"fr_FR", Utils.asList("&7Date de fin")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_PERIODLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_PERIODLORE", file,
+			"en_US", Utils.asList("&7Period (&ein minutes&7)"),
+			"fr_FR", Utils.asList("&7Période (&een minutes&7)")
+			);
+
 	// editor : quest group
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE", file,
@@ -1245,8 +1300,8 @@ public class QCLocale {
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE", file,
-			"en_US", Utils.asList("&7The additionnal quests of the GUI", "&7 (added after &6content&7)"),
-			"fr_FR", Utils.asList("&7Les quêtes additionnelles du GUI", "&7 (ajoutées après &6content&7)")
+			"en_US", Utils.asList("&7The additionnal quests of the GUI", "&7 (added after &6content&7)", "&7 (use &egroup:ID &7for groups)"),
+			"fr_FR", Utils.asList("&7Les quêtes additionnelles du GUI", "&7 (ajoutées après &6content&7)", "&7 (utilisez &egroup:ID &7pour les groupes)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE = new Text(
@@ -1306,12 +1361,10 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tipo di condizione")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_CONDITION_FORLEADERONLYLORE", file,
-			"en_US", Utils.asList("&7Should the condition be checked", "&7 only for the quest leader"),
-			"fr_FR", Utils.asList("&7Est-ce que la condition doit être", "&7 vérifiée uniquement pour le leader", "&7 de la quête"),
-			"zh_CN", Utils.asList("&7是否只检测", "&7任务队长的条件"),
-			"it_IT", Utils.asList("&7La condizione potrebbe essere controllata", "&7 solo per la il leader delle quest")
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE", file,
+			"en_US", Utils.asList("&7Should the condition be checked only for", "&7 a specific role (&eempty = disabled&7)"),
+			"fr_FR", Utils.asList("&7Est-ce que la condition doit être vérifiée", "&7 uniquement pour un rôle spécifique (&evide = désactivé&7)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE = new Text(
@@ -1414,6 +1467,54 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Est-ce que la quête doit être démarrée", "&7 lors du clic-droit dans un GUI normal"),
 			"zh_CN", Utils.asList("&7是否在右击普通菜单时", "&7开始任务"),
 			"it_IT", Utils.asList("&7La missione dovrebbe essere iniziata quando", "&7 si clicca col tasto destro in una GUI regolare")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTTICKSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTTICKSLORE", file,
+			"en_US", Utils.asList("&7Time frame start ticks"),
+			"fr_FR", Utils.asList("&7Ticks de début de période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDTICKSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDTICKSLORE", file,
+			"en_US", Utils.asList("&7Time frame end ticks"),
+			"fr_FR", Utils.asList("&7Ticks de fin de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTDAYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTDAYLORE", file,
+			"en_US", Utils.asList("&7Time frame start day"),
+			"fr_FR", Utils.asList("&7Jour de début de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDDAYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDDAYLORE", file,
+			"en_US", Utils.asList("&7Time frame end day"),
+			"fr_FR", Utils.asList("&7Jour de fin de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTHOURLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTHOURLORE", file,
+			"en_US", Utils.asList("&7Time frame start hour"),
+			"fr_FR", Utils.asList("&7Heure de début de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTMINUTELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTMINUTELORE", file,
+			"en_US", Utils.asList("&7Time frame start minute"),
+			"fr_FR", Utils.asList("&7Minute de début de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDHOURLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDHOURLORE", file,
+			"en_US", Utils.asList("&7Time frame end hour"),
+			"fr_FR", Utils.asList("&7Heure de fin de la période")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDMINUTELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDMINUTELORE", file,
+			"en_US", Utils.asList("&7Time frame end minute"),
+			"fr_FR", Utils.asList("&7Minute de fin de la période")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE = new Text(
@@ -1613,16 +1714,16 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Dovrebbe essere inviato il messaggio predefinito", "&7 (ad esempio, allo stop)")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNFORLEADERONLYLORE", file,
-			"en_US", Utils.asList("&7Should the quest leader be the only one to", "&7 receive the cooldown"),
-			"fr_FR", Utils.asList("&7Est-ce que le leader de la quête doit être le", "&7 seul à recevoir le cooldown")
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNONLYFORROLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNONLYFORROLELORE", file,
+			"en_US", Utils.asList("&7Should only a specific role receive the", "&7 (&eempty = disabled&7)"),
+			"fr_FR", Utils.asList("&7Est-ce qu'un rôle spécifique uniquement", "&7 doit recevoir le cooldown (&evide = désactivé&7)")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_MODEL_COMPLETEFORLEADERONLYLORE", file,
-			"en_US", Utils.asList("&7Should the quest be marked as completed only", "&7 for the quest leader"),
-			"fr_FR", Utils.asList("&7Est-ce que la quête doit être marquée comme", "&7 complétée uniquement pour le leader de la quête")
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_COMPLETEONLYFORROLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_COMPLETEONLYFORROLELORE", file,
+			"en_US", Utils.asList("&7Should only a specific role get the quest", "&7 marked as completed (&eempty = disabled&7)"),
+			"fr_FR", Utils.asList("&7Est-ce qu'un rôle spécifique uniquement", "&7 doit avoir la quête marquée comme complétée", "&7 (&evide = désactivé&7)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_SENDOBJECTUPDATELORE = new Text(
@@ -1886,12 +1987,22 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Tempo da aspettare prima che l'obbiettivo", "&7 inizi (in secondi)")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE", file,
-			"en_US", Utils.asList("&7Should the condition be checked", "&7 only for the quest leader"),
-			"fr_FR", Utils.asList("&7Est-ce que la condition doit être", "&7 vérifiée uniquement pour le leader", "&7 de la quête"),
-			"zh_CN", Utils.asList("&7是否只检测", "&7任务队长的条件"),
-			"it_IT", Utils.asList("&7La condizione potrebbe essere controllata", "&7 solo per la il leader delle quest")
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE", file,
+			"en_US", Utils.asList("&7Should only a specific role be able to", "&7 progress that object (&eempty = disabled&7)"),
+			"fr_FR", Utils.asList("&7Est-ce qu'un rôle spécifique uniquement", "&7 doit être autorisé à progresser cet objet", "&7 (&evide = désactivé&7)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE", file,
+			"en_US", Utils.asList("&7Limit of time before &etime_limit_fail_goto", "&7 is called (in seconds) (&e-1 = disabled&7)"),
+			"fr_FR", Utils.asList("&7Limite de temps avant que &etime_limit_fail_goto", "&7 soit appelé (en secondes) (&e-1 = désactivé&7)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE", file,
+			"en_US", Utils.asList("&7Goto called if the &etime_limit &7is passed"),
+			"fr_FR", Utils.asList("&7Goto appelé lorsque la &etime_limit &7est dépassée")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE = new Text(

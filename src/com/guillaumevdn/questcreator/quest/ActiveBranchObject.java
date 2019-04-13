@@ -17,7 +17,8 @@ public class ActiveBranchObject {
 	private boolean groupExecutionOrder;
 	private int groupRequiredObjects;
 
-	private long waitingTimeEnd = 0L;
+	private int waitingTime = -1;
+	private int timeLimit = -1;
 	private Goto customGoto = null;
 	private boolean conditionsTaken = false;
 
@@ -53,8 +54,12 @@ public class ActiveBranchObject {
 		return groupExecutionOrder;
 	}
 
-	public long getWaitingTimeEnd() {
-		return waitingTimeEnd;
+	public int getWaitingTime() {
+		return waitingTime;
+	}
+
+	public int getTimeLimit() {
+		return timeLimit;
 	}
 
 	public Goto getCustomGoto() {
@@ -74,8 +79,12 @@ public class ActiveBranchObject {
 	}
 
 	// set
-	public void setWaitingTimeEnd(long waitingTimeEnd) {
-		this.waitingTimeEnd = waitingTimeEnd;
+	public void setWaitingTime(int waitingTime) {
+		this.waitingTime = waitingTime;
+	}
+
+	public void setTimeLimit(int timeLimit) {
+		this.timeLimit = timeLimit;
 	}
 
 	public void setCustomGoto(Goto customGoto) {

@@ -3,13 +3,12 @@ package com.guillaumevdn.questcreator.task;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class TaskMinute extends BukkitRunnable {
 
@@ -33,9 +32,12 @@ public class TaskMinute extends BukkitRunnable {
 		// quest queues
 		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
 
-		// auto start quests
+		// for players
 		for (Player pl : Utils.getOnlinePlayers()) {
+			// auto start quests
 			QuestCreator.inst().getQuestManager().autoStartQuests(pl);
+			// auto start pools
+			QuestCreator.inst().getQuestManager().autoStartPools(pl);
 		}
 	}
 

@@ -15,6 +15,7 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.quest.BranchProgression;
 import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
@@ -50,10 +51,19 @@ public abstract class EventObject<T extends Event> extends QObject {
 	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player) {
 		// quest player and correct event
 		if (player != null && quest.isUser(new UserInfo(player)) && Utils.instanceOf(rawEvent, eventClass)) {
-			// leader only
+			// restricted role
 			Player leader = quest.getLeader().toPlayer();
-			if (getForLeaderOnly(leader) && !player.equals(leader)) {
-				return CallResult.NONE;
+			QuestUserRole restrictedRole = getOnlyForRole(leader);
+			if (restrictedRole != null) {
+				if (restrictedRole.equals(QuestUserRole.LEADER)) {// leader only
+					if (!player.equals(leader)) {// it's a coop player, can't
+						return CallResult.NONE;
+					}
+				} else if (restrictedRole.equals(QuestUserRole.PLAYER)) {// coop only
+					if (player.equals(leader)) {// it's the leader, can't
+						return CallResult.NONE;
+					}
+				}
 			}
 			// progress
 			T event = (T) rawEvent;

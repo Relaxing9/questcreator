@@ -1,0 +1,37 @@
+package com.guillaumevdn.questcreator.util.parseable.list;
+
+import java.util.List;
+
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.ListParseable;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
+import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
+
+public class LPTimeFrame extends ListParseable<TimeFrame> {
+
+	// base
+	public LPTimeFrame(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, parent, "time frame", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+	}
+
+	// methods
+	@Override
+	public TimeFrame createElement(String elementId) {
+		// create data
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
+		// create
+		return TimeFrameType.DAILY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
+	}
+
+	@Override
+	public TimeFrame loadElement(String elementId, ConfigData data) {
+		TimeFrame element = TimeFrame.load(elementId, this, data, false, -1, getEditorIcon(), null);
+		if (element != null) {
+			addElement(element);
+		}
+		return element;
+	}
+
+}

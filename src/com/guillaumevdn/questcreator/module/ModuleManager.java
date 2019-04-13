@@ -32,7 +32,9 @@ import com.guillaumevdn.questcreator.module.gui.QGui;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.quest.QuestManager.CheckResult;
+import com.guillaumevdn.questcreator.module.pool.Pool;
+import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
+import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 import com.guillaumevdn.questcreator.util.ClickType;
 
 public class ModuleManager {
@@ -44,6 +46,7 @@ public class ModuleManager {
 	private Map<String, QObjectType> questObjectTypes = new HashMap<String, QObjectType>();
 	private Map<String, ConditionType> conditionTypes = new HashMap<String, ConditionType>();
 	private Map<String, ActivatorType> activatorTypes = new HashMap<String, ActivatorType>();
+	private Map<String, TimeFrameType> timeFrameTypes = new HashMap<String, TimeFrameType>();
 	private Map<String, Model> models = new HashMap<String, Model>();// LOWER CASE KEY
 	private Map<String, Activator> activators = new HashMap<String, Activator>();// LOWER CASE KEY
 	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();// LOWER CASE KEY (value map)
@@ -51,6 +54,7 @@ public class ModuleManager {
 	private Map<String, RegModel> modelsRegistration = new HashMap<String, RegModel>();// LOWER CASE KEY
 	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
 	private Map<Integer, NpcData> npcs = new HashMap<Integer, NpcData>();
+	private Map<String, Pool> pools = new HashMap<String, Pool>();
 
 	public ModuleManager() {
 	}
@@ -81,6 +85,15 @@ public class ModuleManager {
 	@Deprecated
 	public Map<String, ActivatorType> getActivatorTypes() {
 		return activatorTypes;
+	}
+
+	/**
+	 * Use {@link TimeFrameType#values()} to get the types
+	 * <br/>Use {@link TimeFrameType#registerType} to register new types
+	 */
+	@Deprecated
+	public Map<String, TimeFrameType> getTimeFrameTypes() {
+		return timeFrameTypes;
 	}
 
 	public Map<String, Model> getModels() {
@@ -161,6 +174,14 @@ public class ModuleManager {
 		return npcs.get(id);
 	}
 
+	public Map<String, Pool> getPools() {
+		return pools;
+	}
+
+	public Pool getPool(String id) {
+		return id != null ? pools.get(id.toLowerCase()) : null;
+	}
+
 	// methods
 	public void reloadConfig() {
 		// clear
@@ -196,7 +217,6 @@ public class ModuleManager {
 			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "group " + id, config, "groups." + id);
 			Group group = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);
-			data.setComponent(group);
 			group.load(data);
 			groups.put(id, group);
 			// log
@@ -212,7 +232,6 @@ public class ModuleManager {
 			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
 			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
-			data.setComponent(regModel);
 			regModel.load(data);
 			modelsRegistration.put(id, regModel);
 			// log
@@ -234,7 +253,6 @@ public class ModuleManager {
 			}
 			ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
 			NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
-			data.setComponent(npc);
 			npc.load(data);
 			npcs.put(id, npc);
 			// log
@@ -242,6 +260,21 @@ public class ModuleManager {
 				QuestCreator.inst().success("Loaded npc data " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
+			}
+		}
+		// load pools
+		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/pools.yml"), "quests/pools.yml", true, true);
+		for (String id : config.getKeysForSection("npcs", false)) {
+			id = id.toLowerCase();
+			ConfigData data = new ConfigData(QuestCreator.inst(), "pool " + id, config, "pools." + id);
+			Pool pool = new Pool(id, null, false, -1, EditorGUI.ICON_TECHNICAL, null);
+			pool.load(data);
+			pools.put(id, pool);
+			// log
+			if (!pool.hasErrors()) {
+				QuestCreator.inst().success("Loaded quest pool " + id);
+			} else {
+				QuestCreator.inst().warning("Loaded quest pool " + id + " but some parts failed to load");
 			}
 		}
 	}
@@ -409,7 +442,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				CheckResult result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, startCause, null, false);
+				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, startCause, null, false);
 				if (!result.isValid()) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}
@@ -433,7 +466,7 @@ public class ModuleManager {
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
 								} else {// start attempt
-									if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, startCause, parser, null).equals(CheckResult.STARTED)) {
+									if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, startCause, parser, null).equals(StartStatus.STARTED)) {
 										player.closeInventory();
 									}
 								}

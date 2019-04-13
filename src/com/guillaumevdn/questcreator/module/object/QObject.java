@@ -18,7 +18,7 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
@@ -30,6 +30,7 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.quest.BranchProgression;
 import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
@@ -48,12 +49,14 @@ public abstract class QObject extends ContainerParseable {
 	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 4, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
 	private CPSound sound = addComponent(new CPSound("sound", this, false, 5, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
 	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 6, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
-	private PPBoolean forLeaderOnly = addComponent(new PPBoolean("for_leader_only", this, "false", false, 7, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORLEADERONLYLORE.getLines()));
 
-	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
-	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
-	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 11, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
-	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 12, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
+	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
+	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE.getLines()));
+	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 11, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
+	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 12, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
+	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 13, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
+	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 14, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
+	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
 	private CPLocation location = null;
 
 	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
@@ -143,12 +146,28 @@ public abstract class QObject extends ContainerParseable {
 		return location;
 	}
 
-	public PPBoolean getForLeaderOnly() {
-		return forLeaderOnly;
+	public PPEnum<QuestUserRole> getOnlyForRole() {
+		return onlyForRole;
 	}
 
-	public Boolean getForLeaderOnly(Player parser) {
-		return forLeaderOnly.getParsedValue(parser);
+	public QuestUserRole getOnlyForRole(Player parser) {
+		return onlyForRole.getParsedValue(parser);
+	}
+
+	public PPInteger getTimeLimit() {
+		return timeLimit;
+	}
+
+	public Integer getTimeLimit(Player parser) {
+		return timeLimit.getParsedValue(parser);
+	}
+
+	public PPGoto getTimeLimitFailGoto() {
+		return timeLimitFailGoto;
+	}
+
+	public Goto getTimeLimitFailGoto(Player parser) {
+		return timeLimitFailGoto.getParsedValue(parser);
 	}
 
 	// clone
