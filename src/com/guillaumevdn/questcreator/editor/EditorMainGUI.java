@@ -28,7 +28,7 @@ public class EditorMainGUI extends EditorGUI {
 	private EditorMainGUI main = this;
 
 	public EditorMainGUI() {
-		super(QuestCreator.inst(), null, "QuestCreator editor", 27, 26);
+		super(QuestCreator.inst(), null, "QuestCreator editor", 9, 8);
 	}
 
 	// methods
@@ -130,9 +130,9 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void createElement(String id) {
-						QuestCreator.inst().getGlobalVariables().put(id, "variable value §7§l(default)");
+						QuestCreator.inst().getGlobalVariables().put(id, "variable value §8(def)");
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
-						config.set("global_variables." + id, "variable value §7§l(default)");
+						config.set("global_variables." + id, "variable value §8(def)");
 						config.save();
 					}
 					@Override
@@ -160,7 +160,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<QGui>(QuestCreator.inst(), main, "GUI") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<QGui>(QuestCreator.inst(), main, "GUIs") {
 					@Override
 					protected void fill() {
 						super.fill();

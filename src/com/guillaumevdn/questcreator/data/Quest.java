@@ -819,6 +819,9 @@ public class Quest extends DataElement {
 		}
 		stopping = true;
 
+		// remove quest and file first, so if there's any error during the execution of code below, it's safe
+		QuestCreator.inst().getData().getQuests().delete(this.getUniqueId());
+
 		// camera mode settings
 		if (isCameraMode()) {
 			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
@@ -927,18 +930,15 @@ public class Quest extends DataElement {
 			QuestCreator.inst().getQuestManager().updateScoreboard(player);
 		}
 
-		// remove quest
-		QuestCreator.inst().getData().getQuests().delete(this.getUniqueId());
-
-		// update queues
-		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
-
 		// event
 		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));
 
 		// log
 		Set<UserInfo> coop = getCoopUsers();
 		QuestCreator.inst().advancedDebug("Stopped quest " + model.getName(leader) + " for leader " + getLeader().toStringName() + (coop != null && !coop.isEmpty() ? " and " + coop.size() + " coop players" + Utils.getPlural(coop.size()): "") + " (" + stopCause.toString() + ")");
+
+		// update queues
+		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
 	}
 
 	private void runPostObject(QObject object, String errorLog) {
@@ -1058,7 +1058,7 @@ public class Quest extends DataElement {
 			String currentObjectiveGoal = null;
 			// get progression
 			Pair<BranchProgression, QObject> active = getActivePlayerObject();
-			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
+			if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {// has active object and not in waiting time
 				currentObjectiveName = active.getB().getProgressName(leader);
 				// named details
 				if (currentObjectiveName != null) {
@@ -1169,7 +1169,7 @@ public class Quest extends DataElement {
 			// get progression
 			String detailedProgression = "/";
 			Pair<BranchProgression, QObject> active = getActivePlayerObject();
-			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
+			if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {// has active object and not in waiting time
 				Player leader = getLeader().toPlayer();
 				String progressNameSetting = active.getB().getProgressName(leader);
 				// secret detail
@@ -1224,7 +1224,7 @@ public class Quest extends DataElement {
 			String detailedProgression = "/";
 			Pair<BranchProgression, QObject> active = getActivePlayerObject();
 			float barProgress = 0f;
-			if (active != null && System.currentTimeMillis() >= active.getA().getActiveObject().getWaitingTimeEnd()) {// has active object and not in waiting time
+			if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {// has active object and not in waiting time
 				Player leader = getLeader().toPlayer();
 				String progressNameSetting = active.getB().getProgressName(leader);
 				// secret detail

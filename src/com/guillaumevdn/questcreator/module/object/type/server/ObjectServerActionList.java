@@ -10,20 +10,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
-import com.guillaumevdn.questcreator.module.model.Branch;
-import com.guillaumevdn.questcreator.module.object.QObject;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
-import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerCommandsPerform.ExecutionType;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
@@ -35,6 +21,19 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.model.Branch;
+import com.guillaumevdn.questcreator.module.object.QObject;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerCommandsPerform.ExecutionType;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectServerActionList extends TimerObject {
 
@@ -118,7 +117,8 @@ public class ObjectServerActionList extends TimerObject {
 				String[] params = parameters.split(" ");
 				ExecutionType executionType = Utils.valueOfOrNull(ExecutionType.class, params[0]);
 				Boolean leaderOnly = Boolean.valueOf(params[1]);
-				String command = params[2];
+				String command = "";
+				for (int i = 2; i < params.length; ++i) command += params[i] + " ";
 				// replacers
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
 				Replacer replacer = new Replacer(messageReplacers.get(quest));

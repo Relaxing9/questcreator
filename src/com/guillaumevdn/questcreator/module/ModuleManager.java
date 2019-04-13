@@ -263,7 +263,7 @@ public class ModuleManager {
 			}
 		}
 		// load pools
-		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/pools.yml"), "quests/pools.yml", true, true);
+		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
 		for (String id : config.getKeysForSection("npcs", false)) {
 			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "pool " + id, config, "pools." + id);

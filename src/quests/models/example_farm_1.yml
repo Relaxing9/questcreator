@@ -160,7 +160,6 @@ branches:
       # 'MY_OBJECTIVE' : our main object, that's all we need for this simple farm quest
       MY_OBJECTIVE:
         # settings
-        type: PLAYER_BLOCK_BREAK
         message: '&2[ExampleFarmQuestI] &aHi there {player}, this is a very simple farm quest example. Please, farm some stone !'
         sound:
           type: VILLAGER_IDLE

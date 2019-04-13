@@ -57,12 +57,12 @@ public abstract class QObject extends ContainerParseable {
 	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 13, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 14, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
 	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
-	private CPLocation location = null;
+	private CPLocation location;
 
 	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
-		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 13, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
+		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 16, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
 
 	// get

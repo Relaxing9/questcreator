@@ -24,7 +24,7 @@ public class PPGoto extends PrimitiveParseable<Goto> {
 
 	// base
 	public PPGoto(String id, Parseable parent, String defaultValue, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, Utils.asList(defaultValue), "goto", mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, defaultValue == null ? null : Utils.asList(defaultValue), "goto", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// parse

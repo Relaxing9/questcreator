@@ -79,8 +79,8 @@ public class Model extends ContainerParseable {
 	private CPConditions startConditions = addComponent(new CPConditions("start_conditions", this, false, false, 36, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_STARTCONDITIONSLORE.getLines()));
 	private LPBranch branches = addComponent(new LPBranch("branches", this, false, 37, EditorGUI.ICON_BRANCH, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_BRANCHESLORE.getLines()));
 	private LPQObject successObjects = addComponent(new LPQObject("success_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SUCCESSOBJECTSLORE.getLines()));
-	private LPQObject failObjects = addComponent(new LPQObject("fail_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_FAILOBJECTSLORE.getLines()));
-	private LPQObject cancelObjects = addComponent(new LPQObject("cancel_objects", this, false, 38, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_CANCELOBJECTSLORE.getLines()));
+	private LPQObject failObjects = addComponent(new LPQObject("fail_objects", this, false, 39, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_FAILOBJECTSLORE.getLines()));
+	private LPQObject cancelObjects = addComponent(new LPQObject("cancel_objects", this, false, 40, EditorGUI.ICON_OBJECT, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_CANCELOBJECTSLORE.getLines()));
 
 	public Model(String id, File file, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest model", mandatory, editorSlot, editorIcon, editorDescription);

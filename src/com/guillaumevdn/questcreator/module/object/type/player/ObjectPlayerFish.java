@@ -5,14 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerFishEvent;
-
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
+import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -20,6 +13,13 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.EventObject;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 
@@ -52,15 +52,25 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
+		Player leader = quest.getLeader().toPlayer();
+		double itemAmount = item.getAmount(leader);
+		progress.setGoal(itemAmount > 1 ? itemAmount : getAmount(leader).doubleValue());
 	}
 
 	@Override
 	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if ((event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && mob.isValid(event.getCaught(), player)) || (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && (mob.isValid(event.getCaught(), leader) || (event.getCaught() instanceof Item && item.isValid(((Item) event.getCaught()).getItemStack(), false, leader))) && getLocation().isValid(event.getCaught().getLocation(), player, leader))) {
-			progress.alterCurrent(1D);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY)) {
+			if (mob.isValid(event.getCaught(), leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+				progress.alterCurrent(1D);
+				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
+		} else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH)) {
+			ItemStack stack = ((Item) event.getCaught()).getItemStack();
+			if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+				progress.alterCurrent(stack.getAmount());
+				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			}
 		}
 		return CallResult.NONE;
 	}
