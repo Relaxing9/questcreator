@@ -77,7 +77,7 @@ public class CPConditions extends ContainerParseable {
 		}
 		// check
 		List<Player> coopPlayers = Utils.asList(allPlayers);
-		allPlayers.remove(leader);
+		coopPlayers.remove(leader);
 		int valid = 0, invalid = 0;
 		for (Condition condition : conditions.getElements().values()) {
 			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
@@ -111,7 +111,7 @@ public class CPConditions extends ContainerParseable {
 
 	public void take(Player leader, Collection<Player> allPlayers, TakeContext context) {
 		List<Player> coopPlayers = Utils.asList(allPlayers);
-		allPlayers.remove(leader);
+		coopPlayers.remove(leader);
 		for (Condition condition : getConditions().getElements().values()) {
 			if (context.equals(TakeContext.AFTER_COMPLETION) ? condition.getTakeAfterCompletion(leader) : context.equals(TakeContext.FORCE)) {
 				QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
