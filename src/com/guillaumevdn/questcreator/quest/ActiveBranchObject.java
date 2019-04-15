@@ -95,6 +95,12 @@ public class ActiveBranchObject {
 		this.conditionsTaken = conditionsTaken;
 	}
 
+	// to string, debug
+	@Override
+	public String toString() {
+		return "object " + objectId + ", type " + type.name() + ", objects " + objectsIds.toString() + ", wait " + waitingTime + ", limit " + timeLimit + ", custom goto " + customGoto;
+	}
+
 	// type
 	public static enum Type {
 		FAKE_SINGLE, GROUP, DIVERGE_PHYSICAL;

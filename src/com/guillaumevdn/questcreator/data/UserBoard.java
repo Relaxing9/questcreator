@@ -108,8 +108,14 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		}
 
 		// add journal
-		if (QCUser.get(player).isJournalToggle()) {
+		if (user.isJournalToggle()) {
 			QuestCreator.inst().getJournalUtils().give(player);
+		}
+		// spawn npcs
+		if (GCore.inst().getNpcManager() != null) {
+			for (Integer id : QuestCreator.inst().getModuleManager().getNpcs().keySet()) {
+				GCore.inst().getNpcManager().spawnNpc(player, id, QuestCreator.inst().getModuleManager().getNpc(id), null);
+			}
 		}
 		// pull quests
 		QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {

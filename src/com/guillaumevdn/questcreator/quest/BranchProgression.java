@@ -132,6 +132,8 @@ public class BranchProgression {
 		Quest quest = getQuest();
 		int wait = activeObject.getWaitingTime();
 		if (wait > 0) {
+			// not a timer call
+			if (event != null) return CallResult.NONE;
 			// still have to wait
 			activeObject.setWaitingTime(--wait);
 			if (wait > 0) {
@@ -145,6 +147,8 @@ public class BranchProgression {
 		int limit = activeObject.getTimeLimit();
 		Player leader = quest.getLeader().toPlayer();
 		if (limit > 0) {
+			// not a timer call
+			if (event != null) return CallResult.NONE;
 			// limit is passed
 			activeObject.setTimeLimit(--limit);
 			if (limit == 0) {
@@ -292,6 +296,7 @@ public class BranchProgression {
 	 * Set and initialize new branch object
 	 */
 	public void initializeActiveObject(String objectId) {
+		activeObject = null;
 		Quest quest = getQuest();
 		Player leader = quest.getLeader().toPlayer();
 		// set last update
@@ -349,12 +354,12 @@ public class BranchProgression {
 		// initialize time limit
 		Integer timeLimit = object.getTimeLimit(leader);
 		if (timeLimit != null && timeLimit > 0) {
-			activeObject.setTimeLimit(timeLimit);
+			activeObject.setTimeLimit(timeLimit + 1);
 		}
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
-			activeObject.setWaitingTime(wait);
+			activeObject.setWaitingTime(wait + 1);
 			return;
 		}
 		// start instantly if no waiting time

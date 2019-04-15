@@ -33,7 +33,7 @@ public class ObjectServerNpcMove extends TimerObject {
 	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
 	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
 	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
-	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "1", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
 
 	public ObjectServerNpcMove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_NPC_MOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);

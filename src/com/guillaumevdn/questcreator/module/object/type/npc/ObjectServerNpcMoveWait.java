@@ -7,15 +7,6 @@ import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.module.object.TimerObject;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
@@ -26,6 +17,14 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.quest.BranchProgression;
+import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
 public class ObjectServerNpcMoveWait extends TimerObject {
 
@@ -36,7 +35,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
 	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
 	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
-	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "1", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
 	private transient Map<Quest, GroupNavigator> navigators = null;
 
 	public ObjectServerNpcMoveWait(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {

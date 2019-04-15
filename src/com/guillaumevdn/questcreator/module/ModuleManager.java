@@ -8,6 +8,7 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
@@ -243,23 +244,33 @@ public class ModuleManager {
 		}
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
-		// load npcs
-		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/npcs.yml"), "npcs.yml", true, true);
-		for (String rawId : config.getKeysForSection("npcs", false)) {
-			Integer id = Utils.integerOrNull(rawId);
-			if (id == null || id <= 0 || id > 10000) {
-				QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
-				continue;
-			}
-			ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
-			NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
-			npc.load(data);
-			npcs.put(id, npc);
-			// log
-			if (!npc.hasErrors()) {
-				QuestCreator.inst().success("Loaded npc data " + id);
-			} else {
-				QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
+		// load npcs if npc manager is initialized
+		if (GCore.inst().getNpcManager() != null) {
+			config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/npcs.yml"), "npcs.yml", true, true);
+			for (String rawId : config.getKeysForSection("npcs", false)) {
+				Integer id = Utils.integerOrNull(rawId);
+				if (id == null || id <= 0 || id > 10000) {
+					QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
+					continue;
+				}
+				ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
+				final NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
+				// skin can't be parseable
+				if (!npc.getSkin().getParseableIndexes().isEmpty() || npc.getSkin(null) == null) {
+					QuestCreator.inst().warning("Skin for npc data " + id + " is invalid, it must be a valid non-parseable UUID");
+					continue;
+				}
+				// add skin to load
+				GCore.inst().getNpcManager().loadSkinLater(npc.getSkin(null));
+				// register npc
+				npc.load(data);
+				npcs.put(id, npc);
+				// log
+				if (!npc.hasErrors()) {
+					QuestCreator.inst().success("Loaded npc data " + id);
+				} else {
+					QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
+				}
 			}
 		}
 		// load pools

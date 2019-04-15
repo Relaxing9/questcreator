@@ -16,7 +16,7 @@ import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.ModifiedNpcData;
-import com.guillaumevdn.gcore.data.PCUser;
+import com.guillaumevdn.gcore.data.GUser;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
@@ -76,7 +76,7 @@ public class ObjectServerNpcSetName extends TimerObject {
 		for (final UserInfo info : quest.getUsers()) {
 			new PCUserOperator(info) {
 				@Override
-				protected void process(PCUser user) {
+				protected void process(GUser user) {
 					// change data
 					ModifiedNpcData modif = user.getNpc(npcId);
 					if (modif == null) modif = new ModifiedNpcData(npcId, shown);

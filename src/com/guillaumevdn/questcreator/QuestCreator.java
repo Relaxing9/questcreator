@@ -71,6 +71,7 @@ import com.guillaumevdn.questcreator.listeners.EntityEvents;
 import com.guillaumevdn.questcreator.listeners.Events_1_9_4;
 import com.guillaumevdn.questcreator.listeners.Events_pre_1_12;
 import com.guillaumevdn.questcreator.listeners.ItemEvents;
+import com.guillaumevdn.questcreator.listeners.NpcEvents;
 import com.guillaumevdn.questcreator.listeners.PlayerEvents;
 import com.guillaumevdn.questcreator.listeners.ProjectileEvents;
 import com.guillaumevdn.questcreator.listeners.QuestEvents;
@@ -616,6 +617,7 @@ public class QuestCreator extends GPlugin {
 		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new EntityEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new ItemEvents(), this);
+		Bukkit.getPluginManager().registerEvents(new NpcEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new PlayerEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new ProjectileEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new QuestEvents(), this);
