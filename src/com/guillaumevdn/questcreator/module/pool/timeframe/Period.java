@@ -37,4 +37,13 @@ public class Period {
 		return start == other.start && duration == other.duration;
 	}
 
+	public boolean isStartClose(Period other) {
+		return Math.abs(start - other.start) < 100L;// 100 millis tolerance
+	}
+
+	@Override
+	public String toString() {
+		return "Period{start=" + start + ",duration=" + duration + "}";
+	}
+
 }

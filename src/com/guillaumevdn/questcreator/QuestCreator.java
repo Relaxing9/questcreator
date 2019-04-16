@@ -89,6 +89,7 @@ import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.JournalUtils;
 
+// TODO : commands to manipulate npcs (for all or for a specific player)
 // TODO : later for NPCs, particles patterns (such as GParticles)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)

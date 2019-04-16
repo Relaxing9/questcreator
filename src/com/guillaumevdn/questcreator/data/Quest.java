@@ -64,7 +64,6 @@ import com.guillaumevdn.questcreator.util.QCUtils;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 
-// FIXME v5 : commands to manipulate npcs (for all or for a specific player)
 /**
  * Represents an active quest
  */

@@ -16,6 +16,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -111,40 +112,46 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		if (user.isJournalToggle()) {
 			QuestCreator.inst().getJournalUtils().give(player);
 		}
-		// spawn npcs
-		if (GCore.inst().getNpcManager() != null) {
-			for (Integer id : QuestCreator.inst().getModuleManager().getNpcs().keySet()) {
-				GCore.inst().getNpcManager().spawnNpc(player, id, QuestCreator.inst().getModuleManager().getNpc(id), null);
-			}
-		}
-		// pull quests
-		QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
+		// spawn npcs later and pull quests later, so we're sure GUser is loaded
+		new BukkitRunnable() {
 			@Override
-			public void callback() {
-				// resume and auto start quests
-				QuestCreator.inst().getQuestManager().resumeQuests(player);
-				QuestCreator.inst().getQuestManager().autoStartQuests(player);
-
-				// camera mode settings
-				for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
-					if (quest.isCameraMode()) {
-						// update fly settings
-						player.setAllowFlight(true);
-						player.setFlying(true);
-						// show and fly speed
-						Utils.hideFromAll(player);
-						player.setFlySpeed(0.005F);
-						break;
+			public void run() {
+				// spawn npcs
+				if (GCore.inst().getNpcManager() != null) {
+					for (Integer id : QuestCreator.inst().getModuleManager().getNpcs().keySet()) {
+						GCore.inst().getNpcManager().spawnNpc(player, id, QuestCreator.inst().getModuleManager().getNpc(id), null);
 					}
 				}
+				// pull quests
+				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
+					@Override
+					public void callback() {
+						// resume and auto start quests
+						QuestCreator.inst().getQuestManager().resumeQuests(player);
+						QuestCreator.inst().getQuestManager().autoStartQuests(player);
 
-				// scoreboard
-				QuestCreator.inst().getQuestManager().updateScoreboard(player);
+						// camera mode settings
+						for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+							if (quest.isCameraMode()) {
+								// update fly settings
+								player.setAllowFlight(true);
+								player.setFlying(true);
+								// show and fly speed
+								Utils.hideFromAll(player);
+								player.setFlySpeed(0.005F);
+								break;
+							}
+						}
 
-				// final callback
-				if (finalCallback != null) finalCallback.callback();
+						// scoreboard
+						QuestCreator.inst().getQuestManager().updateScoreboard(player);
+
+						// final callback
+						if (finalCallback != null) finalCallback.callback();
+					}
+				});
 			}
-		});
+		}.runTaskLater(QuestCreator.inst(), 5L);
 	}
 
 	/**

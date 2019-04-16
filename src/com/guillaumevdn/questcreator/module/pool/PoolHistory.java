@@ -1,8 +1,6 @@
 package com.guillaumevdn.questcreator.module.pool;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
@@ -11,7 +9,7 @@ public class PoolHistory {
 
 	// base
 	private String poolId;
-	private Map<String, List<Period>> timeFramePeriods = new HashMap<String, List<Period>>();// LOWER-CASE KEY
+	private Map<String, Period> lastPeriods = new HashMap<String, Period>();// LOWER-CASE KEY
 
 	public PoolHistory(String poolId) {
 		this.poolId = poolId;
@@ -22,27 +20,24 @@ public class PoolHistory {
 		return poolId;
 	}
 
-	public Map<String, List<Period>> getTimeFramePeriods() {
-		return timeFramePeriods;
+	public Map<String, Period> getLastPeriods() {
+		return lastPeriods;
 	}
 
-	public List<Period> getTimeFramePeriods(String timeFrameId) {
+	public Period getLastPeriod(String timeFrameId) {
 		if (timeFrameId == null) return null;
-		return timeFramePeriods.get(timeFrameId.toLowerCase());
+		return lastPeriods.get(timeFrameId.toLowerCase());
 	}
 
-	public boolean hasTimeFramePeriod(String timeFrameId, Period period) {
-		List<Period> periods = getTimeFramePeriods(timeFrameId);
-		return periods != null ? periods.contains(period) : false;
+	public boolean isLastPeriod(String timeFrameId, Period period) {
+		Period last = getLastPeriod(timeFrameId);
+		return last != null ? last.isStartClose(period) : false;
 	}
 
 	// set
-	public void addTimeFramePeriod(String timeFrameId, Period period) {
+	public void setLastPeriod(String timeFrameId, Period period) {
 		if (timeFrameId == null || period == null) return;
-		List<Period> periods = timeFramePeriods.get(timeFrameId.toLowerCase());
-		if (periods == null) timeFramePeriods.put(timeFrameId.toLowerCase(), periods = new ArrayList<Period>());
-		periods.remove(period);
-		periods.add(period);
+		lastPeriods.put(timeFrameId.toLowerCase(), period);
 	}
 
 }

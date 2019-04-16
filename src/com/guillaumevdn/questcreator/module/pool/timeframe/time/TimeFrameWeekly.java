@@ -24,10 +24,12 @@ public class TimeFrameWeekly extends TimeFrame {
 	public Period getPeriod(int delta, Player parser) {
 		// get current period start
 		Calendar calendar = Calendar.getInstance();
-		int day = WeekDay.getCurrent().ordinal();
-		int hour = calendar.get(Calendar.HOUR_OF_DAY);
-		int minute = calendar.get(Calendar.MINUTE);
-		long start = System.currentTimeMillis() - day * DAY_MILLIS - hour * HOUR_MILLIS - minute * MINUTE_MILLIS;
+		long day = (long) WeekDay.getCurrent().ordinal();
+		long hour = (long) calendar.get(Calendar.HOUR_OF_DAY);
+		long minute = (long) calendar.get(Calendar.MINUTE);
+		long second = (long) calendar.get(Calendar.SECOND);
+		long millis = (long) calendar.get(Calendar.MILLISECOND);
+		long start = System.currentTimeMillis() - day * DAY_MILLIS - hour * HOUR_MILLIS - minute * MINUTE_MILLIS - second * SECOND_MILLIS - millis;
 		// alter period so it fits the delta
 		if (delta > 0) {
 			for (int i = 0; i < delta; ++i) {

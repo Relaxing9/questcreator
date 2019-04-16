@@ -18,9 +18,10 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 
 public abstract class TimeFrame extends ContainerParseable {
-	
+
 	// millis
-	public static final long MINUTE_MILLIS = 60000L;
+	public static final long SECOND_MILLIS = 1000L;
+	public static final long MINUTE_MILLIS = 60L * SECOND_MILLIS;
 	public static final long HOUR_MILLIS = 60L * MINUTE_MILLIS;
 	public static final long DAY_MILLIS = 24L * HOUR_MILLIS;
 	public static final long WEEK_MILLIS = 7L * DAY_MILLIS;

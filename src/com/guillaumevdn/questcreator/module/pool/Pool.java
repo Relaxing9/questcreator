@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator.module.pool;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -200,7 +201,7 @@ public class Pool extends ContainerParseable {
 		QCUser user = QCUser.get(player);
 		PoolHistory history = user.getPoolHistory(getId());
 		if (history == null) history = new PoolHistory(getId());
-		if (history.hasTimeFramePeriod(timeFrame.getId(), timeFramePeriod)) {
+		if (history.isLastPeriod(timeFrame.getId(), timeFramePeriod)) {
 			return AttemptResult.ALREADY_DONE_FOR_TIME_FRAME;
 		}
 		// stop quests
@@ -237,14 +238,15 @@ public class Pool extends ContainerParseable {
 		// attempt to start more quests
 		while (!remainingStartQuests.isEmpty() && active.size() < activeAmount) {
 			// get next model to attempt
-			Model next = startType.equals(StartType.IN_ORDER) ? remainingStartQuests.get(0) : remainingStartQuests.remove(Utils.random(remainingStartQuests.size()));
+			Model next = startType.equals(StartType.IN_ORDER) ? remainingStartQuests.remove(0) : remainingStartQuests.remove(Utils.random(remainingStartQuests.size()));
 			StartStatus result = QuestCreator.inst().getQuestManager().attemptQuestAwaiting(next, StartCause.POOL_START, player, null);
 			if (result.equals(StartStatus.STARTED)) {
 				active.add(next);
 			}
 		}
+		Bukkit.getLogger().info("-active : " + active + ", remaining " + remainingStartQuests);
 		// add to history
-		history.addTimeFramePeriod(timeFrame.getId(), timeFramePeriod);
+		history.setLastPeriod(timeFrame.getId(), timeFramePeriod);
 		user.updatePoolHistory(getId(), history);
 		// done
 		return AttemptResult.SUCCESS;

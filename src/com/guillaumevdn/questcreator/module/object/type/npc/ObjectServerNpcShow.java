@@ -4,6 +4,17 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.data.GUser;
+import com.guillaumevdn.gcore.data.ModifiedNpcData;
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.npc.NpcData;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.PCUserOperator;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -13,19 +24,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 import com.guillaumevdn.questcreator.quest.BranchProgression;
 import com.guillaumevdn.questcreator.quest.ObjectProgression;
 
-import com.guillaumevdn.gcore.GCore;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
-import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.PCUserOperator;
-import com.guillaumevdn.gcore.lib.util.Utils;
-
-// FIXME v5 : lots of objects in 'server_actions_list' (rename to 'SERVER_OBJECTS_LIST'), npc actions and also blocks
+// TODO : lots of objects in 'server_actions_list' (rename to 'SERVER_OBJECTS_LIST'), npc actions and also blocks
 public class ObjectServerNpcShow extends TimerObject {
 
 	// base

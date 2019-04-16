@@ -24,10 +24,12 @@ public class TimeFrameMonthly extends TimeFrame {
 	public Period getPeriod(int delta, Player parser) {
 		// get current period start
 		Calendar calendar = Calendar.getInstance();
-		int day = calendar.get(Calendar.DAY_OF_MONTH);
-		int hour = calendar.get(Calendar.HOUR_OF_DAY);
-		int minute = calendar.get(Calendar.MINUTE);
-		long start = System.currentTimeMillis() - day * DAY_MILLIS - hour * HOUR_MILLIS - minute * MINUTE_MILLIS;
+		long day = (long) calendar.get(Calendar.DAY_OF_MONTH);
+		long hour = (long) calendar.get(Calendar.HOUR_OF_DAY);
+		long minute = (long) calendar.get(Calendar.MINUTE);
+		long second = (long) calendar.get(Calendar.SECOND);
+		long millis = (long) calendar.get(Calendar.MILLISECOND);
+		long start = System.currentTimeMillis() - day * DAY_MILLIS - hour * HOUR_MILLIS - minute * MINUTE_MILLIS - second * SECOND_MILLIS - millis;
 		// alter period so it fits the delta
 		int year = calendar.get(Calendar.YEAR);
 		int month = calendar.get(Calendar.MONTH);
