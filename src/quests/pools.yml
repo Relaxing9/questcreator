@@ -8,7 +8,7 @@
 pools:
 
   # Example of weekly pool
-  example_weekly:
+  pool_example_weekly:
     # Time frames during which the quests attempt to start - the pool will make one attempt per time frame part
     # In our example, the pool will make one attempt, as soon as the player connects during the week
     time_frames:

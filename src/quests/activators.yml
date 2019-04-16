@@ -1,5 +1,5 @@
 #----------------------------------------------------------------------------------------------------
-# Quest registration file for QuestCreator
+# Quest activators registration file for QuestCreator
 #----------------------------------------------------------------------------------------------------
 
 # Register your quest activators here
@@ -7,5 +7,5 @@
 
 activators:
   
-  example_enabled: # 'example_enabled' is the activator id
+  activator_enabled: # 'activator_enabled' is the activator id
     type: ENABLED # this will just allow the quest to be started

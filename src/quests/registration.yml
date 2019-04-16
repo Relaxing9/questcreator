@@ -2,20 +2,20 @@
 # Quest registration file for QuestCreator
 #----------------------------------------------------------------------------------------------------
 
-# Register your quests here
+# Register your quests models here
 
 quests:
 
   example: # 'example' is the quest identifier
     activators: # how should the quest be activated ; a quest can have multiple activators
-      - example_enabled
+      - activator_enabled
   
   example_farm_1:
     activators:
-      - example_enabled
-    group: example_farm # in what group should the quest be (optional)
+      - activator_enabled
+    group: group_example_farm # in what group should the quest be (optional)
   
   example_farm_2:
     activators:
-      - example_enabled
-    group: example_farm
+      - activator_enabled
+    group: group_example_farm
