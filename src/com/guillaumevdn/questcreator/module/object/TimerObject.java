@@ -5,11 +5,10 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
+import com.guillaumevdn.questcreator.data.BranchProgression;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 

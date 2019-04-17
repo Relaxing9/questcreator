@@ -1,9 +1,8 @@
-package com.guillaumevdn.questcreator.quest;
+package com.guillaumevdn.questcreator.data;
 
 import java.util.UUID;
 
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
 
 /**
  * Represents a quest object progression
@@ -32,6 +31,10 @@ public class ObjectProgression {
 	}
 
 	// get
+	public UUID getQuestUUID() {
+		return questUUID;
+	}
+
 	public Quest getQuest() {
 		if (quest == null) {
 			this.quest = QuestCreator.inst().getData().getQuests().getElement(questUUID);
@@ -70,7 +73,7 @@ public class ObjectProgression {
 	public double calculatePercentage() {
 		return current < 0D ? (isComplete() ? 100D : 0D) : (current / goal * 100D);
 	}
-	
+
 	@Override
 	public String toString() {
 		return current + "/" + goal;

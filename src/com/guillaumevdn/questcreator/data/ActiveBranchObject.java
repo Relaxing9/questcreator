@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.quest;
+package com.guillaumevdn.questcreator.data;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,19 +11,19 @@ import com.guillaumevdn.questcreator.module.Goto;
 public class ActiveBranchObject {
 
 	// base
-	private String objectId;
-	private Type type;
-	private List<String> objectsIds;
-	private boolean groupExecutionOrder;
-	private int groupRequiredObjects;
+	String objectId;
+	Type type;
+	List<String> objectsIds;
+	boolean groupExecutionOrder;
+	int groupRequiredObjects;
 
-	private int waitingTime = -1;
-	private int timeLimit = -1;
-	private Goto customGoto = null;
-	private boolean conditionsTaken = false;
+	int waitingTime = -1;
+	int timeLimit = -1;
+	Goto customGoto = null;
+	boolean conditionsTaken = false;
 
-	private List<ForbiddenActionType> forbidden = new ArrayList<ForbiddenActionType>();
-	private Map<String, ObjectProgression> objectProgression = new HashMap<String, ObjectProgression>();
+	List<ForbiddenActionType> forbidden = new ArrayList<ForbiddenActionType>();
+	Map<String, ObjectProgression> objectProgression = new HashMap<String, ObjectProgression>();
 
 	public ActiveBranchObject(String objectId, Type type, List<String> objectsIds, boolean groupExecutionOrder, int groupRequiredObjects) {
 		this.objectId = objectId;
@@ -31,6 +31,9 @@ public class ActiveBranchObject {
 		this.objectsIds = objectsIds;
 		this.groupExecutionOrder = groupExecutionOrder;
 		this.groupRequiredObjects = groupRequiredObjects;
+	}
+
+	ActiveBranchObject() {
 	}
 
 	// get

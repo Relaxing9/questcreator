@@ -6,12 +6,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.BranchProgression;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.util.parseable.list.LPDivergencePhysical;
 
 import com.guillaumevdn.gcore.lib.material.Mat;

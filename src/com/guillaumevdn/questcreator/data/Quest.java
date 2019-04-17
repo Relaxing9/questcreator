@@ -56,8 +56,6 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerCheckpointCreate;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.quest.QuestError;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QCUtils;
@@ -74,28 +72,29 @@ public class Quest extends DataElement {
 	// ------------------------------------------------------------
 
 	// settings
-	private UUID uuid;
-	private String modelId;
-	private QuestState state = QuestState.RUNNING;
-	private long started = -1L, lastUpdate = -1L, ended = -1L;
-	private transient boolean mustSave = false;
-	private StartCause startCause = null;
-	private StopCause stopCause = null;
-	private Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
+	UUID uuid;
+	String modelId;
+	QuestState state = QuestState.RUNNING;
+	long started = -1L, lastUpdate = -1L, ended = -1L;
+	StartCause startCause = null;
+	StopCause stopCause = null;
+	Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
 
 	// branches and objects
-	private Map<String, BranchProgression> currentBranches = new HashMap<String, BranchProgression>();
-	private List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
-	private Pair<String, String> lastPlayerObject = new Pair<String, String>(null, null);
-	private boolean cameraMode = false;
+	Map<String, BranchProgression> currentBranches = new HashMap<String, BranchProgression>();
+	List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
+	Pair<String, String> lastPlayerObject = new Pair<String, String>(null, null);
+	boolean cameraMode = false;
 
 	// items and mobs
-	private List<String> items = new ArrayList<String>();
-	private List<UUID> mobs = new ArrayList<UUID>();
+	List<String> items = new ArrayList<String>();
+	List<UUID> mobs = new ArrayList<UUID>();
 
 	// transient
 	private transient Pair<String, String> lastGps = null;
 	private transient Model model = null;
+	private transient boolean mustSave = false;
+	transient boolean forceSave = false;
 
 	// base
 	public Quest(UUID questUUID) {
@@ -1366,8 +1365,7 @@ public class Quest extends DataElement {
 
 	@Override
 	protected final void jsonPush() {
-		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
-		if (saving != null && saving.equals(QuestSaving.ENABLED) && mustSave) {
+		if (forceSave || (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave)) {
 			File file = getBoard().getJsonFile(this);
 			if (Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON)) {
 				mustSave = false;
@@ -1399,8 +1397,7 @@ public class Quest extends DataElement {
 
 	@Override
 	protected final Query getMySQLPushQuery() {
-		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
-		if (saving != null && saving.equals(QuestSaving.ENABLED) && mustSave) {
+		if (forceSave || (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave)) {
 			mustSave = false;
 			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), GCore.UNPRETTY_GSON.toJson(new JsonData(this)));
 		} else {

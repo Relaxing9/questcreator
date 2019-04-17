@@ -8,14 +8,14 @@ import org.bukkit.entity.Player;
 
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
+import com.guillaumevdn.questcreator.data.BranchProgression;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.Divergence;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.quest.BranchProgression;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;

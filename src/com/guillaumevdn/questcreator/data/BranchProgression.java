@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.quest;
+package com.guillaumevdn.questcreator.data;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestBranchCompleteEvent;
 import com.guillaumevdn.questcreator.api.QuestDivergePhysicalEvent;
 import com.guillaumevdn.questcreator.api.QuestObjectCompleteEvent;
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.data.ActiveBranchObject.Type;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
@@ -28,7 +28,7 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDivergePhysical;
 import com.guillaumevdn.questcreator.module.object.type.ObjectGroup;
-import com.guillaumevdn.questcreator.quest.ActiveBranchObject.Type;
+import com.guillaumevdn.questcreator.quest.QuestError;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 
@@ -41,13 +41,17 @@ public class BranchProgression {
 
 	private UUID questUUID;
 	private String branchId;
-	private ActiveBranchObject activeObject = null;
-	private String latestCheckpointId = null;
-	private boolean ended = false;
+	ActiveBranchObject activeObject = null;
+	String latestCheckpointId = null;
+	boolean ended = false;
 
 	public BranchProgression(Quest quest, Branch branch) {
-		this.questUUID = quest.getUniqueId();
-		this.branchId = branch.getId();
+		this(quest.getUniqueId(), branch.getId());
+	}
+
+	public BranchProgression(UUID questUUID, String branchId) {
+		this.questUUID = questUUID;
+		this.branchId = branchId;
 	}
 
 	// ------------------------------------------------------------

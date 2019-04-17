@@ -41,10 +41,12 @@ import com.guillaumevdn.questcreator.commands.ArgStats;
 import com.guillaumevdn.questcreator.commands.ArgStop;
 import com.guillaumevdn.questcreator.commands.ArgSystem;
 import com.guillaumevdn.questcreator.commands.ArgVariable;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.Quest.PauseResult;
+import com.guillaumevdn.questcreator.data._ArgImportPre5Quests;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import com.guillaumevdn.questcreator.integration.dynmap.DynmapIntegration;
@@ -79,7 +81,6 @@ import com.guillaumevdn.questcreator.listeners.VehicleEvents;
 import com.guillaumevdn.questcreator.module.ModuleManager;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.quest.QuestManager;
 import com.guillaumevdn.questcreator.task.TaskMinute;
 import com.guillaumevdn.questcreator.task.TaskSecond;
@@ -634,6 +635,7 @@ public class QuestCreator extends GPlugin {
 		// commands
 		CommandRoot root = new ArgRoot();
 		registerCommand(root, QCPerm.QUESTCREATOR_ADMIN);
+		root.addChild(new _ArgImportPre5Quests());
 		root.addChild(new ArgSystem());
 		root.addChild(new ArgEdit());
 		root.addChild(new ArgVariable());

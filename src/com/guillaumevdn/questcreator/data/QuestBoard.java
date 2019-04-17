@@ -226,7 +226,7 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	@Override
 	protected final File getJsonFile(Quest element) {
-		return new File(GCore.inst().getDataRootFolder() + "/questcreator_quests/" + element.getUniqueId().toString() + ".json");
+		return new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/" + element.getUniqueId().toString() + ".json");
 	}
 
 	@Override
@@ -234,7 +234,7 @@ public class QuestBoard extends DataBoard<Quest> {
 		if (worthwhileQuestsUsers == null) {
 			throw new UnsupportedOperationException("can't pull the whole quest board");
 		}
-		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests/");
+		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/");
 		if (root.exists() && root.isDirectory()) {
 			List<String> cleanModels = new ArrayList<String>();
 			List<Quest> toDelete = new ArrayList<Quest>();
@@ -267,7 +267,7 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	@Override
 	protected final void jsonDelete() {
-		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests/");
+		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/");
 		if (root.exists() && root.isDirectory()) {
 			root.delete();
 		}
@@ -276,7 +276,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	// MySQL
 	@Override
 	protected final String getMySQLTable() {
-		return "questcreator_quests";
+		return "questcreator_quests_v5";
 	}
 
 	@Override

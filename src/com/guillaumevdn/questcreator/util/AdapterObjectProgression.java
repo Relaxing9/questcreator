@@ -3,12 +3,11 @@ package com.guillaumevdn.questcreator.util;
 import java.io.IOException;
 import java.util.UUID;
 
-import com.guillaumevdn.questcreator.quest.ObjectProgression;
-
 import com.guillaumevdn.gcore.libs.com.google.gson.TypeAdapter;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonReader;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonToken;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonWriter;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
 
 public class AdapterObjectProgression extends TypeAdapter<ObjectProgression> {
 
@@ -28,7 +27,7 @@ public class AdapterObjectProgression extends TypeAdapter<ObjectProgression> {
 			writer.nullValue();
 			return;
 		}
-		writer.value(object.getQuest().getUniqueId() + "," + object.getCurrent() + "," + object.getGoal());
+		writer.value(object.getQuestUUID().toString() + "," + object.getCurrent() + "," + object.getGoal());
 	}
 
 }
