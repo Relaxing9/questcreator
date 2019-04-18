@@ -948,6 +948,18 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Groupez vos quêtes")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITORQUESTPOOLS = new Text(
+			"GUI_QUESTCREATOR_EDITORQUESTPOOLS", file,
+			"en_US", "&6Quest pools",
+			"fr_FR", "&6Pools de quêtes"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORQUESTPOOLSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORQUESTPOOLSLORE", file,
+			"en_US", Utils.asList("&7Create daily/weekly/monthly actions", "&7 for your quests"),
+			"fr_FR", Utils.asList("&7Créer des actions journalières/hebdomadaires", "&7 /mensuelles pour vos quêtes")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITORGUIS = new Text(
 			"GUI_QUESTCREATOR_EDITORGUIS", file,
 			"en_US", "&6GUI menus",

@@ -36,7 +36,7 @@ public class Pool extends ContainerParseable {
 	private PPStringList resetQuests = addComponent(new PPStringList("reset_quests", this, null, false, 2, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE.getLines()));
 	private PPEnum<StartType> startType = addComponent(new PPEnum<StartType>("start_type", this, StartType.IN_ORDER.name(), StartType.class, "pool start type", true, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE.getLines()));
 	private PPInteger activeAmount = addComponent(new PPInteger("active_amount", this, "1", 1, Integer.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE.getLines()));
-	private PPStringList startQuests = addComponent(new PPStringList("start_quests", this, null, false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE.getLines()));
+	private PPStringList startQuests = addComponent(new PPStringList("start_quests", this, null, false, 5, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE.getLines()));
 
 	public Pool(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest pool", mandatory, editorSlot, editorIcon, editorDescription);

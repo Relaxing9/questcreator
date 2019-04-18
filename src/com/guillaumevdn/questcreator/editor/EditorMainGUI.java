@@ -21,6 +21,7 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.gui.QGui;
 import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.module.pool.Pool;
 
 public class EditorMainGUI extends EditorGUI {
 
@@ -35,7 +36,7 @@ public class EditorMainGUI extends EditorGUI {
 	@Override
 	protected void fill() {
 		// quest models
-		setRegularItem(new EditorItem("quest_models", 1, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITORQUESTS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORQUESTSLORE.getLines()) {
+		setRegularItem(new EditorItem("quest_models", 0, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITORQUESTS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORQUESTSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -92,7 +93,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// global variables
-		setRegularItem(new EditorItem("global_variables", 3, Mat.REDSTONE, QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLES.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLESLORE.getLines()) {
+		setRegularItem(new EditorItem("global_variables", 2, Mat.REDSTONE, QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLES.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLESLORE.getLines()) {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create sub GUI
@@ -148,15 +149,67 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// registration
-		setRegularItem(new EditorItem("registration", 5, Mat.WRITABLE_BOOK, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATIONLORE.getLines()) {
+		setRegularItem(new EditorItem("registration", 4, Mat.WRITABLE_BOOK, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATIONLORE.getLines()) {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create and open sub
 				new EditorRegistrationGUI(QuestCreator.inst(), EditorMainGUI.this, "Registration", 9, 8).open(player);
 			}
 		});
+		// quest pools
+		setRegularItem(new EditorItem("quest_pools", 6, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLSLORE.getLines()) {
+			@Override
+			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
+				// sub
+				EditorSelectionGUI sub = new EditorSelectionGUI<Pool>(QuestCreator.inst(), main, "GUIs") {
+					@Override
+					protected void fill() {
+						super.fill();
+						// add values
+						int slot = -1;
+						for (Pool pool : Utils.asSortedList(QuestCreator.inst().getModuleManager().getPools().values())) {
+							addItem(pool, EditorGUI.ICON_TECHNICAL, pool.getId(), "§6" + pool.getId(), ++slot);
+						}
+					}
+					@Override
+					protected boolean doesElementExist(String id) {
+						return QuestCreator.inst().getModuleManager().getPool(id) != null;
+					}
+					@Override
+					protected void onElementClick(final Pool element, Player player, ClickType clickType, int pageIndex) {
+						element.createEditor(this, player, new ModifCallback() {
+							@Override
+							public void callback(EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+								element.save(new ConfigData(QuestCreator.inst(), "quest pool " + element.getId(), config, "pools." + element.getId()));
+								config.save();
+							}
+						}).open(player);
+					}
+					@Override
+					protected void createElement(String id) {
+						Pool pool = new Pool(id, null, false, -1, null, null);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+						pool.save(new ConfigData(QuestCreator.inst(), "quest pool " + pool.getId(), config, "pools." + pool.getId()));
+						config.save();
+						QuestCreator.inst().getModuleManager().getPools().put(id, pool);
+					}
+					@Override
+					protected void deleteElement(Pool element) {
+						QuestCreator.inst().getModuleManager().getPools().remove(element.getId().toLowerCase());
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+						if (config.contains("pools." + element.getId())) {
+							config.set("pools." + element.getId(), null);
+							config.save();
+						}
+					}
+				};
+				// open sub
+				sub.open(player);
+			}
+		});
 		// guis
-		setRegularItem(new EditorItem("guis", 7, Mat.CHEST, QCLocale.GUI_QUESTCREATOR_EDITORGUIS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGUISLORE.getLines()) {
+		setRegularItem(new EditorItem("guis", 8, Mat.CHEST, QCLocale.GUI_QUESTCREATOR_EDITORGUIS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGUISLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
