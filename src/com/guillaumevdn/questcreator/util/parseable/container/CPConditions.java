@@ -88,7 +88,11 @@ public class CPConditions extends ContainerParseable {
 			}
 		}
 		// success
-		if (valid >= getRequiredValid(leader) && invalid >= getRequiredNotValid(leader)) {
+		int requiredValid = getRequiredValid(leader);
+		if (requiredValid > conditions.getElements().size()) requiredValid = conditions.getElements().size();
+		int requiredNotValid = getRequiredNotValid(leader);
+		if (requiredNotValid > conditions.getElements().size()) requiredNotValid = conditions.getElements().size();
+		if (valid >= requiredNotValid && invalid >= requiredNotValid) {
 			return true;
 		}
 		// invalid
