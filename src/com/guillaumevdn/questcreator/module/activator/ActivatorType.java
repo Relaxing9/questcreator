@@ -17,6 +17,7 @@ import com.guillaumevdn.questcreator.module.activator.type.ActivatorDisabled;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorEnabled;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorEntity;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorFirstConnect;
+import com.guillaumevdn.questcreator.module.activator.type.ActivatorNPC;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorPreciseEntity;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorWGRegion;
 
@@ -25,14 +26,14 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 	// special
 	public static final ActivatorType AUTO = registerType("AUTO", ActivatorAuto.class);
 	public static final ActivatorType BLOCK = registerType("BLOCK", ActivatorBlock.class);
-	public static final ActivatorType CITIZENS_NPC = registerType("NPC", ActivatorCitizensNPC.class, "Citizens");
+	public static final ActivatorType CITIZENS_NPC = registerType("CITIZENS_NPC", ActivatorCitizensNPC.class, "Citizens");
 	public static final ActivatorType DAILY = registerType("DAILY", ActivatorDaily.class);
 	public static final ActivatorType DELAY = registerType("DELAY", ActivatorDelay.class);
 	public static final ActivatorType DISABLED = registerType("DISABLED", ActivatorDisabled.class);
 	public static final ActivatorType ENABLED = registerType("ENABLED", ActivatorEnabled.class);
 	public static final ActivatorType ENTITY = registerType("ENTITY", ActivatorEntity.class);
 	public static final ActivatorType FIRST_CONNECT = registerType("FIRST_CONNECT", ActivatorFirstConnect.class);
-	public static final ActivatorType NPC = registerType("NPC", ActivatorCitizensNPC.class, "Citizens");
+	public static final ActivatorType NPC = registerType("NPC", ActivatorNPC.class);
 	public static final ActivatorType PRECISE_ENTITY = registerType("PRECISE_ENTITY", ActivatorPreciseEntity.class);
 	public static final ActivatorType WORLDGUARD_REGION = registerType("WORLDGUARD_REGION", ActivatorWGRegion.class, "WorldGuard");
 
