@@ -5,6 +5,14 @@ import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.integration.citizens.NpcData;
@@ -14,15 +22,6 @@ import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
 import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
 import com.guillaumevdn.questcreator.util.ClickType;
-
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 
 public class ActivatorCitizensNPC extends Activator implements ParticleAssignable {
 
@@ -47,7 +46,7 @@ public class ActivatorCitizensNPC extends Activator implements ParticleAssignabl
 	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
 	public ActivatorCitizensNPC(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, ActivatorType.NPC, parent, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, ActivatorType.CITIZENS_NPC, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get

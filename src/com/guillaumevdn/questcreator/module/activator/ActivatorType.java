@@ -25,6 +25,7 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 	// special
 	public static final ActivatorType AUTO = registerType("AUTO", ActivatorAuto.class);
 	public static final ActivatorType BLOCK = registerType("BLOCK", ActivatorBlock.class);
+	public static final ActivatorType CITIZENS_NPC = registerType("NPC", ActivatorCitizensNPC.class, "Citizens");
 	public static final ActivatorType DAILY = registerType("DAILY", ActivatorDaily.class);
 	public static final ActivatorType DELAY = registerType("DELAY", ActivatorDelay.class);
 	public static final ActivatorType DISABLED = registerType("DISABLED", ActivatorDisabled.class);
