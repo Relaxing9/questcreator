@@ -42,7 +42,7 @@ public class ObjectPlayerHealthGain extends EventObject<EntityRegainHealthEvent>
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityRegainHealthEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityRegainHealthEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			progress.setCurrent(player.getHealth() + event.getAmount());

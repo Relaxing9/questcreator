@@ -55,7 +55,7 @@ public class ObjectServerCommandsPerform extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		List<String> disallowedCommands = Utils.emptyList();
 		for (String command : QuestCreator.inst().getConfiguration().getListFormatted("disallowed_server_commands_perform", disallowedCommands)) {
 			disallowedCommands.add(command.toLowerCase());

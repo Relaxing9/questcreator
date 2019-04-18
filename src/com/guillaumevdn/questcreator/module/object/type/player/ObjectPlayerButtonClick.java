@@ -44,7 +44,7 @@ public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
 		if (event.getClickedBlock() != null && event.getAction().equals(Action.RIGHT_CLICK_BLOCK) ) {
 			Player leader = quest.getLeader().toPlayer();
 			Block block = event.getClickedBlock();

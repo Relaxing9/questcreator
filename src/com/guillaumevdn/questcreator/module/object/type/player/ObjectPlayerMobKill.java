@@ -5,6 +5,11 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDeathEvent;
 
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -12,11 +17,6 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 
 // TODO : add setting must kill by projectile (and check last damage to entities with projectiles)
 public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
@@ -49,7 +49,7 @@ public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEntity().getLocation(), player, leader) && mob.isValid(event.getEntity(), leader)) {
 			progress.alterCurrent(1D);

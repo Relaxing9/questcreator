@@ -52,7 +52,7 @@ public class ObjectPlayerMcRPGAbilityActivate extends EventObject<AbilityActivat
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AbilityActivateEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AbilityActivateEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
 		if (getLocation().isValid(player, leader) && event.getAbility().getGenericAbility().getSkill().equalsIgnoreCase(skillName)) {

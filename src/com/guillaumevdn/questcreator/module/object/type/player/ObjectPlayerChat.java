@@ -53,7 +53,7 @@ public class ObjectPlayerChat extends EventObject<AsyncPlayerChatEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String chatMessage = getChatMessage(leader);
 		//QuestCreator.inst().advancedDebug("PLAYER_CHAT, chatMessage '" + chatMessage + "', message '" + Utils.unformat(event.getMessage().toLowerCase()) + "', contains " + Utils.unformat(event.getMessage().toLowerCase()).contains(chatMessage));

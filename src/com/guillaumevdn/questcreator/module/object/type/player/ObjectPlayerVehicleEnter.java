@@ -53,7 +53,7 @@ public class ObjectPlayerVehicleEnter extends EventObject<VehicleEnterEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, VehicleEnterEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, VehicleEnterEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		VehicleType vehicleType = getVehicleType(leader);
 		if (getLocation().isValid(player, leader) && (vehicleType == null ? true : vehicleType.equals(VehicleType.get(event.getVehicle())))) {

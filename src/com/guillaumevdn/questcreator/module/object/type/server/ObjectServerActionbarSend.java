@@ -44,7 +44,7 @@ public class ObjectServerActionbarSend extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		String actionbar = getActionbar(leader);
 		String line = Utils.fillPlaceholderAPI(quest.getLeader().toPlayer(), new Replacer(quest.getMessageReplacers(true, true)).apply(actionbar));

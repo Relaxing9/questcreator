@@ -53,7 +53,7 @@ public class ObjectPlayerSkillAPIXpGain extends EventObject<PlayerExperienceGain
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerExperienceGainEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerExperienceGainEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String className = getClassName(leader);
 		if (getLocation().isValid(player, leader) && className.equals(event.getPlayerClass().getData().getName()) && event.getExp() > 0D) {

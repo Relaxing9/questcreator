@@ -27,7 +27,7 @@ public class ObjectServerPlayerClear extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			pl.getInventory().clear();
 			pl.updateInventory();

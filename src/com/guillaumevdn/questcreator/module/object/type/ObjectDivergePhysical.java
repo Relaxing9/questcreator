@@ -38,7 +38,7 @@ public class ObjectDivergePhysical extends QObject {
 	}
 
 	@Override
-	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player) {
+	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
 		return CallResult.NONE;
 	}
 

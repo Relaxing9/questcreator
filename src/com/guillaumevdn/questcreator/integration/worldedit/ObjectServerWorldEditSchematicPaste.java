@@ -41,7 +41,7 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// unknown file
 		Player leader = quest.getLeader().toPlayer();
 		File schematicFile = new File(QuestCreator.inst().getDataFolder().getParent() + "/WorldEdit/schematics/" + getSchematicFile(leader));

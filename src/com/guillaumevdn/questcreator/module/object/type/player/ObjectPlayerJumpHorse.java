@@ -42,7 +42,7 @@ public class ObjectPlayerJumpHorse extends EventObject<HorseJumpEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, HorseJumpEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, HorseJumpEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEntity().getLocation(), player, leader)) {
 			progress.alterCurrent(1D);

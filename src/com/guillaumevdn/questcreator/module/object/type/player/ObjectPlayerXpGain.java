@@ -43,7 +43,7 @@ public class ObjectPlayerXpGain extends EventObject<PlayerExpChangeEvent> {
 	}
   
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerExpChangeEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerExpChangeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader) && event.getAmount() > 0) {
 			progress.alterCurrent((double) event.getAmount());

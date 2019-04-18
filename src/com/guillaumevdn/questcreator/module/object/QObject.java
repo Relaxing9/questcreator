@@ -231,9 +231,10 @@ public abstract class QObject extends ContainerParseable {
 	 * @param progress the current progression for this object
 	 * @param rawEvent the event, null if it was a timer call
 	 * @param player the player, null if it was a timer call
+	 * @param playerChecks true if we should check if the player is in the quest, and if he has the correct role
 	 * @return a result depending on the quest object type and actions performed
 	 */
-	public abstract CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player);
+	public abstract CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks);
 
 	// log error
 	private static long nextErrorLog = 0L;
@@ -248,7 +249,9 @@ public abstract class QObject extends ContainerParseable {
 	@Override
 	public void save(ConfigData data) {
 		super.save(data);
-		data.getConfig().set(data.getPath() + ".type", type.getId());
+		if (data != null) {
+			data.getConfig().set(data.getPath() + ".type", type.getId());
+		}
 	}
 
 	// editor

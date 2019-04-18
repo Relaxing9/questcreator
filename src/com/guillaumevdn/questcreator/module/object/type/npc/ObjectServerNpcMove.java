@@ -101,7 +101,7 @@ public class ObjectServerNpcMove extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		Integer id = getNpc(leader);

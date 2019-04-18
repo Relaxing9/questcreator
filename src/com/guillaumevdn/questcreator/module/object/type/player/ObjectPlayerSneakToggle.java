@@ -43,7 +43,7 @@ public class ObjectPlayerSneakToggle extends EventObject<PlayerToggleSneakEvent>
 
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerToggleSneakEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerToggleSneakEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			progress.alterCurrent(1D);

@@ -71,7 +71,7 @@ public class ObjectServerActionList extends TimerObject {
 	private transient Map<Quest, Object[]> messageReplacers = new HashMap<Quest, Object[]>();
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// must wait
 		if (waitingEnd.containsKey(quest)) {
 			if (System.currentTimeMillis() < waitingEnd.get(quest)) {
@@ -104,7 +104,7 @@ public class ObjectServerActionList extends TimerObject {
 			if (action.equals("MESSAGE")) {
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
 				new Text("en_US", leader == null ? parameters : Utils.fillPlaceholderAPI(leader, parameters)).send(UserInfo.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'COMMAND [execution_type] [leader_only] [command]'
 			if (action.equals("COMMAND")) {
@@ -129,7 +129,7 @@ public class ObjectServerActionList extends TimerObject {
 					}
 				}
 				// return
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'TITLE [fade_in] [duration] [fade_out] [title],[subtitle]'
 			if (action.equals("MESSAGE")) {
@@ -142,7 +142,7 @@ public class ObjectServerActionList extends TimerObject {
 				String title = split[0];
 				String subtitle = split[1];
 				new Title(title, subtitle, fadeIn, duration, fadeOut).send(UserInfo.getOnlinePlayers(quest.getUsers()), messageReplacers.get(quest));
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'SOUND [type] [volume] [pitch]'
 			if (action.equals("SOUND")) {
@@ -151,7 +151,7 @@ public class ObjectServerActionList extends TimerObject {
 				float volume = params.length > 1 ? Float.parseFloat(params[1]) : 1F;
 				float pitch = params.length > 1 ? Float.parseFloat(params[2]) : 1F;
 				sound.play(UserInfo.getOnlinePlayers(quest.getUsers()), volume, pitch);
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'PARTICLES [type] [amount] [quest players only] [world,x,y,z]'
 			if (action.equals("PARTICLES")) {
@@ -163,7 +163,7 @@ public class ObjectServerActionList extends TimerObject {
 				for (int i = 0; i < amount; i++) {
 					ParticleManager.INSTANCE.send(particleType, location, 1.0F, 1, questPlayersOnly ? UserInfo.getOnlinePlayers(quest.getUsers()) : location.getWorld().getPlayers());
 				}
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'EFFECT [type] [level] [ticks]'
 			if (action.equals("EFFECT")) {
@@ -175,7 +175,7 @@ public class ObjectServerActionList extends TimerObject {
 				for (Player player : UserInfo.getOnlinePlayers(quest.getUsers())) {
 					player.addPotionEffect(effect);
 				}
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'OBJECT [branch id] [object id]'
 			if (action.equals("OBJECT")) {
@@ -184,14 +184,14 @@ public class ObjectServerActionList extends TimerObject {
 				QObject object = branch.getObject(params[1]);
 				if (!object.getType().getCategory().equals(Category.SERVER)) {
 					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (not a SERVER object) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
-					return progressInner(quest, activeBranch, progress);
+					return checkProgress(quest, activeBranch, progress);
 				}
 				if (object.getType().equals(QObjectType.SERVER_ACTION_LIST)) {
 					QuestCreator.inst().error("Object '" + object.getId() + "' can't be run (can't run a SERVER_ACTION_LIST in an object of same type) for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
-					return progressInner(quest, activeBranch, progress);
+					return checkProgress(quest, activeBranch, progress);
 				}
-				object.progress(quest, null, new ObjectProgression(quest), null, null);
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				object.progress(quest, null, new ObjectProgression(quest), null, null, false);
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'STARTBRANCH [branch id]'
 			if (action.equals("STARTBRANCH")) {
@@ -203,7 +203,7 @@ public class ObjectServerActionList extends TimerObject {
 					quest.setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
 				}
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'STOPBRANCH [branch id]'
 			if (action.equals("STOPBRANCH")) {
@@ -215,7 +215,7 @@ public class ObjectServerActionList extends TimerObject {
 				} else {
 					QuestCreator.inst().advancedDebug("Couldn't stop unknown branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
 				}
-				return progressInner(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// unknown action, skip it
 			QuestCreator.inst().error("Unknown action type for '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");

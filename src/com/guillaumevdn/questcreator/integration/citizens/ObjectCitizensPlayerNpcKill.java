@@ -42,7 +42,7 @@ public class ObjectCitizensPlayerNpcKill extends EventObject<NPCDeathEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCDeathEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		NPC clicked = event.getNPC();
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {

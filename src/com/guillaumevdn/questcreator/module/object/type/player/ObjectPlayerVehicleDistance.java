@@ -55,7 +55,7 @@ public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		Entity vehicle = player.getVehicle();
 		if (vehicle != null) {
 			VehicleType vehicleType = getVehicleType(quest.getLeader().toPlayer());

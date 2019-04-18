@@ -63,7 +63,7 @@ public class ObjectServerParticlesDisplay extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		ParticleManager.Type particleType = getParticleType(leader);
 		Integer amount = getAmount(leader);

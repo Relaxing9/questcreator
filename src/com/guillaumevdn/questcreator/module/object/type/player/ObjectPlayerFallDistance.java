@@ -42,7 +42,7 @@ public class ObjectPlayerFallDistance extends EventObject<PlayerMoveEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		double offy = event.getFrom().getY() - event.getTo().getY();
 		if (offy >= 0.4D) {
 			Player leader = quest.getLeader().toPlayer();

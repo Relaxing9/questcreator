@@ -48,9 +48,17 @@ public abstract class EventObject<T extends Event> extends QObject {
 
 	// progress
 	@Override
-	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player) {
-		// quest player and correct event
-		if (player != null && quest.isUser(new UserInfo(player)) && Utils.instanceOf(rawEvent, eventClass)) {
+	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
+		// event check
+		if (!Utils.instanceOf(rawEvent, eventClass)) {
+			return CallResult.NONE;
+		}
+		// player checks
+		if (playerChecks && player != null) {
+			// not in quest
+			if (!quest.isUser(new UserInfo(player))) {
+				return CallResult.NONE;
+			}
 			// restricted role
 			Player leader = quest.getLeader().toPlayer();
 			QuestUserRole restrictedRole = getOnlyForRole(leader);
@@ -65,23 +73,23 @@ public abstract class EventObject<T extends Event> extends QObject {
 					}
 				}
 			}
-			// progress
-			T event = (T) rawEvent;
-			CallResult result = progressInner(quest, activeBranch, progress, event, player);
-			// cancel event eventually
-			if (result.isAtLeast(CallResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {
-				((Cancellable) event).setCancelled(true);
-			}
-			return result;
 		}
-		return CallResult.NONE;
+		// progress
+		T event = (T) rawEvent;
+		CallResult result = checkProgress(quest, activeBranch, progress, event, player);
+		// eventually cancel event
+		if (result.isAtLeast(CallResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {
+			((Cancellable) event).setCancelled(true);
+		}
+		return result;
 	}
 
 	// abstract
 	/**
-	 * Checks for progress. This method is called after the following checks have been performed : event is non-null and type corresponds, player is non-null and is in the quest
+	 * Checks for progress and eventually progress the quest
+	 * <br>This method is usually called after {@link #progress(Quest, BranchProgression, ObjectProgression, Event, Player, boolean)} - event type check was done, and potentially the player check type
 	 */
-	protected abstract CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, T event, Player player);
+	public abstract CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, T event, Player player);
 
 	// clone
 	protected EventObject() {

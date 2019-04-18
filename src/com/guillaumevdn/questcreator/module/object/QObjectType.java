@@ -340,7 +340,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 		}
 		// couldn't create
 		catch (Throwable exception) {
-			data.log("unknown error when creating quest object " + id + " (" + getObjectClass().getName() + ") with type " + getId());
+			if (data != null) data.log("unknown error when creating quest object " + id + " (" + getObjectClass().getName() + ") with type " + getId());
 			exception.printStackTrace();
 			return null;
 		}

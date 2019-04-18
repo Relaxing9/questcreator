@@ -51,7 +51,7 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerDropItemEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerDropItemEvent event, Player player) {
 		Item drop = event.getItemDrop();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(drop.getLocation(), false, player, leader) && item.isValid(drop.getItemStack(), false, leader)) {

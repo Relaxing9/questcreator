@@ -48,7 +48,7 @@ public class ObjectPlayerMobTame extends EventObject<EntityTameEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityTameEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityTameEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEntity().getLocation(), player, leader) && mob.isValid(event.getEntity(), leader)) {
 			progress.alterCurrent(1D);

@@ -52,7 +52,7 @@ public class ObjectPlayerQuantumRPGConsumeItemUse extends EventObject<QuantumPla
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerConsumeItemEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerConsumeItemEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String itemId = getItemId(leader);
 		if (itemId != null ? event.getConsumeItem().getId().equals(itemId) : true) {

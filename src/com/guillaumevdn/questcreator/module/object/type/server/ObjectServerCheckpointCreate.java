@@ -43,7 +43,7 @@ public class ObjectServerCheckpointCreate extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set checkpoing
 		activeBranch.setLatestCheckpointId(this.getId());
 		// log

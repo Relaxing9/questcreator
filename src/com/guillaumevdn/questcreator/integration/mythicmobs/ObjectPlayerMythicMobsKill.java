@@ -63,7 +63,7 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, MythicMobDeathEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, MythicMobDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String mobId = getMobId(leader);
 		IdentificationMethod mobIdMethod = getMobIdMethod(leader);

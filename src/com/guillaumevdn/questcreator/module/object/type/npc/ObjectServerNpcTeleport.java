@@ -49,7 +49,7 @@ public class ObjectServerNpcTeleport extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		final Integer npcId = getNpc(leader);

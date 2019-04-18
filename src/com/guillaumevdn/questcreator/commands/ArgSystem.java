@@ -15,6 +15,23 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryType.SlotType;
 import org.bukkit.inventory.ItemStack;
 
+import com.guillaumevdn.gcore.GLocale;
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.command.CommandArgument;
+import com.guillaumevdn.gcore.lib.command.CommandCall;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
+import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.Messenger;
+import com.guillaumevdn.gcore.lib.parseable.ConfigData;
+import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
+import com.guillaumevdn.gcore.lib.parseable.ListParseable;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
@@ -30,22 +47,6 @@ import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
 import com.guillaumevdn.questcreator.quest.QuestAwaiting;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.list.LPDivergence;
-
-import com.guillaumevdn.gcore.GLocale;
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.command.CommandArgument;
-import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.messenger.Messenger;
-import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
-import com.guillaumevdn.gcore.lib.parseable.ListParseable;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ArgSystem extends CommandArgument {
 
@@ -136,7 +137,7 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
-								QObject inst = type.createNew("object", null, null, false, false, -1, null, null);
+								QObject inst = type.createNew("object", null, new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object"), false, false, -1, null, null);
 								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add(type.isPlayerRunObject() ? "This object is something that the quest players will have to do.\n" : "This object is something that the server will do for the quest players.\n");
@@ -152,7 +153,8 @@ public class ArgSystem extends CommandArgument {
 								lines.add("```\n");
 								CPLocation loc = inst.getLocation();
 								lines.add("Setting `location` is " + (loc == null ? "useless" : (loc.isMandatory() ? "required" : "optional")) + " for this object.\n");
-							} catch (Throwable ignored) {
+							} catch (Throwable exception) {
+								exception.printStackTrace();
 								Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, "QuestCreator", "Skipped type " + type.getId());
 							}
 						}
@@ -162,7 +164,7 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
 							try {
-								Condition inst = type.createNew("condition", null, null, false, false, -1, null, null);
+								Condition inst = type.createNew("condition", null, new ConfigData(QuestCreator.inst(), "fake condition " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeconditionconfig.yml"), null, true, false), "condition"), false, false, -1, null, null);
 								if (inst == null) continue;
 								lines.add("### " + type.getId() + "\n");
 								lines.add("```YAML");
@@ -175,7 +177,8 @@ public class ArgSystem extends CommandArgument {
 								lines.add("      condition:");
 								wikiDesc(inst, lines, "        ", true);
 								lines.add("```\n");
-							} catch (Throwable ignored) {
+							} catch (Throwable exception) {
+								exception.printStackTrace();
 								Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, "QuestCreator", "Skipped type " + type.getId());
 							}
 						}
@@ -247,7 +250,7 @@ public class ArgSystem extends CommandArgument {
 						}
 						if (!compact) lines.add(spaces + "# possible values : " + Utils.asNiceString(values, true));
 					}
-					lines.add(spaces + primitive.getId() + ": '" + (primitive.getDefaultValue() == null || primitive.getDefaultValue().isEmpty() || ((String) primitive.getDefaultValue().get(0)).isEmpty() ? "/" : primitive.getDefaultValue().get(0)) + "'");
+					lines.add(spaces + primitive.getId() + ": '" + (primitive.getDefaultValue() == null || primitive.getDefaultValue().isEmpty() || ((String) primitive.getDefaultValue().get(0)).isEmpty() ? "VALUE" : primitive.getDefaultValue().get(0)) + "'");
 				}
 				// list setting
 				else {

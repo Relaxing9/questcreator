@@ -47,7 +47,7 @@ public class ObjectPlayerSneak extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		if (seconds == null) seconds = new HashMap<Quest, Integer>();
 		// not sneaking
 		if (!isSneaking(quest)) {

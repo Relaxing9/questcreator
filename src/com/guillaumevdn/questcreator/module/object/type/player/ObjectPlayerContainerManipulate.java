@@ -68,7 +68,7 @@ public class ObjectPlayerContainerManipulate extends EventObject<InventoryClickE
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, InventoryClickEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, InventoryClickEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		InventoryType inventoryType = getInventoryType(leader);
 		ManipulationType manipulationType = getManipulationType(leader);

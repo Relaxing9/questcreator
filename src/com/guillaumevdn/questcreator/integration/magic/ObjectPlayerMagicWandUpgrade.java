@@ -52,7 +52,7 @@ public class ObjectPlayerMagicWandUpgrade extends EventObject<PathUpgradeEvent> 
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PathUpgradeEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PathUpgradeEvent event, Player player) {
 		if (event.getWand() != null) {
 			Player leader = quest.getLeader().toPlayer();
 			String wandId = getWandId(leader);

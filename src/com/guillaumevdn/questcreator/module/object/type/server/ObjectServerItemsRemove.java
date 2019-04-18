@@ -47,7 +47,7 @@ public class ObjectServerItemsRemove extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Integer amount = getAmount(leader);
 		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {

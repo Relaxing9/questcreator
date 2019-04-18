@@ -56,7 +56,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
 		if (event.getClickedBlock() != null && event.getAction().equals(Action.PHYSICAL) ) {
 			Block block = event.getClickedBlock();
 			if (block.getType().toString().contains("PLATE")) {

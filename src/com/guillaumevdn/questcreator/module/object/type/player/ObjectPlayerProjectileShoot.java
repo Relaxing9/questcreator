@@ -65,7 +65,7 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
 		Projectile entity = event.getEntity();
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);

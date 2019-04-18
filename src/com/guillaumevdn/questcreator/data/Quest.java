@@ -411,10 +411,10 @@ public class Quest extends DataElement {
 		private CallResult result;
 	}
 
-	private BranchCallResult checkBranch(BranchProgression activeBranch, Event event, Player player, Player parser) {
+	private BranchCallResult checkBranch(BranchProgression activeBranch, Event event, Player player, Player parser, boolean playerChecks) {
 		// check branch
 		BranchCallResult branchResult = new BranchCallResult();
-		branchResult.result = activeBranch.check(event, player);
+		branchResult.result = activeBranch.check(event, player, playerChecks);
 		// progress
 		if (branchResult.result.isAtLeast(CallResult.PROGRESS)) {
 			// log
@@ -438,7 +438,7 @@ public class Quest extends DataElement {
 				}
 				// object : keep going if it's a timer call
 				else if (gotoResult.equals(ApplyGotoResult.OBJECT) && event == null && player == null) {
-					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser);
+					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser, playerChecks);
 					if (subBranchResult.questEnd) {
 						branchResult.questEnd = true;
 					}
@@ -452,10 +452,19 @@ public class Quest extends DataElement {
 	/**
 	 * @param event the event to check (or null)
 	 * @param player the player from the event (or null if null event)
-	 * @param actions the current amount of actions applied
 	 * @return a result depending on the actions applied
 	 */
 	public CheckResult check(Event event, Player player) {
+		return check(event, player, true);
+	}
+
+	/**
+	 * @param event the event to check (or null)
+	 * @param player the player from the event (or null if null event)
+	 * @param playerChecks true if we should check if the player is a member of the quest, and if he has the correct role
+	 * @return a result depending on the actions applied
+	 */
+	public CheckResult check(Event event, Player player, boolean playerChecks) {
 		// quest is not active
 		if (!getState().isActive()) {
 			return CheckResult.NONE;
@@ -480,7 +489,7 @@ public class Quest extends DataElement {
 		for (BranchProgression activeBranch : Utils.asList(currentBranches.values())) {
 			if (!activeBranch.isEnded()) {
 				// check branch
-				BranchCallResult result = checkBranch(activeBranch, event, player, leader);
+				BranchCallResult result = checkBranch(activeBranch, event, player, leader, playerChecks);
 				// quest end
 				if (result.questEnd) {
 					return CheckResult.STOPPED;
@@ -943,7 +952,7 @@ public class Quest extends DataElement {
 	private void runPostObject(QObject object, String errorLog) {
 		try {
 			if (object.getType().getCategory().equals(Category.SERVER)) {
-				object.progress(this, null, new ObjectProgression(this), null, null);
+				object.progress(this, null, new ObjectProgression(this), null, null, false);
 			}
 		} catch (Throwable exception) {
 			exception.printStackTrace();

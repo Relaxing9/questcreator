@@ -61,7 +61,7 @@ public class ObjectPlayerMagicSpellUpgrade extends EventObject<SpellUpgradeEvent
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, SpellUpgradeEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, SpellUpgradeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String spellId = getSpellId(leader);
 		String wandId = getWandId(leader);

@@ -52,7 +52,7 @@ public class ObjectPlayerMagicSpellCast extends EventObject<CastEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, CastEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, CastEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String spellId = getSpellId(leader);
 		if ((spellId == null ? true : spellId.equals(event.getSpell().getKey())) && getLocation().isValid(player, leader)) {

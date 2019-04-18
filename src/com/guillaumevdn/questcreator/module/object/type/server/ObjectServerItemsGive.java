@@ -58,7 +58,7 @@ public class ObjectServerItemsGive extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Integer amount = getAmount(leader);
 		Boolean preventAbandonment = getPreventAbandonment(leader);

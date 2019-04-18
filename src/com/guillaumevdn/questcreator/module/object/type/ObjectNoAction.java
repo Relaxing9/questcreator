@@ -24,7 +24,7 @@ public class ObjectNoAction extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
 	}

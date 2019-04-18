@@ -52,7 +52,7 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerPickupItemEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerPickupItemEvent event, Player player) {
 		Item pickup = event.getItem();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(pickup.getLocation(), false, player, leader) && item.isValid(pickup.getItemStack(), false, leader)) {

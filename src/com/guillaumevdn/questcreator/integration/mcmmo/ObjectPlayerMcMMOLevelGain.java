@@ -52,7 +52,7 @@ public class ObjectPlayerMcMMOLevelGain extends EventObject<McMMOPlayerLevelUpEv
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, McMMOPlayerLevelUpEvent  event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, McMMOPlayerLevelUpEvent  event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
 		if (getLocation().isValid(player, leader) && event.getSkill().getName().equalsIgnoreCase(skillName) && event.getLevelsGained() > 0) {

@@ -63,7 +63,7 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerSocketExtractEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerSocketExtractEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		QSlotType socket = getSocketType(leader);
 		String itemName = getItemName(leader);

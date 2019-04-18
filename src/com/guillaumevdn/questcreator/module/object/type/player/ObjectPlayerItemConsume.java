@@ -50,7 +50,7 @@ public class ObjectPlayerItemConsume extends EventObject<PlayerItemConsumeEvent>
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerItemConsumeEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerItemConsumeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader) && item.isValid(event.getItem(), false, quest.getLeader().toPlayer())) {
 			progress.alterCurrent(event.getItem().getAmount());

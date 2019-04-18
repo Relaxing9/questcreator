@@ -55,7 +55,7 @@ public class ObjectPlayerPotionThrow extends EventObject<PotionSplashEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PotionSplashEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PotionSplashEvent event, Player player) {
 		ThrownPotion potion = event.getPotion();
 		Player leader = quest.getLeader().toPlayer();
 		PotionEffectType effect = getEffect(leader);

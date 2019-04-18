@@ -42,7 +42,7 @@ public class ObjectPlayerBedLeave extends EventObject<PlayerBedLeaveEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBedLeaveEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBedLeaveEvent event, Player player) {
 		if (getLocation().isValid(event.getBed().getLocation(), player, quest.getLeader().toPlayer())) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;

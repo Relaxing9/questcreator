@@ -37,7 +37,7 @@ public class ObjectServerTitleSend extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		title.getParsed(leader).send(UserInfo.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
 		progress.setCurrent(1D);

@@ -53,7 +53,7 @@ public class ObjectPlayerAchievementAward extends EventObject<PlayerAchievementA
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerAchievementAwardedEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerAchievementAwardedEvent event, Player player) {
 		Achievement type = getAchievementType(quest.getLeader().toPlayer());
 		if (type == null) {
 			progress.alterCurrent(1D);

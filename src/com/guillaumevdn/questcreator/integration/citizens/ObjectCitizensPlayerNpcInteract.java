@@ -58,7 +58,7 @@ public class ObjectCitizensPlayerNpcInteract extends EventObject<NPCClickEvent> 
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCClickEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCClickEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		NPC clicked = event.getNPC();
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader) && items.contains(player, leader)) {

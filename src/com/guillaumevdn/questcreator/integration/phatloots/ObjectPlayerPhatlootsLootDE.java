@@ -43,7 +43,7 @@ public class ObjectPlayerPhatlootsLootDE extends EventObject<PlayerLootEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerLootEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerLootEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		Block block = event.getChest().getBlock();
 		if (getLocation().isValid(block.getLocation(), player, leader)) {

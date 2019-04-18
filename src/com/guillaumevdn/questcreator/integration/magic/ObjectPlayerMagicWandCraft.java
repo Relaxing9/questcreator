@@ -52,7 +52,7 @@ public class ObjectPlayerMagicWandCraft extends EventObject<CraftWandEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, CraftWandEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, CraftWandEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String wandId = getWandId(leader);
 		if ((wandId == null ? true : wandId.equals(event.getWand().getId())) && getLocation().isValid(player, leader)) {

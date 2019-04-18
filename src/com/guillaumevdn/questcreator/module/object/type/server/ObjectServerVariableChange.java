@@ -65,7 +65,7 @@ public class ObjectServerVariableChange extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// set
 		Player leader = quest.getLeader().toPlayer();
 		final String variable = getVariable(leader);

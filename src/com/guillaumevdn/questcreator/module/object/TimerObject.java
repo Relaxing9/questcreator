@@ -5,12 +5,12 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
 
 /**
  * Represents a quest object that reacts to a timer call (null event and player)
@@ -24,18 +24,19 @@ public abstract class TimerObject extends QObject {
 
 	// progress
 	@Override
-	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player) {
+	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
 		if (rawEvent == null && player == null) {
-			return progressInner(quest, activeBranch, progress);
+			return checkProgress(quest, activeBranch, progress);
 		}
 		return CallResult.NONE;
 	}
 
 	// abstract
 	/**
-	 * Checks for progress.
+	 * Checks for progress and eventually progress the quest
+	 * <br>This method is usually called after {@link #progress(Quest, BranchProgression, ObjectProgression, Event, Player, boolean)}
 	 */
-	protected abstract CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress);
+	public abstract CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress);
 
 	// clone
 	protected TimerObject() {

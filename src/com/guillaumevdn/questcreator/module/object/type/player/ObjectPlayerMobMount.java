@@ -48,7 +48,7 @@ public class ObjectPlayerMobMount extends EventObject<EntityMountEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityMountEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityMountEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getMount().getLocation(), player, leader) && mob.isValid(event.getMount(), leader)) {
 			progress.alterCurrent(1D);

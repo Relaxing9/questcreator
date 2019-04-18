@@ -58,7 +58,7 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY)) {
 			if (mob.isValid(event.getCaught(), leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {

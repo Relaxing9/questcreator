@@ -20,7 +20,12 @@ public class LPCondition extends ListParseable<Condition> {
 	@Override
 	public Condition createElement(String elementId) {
 		// create data
-		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
+		ConfigData data = new ConfigData(getLastData().getPlugin(),
+				getLastData().getSuperId(),
+				getLastData().getConfig(),
+				getLastData().getPath().isEmpty() 
+				? elementId : 
+					getLastData().getPath() + "." + elementId);
 		// create
 		return ConditionType.MONEY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
 	}

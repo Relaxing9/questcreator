@@ -42,7 +42,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		if (getDistance(quest) == 0D) {
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;

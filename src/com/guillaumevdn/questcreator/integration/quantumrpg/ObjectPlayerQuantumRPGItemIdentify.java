@@ -61,7 +61,7 @@ public class ObjectPlayerQuantumRPGItemIdentify extends EventObject<QuantumPlaye
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerIdentifyItemEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerIdentifyItemEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String tomeId = getTomeId(leader);
 		String itemName = getItemName(leader);

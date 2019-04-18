@@ -52,7 +52,7 @@ public class ObjectPlayerDungeonsXLFloorFinish extends EventObject<DGroupFinishF
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, DGroupFinishFloorEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, DGroupFinishFloorEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String dungeonName = getDungeonName(leader);
 		if (dungeonName != null ? dungeonName.equals(event.getDGroup().getGameWorld().getDungeon().getName()) : true) {

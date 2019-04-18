@@ -42,7 +42,7 @@ public class ObjectPlayerElytraLand extends EventObject<EntityToggleGlideEvent> 
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityToggleGlideEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityToggleGlideEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader) && !event.isGliding()) {
 			progress.alterCurrent(1D);

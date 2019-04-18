@@ -54,7 +54,7 @@ public class ObjectPlayerBlockPlace extends EventObject<BlockPlaceEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, BlockPlaceEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, BlockPlaceEvent event, Player player) {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);

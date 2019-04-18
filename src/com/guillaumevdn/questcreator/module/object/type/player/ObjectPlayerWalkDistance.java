@@ -43,7 +43,7 @@ public class ObjectPlayerWalkDistance extends EventObject<PlayerMoveEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getFrom(), player, leader)) {
 			double distance = Utils.distance(event.getFrom(), event.getTo());

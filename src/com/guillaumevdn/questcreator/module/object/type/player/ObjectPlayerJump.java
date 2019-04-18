@@ -42,7 +42,7 @@ public class ObjectPlayerJump extends EventObject<PlayerMoveEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		if (event.getTo().getY() - event.getFrom().getY() >= 0.4D) {
 			Player leader = quest.getLeader().toPlayer();
 			if (getLocation().isValid(player, leader)) {

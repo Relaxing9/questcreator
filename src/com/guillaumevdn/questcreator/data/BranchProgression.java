@@ -126,7 +126,7 @@ public class BranchProgression {
 	 * @param player the player from the event (or null if null event)
 	 * @return a result, depending on the branch progress and actions performed
 	 */
-	public CallResult check(Event event, Player player) {
+	public CallResult check(Event event, Player player, boolean playerChecks) {
 		// ended
 		if (ended) {
 			return CallResult.COMPLETE;
@@ -202,7 +202,7 @@ public class BranchProgression {
 			if (progress.isComplete()) {
 				completed.add(object);
 			} else {
-				CallResult objectResult = object.progress(quest, this, progress, event, player);
+				CallResult objectResult = object.progress(quest, this, progress, event, player, playerChecks);
 				if (objectResult.equals(CallResult.COMPLETE)) {
 					completed.add(object);
 					justCompleted.add(object);

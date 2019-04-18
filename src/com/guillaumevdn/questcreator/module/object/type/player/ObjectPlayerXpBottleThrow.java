@@ -43,7 +43,7 @@ public class ObjectPlayerXpBottleThrow extends EventObject<ExpBottleEvent> {
 	}
   
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ExpBottleEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ExpBottleEvent event, Player player) {
 		ThrownExpBottle bottle = event.getEntity();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(bottle.getLocation(), player, leader)) {

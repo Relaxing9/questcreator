@@ -48,7 +48,7 @@ public class ObjectPlayerMobSpawnEgg extends EventObject<PlayerSpawnedMobEvent> 
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerSpawnedMobEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerSpawnedMobEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getMob().getLocation(), player, leader) && mob.isValid(event.getMob(), leader)) {
 			progress.alterCurrent(1D);

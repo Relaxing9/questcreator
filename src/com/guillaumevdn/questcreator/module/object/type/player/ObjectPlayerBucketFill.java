@@ -53,7 +53,7 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBucketFillEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBucketFillEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		BucketType blockType = BucketType.get(event.getBlockClicked());
 		BucketType bucketType = getBucketType(leader);

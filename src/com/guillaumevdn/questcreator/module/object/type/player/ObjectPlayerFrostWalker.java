@@ -42,7 +42,7 @@ public class ObjectPlayerFrostWalker extends EventObject<EntityBlockFormEvent> {
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityBlockFormEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityBlockFormEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getBlock().getLocation(), player, leader)) {
 			progress.alterCurrent(1D);

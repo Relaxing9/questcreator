@@ -105,7 +105,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 	}
 
 	@Override
-	protected CallResult progressInner(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		// already has navigator
 		if (navigators == null) navigators = new HashMap<Quest, GroupNavigator>();
 		if (navigators.containsKey(quest)) {

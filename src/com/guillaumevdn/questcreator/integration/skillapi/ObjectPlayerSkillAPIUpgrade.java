@@ -53,7 +53,7 @@ public class ObjectPlayerSkillAPIUpgrade extends EventObject<PlayerSkillUpgradeE
 	}
 
 	@Override
-	protected CallResult progressInner(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerSkillUpgradeEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerSkillUpgradeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
 		if (getLocation().isValid(player, leader) && (skillName == null ? true : event.getUpgradedSkill().getData().getName().equals(skillName))) {
