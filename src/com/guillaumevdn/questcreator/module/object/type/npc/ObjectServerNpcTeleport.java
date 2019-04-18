@@ -23,7 +23,7 @@ import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.PCUserOperator;
+import com.guillaumevdn.gcore.lib.util.GUserOperator;
 
 public class ObjectServerNpcTeleport extends TimerObject {
 
@@ -62,7 +62,7 @@ public class ObjectServerNpcTeleport extends TimerObject {
 		// for users
 		final Location location = getLocation().getLocationOrRandom(leader, online, leader);
 		for (final UserInfo info : quest.getUsers()) {
-			new PCUserOperator(info) {
+			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
 					// change location

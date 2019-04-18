@@ -25,7 +25,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.PCUserOperator;
+import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ObjectServerNpcSetEquipment extends TimerObject {
@@ -125,7 +125,7 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 		final ItemData[] items = { heldItem, heldItemOff, boots, leggings, chestplate, helmet };
 		final Boolean shown = npcData.getShown(leader);
 		for (final UserInfo info : quest.getUsers()) {
-			new PCUserOperator(info) {
+			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
 					// change data
