@@ -7,17 +7,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.StartCause;
-import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
-import com.guillaumevdn.questcreator.module.group.Group;
-import com.guillaumevdn.questcreator.module.model.Model;
-import com.guillaumevdn.questcreator.util.ClickType;
-import com.guillaumevdn.questcreator.util.parseable.list.LPQGuiItem;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -30,6 +19,16 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.StartCause;
+import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
+import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.util.ClickType;
+import com.guillaumevdn.questcreator.util.parseable.list.LPQGuiItem;
 
 public class QGui extends ContainerParseable {
 

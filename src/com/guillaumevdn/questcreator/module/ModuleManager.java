@@ -214,7 +214,7 @@ public class ModuleManager {
 		}
 		// load groups
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
-		for (String id : config.getKeysForSection("activators", false)) {
+		for (String id : config.getKeysForSection("groups", false)) {
 			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "group " + id, config, "groups." + id);
 			Group group = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);

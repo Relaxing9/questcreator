@@ -61,6 +61,7 @@ public class QGuiItem extends ContainerParseable {
 	public QClickeableItem build(final Player parser, QCUser user, List<Quest> userQuests, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
 		final QGuiItemType type = getType(parser);
 		ItemData item = getItem().getParsedValue(parser);
+		if (item != null) item.setId(getId());
 		// quest
 		if (type.getType().equals(Type.QUEST)) {
 			Model model = QuestCreator.inst().getModuleManager().getModel(type.getSetting());
@@ -126,7 +127,13 @@ public class QGuiItem extends ContainerParseable {
 				};
 			}
 		}
-		// unknown
+		// none
+		else if (type.getType().equals(Type.NONE)) {
+			if (item != null) {
+				return new QClickeableItem(parser, null, QClickeableItem.Type.NONE, item);
+			}
+		}
+		// unknown error
 		return null;
 	}
 

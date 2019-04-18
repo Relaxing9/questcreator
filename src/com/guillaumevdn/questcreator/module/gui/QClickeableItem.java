@@ -42,7 +42,8 @@ public class QClickeableItem extends ClickeableItem {
 		QUEST_AVAILABLE,
 		QUEST_COOLDOWN,
 		QUEST_UNAVAILABLE,
-		QUEST_COMPLETED;
+		QUEST_COMPLETED,
+		NONE;
 
 	}
 
