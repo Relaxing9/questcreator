@@ -196,14 +196,13 @@ public class ModuleManager {
 		// load activators
 		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
-			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "activator " + id, config, "activators." + id);
 			Activator activator = Activator.load(id, null, data, false, -1, EditorGUI.ICON_TECHNICAL, null);
 			if (activator != null) {
-				activators.put(id, activator);
+				activators.put(id.toLowerCase(), activator);
 				Map<String, Activator> byClass = activatorsByClass.get(activator.getClass());
 				if (byClass == null) activatorsByClass.put(activator.getClass(), byClass = new HashMap<String, Activator>());
-				byClass.put(id, activator);
+				byClass.put(id.toLowerCase(), activator);
 				// log
 				if (!activator.hasErrors()) {
 					QuestCreator.inst().success("Loaded quest activator " + id);
@@ -215,11 +214,10 @@ public class ModuleManager {
 		// load groups
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 		for (String id : config.getKeysForSection("groups", false)) {
-			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "group " + id, config, "groups." + id);
 			Group group = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);
 			group.load(data);
-			groups.put(id, group);
+			groups.put(id.toLowerCase(), group);
 			// log
 			if (!group.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest group " + id);
@@ -230,11 +228,10 @@ public class ModuleManager {
 		// load registration
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 		for (String id : config.getKeysForSection("quests", false)) {
-			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
 			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
 			regModel.load(data);
-			modelsRegistration.put(id, regModel);
+			modelsRegistration.put(id.toLowerCase(), regModel);
 			// log
 			if (!regModel.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest model registration " + id);
