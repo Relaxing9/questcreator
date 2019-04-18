@@ -48,7 +48,9 @@ public class EditorMainGUI extends EditorGUI {
 						int slot = -1;
 						for (Model model : Utils.asSortedList(QuestCreator.inst().getModuleManager().getModels().values())) {
 							String name = model.getName(player);
-							addItem(model, model.getIcon(player), model.getId(), "§6" + model.getId() + (name != null ? " (" + name + ")" : ""), ++slot);
+							Mat icon = model.getIcon(player);
+							if (icon == null || icon.isAir()) icon = EditorGUI.ICON_QUEST;
+							addItem(model, icon, model.getId(), "§6" + model.getId() + (name != null ? " (" + name + ")" : ""), ++slot);
 						}
 					}
 					@Override
@@ -68,7 +70,7 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void createElement(String id) {
-						Model model = new Model(id, new File(QuestCreator.inst().getQuestModelsFolder() + id + ".yml"), null, false, -1, null, null);
+						Model model = new Model(id, new File(QuestCreator.inst().getQuestModelsFolder() + "/" + id + ".yml"), null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), model.getFile(), null, true, false);
 						model.save(new ConfigData(QuestCreator.inst(), "quest model " + model.getId(), config, ""));
 						config.save();

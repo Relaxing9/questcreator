@@ -27,12 +27,18 @@ public class LPCondition extends ListParseable<Condition> {
 				? elementId : 
 					getLastData().getPath() + "." + elementId);
 		// create
-		return ConditionType.MONEY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
+		Condition element = ConditionType.MONEY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
+		// load, add and return
+		element.load(data);
+		addElement(element);
+		return element;
 	}
 
 	@Override
 	public Condition loadElement(String elementId, ConfigData data) {
+		// create
 		Condition element = Condition.load(elementId, this, data, false, -1, getEditorIcon(), null);
+		// add and return
 		if (element != null) {
 			addElement(element);
 		}

@@ -22,9 +22,9 @@ public class LPQGuiItem extends ListParseable<QGuiItem> {
 		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
 		// create
 		QGuiItem element = new QGuiItem(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
-		data.setComponent(element);
-		element.setLastData(data);
+		// load, add and return
 		element.load(data);
+		addElement(element);
 		return element;
 	}
 
@@ -32,8 +32,7 @@ public class LPQGuiItem extends ListParseable<QGuiItem> {
 	public QGuiItem loadElement(String elementId, ConfigData data) {
 		// create
 		QGuiItem element = new QGuiItem(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
-		data.setComponent(element);
-		element.setLastData(data);
+		// load, add and return
 		element.load(data);
 		addElement(element);
 		return element;

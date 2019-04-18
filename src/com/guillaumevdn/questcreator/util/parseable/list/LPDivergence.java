@@ -22,9 +22,9 @@ public class LPDivergence extends ListParseable<Divergence> {
 		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
 		// create
 		Divergence element = new Divergence(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
-		data.setComponent(element);
-		element.setLastData(data);
+		// load, add and return
 		element.load(data);
+		addElement(element);
 		return element;
 	}
 
@@ -32,8 +32,7 @@ public class LPDivergence extends ListParseable<Divergence> {
 	public Divergence loadElement(String elementId, ConfigData data) {
 		// create
 		Divergence element = new Divergence(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
-		data.setComponent(element);
-		element.setLastData(data);
+		// load, add and return
 		element.load(data);
 		addElement(element);
 		return element;
