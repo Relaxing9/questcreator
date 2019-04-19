@@ -92,7 +92,8 @@ public class Group extends ContainerParseable {
 					progress.add(quest);
 				} else {
 					// completed
-					if (user.getQuestHistorySize(model.getId()) > model.getMaxCompletions(player)) {
+					int max = model.getMaxCompletions(player);
+					if (max > 0 && user.getQuestHistorySize(model.getId()) >= max) {
 						completed.add(model);
 					}
 					// cooldown

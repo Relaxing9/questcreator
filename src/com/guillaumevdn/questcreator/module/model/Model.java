@@ -22,14 +22,20 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPLocation;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPPerm;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
+import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.PoolData;
+import com.guillaumevdn.questcreator.data.PoolDataFrame;
+import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.module.Cooldown;
 import com.guillaumevdn.questcreator.module.QuestSaving;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.pool.Pool;
+import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
+import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.list.LPBranch;
@@ -58,8 +64,9 @@ public class Model extends ContainerParseable {
 	private CPItem itemAvailable = addComponent(new CPItem("gui.item_available", this, false, 9, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMAVAILABLELORE.getLines()));
 	private CPItem itemProgress = addComponent(new CPItem("gui.item_progress", this, false, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMPROGRESSLORE.getLines()));
 	private CPItem itemCooldown = addComponent(new CPItem("gui.item_cooldown", this, false, 11, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNLORE.getLines()));
-	private CPItem itemCompleted = addComponent(new CPItem("gui.item_completed", this, false, 12, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOMPLETEDLORE.getLines()));
-	private CPItem itemUnavailable = addComponent(new CPItem("gui.item_unavailable", this, false, 13, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMUNAVAILABLELORE.getLines()));
+	private CPItem itemCooldownPool = addComponent(new CPItem("gui.item_cooldown_pool", this, false, 12, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNPOOLLORE.getLines()));
+	private CPItem itemCompleted = addComponent(new CPItem("gui.item_completed", this, false, 13, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOMPLETEDLORE.getLines()));
+	private CPItem itemUnavailable = addComponent(new CPItem("gui.item_unavailable", this, false, 14, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ITEMUNAVAILABLELORE.getLines()));
 
 	private PPEnum<QuestSaving> saving = addComponent(new PPEnum<QuestSaving>("saving", this, "ENABLED", QuestSaving.class, "quest saving", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SAVINGLORE.getLines()));
 	private PPInteger maxConcurrentInstances = addComponent(new PPInteger("max_concurrent_instances", this, "1", -1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_MAXCONCURRENTINSTANCESLORE.getLines()));
@@ -160,6 +167,10 @@ public class Model extends ContainerParseable {
 
 	public CPItem getItemCooldown() {
 		return itemCooldown;
+	}
+
+	public CPItem getItemCooldownPool() {
+		return itemCooldownPool;
 	}
 
 	public CPItem getItemCompleted() {
@@ -358,6 +369,7 @@ public class Model extends ContainerParseable {
 		Mat icon = getIcon(itemAvailable, parser);
 		if (icon == null) icon = getIcon(itemProgress, parser);
 		if (icon == null) icon = getIcon(itemCooldown, parser);
+		if (icon == null) icon = getIcon(itemCooldownPool, parser);
 		if (icon == null) icon = getIcon(itemUnavailable, parser);
 		if (icon == null) icon = getIcon(itemCompleted, parser);
 		return icon;
@@ -369,6 +381,50 @@ public class Model extends ContainerParseable {
 
 	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
 		return startConditions.isValid(leader, allPlayers, errorMessage);
+	}
+
+	public boolean isPoolValid(QCUser user, Player parser) {
+		Pool pool = getPool();
+		if (pool != null) {
+			// not in any time frame period, we can't start
+			Pair<TimeFrame, Period> currentTimePeriod = pool.getFirstCurrentPeriod(parser);
+			if (currentTimePeriod == null) {
+				return false;
+			}
+			// no data for the current frame period
+			PoolData data = user.getPoolData(pool.getId());
+			PoolDataFrame frame = data != null ? data.getFrame(currentTimePeriod.getA().getId()) : null;
+			if (frame == null || !frame.getLastPeriod().isStartClose(currentTimePeriod.getB())) {
+				return false;
+			}
+			// no tokens remaining
+			int tokens = frame.getTokens(getId());
+			if (tokens <= 0) {
+				return false;
+			}
+		}
+		// seems good
+		return true;
+	}
+
+	public Long getPoolRemainingCooldown(QCUser user, Player parser) {
+		Pool pool = getPool();
+		if (pool != null) {
+			// not in any time frame period
+			Pair<TimeFrame, Period> currentTimePeriod = pool.getFirstCurrentPeriod(parser);
+			if (currentTimePeriod == null) {
+				return null;
+			}
+			// no future time frame period
+			Period next = currentTimePeriod.getA().getPeriod(1, parser);
+			if (next == null) {
+				return null;
+			}
+			// return cooldown
+			return next.getStart() - System.currentTimeMillis();
+		}
+		// no pool
+		return null;
 	}
 
 	public List<String> getStartConditionsErrors(Player leader, List<Player> allPlayers) {

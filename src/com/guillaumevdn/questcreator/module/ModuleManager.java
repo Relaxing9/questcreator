@@ -452,13 +452,20 @@ public class ModuleManager {
 		} else {
 			// completed
 			int completions = user.getQuestHistorySize(model.getId());
-			if (completions >= model.getMaxCompletions(parser)) {
+			int max = model.getMaxCompletions(parser);
+			if (max > 0 && completions >= max) {
 				return !showQuestCompleted ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COMPLETED, "quest_completed_" + model.getId(), clickTypeInfo, slot, model.getItemCompleted().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""));
 			}
 			// cooldown
 			else if (!user.isCooldownOver(model.getId())) {
 				return !showQuestCooldown ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COOLDOWN, "quest_cooldown_" + model.getId(), clickTypeInfo, slot, model.getItemCooldown().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId())));
-			} else {
+			}
+			// cooldown (pool)
+			else if (!model.isPoolValid(user, parser)) {
+				return !showQuestCooldown ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COOLDOWN, "quest_cooldown_" + model.getId(), clickTypeInfo, slot, model.getItemCooldownPool().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(model.getPoolRemainingCooldown(user, parser)));
+			}
+			// available or unavailable
+			else {
 				// unavailable (group)
 				RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(model.getId());
 				Group group = reg != null ? QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(parser)) : null;

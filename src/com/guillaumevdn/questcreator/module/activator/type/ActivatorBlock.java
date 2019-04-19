@@ -27,7 +27,7 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 
 	// base
 	private PPLocation block = addComponent(new PPLocation("block", this, null, true, 1, EditorGUI.ICON_BLOCK, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_BLOCKLORE.getLines()));
-	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quest_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
+	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quests_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
 	private PPEnum<ClickType> interactionClick = addComponent(new PPEnum<ClickType>("interaction_click", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE.getLines()));
 	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 4, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
 	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "1.5", Double.MIN_VALUE, Double.MAX_VALUE, false, 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));

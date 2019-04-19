@@ -4,6 +4,11 @@ import java.util.List;
 
 import org.bukkit.OfflinePlayer;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.command.CommandArgument;
+import com.guillaumevdn.gcore.lib.command.CommandCall;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -11,12 +16,6 @@ import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.util.QuestOperator;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.command.CommandArgument;
-import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ArgStats extends CommandArgument {
 

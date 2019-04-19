@@ -833,6 +833,12 @@ public class QCLocale {
 	// GUI texts
 	// ----------------------------------------------------------------------
 
+	public static final Text GUI_QUESTCREATOR_SELECTQUESTNAME = new Text(
+			"GUI_QUESTCREATOR_SELECTQUESTNAME", file,
+			"en_US", "Select a quest",
+			"fr_FR", "Sélectionnez une quête"
+			);
+
 	public static final Text GUI_QUESTCREATOR_MODELSELECTNAME = new Text(
 			"GUI_QUESTCREATOR_MODELSELECTNAME", file,
 			"en_US", "Select a quest model",
@@ -1838,6 +1844,12 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Item affiché dans les GUIs lorsque la", "&7 quête est en cooldown"),
 			"zh_CN", Utils.asList("&7当任务冷却时", "&7在菜单内显示的图标"),
 			"it_IT", Utils.asList("&7Oggetto mostrato nella GUI quando la quest", "&7 è in cooldown")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNPOOLLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOOLDOWNPOOLLORE", file,
+			"en_US", Utils.asList("&7Item displayed in GUIs when the quest", "&7 is in pool cooldown"),
+			"fr_FR", Utils.asList("&7Item affiché dans les GUIs lorsque la", "&7 quête est en cooldown de pool")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_ITEMCOMPLETEDLORE = new Text(

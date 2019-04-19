@@ -2,10 +2,9 @@ package com.guillaumevdn.questcreator.module.gui;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.module.model.Model;
-
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
+import com.guillaumevdn.questcreator.module.model.Model;
 
 public class QClickeableItem extends ClickeableItem {
 

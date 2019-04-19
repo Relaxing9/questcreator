@@ -230,6 +230,10 @@ public class QGui extends ContainerParseable {
 					setRegularItem(item);
 				}
 			}
+			@Override
+			protected boolean postFill() {
+				return true;
+			}
 		};
 	}
 
@@ -255,10 +259,14 @@ public class QGui extends ContainerParseable {
 					}
 				}
 			}
+			@Override
+			protected boolean postFill() {
+				return true;
+			}
 		};
 	}
 
-	public static FilledGUI buildStatus(final Player parser, final PlayerStatus status, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+	public static FilledGUI buildStatus(final Player parser, final PlayerStatus status, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable, final PostFillCallback postFill) {
 		// get content
 		final List<QGuiItem> content = new ArrayList<QGuiItem>();
 		for (Quest quest : status.getProgress()) addQuest(quest.getModel(), content);
@@ -266,8 +274,9 @@ public class QGui extends ContainerParseable {
 		for (Model model : status.getCooldown().keySet()) addQuest(model, content);
 		for (Model model : status.getUnavailable()) addQuest(model, content);
 		for (Model model : status.getCompleted()) addQuest(model, content);
+		//Bukkit.getLogger().info("[STATUS GUI] " + parser.getName() + ", progress " + status.getProgress() + ", av " + status.getAvailable() + ", compl " + status.getCompleted() + ", unav " + status.getUnavailable());
 		// create GUI
-		String name = QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
+		String name = QCLocale.GUI_QUESTCREATOR_SELECTQUESTNAME.getLine();
 		int size = Utils.getInventorySize(content.size());
 		return new FilledGUI(QuestCreator.inst(), name, size, size - 1) {
 			@Override
@@ -277,10 +286,15 @@ public class QGui extends ContainerParseable {
 				// content
 				for (QGuiItem item : content) {
 					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+					//Bukkit.getLogger().info("[STATUS GUI] -adding item " + item.getId() + ", add " + add + (add != null ? ", add id " + add.getItemData().getId() : ""));
 					if (add != null) {
 						setRegularItem(add);
 					}
 				}
+			}
+			@Override
+			protected boolean postFill() {
+				return postFill.postFill(this);
 			}
 		};
 	}

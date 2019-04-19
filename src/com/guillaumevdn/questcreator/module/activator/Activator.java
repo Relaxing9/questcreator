@@ -51,9 +51,11 @@ public abstract class Activator extends ContainerParseable {
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
 		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+		//Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
 		// check all registrations
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getActivators(player).contains(this.getId())) {
+				//Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
 				// get model and group
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
 				if (model == null) continue;
@@ -69,14 +71,18 @@ public abstract class Activator extends ContainerParseable {
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 				if (quest != null) {
 					progress.add(quest);
+					//Bukkit.getLogger().info("[STATUS] --in progress");
 				} else {
 					// completed
-					if (user.getQuestHistorySize(model.getId()) >= model.getMaxCompletions(player)) {
+					int max = model.getMaxCompletions(player);
+					if (max > 0 && user.getQuestHistorySize(model.getId()) >= max) {
 						completed.add(model);
+						//Bukkit.getLogger().info("[STATUS] --completed ; completions " + user.getQuestHistorySize(model.getId()) + " >= max " + model.getMaxCompletions(player));
 					}
 					// cooldown
 					else if (!user.isCooldownOver(model.getId())) {
 						cooldown.put(model, user.getRemainingCooldown(model.getId()));
+						//Bukkit.getLogger().info("[STATUS] --cooldown");
 					} else {
 						// unavailable (group)
 						if (group != null) {
@@ -104,10 +110,12 @@ public abstract class Activator extends ContainerParseable {
 						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
 						if (!result.isValid()) {
 							unavailable.add(model);
+							//Bukkit.getLogger().info("[STATUS] --unav");
 						}
 						// available
 						else {
 							available.add(model);
+							//Bukkit.getLogger().info("[STATUS] --av");
 						}
 					}
 				}

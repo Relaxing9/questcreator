@@ -1,5 +1,6 @@
 package com.guillaumevdn.questcreator.util.parseable.container;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -78,21 +79,18 @@ public class CPConditions extends ContainerParseable {
 		// check
 		List<Player> coopPlayers = Utils.asList(allPlayers);
 		coopPlayers.remove(leader);
-		int valid = 0, invalid = 0;
+		List<Condition> valid = new ArrayList<Condition>(), invalid = new ArrayList<Condition>();
 		for (Condition condition : conditions.getElements().values()) {
 			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
-			if (restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader))) {
-				++valid;
-			} else {
-				++invalid;
-			}
+			((restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader)))
+					? valid : invalid).add(condition);
 		}
 		// success
 		int requiredValid = getRequiredValid(leader);
 		if (requiredValid > conditions.getElements().size()) requiredValid = conditions.getElements().size();
 		int requiredNotValid = getRequiredNotValid(leader);
 		if (requiredNotValid > conditions.getElements().size()) requiredNotValid = conditions.getElements().size();
-		if (valid >= requiredNotValid && invalid >= requiredNotValid) {
+		if (valid.size() >= requiredValid && invalid.size() >= requiredNotValid) {
 			return true;
 		}
 		// invalid
