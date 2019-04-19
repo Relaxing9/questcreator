@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.data;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -102,7 +101,6 @@ public class _ArgImportPre5Quests extends CommandArgument {
 								converted.add(neww);
 							}
 							sender.sendMessage("§e[QC] ... successfully converted quests");
-							Bukkit.getLogger().info("converted " + converted);
 							QuestCreator.inst().getData().getQuests().pushAsync(converted, new Callback() {
 								@Override
 								public void callback() {

@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.module.pool;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -244,7 +243,6 @@ public class Pool extends ContainerParseable {
 				active.add(next);
 			}
 		}
-		Bukkit.getLogger().info("-active : " + active + ", remaining " + remainingStartQuests);
 		// add to history
 		history.setLastPeriod(timeFrame.getId(), timeFramePeriod);
 		user.updatePoolHistory(getId(), history);

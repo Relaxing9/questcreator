@@ -395,7 +395,7 @@ public class ModuleManager {
 		if (quest != null) {
 			if (!showQuestProgress) return null;
 			ItemData item = model.getItemProgress().getParsedValue(parser);
-			ItemData it = item == null ? null : model.getItem(parser, new ItemData(item.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
+			ItemData it = item == null ? null : model.getItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
 				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
@@ -419,11 +419,11 @@ public class ModuleManager {
 			// completed
 			int completions = user.getQuestHistorySize(model.getId());
 			if (completions > model.getMaxCompletions(parser)) {
-				return !showQuestCompleted ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COMPLETED, clickTypeInfo, slot, model.getItemCompleted().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""));
+				return !showQuestCompleted ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COMPLETED, "quest_completed_" + model.getId(), clickTypeInfo, slot, model.getItemCompleted().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""));
 			}
 			// cooldown
 			else if (!user.isCooldownOver(model.getId())) {
-				return !showQuestCooldown ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COOLDOWN, clickTypeInfo, slot, model.getItemCooldown().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId())));
+				return !showQuestCooldown ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COOLDOWN, "quest_cooldown_" + model.getId(), clickTypeInfo, slot, model.getItemCooldown().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COOLDOWN, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", Utils.getPlural(completions), "{cooldown}", Utils.formatDurationMillis(user.getRemainingCooldown(model.getId())));
 			} else {
 				// unavailable (group)
 				RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(model.getId());
@@ -456,13 +456,13 @@ public class ModuleManager {
 				}
 				// unavailable
 				if (detailedErrors != null) {
-					return !showQuestUnavailable ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_UNAVAILABLE, clickTypeInfo, slot, model.getItemUnavailable().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_UNAVAILABLE, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_errors}", detailedErrors);
+					return !showQuestUnavailable ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_UNAVAILABLE, "quest_unavailable_" + model.getId(), clickTypeInfo, slot, model.getItemUnavailable().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_UNAVAILABLE, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_errors}", detailedErrors);
 				}
 				// available
 				else {
 					if (!showQuestAvailable) return null;
 					ItemData item = model.getItemAvailable().getParsedValue(parser);
-					ItemData it = item == null ? null : model.getItem(parser, new ItemData(item.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
+					ItemData it = item == null ? null : model.getItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
 						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
@@ -487,10 +487,10 @@ public class ModuleManager {
 		}
 	}
 
-	private QClickeableItem getGUIQuestItemRegular(final Player parser, final Model model, final Type type, final ClickType clickTypeInfo, int slot, ItemData modelItem, Perm perm, Object... placeholders) {
+	private QClickeableItem getGUIQuestItemRegular(final Player parser, final Model model, final Type type, final String itemId, final ClickType clickTypeInfo, int slot, ItemData modelItem, Perm perm, Object... placeholders) {
 		ItemData item = model.getItem(parser, modelItem, perm);
 		if (item == null) return null;
-		return new QClickeableItem(parser, model, type, new ItemData(item.getId(), slot, item.getItemStack(placeholders))) {
+		return new QClickeableItem(parser, model, type, new ItemData(itemId, slot, item.getItemStack(placeholders))) {
 			@Override
 			public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 				if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
