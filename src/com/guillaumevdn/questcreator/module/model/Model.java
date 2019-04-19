@@ -24,10 +24,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.Cooldown;
 import com.guillaumevdn.questcreator.module.QuestSaving;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.list.LPBranch;
@@ -335,8 +337,20 @@ public class Model extends ContainerParseable {
 		return cancelObjects;
 	}
 
+	/**
+	 * @return the quest pool associated with this quest, or null if none
+	 */
+	public Pool getPool() {
+		for (Pool pool : QuestCreator.inst().getModuleManager().getPools().values()) {
+			if (pool.getQuests().getElement(id) != null) {
+				return pool;
+			}
+		}
+		return null;
+	}
+
 	// methods
-	public ItemData getItem(Player player, ItemData item, Perm itemPerm) {
+	public ItemData validateItem(Player player, ItemData item, Perm itemPerm) {
 		return item != null && item.getType() != null && !item.getType().isAir() && item.isEnabled() && (itemPerm != null ? itemPerm.has(player) : true) ? item : null;
 	}
 

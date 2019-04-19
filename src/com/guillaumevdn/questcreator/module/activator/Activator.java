@@ -71,7 +71,7 @@ public abstract class Activator extends ContainerParseable {
 					progress.add(quest);
 				} else {
 					// completed
-					if (user.getQuestHistorySize(model.getId()) > model.getMaxCompletions(player)) {
+					if (user.getQuestHistorySize(model.getId()) >= model.getMaxCompletions(player)) {
 						completed.add(model);
 					}
 					// cooldown

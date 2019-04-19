@@ -1223,22 +1223,28 @@ public class QCLocale {
 			);
 
 	// editor : quest pool
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSTOPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSTOPLORE", file,
+			"en_US", Utils.asList("&7When this quest is selected by the pool,", "&7 should it be stopped if active for the player"),
+			"fr_FR", Utils.asList("&7Lorsque la quête est sélectionnée par le pool", "&7 est-ce qu'elle doit être arrêtée", "&7 si active pour le joueur")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTRESETLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTRESETLORE", file,
+			"en_US", Utils.asList("&7When this quest is selected by the pool,", "&7 should its history be reset for the player"),
+			"fr_FR", Utils.asList("&7Lorsque la quête est sélectionnée par le pool", "&7 est-ce son historique doit être", "&7 réinitialisé pour le joueur")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTTOKENSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTTOKENSLORE", file,
+			"en_US", Utils.asList("&7When this quest is selected by the pool,", "&7 how many start tokens should it receive"),
+			"fr_FR", Utils.asList("&7Lorsque la quête est sélectionnée par le pool", "&7 combien de tokens de démarrage doit-elle reçevoir")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE", file,
 			"en_US", Utils.asList("&7Time frames during which the quests", "&7 attempt to start"),
 			"fr_FR", Utils.asList("&7Périodes durant lesquelles les quêtes", "&7 essaient de démarrer")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STOPQUESTSLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STOPQUESTSLORE", file,
-			"en_US", Utils.asList("&7What quests should be stopped if active", "&7 on attempt (use &egroup:ID &7for groups)"),
-			"fr_FR", Utils.asList("&7Quelles quêtes doivent être arrêtées si", "&7 actives lors de la tentative", "&7 (utilisez &egroup:ID &7pour les groupes)")
-			);
-
-	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE", file,
-			"en_US", Utils.asList("&7What quests should be reset (completions count)", "&7 on attempt (use &egroup:ID &7for groups)"),
-			"fr_FR", Utils.asList("&7Quelles quêtes doivent être reset (nombre de", "&7 complétions) actives lors de la tentative", "&7 (utilisez &egroup:ID &7pour les groupes)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE = new Text(
@@ -1253,10 +1259,10 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Continuer d'essayer de démarrer une nouvelle", "&7 quête tant qu'il y en a toujours de disponibles", "&7 dans la liste et jusqu'à ce que X quêtes dans", "&7 la liste soivnet actives ou complétées. Une quête qui est", "&7 déjà active lors de la tentative sera comptée - si", "&7 vous voulez que la quête soit redémarrée, mettez-là", "&7 dans &estop_quests &7d'abord.")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE", file,
-			"en_US", Utils.asList("&7What quests should be started (depending on", "&7 all the other settings) (use &egroup:ID &7for groups)"),
-			"fr_FR", Utils.asList("&7Quelles quêtes doivent être démarrées (en", "&7 fonction de tous les autres paramètres)", "&7 (utilisez &egroup:ID &7pour les groupes)")
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSLORE", file,
+			"en_US", Utils.asList("&7Quests of this pool"),
+			"fr_FR", Utils.asList("&7Quêtes de ce pool")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTDATELORE = new Text(

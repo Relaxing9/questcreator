@@ -7,24 +7,24 @@
 
 pools:
 
-  # Example of weekly pool
-  pool_example_weekly:
+  # 'example_daily_pool' is the pool id
+  example_daily_pool:
     # Time frames during which the quests attempt to start - the pool will make one attempt per time frame part
     # In our example, the pool will make one attempt, as soon as the player connects during the week
     time_frames:
-      1: # 1 is the time frame id - we only need one time frame in this example, a weekly one
-        type: WEEKLY
-    # What quests should be stopped if active on attempt (each line can be either 'model_id' or 'group:group id')
-    stop_quests: []
-    # What quests should be reset on attempt (each line can be either 'model_id' or 'group:group id')
-    reset_quests: []
+      1: # 1 is the time frame id - we only need one time frame in this example, a daily one
+        type: DAILY
     # How should we start the quests ?
-    start_type: IN_ORDER # Either IN_ORDER (order of start_quests) or RANDOM
-    # Keep attempting to start a new quest as long as there're still available quests in the list until how many quests in the list are active ?
-    # A quest that is already active before attempting will be counted as active
-    # If you just wish the quest to restart if it's not finished, then put it in stop_quests first.
+    start_type: IN_ORDER # Either IN_ORDER (order of registration.yml) or RANDOM
+    # Keep attempting to process a new quests as long as there are not this amount of active quests (an 'active quest' here is either a quest that is in progres for the player OR a quest that has at least one start token)
     active_amount: 1
-    # What quests should be potentially started, depending on the above settings (each line can be either 'model_id' or 'group:group id')
-    start_quests:
-      - example_farm_1 # If this one can't be started, then the next one will be tried
-      - example_farm_2 # If this one can't be started as well, then no quest shall be started
+    # Quest list
+    quests:
+      # 'example' is the quest model id (same as the file without .yml)
+      example:
+        # Should the quest be stopped if active before the pool tokens are given (done when the quest is choosen)
+        stop: false
+        # Should the progression be reset before the pool tokens are given (done when the quest is choosen)
+        reset: false
+        # How many start tokens will be given (this amount will REPLACE the existing one if any) (a token allows the player to start the quest once, through the quest activators (AUTO, CITIZENS_NPC, ...) (the one you configured in registration.yml))
+        tokens: 1

@@ -46,15 +46,12 @@ public class ArgResetPool extends CommandArgument {
 							return;
 						}
 						// no pools
-						if (user.getPoolHistories().isEmpty()) {
-							
-						}
-						if (user.getQuestHistory().isEmpty()) {
+						if (user.getPoolData().isEmpty()) {
 							QCLocale.MSG_QUESTCREATOR_NOPOOLHISTORY.send(sender, "{player}", target.getName());
 							return;
 						}
 						// clear all
-						user.clearPoolHistory();
+						user.clearPoolData();
 						QCLocale.MSG_QUESTCREATOR_RESETPOOLALL.send(sender, "{player}", target.getName());
 						QCLocale.MSG_QUESTCREATOR_RESETPOOLALLBY.send(target, "{player}", sender.getName());
 					}
@@ -65,7 +62,7 @@ public class ArgResetPool extends CommandArgument {
 						Pool pool = paramPool.get(call, QuestCreator.POOL_PARSER);
 						if (pool != null) {
 							// reset
-							QCUser.get(target).removePoolHistory(pool.getId(), true);
+							QCUser.get(target).removePoolData(pool.getId(), true);
 							QCLocale.MSG_QUESTCREATOR_RESETPOOL.send(sender, "{player}", target.getName(), "{pool}", pool.getId());
 							if (!self) QCLocale.MSG_QUESTCREATOR_RESETPOOLBY.send(target, "{player}", sender.getName(), "{pool}", pool.getId());
 						}

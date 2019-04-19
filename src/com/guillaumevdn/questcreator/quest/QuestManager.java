@@ -19,6 +19,7 @@ import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.util.Handler;
+import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.Scoreboard;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.SimpleScoreboard;
@@ -26,6 +27,8 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestPreStartEvent;
+import com.guillaumevdn.questcreator.data.PoolData;
+import com.guillaumevdn.questcreator.data.PoolDataFrame;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.Quest.PauseResult;
@@ -40,6 +43,8 @@ import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.pool.Pool;
+import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
+import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
 import com.guillaumevdn.questcreator.util.QCScoreboardHandler;
 import com.guillaumevdn.questcreator.util.QuestAwaitingQueue;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
@@ -252,6 +257,9 @@ public class QuestManager {
 		MAX_COMPLETIONS_PLAYER("max completions reached", false),
 		COOLDOWN_PLAYER("cooldown not ended", false),
 		PREVIOUS_NOT_COMPLETED("previous group quest not completed", false),
+		NO_POOL_FRAME("not in any time frame for this model's quest pool", false),
+		NO_POOL_FRAME_DATA("no data for this model's quest pool current time frame", false),
+		NO_POOL_TOKEN("no remaining tokens for this model's quest pool current time frame", false),
 		INVALID_START_CONDITIONS("start conditions aren't complete", false),
 		INVALID_MODEL("invalid quest model", false),
 		FINE(true, null, false),
@@ -425,6 +433,30 @@ public class QuestManager {
 			if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
 				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.PREVIOUS_NOT_COMPLETED);
 				return StartStatus.PREVIOUS_NOT_COMPLETED;
+			}
+		}
+
+		// no pool token
+		Pool pool = model.getPool();
+		if (pool != null) {
+			// not in any time frame period, we can't start
+			Pair<TimeFrame, Period> currentTimePeriod = pool.getFirstCurrentPeriod(leader);
+			if (currentTimePeriod == null) {
+				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.NO_POOL_TOKEN);
+				return StartStatus.NO_POOL_TOKEN;
+			}
+			// no data for the current frame period
+			PoolData data = user.getPoolData(pool.getId());
+			PoolDataFrame frame = data != null ? data.getFrame(currentTimePeriod.getA().getId()) : null;
+			if (frame == null || !frame.getLastPeriod().isStartClose(currentTimePeriod.getB())) {
+				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.NO_POOL_FRAME_DATA);
+				return StartStatus.NO_POOL_FRAME_DATA;
+			}
+			// no tokens remaining
+			int tokens = frame.getTokens(model.getId());
+			if (tokens <= 0) {
+				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.NO_POOL_TOKEN);
+				return StartStatus.NO_POOL_TOKEN;
 			}
 		}
 
@@ -649,7 +681,7 @@ public class QuestManager {
 	 */
 	public void autoStartPools(Player player) {
 		for (Pool pool : QuestCreator.inst().getModuleManager().getPools().values()) {
-			pool.attemptStart(player);
+			pool.attemptProcess(player);
 		}
 	}
 

@@ -48,6 +48,7 @@ public class EventsCitizens implements Listener {
 		// an activator is linked to this NPC
 		final Player player = event.getClicker();
 		final NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(event.getNPC());
+		if (npc == null) return;
 		for (final ActivatorCitizensNPC activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorCitizensNPC.class).values()) {
 			if (activator.getLastData().getLastError() != null) continue;
 			if (activator.getNpcId(player) != npc.getId()) continue;

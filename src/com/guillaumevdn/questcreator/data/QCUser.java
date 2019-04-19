@@ -20,7 +20,6 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.Cooldown;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
-import com.guillaumevdn.questcreator.module.pool.PoolHistory;
 import com.guillaumevdn.questcreator.util.JournalEntry;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 
@@ -38,7 +37,7 @@ public class QCUser extends DataElement {
 	private Map<String, String> variables = new HashMap<String, String>();
 	private List<JournalEntry> journal = new ArrayList<JournalEntry>();
 	private Boolean journalToggle = false, scoreboardToggle = true;
-	private Map<String, PoolHistory> poolHistories = new HashMap<String, PoolHistory>();
+	private Map<String, PoolData> poolData = new HashMap<String, PoolData>();
 
 	QCUser(UserInfo user) {
 		this.user = user;
@@ -338,39 +337,39 @@ public class QCUser extends DataElement {
 		pushAsync();
 	}
 
-	public Map<String, PoolHistory> getPoolHistories() {
-		return Collections.unmodifiableMap(poolHistories);
+	public Map<String, PoolData> getPoolData() {
+		return Collections.unmodifiableMap(poolData);
 	}
 
-	public PoolHistory getPoolHistory(String poolId) {
-		return poolHistories.get(poolId.toLowerCase());
+	public PoolData getPoolData(String poolId) {
+		return poolData.get(poolId.toLowerCase());
 	}
 
-	public void updatePoolHistory(String id, PoolHistory pool) {
+	public void updatePoolData(String id, PoolData pool) {
 		if (pool == null) {
-			if (poolHistories.containsKey(id)) {
-				poolHistories.remove(id);
+			if (poolData.containsKey(id)) {
+				poolData.remove(id);
 				pushAsync();
 			}
 		} else {
-			poolHistories.put(id, pool);
+			poolData.put(id, pool);
 			pushAsync();
 		}
 	}
 
 	/**
-	 * Remove a pool from the pool history
+	 * Remove a pool from the pool data
 	 * @param poolId the quest pool id
 	 * @param push true if we should push the data
 	 */
-	public void removePoolHistory(String poolId, boolean push) {
-		if (poolHistories.remove(poolId) != null && push) {
+	public void removePoolData(String poolId, boolean push) {
+		if (poolData.remove(poolId) != null && push) {
 			pushAsync();
 		}
 	}
 
-	public void clearPoolHistory() {
-		poolHistories.clear();
+	public void clearPoolData() {
+		poolData.clear();
 		pushAsync();
 	}
 
@@ -391,7 +390,7 @@ public class QCUser extends DataElement {
 		private final Map<String, String> variables;
 		private final List<JournalEntry> journal;
 		private final Boolean journalToggle, scoreboardToggle;
-		private final Map<String, PoolHistory> poolHistories;
+		private final Map<String, PoolData> poolData;
 		private JsonData(QCUser user) {
 			this.questHistory = user.questHistory;
 			this.questCooldownEnd = user.questCooldownEnd;
@@ -399,7 +398,7 @@ public class QCUser extends DataElement {
 			this.journal = user.journal;
 			this.journalToggle = user.journalToggle;
 			this.scoreboardToggle = user.scoreboardToggle;
-			this.poolHistories = user.poolHistories;
+			this.poolData = user.poolData;
 		}
 	}
 
@@ -410,7 +409,7 @@ public class QCUser extends DataElement {
 		this.variables.clear();
 		this.journal.clear();
 		this.journalToggle = false;
-		this.poolHistories.clear();
+		this.poolData.clear();
 		// replace
 		this.questHistory.addAll(data.questHistory);
 		this.questCooldownEnd.putAll(data.questCooldownEnd);
@@ -418,7 +417,7 @@ public class QCUser extends DataElement {
 		this.journal.addAll(data.journal);
 		this.journalToggle = data.journalToggle;
 		if (data.scoreboardToggle != null) this.scoreboardToggle = data.scoreboardToggle;
-		if (data.poolHistories != null) this.poolHistories.putAll(data.poolHistories);
+		if (data.poolData != null) this.poolData.putAll(data.poolData);
 	}
 
 	@Override

@@ -27,6 +27,12 @@ import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.event.PlayerFireBlockEvent;
+import com.guillaumevdn.gcore.lib.event.PlayerKillEvent;
+import com.guillaumevdn.gcore.lib.event.PlayerSpawnedMobEvent;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -40,13 +46,6 @@ import com.guillaumevdn.questcreator.module.activator.type.ActivatorPreciseEntit
 import com.guillaumevdn.questcreator.module.gui.ConfirmGUI;
 import com.guillaumevdn.questcreator.module.gui.QGui;
 import com.guillaumevdn.questcreator.util.ClickType;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.event.PlayerFireBlockEvent;
-import com.guillaumevdn.gcore.lib.event.PlayerKillEvent;
-import com.guillaumevdn.gcore.lib.event.PlayerSpawnedMobEvent;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class PlayerEvents implements Listener {
 

@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.module;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -157,6 +158,39 @@ public class ModuleManager {
 
 	public RegModel getModelRegistration(String id) {
 		return id == null ? null : modelsRegistration.get(id.toLowerCase());
+	}
+
+	public Integer getModelRegistrationIndex(String modelId) {
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
+		int index = -1;
+		for (String id : config.getKeysForSection("quests", false)) {
+			++index;
+			if (id.equalsIgnoreCase(modelId)) {
+				return index;
+			}
+		}
+		return null;
+	}
+
+	public void sortModelsIdsByRegistrationOrder(List<String> modelsIds) {
+		if (modelsIds.size() <= 1) return;
+		// get all indexes
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
+		final Map<String, Integer> indexes = new HashMap<String, Integer>();
+		int index = -1;
+		for (String id : config.getKeysForSection("quests", false)) {
+			indexes.put(id, ++index);
+		}
+		// sort models
+		Utils.sortList(modelsIds, new Comparator<String>() {
+			@Override
+			public int compare(String o1, String o2) {
+				Integer i1 = indexes.get(o1), i2 = indexes.get(o2);
+				if (i1 == null) return i2 == null ? 0 : -1;
+				if (i2 == null) return i1 == null ? 0 : 1;
+				return Integer.compare(i1, i2);
+			}
+		});
 	}
 
 	public Map<String, QGui> getGuis() {
@@ -395,7 +429,7 @@ public class ModuleManager {
 		if (quest != null) {
 			if (!showQuestProgress) return null;
 			ItemData item = model.getItemProgress().getParsedValue(parser);
-			ItemData it = item == null ? null : model.getItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
+			ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
 				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
@@ -418,7 +452,7 @@ public class ModuleManager {
 		} else {
 			// completed
 			int completions = user.getQuestHistorySize(model.getId());
-			if (completions > model.getMaxCompletions(parser)) {
+			if (completions >= model.getMaxCompletions(parser)) {
 				return !showQuestCompleted ? null : getGUIQuestItemRegular(parser, model, Type.QUEST_COMPLETED, "quest_completed_" + model.getId(), clickTypeInfo, slot, model.getItemCompleted().getParsedValue(parser), QCPerm.QUESTCREATOR_GUI_SEE_COMPLETED, "{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""));
 			}
 			// cooldown
@@ -462,7 +496,7 @@ public class ModuleManager {
 				else {
 					if (!showQuestAvailable) return null;
 					ItemData item = model.getItemAvailable().getParsedValue(parser);
-					ItemData it = item == null ? null : model.getItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
+					ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
 						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
@@ -488,7 +522,7 @@ public class ModuleManager {
 	}
 
 	private QClickeableItem getGUIQuestItemRegular(final Player parser, final Model model, final Type type, final String itemId, final ClickType clickTypeInfo, int slot, ItemData modelItem, Perm perm, Object... placeholders) {
-		ItemData item = model.getItem(parser, modelItem, perm);
+		ItemData item = model.validateItem(parser, modelItem, perm);
 		if (item == null) return null;
 		return new QClickeableItem(parser, model, type, new ItemData(itemId, slot, item.getItemStack(placeholders))) {
 			@Override
