@@ -14,6 +14,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
@@ -631,7 +632,7 @@ public class QuestManager {
 						Integer hourOfDay = activatorDaily.getHourOfDay(player);
 						if (hourOfDay != null) {
 							QuestHistoryElement last = user.getLastQuestHistory(model.getId());
-							if (Calendar.getInstance().get(Calendar.HOUR_OF_DAY) == hourOfDay && (last == null || System.currentTimeMillis() - last.getEnded() >= (2L * 60L * 60L * 1000L))) {
+							if (GCore.inst().getCalendarInstance().get(Calendar.HOUR_OF_DAY) == hourOfDay && (last == null || System.currentTimeMillis() - last.getEnded() >= (2L * 60L * 60L * 1000L))) {
 								attemptQuestAwaiting(model, StartCause.AUTO_START, player, null);
 							}
 						}

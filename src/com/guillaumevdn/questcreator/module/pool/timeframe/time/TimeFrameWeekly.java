@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.util.WeekDay;
@@ -23,7 +24,7 @@ public class TimeFrameWeekly extends TimeFrame {
 	@Override
 	public Period getPeriod(int delta, Player parser) {
 		// get current period start
-		Calendar calendar = Calendar.getInstance();
+		Calendar calendar = GCore.inst().getCalendarInstance();
 		long day = (long) WeekDay.getCurrent().ordinal();
 		long hour = (long) calendar.get(Calendar.HOUR_OF_DAY);
 		long minute = (long) calendar.get(Calendar.MINUTE);

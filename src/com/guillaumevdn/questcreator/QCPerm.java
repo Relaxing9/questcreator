@@ -31,6 +31,10 @@ public class QCPerm {
 	public static final Perm QUESTCREATOR_COMMAND_RESET_OTHERS = new Perm(QUESTCREATOR_COMMAND_RESET, "questcreator.command.reset.others");
 	public static final Perm QUESTCREATOR_COMMAND_RESET_ALL = new Perm(QUESTCREATOR_COMMAND_RESET, "questcreator.command.reset.all");
 
+	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.resetpool");
+	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_OTHERS = new Perm(QUESTCREATOR_COMMAND_RESETPOOL, "questcreator.command.resetpool.others");
+	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_ALL = new Perm(QUESTCREATOR_COMMAND_RESETPOOL, "questcreator.command.resetpool.all");
+
 	public static final Perm QUESTCREATOR_COMMAND_SETCOMPLETED = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.setcompleted");
 	public static final Perm QUESTCREATOR_COMMAND_SETCOMPLETED_OTHERS = new Perm(QUESTCREATOR_COMMAND_SETCOMPLETED, "questcreator.command.setcompleted.others");
 

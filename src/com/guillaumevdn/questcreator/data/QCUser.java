@@ -358,6 +358,17 @@ public class QCUser extends DataElement {
 		}
 	}
 
+	/**
+	 * Remove a pool from the pool history
+	 * @param poolId the quest pool id
+	 * @param push true if we should push the data
+	 */
+	public void removePoolHistory(String poolId, boolean push) {
+		if (poolHistories.remove(poolId) != null && push) {
+			pushAsync();
+		}
+	}
+
 	public void clearPoolHistory() {
 		poolHistories.clear();
 		pushAsync();

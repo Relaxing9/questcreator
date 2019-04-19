@@ -41,6 +41,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il paramentro &c{parameter} &7dovrebbe essere un oggetto di quest esistenti.")
 			);
 
+	public static final Text MSG_QUESTCREATOR_INVALIDPOOLPARAM = new Text(
+			"MSG_QUESTCREATOR_INVALIDPOOLPARAM", file,
+			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest pool.",
+			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être un pool de quêtes existant."
+			);
+
 	public static final Text MSG_QUESTCREATOR_NOACTIVEQUEST = new Text(
 			"MSG_QUESTCREATOR_NOACTIVEQUEST", file,
 			"en_US", "&6QuestCreator >> &c{player} &7isn't following any quest.",
@@ -63,6 +69,12 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &c{player} &7n'a complété aucune quête.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7还未完成任何任务."),
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7non ha completato nessuna questa.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_NOPOOLHISTORY = new Text(
+			"MSG_QUESTCREATOR_NOPOOLHISTORY", file,
+			"en_US", "&6QuestCreator >> &c{player} &7has no quest pool history.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7n'a aucun historique de pool de quête"
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOCOOP = new Text(
@@ -210,7 +222,7 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_RESETQUEST = new Text(
 			"MSG_QUESTCREATOR_RESETQUEST", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest history &c{quest} &7for &c{player}&7.",
-			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé l'historique de la quête &c{quest} &7pour &c{player}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé l'historique de la quête &c{quest} &7pour &c{player}&7.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务纪录 &c{quest}."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai resettato le quest &c{quest} &7per &c{player}&7.")
 			);
@@ -221,6 +233,18 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique pour la quête &c{quest}&7.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录 &c{quest}&7."),
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato le tue quest per &c{quest}&7.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETPOOL = new Text(
+			"MSG_QUESTCREATOR_RESETPOOL", file,
+			"en_US", "&6QuestCreator >> &7You reinitialized quest pool history &c{pool} &7for &c{player}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé l'historique du pool de quêtes &c{pool} &7pour &c{player}&7."
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETPOOLBY = new Text(
+			"MSG_QUESTCREATOR_RESETPOOLBY", file,
+			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest pool history for &c{pool}&7.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique pour le pool de quêtes &c{pool}&7."
 			);
 
 	public static final Text MSG_QUESTCREATOR_SETCOMPLETEDQUEST = new Text(
@@ -249,6 +273,18 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de quêtes.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录."),
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato le tue quest.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETPOOLALL = new Text(
+			"MSG_QUESTCREATOR_RESETPOOLALL", file,
+			"en_US", "&6QuestCreator >> &7You reinitialized quest pool history for &c{player}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé l'historique de pools de quêtes &7pour &c{player}&7."
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETPOOLALLBY = new Text(
+			"MSG_QUESTCREATOR_RESETPOOLALLBY", file,
+			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest pool history.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de pools de quêtes."
 			);
 
 	public static final Text MSG_QUESTCREATOR_SKIPOBJECT = new Text(

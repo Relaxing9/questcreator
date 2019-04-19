@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator.module.pool;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -33,7 +34,7 @@ public class Pool extends ContainerParseable {
 	private LPTimeFrame timeFrames = addComponent(new LPTimeFrame("time_frames", this, false, 0, EditorGUI.ICON_TIME, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE.getLines()));
 	private PPStringList stopQuests = addComponent(new PPStringList("stop_quests", this, null, false, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STOPQUESTSLORE.getLines()));
 	private PPStringList resetQuests = addComponent(new PPStringList("reset_quests", this, null, false, 2, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_RESETQUESTSLORE.getLines()));
-	private PPEnum<StartType> startType = addComponent(new PPEnum<StartType>("start_type", this, StartType.IN_ORDER.name(), StartType.class, "pool start type", true, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE.getLines()));
+	private PPEnum<StartType> startType = addComponent(new PPEnum<StartType>("start_type", this, StartType.IN_ORDER.name(), StartType.class, "pool start type", false, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE.getLines()));
 	private PPInteger activeAmount = addComponent(new PPInteger("active_amount", this, "1", 1, Integer.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE.getLines()));
 	private PPStringList startQuests = addComponent(new PPStringList("start_quests", this, null, false, 5, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTQUESTSLORE.getLines()));
 
@@ -175,10 +176,12 @@ public class Pool extends ContainerParseable {
 	 * @return a result depending on the attempt
 	 */
 	public AttemptResult attemptStart(Player player) {
+		Bukkit.getLogger().info("Pool " + getId() + " for " + player.getName());
 		// try to parse everything
 		Integer activeAmount = getActiveAmount(player);
 		StartType startType = getStartType(player);
 		if (activeAmount == null || startType == null) {
+			Bukkit.getLogger().info("-invalid settings");
 			return AttemptResult.INVALID;
 		}
 		// get the current time frame and period
@@ -194,6 +197,7 @@ public class Pool extends ContainerParseable {
 		}
 		// none found
 		if (timeFrame == null) {
+			Bukkit.getLogger().info("- no time frame");
 			return AttemptResult.NO_TIME_FRAME;
 		}
 		// we already tried with this pool successfully before in this period
@@ -201,6 +205,7 @@ public class Pool extends ContainerParseable {
 		PoolHistory history = user.getPoolHistory(getId());
 		if (history == null) history = new PoolHistory(getId());
 		if (history.isLastPeriod(timeFrame.getId(), timeFramePeriod)) {
+			Bukkit.getLogger().info("-already tried this time frame");
 			return AttemptResult.ALREADY_DONE_FOR_TIME_FRAME;
 		}
 		// stop quests
@@ -234,11 +239,13 @@ public class Pool extends ContainerParseable {
 				remainingStartQuests.remove(quest.getModel());
 			}
 		}
+		Bukkit.getLogger().info("Stopped " + stopQuests + ", reset " + resetQuests + ", remaining " + remainingStartQuests + ", active " + active);
 		// attempt to start more quests
 		while (!remainingStartQuests.isEmpty() && active.size() < activeAmount) {
 			// get next model to attempt
 			Model next = startType.equals(StartType.IN_ORDER) ? remainingStartQuests.remove(0) : remainingStartQuests.remove(Utils.random(remainingStartQuests.size()));
 			StartStatus result = QuestCreator.inst().getQuestManager().attemptQuestAwaiting(next, StartCause.POOL_START, player, null);
+			Bukkit.getLogger().info("-activeAmount " + activeAmount + ", active " + active.size() + ", remaining " + remainingStartQuests + ", next " + next + ", result " + result + ", qc user completions " + user.getQuestHistorySize(next.getId()));
 			if (result.equals(StartStatus.STARTED)) {
 				active.add(next);
 			}

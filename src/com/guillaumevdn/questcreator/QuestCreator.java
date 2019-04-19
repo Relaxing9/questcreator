@@ -33,6 +33,7 @@ import com.guillaumevdn.questcreator.commands.ArgList;
 import com.guillaumevdn.questcreator.commands.ArgMenu;
 import com.guillaumevdn.questcreator.commands.ArgProgress;
 import com.guillaumevdn.questcreator.commands.ArgReset;
+import com.guillaumevdn.questcreator.commands.ArgResetPool;
 import com.guillaumevdn.questcreator.commands.ArgRoot;
 import com.guillaumevdn.questcreator.commands.ArgScoreboard;
 import com.guillaumevdn.questcreator.commands.ArgSetcompleted;
@@ -81,6 +82,7 @@ import com.guillaumevdn.questcreator.listeners.VehicleEvents;
 import com.guillaumevdn.questcreator.module.ModuleManager;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.quest.QuestManager;
 import com.guillaumevdn.questcreator.task.TaskMinute;
 import com.guillaumevdn.questcreator.task.TaskSecond;
@@ -335,6 +337,20 @@ public class QuestCreator extends GPlugin {
 			}
 			// exists
 			return model;
+		}
+	};
+
+	public static final ParamParser<Pool> POOL_PARSER = new ParamParser<Pool>() {
+		@Override
+		public Pool parse(CommandSender sender, Param parameter, String value) {
+			// doesn't exist
+			Pool pool = QuestCreator.instance.getModuleManager().getPool(value);
+			if (pool == null) {
+				QCLocale.MSG_QUESTCREATOR_INVALIDPOOLPARAM.send(sender, "{parameter}", "-" + parameter.toString(), "{value}", value);
+				return null;
+			}
+			// exists
+			return pool;
 		}
 	};
 
@@ -641,6 +657,7 @@ public class QuestCreator extends GPlugin {
 		root.addChild(new ArgVariable());
 		root.addChild(new ArgSetcompleted());
 		root.addChild(new ArgReset());
+		root.addChild(new ArgResetPool());
 		root.addChild(new ArgGoto());
 		root.addChild(new ArgList());
 		root.addChild(new ArgStart());

@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -62,7 +63,7 @@ public class ConditionTimeOfDay extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser) {
-		Calendar calendar = Calendar.getInstance();
+		Calendar calendar = GCore.inst().getCalendarInstance();
 		int year = calendar.get(Calendar.YEAR);
 		int month = calendar.get(Calendar.MONTH);
 		int date = calendar.get(Calendar.DATE);
