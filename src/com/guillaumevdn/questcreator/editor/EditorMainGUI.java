@@ -62,7 +62,7 @@ public class EditorMainGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, false);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "quest model " + element.getId(), config, ""));
 								config.save();
 							}
@@ -71,7 +71,7 @@ public class EditorMainGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						Model model = new Model(id, new File(QuestCreator.inst().getQuestModelsFolder() + "/" + id + ".yml"), null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), model.getFile(), null, true, false);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), model.getFile(), null, true, true);
 						model.save(new ConfigData(QuestCreator.inst(), "quest model " + model.getId(), config, ""));
 						config.save();
 						QuestCreator.inst().getModuleManager().getModels().put(id, model);
@@ -182,7 +182,7 @@ public class EditorMainGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "quest pool " + element.getId(), config, "pools." + element.getId()));
 								config.save();
 							}
@@ -191,7 +191,7 @@ public class EditorMainGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						Pool pool = new Pool(id, null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, true);
 						pool.save(new ConfigData(QuestCreator.inst(), "quest pool " + pool.getId(), config, "pools." + pool.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getPools().put(id, pool);
@@ -199,7 +199,7 @@ public class EditorMainGUI extends EditorGUI {
 					@Override
 					protected void deleteElement(Pool element) {
 						QuestCreator.inst().getModuleManager().getPools().remove(element.getId().toLowerCase());
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, false);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), null, true, true);
 						if (config.contains("pools." + element.getId())) {
 							config.set("pools." + element.getId(), null);
 							config.save();
@@ -235,7 +235,7 @@ public class EditorMainGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, false);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "gui " + element.getId(), config, ""));
 								config.save();
 							}
@@ -244,7 +244,7 @@ public class EditorMainGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						QGui gui = new QGui(id, new File(QuestCreator.inst().getGuisFolder() + "/" + id + ".yml"), null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), gui.getFile(), null, true, false);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), gui.getFile(), null, true, true);
 						gui.save(new ConfigData(QuestCreator.inst(), "gui " + gui.getId(), config, ""));
 						config.save();
 						QuestCreator.inst().getModuleManager().getGuis().put(id, gui);
