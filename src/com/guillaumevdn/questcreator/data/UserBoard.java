@@ -260,7 +260,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 					File user = new File(userRoot.getPath() + "/questcreator_user.json");
 					if (user.exists()) {
 						//Bukkit.getLogger().info("[DELETED USER]");
-						new IllegalArgumentException().printStackTrace();
+						//new IllegalArgumentException().printStackTrace();
 						user.delete();
 					}
 				}

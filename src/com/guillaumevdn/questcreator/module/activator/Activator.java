@@ -57,16 +57,20 @@ public abstract class Activator extends ContainerParseable {
 		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
 		// check all registrations
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
+		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
 			if (reg.getActivators(player).contains(this.getId())) {
 				//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
 				// get model and group
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
-				if (model == null) continue;
+				if (model == null) {
+					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --null model");
+					continue;
+				}
 				String groupId = reg.getGroup(player);
 				Group group = null;
 				if (groupId != null) {
 					group = QuestCreator.inst().getModuleManager().getGroup(groupId);
+					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --groupId " + groupId + ", group " + group);
 					if (group == null) {
 						continue;
 					}
@@ -101,12 +105,20 @@ public abstract class Activator extends ContainerParseable {
 							int maxConcurrent = group.getMaxConcurrent(player);
 							if (maxConcurrent > 0 && curr > maxConcurrent) {
 								unavailable.add(model);
+								//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --group max concurrent");
 								continue;
 							}
 							// previous quest not done
 							if (group.getExecutionOrder(player)) {
 								int index = groupQuests.indexOf(model.getId());
 								if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
+									/*if (context.equals(CheckContext.DEBUG)) {
+										if (index == -1) {
+											Bukkit.getLogger().info("[STATUS] --index -1");
+										} else {
+										Bukkit.getLogger().info("[STATUS] --exec order, last is " + groupQuests.get(index - 1) + ", compls" + user.getQuestHistorySize(groupQuests.get(index - 1)));
+										}
+									}*/
 									continue;
 								}
 							}

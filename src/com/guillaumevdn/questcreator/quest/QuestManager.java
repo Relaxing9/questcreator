@@ -426,10 +426,10 @@ public class QuestManager {
 		// max instances for group
 		Group group = QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(leader));
 		max = group != null ? group.getMaxConcurrent(leader) : -1;
-		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] " + leader.getName() + ", quest " + model.getId());
-		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] group " + group + ", max " + max);
+		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] " + leader.getName() + ", quest " + model.getId());
+		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] group " + group + ", max " + max);
 		if (max > 0 && QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
-			//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -max instances for group, nb " + QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size());
+			//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] -max instances for group, nb " + QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size());
 			if (forStart) {
 				if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
 				logQuestStartError(model.getId(), leader, StartStatus.MAX_CONCURRENT_GROUP);
@@ -438,14 +438,14 @@ public class QuestManager {
 		}
 
 		// requires previous quest
-		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] executionorder " + (group == null ? null : group.getExecutionOrder(leader)));
+		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] executionorder " + (group == null ? null : group.getExecutionOrder(leader)));
 		if (group != null && group.getExecutionOrder(leader)) {
 			List<String> groupQuests = group.getQuests(leader);
 			int index = groupQuests.indexOf(model.getId());
-			//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -quests " + groupQuests + ", index " + index);
+			//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] -quests " + groupQuests + ", index " + index);
 			if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
 				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.PREVIOUS_NOT_COMPLETED);
-				//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -history size " + user.getQuestHistorySize(groupQuests.get(index - 1)));
+				//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STARTING] -history size " + user.getQuestHistorySize(groupQuests.get(index - 1)));
 				return StartStatus.PREVIOUS_NOT_COMPLETED;
 			}
 		}
@@ -592,7 +592,7 @@ public class QuestManager {
 		QCUser user = QCUser.get(player);
 		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(info);
 		// iterate models
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
+		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
 			if (reg.getLastData().getLastError() != null) continue;
 			// get model and group
 			Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());

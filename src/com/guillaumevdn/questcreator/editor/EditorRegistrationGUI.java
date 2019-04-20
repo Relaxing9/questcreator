@@ -44,7 +44,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 						super.fill();
 						// add values
 						int slot = -1;
-						for (RegModel reg : Utils.asSortedList(QuestCreator.inst().getModuleManager().getModelRegistration().values())) {
+						for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
 							Mat icon = EditorGUI.ICON_QUEST;
 							String name = null;
 							Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());

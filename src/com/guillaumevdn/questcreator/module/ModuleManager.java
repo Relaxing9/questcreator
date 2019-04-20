@@ -156,6 +156,32 @@ public class ModuleManager {
 	public Map<String, RegModel> getModelRegistration() {
 		return modelsRegistration;
 	}
+	
+	public List<RegModel> getModelRegistrationSorted()  {
+		List<RegModel> list = Utils.asList(modelsRegistration.values());
+		if (list.size() <= 1) {
+			return list;
+		}
+		// get all indexes
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
+		final Map<String, Integer> indexes = new HashMap<String, Integer>();
+		int index = -1;
+		for (String id : config.getKeysForSection("quests", false)) {
+			indexes.put(id.toLowerCase(), ++index);
+		}
+		// sort models
+		Utils.sortList(list, new Comparator<RegModel>() {
+			@Override
+			public int compare(RegModel o1, RegModel o2) {
+				Integer i1 = indexes.get(o1.getId().toLowerCase()), i2 = indexes.get(o2.getId().toLowerCase());
+				if (i1 == null) return i2 == null ? 0 : -1;
+				if (i2 == null) return i1 == null ? 0 : 1;
+				return Integer.compare(i1, i2);
+			}
+		});
+		// return
+		return list;
+	}
 
 	public RegModel getModelRegistration(String id) {
 		return id == null ? null : modelsRegistration.get(id.toLowerCase());
@@ -180,13 +206,13 @@ public class ModuleManager {
 		final Map<String, Integer> indexes = new HashMap<String, Integer>();
 		int index = -1;
 		for (String id : config.getKeysForSection("quests", false)) {
-			indexes.put(id, ++index);
+			indexes.put(id.toLowerCase(), ++index);
 		}
 		// sort models
 		Utils.sortList(modelsIds, new Comparator<String>() {
 			@Override
 			public int compare(String o1, String o2) {
-				Integer i1 = indexes.get(o1), i2 = indexes.get(o2);
+				Integer i1 = indexes.get(o1.toLowerCase()), i2 = indexes.get(o2.toLowerCase());
 				if (i1 == null) return i2 == null ? 0 : -1;
 				if (i2 == null) return i1 == null ? 0 : 1;
 				return Integer.compare(i1, i2);

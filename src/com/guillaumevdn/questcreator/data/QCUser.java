@@ -376,7 +376,7 @@ public class QCUser extends DataElement {
 	@Override
 	public void deleteAsync() {
 		//Bukkit.getLogger().info("[DELETED USER]");
-		new IllegalArgumentException().printStackTrace();
+		//new IllegalArgumentException().printStackTrace();
 		super.deleteAsync();
 	}
 
@@ -441,7 +441,7 @@ public class QCUser extends DataElement {
 		File file = getBoard().getJsonFile(this);
 		Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON);
 		//Bukkit.getLogger().info("[PUSHED USER]");
-		new IllegalArgumentException().printStackTrace();
+		//new IllegalArgumentException().printStackTrace();
 	}
 
 	@Override

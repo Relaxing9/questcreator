@@ -63,9 +63,9 @@ public class Group extends ContainerParseable {
 
 	public List<String> getQuests(Player parser) {
 		List<String> quests = new ArrayList<String>();
-		for (RegModel model : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
+		for (RegModel model : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
 			if (getId().equals(model.getGroup(parser))) {
-				quests.add(model.getId());
+				quests.add(model.getId().toLowerCase());
 			}
 		}
 		QuestCreator.inst().getModuleManager().sortModelsIdsByRegistrationOrder(quests);
