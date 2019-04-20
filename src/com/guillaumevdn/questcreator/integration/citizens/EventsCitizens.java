@@ -1,5 +1,6 @@
 package com.guillaumevdn.questcreator.integration.citizens;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -17,6 +18,7 @@ import com.guillaumevdn.questcreator.module.activator.type.ActivatorCitizensNPC;
 import com.guillaumevdn.questcreator.module.gui.ConfirmGUI;
 import com.guillaumevdn.questcreator.module.gui.PostFillCallback;
 import com.guillaumevdn.questcreator.module.gui.QGui;
+import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 import com.guillaumevdn.questcreator.util.ClickType;
 
 import net.citizensnpcs.api.event.NPCClickEvent;
@@ -90,11 +92,20 @@ public class EventsCitizens implements Listener {
 				QGui.buildStatus(player, status, StartCause.NPC_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable, new PostFillCallback() {
 					@Override
 					public boolean postFill(FilledGUI gui) {
-						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
+						// enough quests, confirm open
+						Bukkit.getLogger().info("regular items " + gui.getRegularItems().size() + ", activator min quests " + activator.getMinQuestsForGui(player));
+						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {
+							Bukkit.getLogger().info("-enough");
 							return true;
-						} else if (!status.getAvailable().isEmpty()) {// start first available
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
 						}
+						// start first available
+						Bukkit.getLogger().info("-available " + status.getAvailable());
+						if (!status.getAvailable().isEmpty()) {
+							StartStatus result = QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
+							Bukkit.getLogger().info("-attempting to start, result " + result);
+						}
+						Bukkit.getLogger().info("-don't open");
+						// don't open
 						return false;
 					}
 				})

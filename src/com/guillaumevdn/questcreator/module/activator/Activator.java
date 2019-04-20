@@ -74,8 +74,8 @@ public abstract class Activator extends ContainerParseable {
 					//Bukkit.getLogger().info("[STATUS] --in progress");
 				} else {
 					// completed
-					int max = model.getMaxCompletions(player);
-					if (max > 0 && user.getQuestHistorySize(model.getId()) >= max) {
+					int maxCompletions = model.getMaxCompletions(player);
+					if (maxCompletions > 0 && user.getQuestHistorySize(model.getId()) >= maxCompletions) {
 						completed.add(model);
 						//Bukkit.getLogger().info("[STATUS] --completed ; completions " + user.getQuestHistorySize(model.getId()) + " >= max " + model.getMaxCompletions(player));
 					}
@@ -94,7 +94,8 @@ public abstract class Activator extends ContainerParseable {
 									++curr;
 								}
 							}
-							if (curr > group.getMaxConcurrent(player)) {
+							int maxConcurrent = group.getMaxConcurrent(player);
+							if (maxConcurrent > 0 && curr > maxConcurrent) {
 								unavailable.add(model);
 								continue;
 							}

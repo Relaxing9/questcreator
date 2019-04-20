@@ -479,7 +479,8 @@ public class ModuleManager {
 							++curr;
 						}
 					}
-					if (curr > group.getMaxConcurrent(parser)) {
+					int maxConcurrent = group.getMaxConcurrent(parser);
+					if (maxConcurrent > 0 && curr > maxConcurrent) {
 						detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 					}
 					// previous quest not done

@@ -418,7 +418,7 @@ public class QuestManager {
 		// max instances for group
 		Group group = QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(leader));
 		max = group != null ? group.getMaxConcurrent(leader) : -1;
-		if (max <= 0 ? false : QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
+		if (max > 0 && QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
 			if (forStart) {
 				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
 				logQuestStartError(model.getId(), leader, StartStatus.MAX_CONCURRENT_GROUP);
@@ -608,7 +608,8 @@ public class QuestManager {
 						++curr;
 					}
 				}
-				if (curr > group.getMaxConcurrent(player)) {
+				int maxConcurrent = group.getMaxConcurrent(player);
+				if (maxConcurrent > 0 && curr > maxConcurrent) {
 					continue;
 				}
 				// previous quest not done
