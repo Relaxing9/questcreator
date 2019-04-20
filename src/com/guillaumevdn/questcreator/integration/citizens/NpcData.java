@@ -64,5 +64,10 @@ public class NpcData {
 	public void addGoal(NpcCustomGoal goal) {
 		goals.add(goal);
 	}
+	
+	@Override
+	public String toString() {
+		return "NPC " + id;
+	}
 
 }

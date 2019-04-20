@@ -54,7 +54,7 @@ public class NpcEvents implements Listener {
 				new ConfirmGUI("confirm_gui_quest_cancel") {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT);
+						PlayerStatus status = activator.getStatus(player);
 						for (Quest quest : status.getProgress()) {
 							// can't stop
 							Player leader = quest.getLeader().toPlayer();
@@ -71,7 +71,7 @@ public class NpcEvents implements Listener {
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player, StartCause.NPC_INTERACT);
+				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);

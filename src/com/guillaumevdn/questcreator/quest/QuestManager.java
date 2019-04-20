@@ -292,6 +292,15 @@ public class QuestManager {
 
 	}
 
+	public static enum CheckContext {
+
+		STATUS,
+		AUTO_START,
+		//DEBUG,
+		OTHER
+
+	}
+
 	/**
 	 * Check if all the preconditions are valid (model validity, follow check, max players/instances, permissions, world, start conditions, etc)
 	 * @param model the quest model
@@ -301,7 +310,7 @@ public class QuestManager {
 	 * @param forStart if it's to start the quest (so that will log and send error messages for example)
 	 * @return a check result, depending on the leader and model state
 	 */
-	public StartStatus checkPreconditions(Model model, Player leader, StartCause startCause, Collection<Player> coopPlayers, boolean forStart) {
+	public StartStatus checkPreconditions(Model model, Player leader, Collection<Player> coopPlayers, CheckContext context, boolean forStart, StartCause startCause) {
 		// error loading
 		if (model.getLastData().getLastError() != null) {
 			if (forStart) logQuestStartError(model.getId(), leader, StartStatus.ERROR_LOADING);
@@ -351,19 +360,18 @@ public class QuestManager {
 
 		// auto start isn't allowed for coop quests
 		Integer max = model.getMaxPlayers(leader);
-		if (max != null && startCause.equals(StartCause.AUTO_START) && max > 1) {
+		if (max != null && context.equals(CheckContext.AUTO_START) && max > 1) {
 			if (forStart) logQuestStartError(model.getId(), leader, StartStatus.DISALLOWED_AUTO_START_COOP);
 			return StartStatus.DISALLOWED_AUTO_START_COOP;
 		}
 
 		// max active quests per leader
-		boolean auto = startCause.equals(StartCause.AUTO_START);
 		QCUser user = QCUser.get(leader);
 		int maxPerPlayer = QuestCreator.inst().getConfiguration().getInt("max_active_quests_player", 1);
 
-		if (!auto && QuestCreator.inst().getData().getQuests().getElements(leaderUser).size() >= maxPerPlayer) {
+		if (!context.equals(CheckContext.AUTO_START) && QuestCreator.inst().getData().getQuests().getElements(leaderUser).size() >= maxPerPlayer) {
 			if (forStart) {
-				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTMAX.send(leader, "{max}", maxPerPlayer, "{plural}", Utils.getPlural(maxPerPlayer));
+				if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTMAX.send(leader, "{max}", maxPerPlayer, "{plural}", Utils.getPlural(maxPerPlayer));
 				logQuestStartError(model.getId(), leader,StartStatus.MAX_CONCURRENT_PLAYER);
 			}
 			return StartStatus.MAX_CONCURRENT_PLAYER;
@@ -374,7 +382,7 @@ public class QuestManager {
 		max = model.getMaxCompletions(leader);
 		if (max <= 0 ? false : user.getQuestHistorySize(model.getId()) >= max) {
 			if (forStart) {
-				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTALREADYCOMPLETED.send(leader, "{quest}", modelName);
+				if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTALREADYCOMPLETED.send(leader, "{quest}", modelName);
 				logQuestStartError(model.getId(), leader, StartStatus.MAX_COMPLETIONS_PLAYER);
 			}
 			return StartStatus.MAX_COMPLETIONS_PLAYER;
@@ -383,7 +391,7 @@ public class QuestManager {
 		// cooldown
 		if (!user.isCooldownOver(model.getId())) {
 			if (forStart) {
-				if (!auto) {
+				if (!context.equals(CheckContext.AUTO_START)) {
 					String time = Utils.formatDurationMillis(user.getRemainingCooldown(model.getId()));
 					QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWN.send(leader, "{quest}", modelName, "{time}", time);
 				}
@@ -396,7 +404,7 @@ public class QuestManager {
 		max = model.getMaxConcurrentInstances(leader);
 		if (max <= 0 ? false : QuestCreator.inst().getData().getQuests().getElements(model.getId()).size() >= max) {
 			if (forStart) {
-				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader);
+				if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader);
 				// queue
 				Boolean queue = model.getMaxConcurrentInstancesQueue(leader);
 				if (queue != null && queue) {
@@ -407,7 +415,7 @@ public class QuestManager {
 						QuestCreator.inst().getData().getQuestQueue().add(awaiting);
 						logQuestStartError(model.getId(), leader, StartStatus.MAX_CONCURRENT_MODEL_QUEUE);
 					}
-					if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", modelName, "{queue_place}", awaiting.getPriority(), "{queue_size}", QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size());
+					if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", modelName, "{queue_place}", awaiting.getPriority(), "{queue_size}", QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size());
 				} else {
 					logQuestStartError(model.getId(), leader, StartStatus.MAX_CONCURRENT_MODEL);
 				}
@@ -418,20 +426,26 @@ public class QuestManager {
 		// max instances for group
 		Group group = QuestCreator.inst().getModuleManager().getGroup(reg.getGroup(leader));
 		max = group != null ? group.getMaxConcurrent(leader) : -1;
+		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] " + leader.getName() + ", quest " + model.getId());
+		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] group " + group + ", max " + max);
 		if (max > 0 && QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size() >= max) {
+			//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -max instances for group, nb " + QuestCreator.inst().getData().getQuests().getElements(leaderUser, group).size());
 			if (forStart) {
-				if (!auto) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
+				if (!context.equals(CheckContext.AUTO_START)) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
 				logQuestStartError(model.getId(), leader, StartStatus.MAX_CONCURRENT_GROUP);
 			}
 			return StartStatus.MAX_CONCURRENT_GROUP;
 		}
 
 		// requires previous quest
+		//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] executionorder " + (group == null ? null : group.getExecutionOrder(leader)));
 		if (group != null && group.getExecutionOrder(leader)) {
 			List<String> groupQuests = group.getQuests(leader);
 			int index = groupQuests.indexOf(model.getId());
+			//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -quests " + groupQuests + ", index " + index);
 			if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
 				if (forStart) logQuestStartError(model.getId(), leader, StartStatus.PREVIOUS_NOT_COMPLETED);
+				//if (context.equals(CheckContext.DEBUG)) //Bukkit.getLogger().info("[STARTING] -history size " + user.getQuestHistorySize(groupQuests.get(index - 1)));
 				return StartStatus.PREVIOUS_NOT_COMPLETED;
 			}
 		}
@@ -490,7 +504,7 @@ public class QuestManager {
 		}
 
 		// preconditions
-		StartStatus result = checkPreconditions(model, leader, cause, coopPlayers, !cause.equals(StartCause.AUTO_START));
+		StartStatus result = checkPreconditions(model, leader, coopPlayers, CheckContext.OTHER, true, cause);
 		if (!result.isValid()) {
 			return result;
 		}

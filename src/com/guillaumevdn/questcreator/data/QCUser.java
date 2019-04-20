@@ -104,7 +104,7 @@ public class QCUser extends DataElement {
 		int count = 0;
 		List<String> groupModels = group.getQuests(user.toPlayer());
 		for (QuestHistoryElement quest : questHistory) {
-			if (groupModels.contains(quest.getModel().toLowerCase())) {
+			if (groupModels.contains(quest.getModel())) {
 				count++;
 			}
 		}
@@ -129,9 +129,9 @@ public class QCUser extends DataElement {
 	 * Add an element to the quest history
 	 * @param element the quest history element to add
 	 */
-	public void addQuestHistory(QuestHistoryElement element) {
+	public void addQuestHistory(QuestHistoryElement element, boolean push) {
 		questHistory.add(element);
-		pushAsync();
+		if (push) pushAsync();
 	}
 
 	/**
@@ -202,9 +202,9 @@ public class QCUser extends DataElement {
 	 * @param modelId the quest model id
 	 * @end the end time (epoch)
 	 */
-	public void setCooldownEnd(String modelId, long end) {
+	public void setCooldownEnd(String modelId, long end, boolean push) {
 		questCooldownEnd.put(modelId, end);
-		pushAsync();
+		if (push) pushAsync();
 	}
 
 	/**
@@ -345,14 +345,14 @@ public class QCUser extends DataElement {
 		return poolData.get(poolId.toLowerCase());
 	}
 
-	public void updatePoolData(String id, PoolData pool) {
+	public void updatePoolData(String poolId, PoolData pool) {
 		if (pool == null) {
-			if (poolData.containsKey(id)) {
-				poolData.remove(id);
+			if (poolData.containsKey(poolId.toLowerCase())) {
+				poolData.remove(poolId.toLowerCase());
 				pushAsync();
 			}
 		} else {
-			poolData.put(id, pool);
+			poolData.put(poolId.toLowerCase(), pool);
 			pushAsync();
 		}
 	}
@@ -371,6 +371,13 @@ public class QCUser extends DataElement {
 	public void clearPoolData() {
 		poolData.clear();
 		pushAsync();
+	}
+
+	@Override
+	public void deleteAsync() {
+		//Bukkit.getLogger().info("[DELETED USER]");
+		new IllegalArgumentException().printStackTrace();
+		super.deleteAsync();
 	}
 
 	// data
@@ -433,6 +440,8 @@ public class QCUser extends DataElement {
 	protected final void jsonPush() {
 		File file = getBoard().getJsonFile(this);
 		Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON);
+		//Bukkit.getLogger().info("[PUSHED USER]");
+		new IllegalArgumentException().printStackTrace();
 	}
 
 	@Override

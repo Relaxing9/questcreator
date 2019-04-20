@@ -7,6 +7,11 @@ import java.util.UUID;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.command.CommandArgument;
+import com.guillaumevdn.gcore.lib.command.CommandCall;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -19,12 +24,6 @@ import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.UserOperator;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.command.CommandArgument;
-import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ArgSetcompleted extends CommandArgument {
 
@@ -70,8 +69,9 @@ public class ArgSetcompleted extends CommandArgument {
 		}
 		long now = System.currentTimeMillis();
 		for (int i = 0; i < amount; ++i) {
-			user.addQuestHistory(new QuestHistoryElement(UUID.randomUUID(), model.getId(), followedPath, now, now, now, StartCause.COMMAND_ADMIN, StopCause.END_SUCCESS));
+			user.addQuestHistory(new QuestHistoryElement(UUID.randomUUID(), model.getId(), followedPath, now, now, now, StartCause.COMMAND_ADMIN, StopCause.END_SUCCESS), false);
 		}
+		user.pushAsync();
 		String modelName = model.getName(target.getPlayer());
 		QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUEST.send(sender, "{player}", target.getName(), "{quest}", modelName, "{amount}", amount, "{plural}", Utils.getPlural(amount));
 		if (!self) QCLocale.MSG_QUESTCREATOR_SETCOMPLETEDQUESTBY.send(target, "{player}", sender.getName(), "{quest}", modelName, "{amount}", amount, "{plural}", Utils.getPlural(amount));

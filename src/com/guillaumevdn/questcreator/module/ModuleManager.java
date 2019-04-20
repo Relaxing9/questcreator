@@ -36,6 +36,7 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
+import com.guillaumevdn.questcreator.quest.QuestManager.CheckContext;
 import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 import com.guillaumevdn.questcreator.util.ClickType;
 
@@ -307,11 +308,10 @@ public class ModuleManager {
 		// load pools
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
 		for (String id : config.getKeysForSection("pools", false)) {
-			id = id.toLowerCase();
 			ConfigData data = new ConfigData(QuestCreator.inst(), "pool " + id, config, "pools." + id);
 			Pool pool = new Pool(id, null, false, -1, EditorGUI.ICON_TECHNICAL, null);
 			pool.load(data);
-			pools.put(id, pool);
+			pools.put(id.toLowerCase(), pool);
 			// log
 			if (!pool.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest pool " + id);
@@ -492,7 +492,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, startCause, null, false);
+				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, null, CheckContext.STATUS, false, startCause);
 				if (!result.isValid()) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}

@@ -25,6 +25,11 @@ content:
 quests:
   - 'group:group_example_farm' # add quests from group 'example_farm'
 
+# Click types
+click_type_info: LEFT_CLICK
+click_type_start: RIGHT_CLICK
+click_type_stop: RIGHT_CLICK
+
 # Which quests should be displayed
 show_quest_available: true
 show_quest_progress: true

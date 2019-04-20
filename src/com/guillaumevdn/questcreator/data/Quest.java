@@ -901,12 +901,19 @@ public class Quest extends DataElement {
 			QCUser qcUser = QCUser.get(user);
 			if (qcUser != null) {
 				// cooldown
+				boolean save = false;
 				if (cooldownMillis > -1L && (cooldownRole == null ? true : hasRole(user, cooldownRole))) {
-					qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis);
+					qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis, false);
+					save = true;
 				}
 				// succeed, so set completed
 				if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
-					qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause));
+					qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause), false);
+					save = true;
+				}
+				// save
+				if (save) {
+					qcUser.pushAsync();
 				}
 			}
 

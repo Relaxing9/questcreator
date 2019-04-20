@@ -22,10 +22,10 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
+import com.guillaumevdn.questcreator.quest.QuestManager.CheckContext;
 import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 
 public abstract class Activator extends ContainerParseable {
@@ -43,7 +43,11 @@ public abstract class Activator extends ContainerParseable {
 		return type;
 	}
 
-	public PlayerStatus getStatus(Player player, StartCause startCause) {
+	public PlayerStatus getStatus(Player player) {
+		return getStatus(player, CheckContext.STATUS);
+	}
+
+	public PlayerStatus getStatus(Player player, CheckContext context) {
 		List<Model> available = new ArrayList<Model>();
 		List<Quest> progress = new ArrayList<Quest>();
 		Map<Model, Long> cooldown = new HashMap<Model, Long>();
@@ -51,11 +55,11 @@ public abstract class Activator extends ContainerParseable {
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
 		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
-		//Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
+		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
 		// check all registrations
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistration().values()) {
 			if (reg.getActivators(player).contains(this.getId())) {
-				//Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
+				//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
 				// get model and group
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
 				if (model == null) continue;
@@ -71,18 +75,18 @@ public abstract class Activator extends ContainerParseable {
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 				if (quest != null) {
 					progress.add(quest);
-					//Bukkit.getLogger().info("[STATUS] --in progress");
+					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --in progress");
 				} else {
 					// completed
 					int maxCompletions = model.getMaxCompletions(player);
 					if (maxCompletions > 0 && user.getQuestHistorySize(model.getId()) >= maxCompletions) {
 						completed.add(model);
-						//Bukkit.getLogger().info("[STATUS] --completed ; completions " + user.getQuestHistorySize(model.getId()) + " >= max " + model.getMaxCompletions(player));
+						//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --completed ; completions " + user.getQuestHistorySize(model.getId()) + " >= max " + model.getMaxCompletions(player));
 					}
 					// cooldown
 					else if (!user.isCooldownOver(model.getId())) {
 						cooldown.put(model, user.getRemainingCooldown(model.getId()));
-						//Bukkit.getLogger().info("[STATUS] --cooldown");
+						//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --cooldown");
 					} else {
 						// unavailable (group)
 						if (group != null) {
@@ -107,16 +111,16 @@ public abstract class Activator extends ContainerParseable {
 								}
 							}
 						}
-						// unavailable (preconditions)
-						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, startCause, null, false);
+						// unavailable (preconditions)	
+						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, context, false, null);
 						if (!result.isValid()) {
 							unavailable.add(model);
-							//Bukkit.getLogger().info("[STATUS] --unav");
+							//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --unav");
 						}
 						// available
 						else {
 							available.add(model);
-							//Bukkit.getLogger().info("[STATUS] --av");
+							//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --av");
 						}
 					}
 				}

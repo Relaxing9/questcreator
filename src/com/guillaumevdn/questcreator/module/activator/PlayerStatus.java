@@ -3,10 +3,9 @@ package com.guillaumevdn.questcreator.module.activator;
 import java.util.List;
 import java.util.Map;
 
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.model.Model;
-
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class PlayerStatus {
 
@@ -48,6 +47,12 @@ public class PlayerStatus {
 
 	public List<Model> getAll() {
 		return Utils.asListMultiple(available, progress, cooldown.values(), completed, unavailable);
+	}
+
+	// to string
+	@Override
+	public String toString() {
+		return "PlayerStatus{available=" + available.toString() + ",progress=" + progress.toString() + ",completed=" + completed.toString() + ",unavailable=" + unavailable.toString() + ",cooldown=" + cooldown.toString() + "}";
 	}
 
 }

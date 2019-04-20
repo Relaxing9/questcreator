@@ -17,7 +17,6 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
@@ -223,7 +222,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		}
 
 		// search for particle
-		PlayerStatus status = getStatus(player, StartCause.BLOCK_INTERACT);
+		PlayerStatus status = getStatus(player);
 		ParticleManager.Type effect = null;
 		if (!status.getProgress().isEmpty()) {
 			effect = getParticleProgress(player);

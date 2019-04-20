@@ -7,14 +7,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.module.StartCause;
-import com.guillaumevdn.questcreator.module.activator.Activator;
-import com.guillaumevdn.questcreator.module.activator.ActivatorType;
-import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
-import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
-import com.guillaumevdn.questcreator.util.ClickType;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -25,6 +17,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPUUID;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.activator.Activator;
+import com.guillaumevdn.questcreator.module.activator.ActivatorType;
+import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
+import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
+import com.guillaumevdn.questcreator.util.ClickType;
 
 public class ActivatorPreciseEntity extends Activator implements ParticleAssignable {
 
@@ -210,7 +208,7 @@ public class ActivatorPreciseEntity extends Activator implements ParticleAssigna
 		}
 
 		// search for particle
-		PlayerStatus status = getStatus(player, StartCause.BLOCK_INTERACT);
+		PlayerStatus status = getStatus(player);
 		ParticleManager.Type effect = null;
 		if (!status.getProgress().isEmpty()) {
 			effect = getParticleProgress(player);
