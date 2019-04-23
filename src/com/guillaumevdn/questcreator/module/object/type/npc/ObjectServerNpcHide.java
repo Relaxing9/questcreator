@@ -5,8 +5,8 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
 import com.guillaumevdn.gcore.data.GUser;
+import com.guillaumevdn.gcore.data.ModifiedNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;

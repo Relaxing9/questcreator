@@ -3,12 +3,11 @@ package com.guillaumevdn.questcreator.task;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
-
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class TaskSecond extends BukkitRunnable {
 

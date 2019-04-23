@@ -4,6 +4,8 @@ import java.io.File;
 
 import org.bukkit.Location;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
@@ -12,9 +14,6 @@ import com.sk89q.worldedit.CuboidClipboard;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.WorldVector;
 import com.sk89q.worldedit.bukkit.BukkitWorld;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
-import com.guillaumevdn.gcore.lib.util.ServerVersion;
 
 
 public class WorldEditIntegration extends PluginIntegration {

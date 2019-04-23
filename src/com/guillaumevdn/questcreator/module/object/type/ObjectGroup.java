@@ -5,13 +5,6 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.object.QObject;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -19,6 +12,13 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.BranchProgression;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObject;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectGroup extends QObject {
 

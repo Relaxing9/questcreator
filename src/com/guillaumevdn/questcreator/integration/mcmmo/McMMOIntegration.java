@@ -4,14 +4,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.integration.mcrpg.ObjectServerMcRPGAbilityPointsChange;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 
 public class McMMOIntegration extends PluginIntegration {
 

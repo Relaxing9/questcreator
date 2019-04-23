@@ -4,15 +4,14 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.module.condition.Condition;
-import com.guillaumevdn.questcreator.module.condition.ConditionType;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
 public class ConditionMoney extends Condition {
 

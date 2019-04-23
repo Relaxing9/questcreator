@@ -4,14 +4,13 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
-
 import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.common.EntryBuilder;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.Entry;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.ScoreboardHandler;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 
 public class QCScoreboardHandler implements ScoreboardHandler {
 

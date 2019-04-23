@@ -13,15 +13,14 @@ import java.util.UUID;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.group.Group;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataBoard;
 import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.group.Group;
 
 public class QuestBoard extends DataBoard<Quest> {
 

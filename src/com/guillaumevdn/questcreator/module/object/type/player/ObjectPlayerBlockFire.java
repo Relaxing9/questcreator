@@ -5,13 +5,6 @@ import java.util.List;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.event.PlayerFireBlockEvent;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -19,6 +12,13 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.BranchProgression;
+import com.guillaumevdn.questcreator.data.ObjectProgression;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.EventObject;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 

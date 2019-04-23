@@ -16,11 +16,10 @@ import org.bukkit.event.entity.HorseJumpEvent;
 import org.spigotmc.event.entity.EntityDismountEvent;
 import org.spigotmc.event.entity.EntityMountEvent;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
-
-import com.guillaumevdn.gcore.data.UserInfo;
 
 public class EntityEvents implements Listener {
 

@@ -4,14 +4,13 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
+import com.guillaumevdn.questcreator.QCLocale;
 
 public class RegModel extends ContainerParseable {
 

@@ -8,6 +8,11 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.command.CommandArgument;
+import com.guillaumevdn.gcore.lib.command.CommandCall;
+import com.guillaumevdn.gcore.lib.command.Param;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -17,12 +22,6 @@ import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QCUtils;
 import com.guillaumevdn.questcreator.util.QuestOperator;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.command.CommandArgument;
-import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ArgProgress extends CommandArgument {
 

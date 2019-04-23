@@ -5,10 +5,9 @@ import java.util.Collection;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.live.bemmamin.gps.api.GPSAPI;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 
 public class GPSIntegration extends PluginIntegration {
 

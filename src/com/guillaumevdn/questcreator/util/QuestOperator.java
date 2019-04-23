@@ -3,13 +3,12 @@ package com.guillaumevdn.questcreator.util;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.data.Quest;
 
 public abstract class QuestOperator {
 

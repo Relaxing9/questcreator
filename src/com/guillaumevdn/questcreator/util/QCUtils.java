@@ -5,11 +5,10 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.quest.QuestError;
-
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
+import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.quest.QuestError;
 
 public class QCUtils {
 

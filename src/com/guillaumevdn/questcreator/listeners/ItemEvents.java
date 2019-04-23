@@ -11,12 +11,11 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
 
 public class ItemEvents implements Listener {
 

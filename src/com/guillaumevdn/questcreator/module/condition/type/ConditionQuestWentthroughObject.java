@@ -4,6 +4,12 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
@@ -16,13 +22,6 @@ import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPModel;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 
 // TODO : add amount here maybe ?
 public class ConditionQuestWentthroughObject extends Condition {

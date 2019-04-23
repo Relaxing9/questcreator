@@ -1,12 +1,11 @@
 package com.guillaumevdn.questcreator.commands;
 
-import com.guillaumevdn.questcreator.QCPerm;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.editor.EditorMainGUI;
-
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCPerm;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.editor.EditorMainGUI;
 
 public class ArgEdit extends CommandArgument {
 

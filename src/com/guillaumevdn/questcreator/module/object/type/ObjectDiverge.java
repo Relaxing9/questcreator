@@ -6,6 +6,15 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
+import com.guillaumevdn.gcore.lib.messenger.MessageSpecial.JComp;
+import com.guillaumevdn.gcore.lib.messenger.Replacer;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -21,16 +30,6 @@ import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.list.LPDivergence;
-
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial.JComp;
-import com.guillaumevdn.gcore.lib.messenger.Replacer;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 // TODO : conditions from the choice should be taken (store if it was already taken (because there's repeat_delay))
 public class ObjectDiverge extends EventObject<QuestDivergeEvent> {

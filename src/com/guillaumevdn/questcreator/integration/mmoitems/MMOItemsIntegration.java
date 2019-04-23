@@ -1,12 +1,11 @@
 package com.guillaumevdn.questcreator.integration.mmoitems;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 
 public class MMOItemsIntegration extends PluginIntegration {
 

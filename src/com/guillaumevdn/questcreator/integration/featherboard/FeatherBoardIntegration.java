@@ -10,11 +10,11 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 
 import be.maximvdw.featherboard.api.FeatherBoardAPI;
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class FeatherBoardIntegration extends PluginIntegration implements Listener {
 

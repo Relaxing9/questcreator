@@ -1,9 +1,8 @@
 package com.guillaumevdn.questcreator.integration.racesofthana;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 
 public class RacesOfThanaIntegration extends PluginIntegration {
 

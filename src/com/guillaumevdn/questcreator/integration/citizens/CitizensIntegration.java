@@ -7,13 +7,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import net.citizensnpcs.api.ai.Goal;
 import net.citizensnpcs.api.npc.NPC;
 

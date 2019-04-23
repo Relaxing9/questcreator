@@ -11,12 +11,11 @@ import org.dynmap.markers.Marker;
 import org.dynmap.markers.MarkerIcon;
 import org.dynmap.markers.MarkerSet;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.model.Model;
-
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
-import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class DynmapIntegration extends PluginIntegration {
 

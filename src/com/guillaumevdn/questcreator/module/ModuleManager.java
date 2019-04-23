@@ -313,13 +313,6 @@ public class ModuleManager {
 				}
 				ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
 				final NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
-				// skin can't be parseable
-				if (!npc.getSkin().getParseableIndexes().isEmpty() || npc.getSkin(null) == null) {
-					QuestCreator.inst().warning("Skin for npc data " + id + " is invalid, it must be a valid non-parseable UUID");
-					continue;
-				}
-				// add skin to load
-				GCore.inst().getNpcManager().loadSkinLater(npc.getSkin(null));
 				// register npc
 				npc.load(data);
 				npcs.put(id, npc);

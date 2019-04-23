@@ -4,6 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
 import com.guillaumevdn.gcore.lib.util.Utils;
+
 import net.citizensnpcs.api.ai.goals.MoveToGoal;
 import net.citizensnpcs.api.npc.NPC;
 

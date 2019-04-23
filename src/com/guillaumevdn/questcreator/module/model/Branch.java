@@ -4,16 +4,15 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.module.object.QObject;
-import com.guillaumevdn.questcreator.util.parseable.list.LPQObject;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.module.object.QObject;
+import com.guillaumevdn.questcreator.util.parseable.list.LPQObject;
 
 /**
  * Represents the configuration and data of a quest branch

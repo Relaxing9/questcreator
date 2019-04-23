@@ -2,12 +2,11 @@ package com.guillaumevdn.questcreator.commands;
 
 import org.bukkit.Bukkit;
 
-import com.guillaumevdn.questcreator.QCPerm;
-import com.guillaumevdn.questcreator.QuestCreator;
-
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.CommandRoot;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCPerm;
+import com.guillaumevdn.questcreator.QuestCreator;
 
 public class ArgRoot extends CommandRoot {
 

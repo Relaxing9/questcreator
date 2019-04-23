@@ -4,16 +4,15 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QCPerm;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.quest.QuestAwaiting;
-
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.Param;
 import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCPerm;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.quest.QuestAwaiting;
 
 public class ArgInvite extends CommandArgument {
 

@@ -5,9 +5,8 @@ import java.util.Collection;
 import org.bukkit.Location;
 import org.bukkit.World;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-
 import com.guillaumevdn.gcore.lib.util.Pair;
+import com.guillaumevdn.questcreator.QuestCreator;
 
 public class WorldGuardIntegration113 extends WorldGuardIntegration {
 

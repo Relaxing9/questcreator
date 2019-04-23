@@ -3,16 +3,15 @@ package com.guillaumevdn.questcreator.module.gui;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.module.model.Model;
-
 import com.guillaumevdn.gcore.lib.gui.ClickTolerance;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.module.model.Model;
 
 public abstract class CompletedQuestSelectorGUI extends GUI {
 

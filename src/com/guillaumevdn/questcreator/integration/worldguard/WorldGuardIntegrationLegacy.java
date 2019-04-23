@@ -4,11 +4,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
+import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-
-import com.guillaumevdn.gcore.lib.util.Pair;
 
 public class WorldGuardIntegrationLegacy extends WorldGuardIntegration {
 

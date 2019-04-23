@@ -11,11 +11,10 @@ import java.util.UUID;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import com.guillaumevdn.questcreator.QuestCreator;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.data.DataSingletonDisk;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QuestCreator;
 
 public class DiskBoard extends DataSingletonDisk {
 

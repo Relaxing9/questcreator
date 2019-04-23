@@ -2,6 +2,9 @@ package com.guillaumevdn.questcreator.integration.placeholderapi;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.util.Pair;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -11,9 +14,6 @@ import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 
-import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.util.Pair;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import me.clip.placeholderapi.PlaceholderHook;
 
 public class QuestPlaceholdersHook extends PlaceholderHook {

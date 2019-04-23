@@ -2,11 +2,10 @@ package com.guillaumevdn.questcreator.module.activator.type;
 
 import java.util.List;
 
-import com.guillaumevdn.questcreator.module.activator.Activator;
-import com.guillaumevdn.questcreator.module.activator.ActivatorType;
-
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.questcreator.module.activator.Activator;
+import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 
 public class ActivatorDisabled extends Activator {
 

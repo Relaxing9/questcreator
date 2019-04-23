@@ -2,12 +2,11 @@ package com.guillaumevdn.questcreator.util;
 
 import java.io.IOException;
 
-import com.guillaumevdn.questcreator.module.object.QObjectType;
-
 import com.guillaumevdn.gcore.libs.com.google.gson.TypeAdapter;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonReader;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonToken;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonWriter;
+import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class AdapterQuestObjectType extends TypeAdapter<QObjectType> {
 

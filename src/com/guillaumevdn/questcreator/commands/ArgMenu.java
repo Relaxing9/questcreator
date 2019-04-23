@@ -3,16 +3,15 @@ package com.guillaumevdn.questcreator.commands;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.QCPerm;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.module.StartCause;
-import com.guillaumevdn.questcreator.module.gui.QGui;
-
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.Param;
 import com.guillaumevdn.gcore.lib.messenger.Messenger;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCPerm;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.StartCause;
+import com.guillaumevdn.questcreator.module.gui.QGui;
 
 public class ArgMenu extends CommandArgument {
 

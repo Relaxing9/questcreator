@@ -1,8 +1,8 @@
 package com.guillaumevdn.questcreator.integration.placeholderapi;
 
+import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.questcreator.QuestCreator;
 
-import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import me.clip.placeholderapi.PlaceholderAPI;
 
 public class PlaceholderAPIIntegration extends PluginIntegration {
