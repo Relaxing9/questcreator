@@ -57,7 +57,7 @@ public abstract class Activator extends ContainerParseable {
 		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
 		// check all registrations
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
+		for (RegModel reg : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
 			if (reg.getActivators(player).contains(this.getId())) {
 				//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
 				// get model and group
@@ -124,7 +124,7 @@ public abstract class Activator extends ContainerParseable {
 							}
 						}
 						// unavailable (preconditions)	
-						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, context, false, null);
+						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, context, null, false);
 						if (!result.isValid()) {
 							unavailable.add(model);
 							//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --unav");

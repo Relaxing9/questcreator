@@ -54,7 +54,8 @@ public class ModuleManager {
 	private Map<String, Activator> activators = new HashMap<String, Activator>();// LOWER CASE KEY
 	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();// LOWER CASE KEY (value map)
 	private Map<String, Group> groups = new HashMap<String, Group>();// LOWER CASE KEY
-	private Map<String, RegModel> modelsRegistration = new HashMap<String, RegModel>();// LOWER CASE KEY
+	private Map<String, RegModel> registration = new HashMap<String, RegModel>();// LOWER CASE KEY
+	private List<RegModel> sortedRegistration = new ArrayList<RegModel>();
 	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
 	private Map<Integer, NpcData> npcs = new HashMap<Integer, NpcData>();
 	private Map<String, Pool> pools = new HashMap<String, Pool>();
@@ -153,60 +154,30 @@ public class ModuleManager {
 		return id == null ? null : groups.get(id.toLowerCase());
 	}
 
-	public Map<String, RegModel> getModelRegistration() {
-		return modelsRegistration;
-	}
-	
-	public List<RegModel> getModelRegistrationSorted()  {
-		List<RegModel> list = Utils.asList(modelsRegistration.values());
-		if (list.size() <= 1) {
-			return list;
-		}
-		// get all indexes
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-		final Map<String, Integer> indexes = new HashMap<String, Integer>();
-		int index = -1;
-		for (String id : config.getKeysForSection("quests", false)) {
-			indexes.put(id.toLowerCase(), ++index);
-		}
-		// sort models
-		Utils.sortList(list, new Comparator<RegModel>() {
-			@Override
-			public int compare(RegModel o1, RegModel o2) {
-				Integer i1 = indexes.get(o1.getId().toLowerCase()), i2 = indexes.get(o2.getId().toLowerCase());
-				if (i1 == null) return i2 == null ? 0 : -1;
-				if (i2 == null) return i1 == null ? 0 : 1;
-				return Integer.compare(i1, i2);
-			}
-		});
-		// return
-		return list;
+	public Map<String, RegModel> getRegistration() {
+		return registration;
 	}
 
 	public RegModel getModelRegistration(String id) {
-		return id == null ? null : modelsRegistration.get(id.toLowerCase());
+		return id == null ? null : registration.get(id.toLowerCase());
 	}
 
-	public Integer getModelRegistrationIndex(String modelId) {
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-		int index = -1;
-		for (String id : config.getKeysForSection("quests", false)) {
-			++index;
-			if (id.equalsIgnoreCase(modelId)) {
-				return index;
-			}
-		}
-		return null;
+	public List<RegModel> getSortedRegistration() {
+		return sortedRegistration;
 	}
 
-	public void sortModelsIdsByRegistrationOrder(List<String> modelsIds) {
+	public void sortByRegistrationOrder(List<String> modelsIds) {
 		if (modelsIds.size() <= 1) return;
 		// get all indexes
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 		final Map<String, Integer> indexes = new HashMap<String, Integer>();
-		int index = -1;
-		for (String id : config.getKeysForSection("quests", false)) {
-			indexes.put(id.toLowerCase(), ++index);
+		for (String modelId : modelsIds) {
+			RegModel model = getModelRegistration(modelId);
+			if (model != null) {
+				int index = sortedRegistration.indexOf(model);
+				if (index != -1) {
+					indexes.put(modelId, index);
+				}
+			}
 		}
 		// sort models
 		Utils.sortList(modelsIds, new Comparator<String>() {
@@ -292,7 +263,8 @@ public class ModuleManager {
 			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
 			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
 			regModel.load(data);
-			modelsRegistration.put(id.toLowerCase(), regModel);
+			registration.put(id.toLowerCase(), regModel);
+			sortedRegistration.add(regModel);
 			// log
 			if (!regModel.hasErrors()) {
 				QuestCreator.inst().success("Loaded quest model registration " + id);
@@ -458,7 +430,7 @@ public class ModuleManager {
 						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
 							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
 						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
-						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) || (quest.isUser(new UserInfo(player)) && !quest.getModel().getAllowStop(parser))) {// can't stop
+						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel
 							quest.stop(StopCause.GUI_CANCEL, false, false, true);
@@ -511,7 +483,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, null, CheckContext.STATUS, false, startCause);
+				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, null, CheckContext.STATUS, startCause, false);
 				if (!result.isValid()) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}

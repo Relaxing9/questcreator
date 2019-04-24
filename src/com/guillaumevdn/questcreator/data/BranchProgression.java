@@ -151,21 +151,22 @@ public class BranchProgression {
 		int limit = activeObject.getTimeLimit();
 		Player leader = quest.getLeader().toPlayer();
 		if (limit > 0) {
-			// not a timer call
-			if (event != null) return CallResult.NONE;
-			// limit is passed
-			activeObject.setTimeLimit(--limit);
-			if (limit == 0) {
-				// has fail goto
-				QObject obj = quest.getValidBranchObject(branchId, activeObject.getObjectId());
-				Goto failGoto = obj.getTimeLimitFailGoto(leader);
-				if (failGoto != null) {
-					activeObject.setCustomGoto(failGoto);
-					return CallResult.COMPLETE;
-				}
-				// no custom goto, error
-				else {
-					QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
+			// ensure it's a timer call
+			if (event == null) {
+				// limit is passed
+				activeObject.setTimeLimit(--limit);
+				if (limit == 0) {
+					// has fail goto
+					QObject obj = quest.getValidBranchObject(branchId, activeObject.getObjectId());
+					Goto failGoto = obj.getTimeLimitFailGoto(leader);
+					if (failGoto != null) {
+						activeObject.setCustomGoto(failGoto);
+						return CallResult.COMPLETE;
+					}
+					// no custom goto, error
+					else {
+						QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
+					}
 				}
 			}
 		}

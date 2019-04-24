@@ -64,7 +64,7 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> {
 		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader) && items.contains(player, leader)) {
 			progress.alterCurrent(1D);
 			if (progress.isComplete()) {
-				items.take(player, leader, true);
+				items.take(player, leader, false);
 				return CallResult.COMPLETE;
 			}
 			return CallResult.PROGRESS;

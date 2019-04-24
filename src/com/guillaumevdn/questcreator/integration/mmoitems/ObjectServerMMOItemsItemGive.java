@@ -8,7 +8,6 @@ import org.bukkit.inventory.ItemStack;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -25,7 +24,7 @@ import net.Indyuce.mmoitems.api.Type;
 public class ObjectServerMMOItemsItemGive extends TimerObject {
 
 	// base
-	private PPEnum<Type> itemType = addComponent(new PPEnum<Type>("item_type", this, null, Type.class, "item type", true, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
+	private PPString itemType = addComponent(new PPString("item_type", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
 	private PPString itemId = addComponent(new PPString("item_id", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMIDLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
@@ -34,11 +33,11 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 	}
 
 	// get
-	public PPEnum<Type> getItemType() {
+	public PPString getItemType() {
 		return itemType;
 	}
 
-	public Type getItemType(Player parser) {
+	public String getItemType(Player parser) {
 		return itemType.getParsedValue(parser);
 	}
 
@@ -66,11 +65,12 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
-		Type itemType = getItemType(leader);
+		String rawItemType = getItemType(leader);
+		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 		String itemId = getItemId(leader);
 		Integer amount = getAmount(leader);
 		try {
-			ItemStack item = MMOItems.getItem(itemType, itemId);
+			ItemStack item = MMOItems.getItems().getItem(itemType, itemId);
 			if (item.getAmount() != amount) {
 				item.setAmount(amount);
 			}

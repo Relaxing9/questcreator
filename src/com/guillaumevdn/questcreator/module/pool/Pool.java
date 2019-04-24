@@ -115,7 +115,7 @@ public class Pool extends ContainerParseable {
 		}
 		// find quests in progress
 		List<String> remaining = Utils.asList(quests.getElements().keySet());
-		QuestCreator.inst().getModuleManager().sortModelsIdsByRegistrationOrder(remaining);
+		QuestCreator.inst().getModuleManager().sortByRegistrationOrder(remaining);
 		List<String> active = new ArrayList<String>();
 		UserInfo info = new UserInfo(player);
 		for (String modelId : remaining) {

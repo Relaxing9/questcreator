@@ -22,7 +22,7 @@ import net.Indyuce.mmoitems.api.Type;
 public class ConditionMMOItemsItem extends Condition {
 
 	// base
-	private PPEnum<Type> itemType = addComponent(new PPEnum<Type>("item_type", this, null, Type.class, "item type", true, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
+	private PPString itemType = addComponent(new PPString("item_type", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMTYPELORE.getLines()));
 	private PPString itemId = addComponent(new PPString("item_id", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MMOITEMIDLORE.getLines()));
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 20, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
@@ -32,11 +32,11 @@ public class ConditionMMOItemsItem extends Condition {
 	}
 
 	// get
-	public PPEnum<Type> getItemType() {
+	public PPString getItemType() {
 		return itemType;
 	}
 
-	public Type getItemType(Player parser) {
+	public String getItemType(Player parser) {
 		return itemType.getParsedValue(parser);
 	}
 
@@ -68,12 +68,13 @@ public class ConditionMMOItemsItem extends Condition {
 	@Override
 	public boolean isValid(Player player, Player parser) {
 		Operation operation = getOperation(parser);
-		Type itemType = getItemType(parser);
+		String rawItemType = getItemType(parser);
+		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 		String itemId = getItemId(parser);
 		Integer amount = getAmount(parser);
 		int count = 0;
-		ItemData lookItem = new ItemData(null, MMOItems.getItem(itemType, itemId));
-		if (lookItem.getItemStack() == null) {
+		ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.getItems().getItem(itemType, itemId)) : null;
+		if (lookItem == null || lookItem.getItemStack() == null) {
 			return false;
 		}
 		for (ItemStack item : player.getInventory().getContents()) {
@@ -89,9 +90,10 @@ public class ConditionMMOItemsItem extends Condition {
 		if (getTakeAfterCompletion(parser)) {
 			Operation operation = getOperation(parser);
 			if (operation.equals(Operation.HAS)) {
-				Type itemType = getItemType(parser);
+				String rawItemType = getItemType(parser);
+				Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 				String itemId = getItemId(parser);
-				ItemData lookItem = new ItemData(null, MMOItems.getItem(itemType, itemId));
+				ItemData lookItem = new ItemData(null, MMOItems.getItems().getItem(itemType, itemId));
 				Integer amount = getAmount(parser);
 				int count = amount;
 				for (int slot = 0; slot < player.getInventory().getSize(); slot++) {

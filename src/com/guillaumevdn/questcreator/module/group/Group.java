@@ -63,12 +63,12 @@ public class Group extends ContainerParseable {
 
 	public List<String> getQuests(Player parser) {
 		List<String> quests = new ArrayList<String>();
-		for (RegModel model : QuestCreator.inst().getModuleManager().getModelRegistrationSorted()) {
+		for (RegModel model : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
 			if (getId().equals(model.getGroup(parser))) {
 				quests.add(model.getId().toLowerCase());
 			}
 		}
-		QuestCreator.inst().getModuleManager().sortModelsIdsByRegistrationOrder(quests);
+		QuestCreator.inst().getModuleManager().sortByRegistrationOrder(quests);
 		return quests;
 	}
 
@@ -123,7 +123,7 @@ public class Group extends ContainerParseable {
 							}
 						}
 						// unavailable (preconditions)
-						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, CheckContext.STATUS, false, startCause);
+						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, CheckContext.STATUS, startCause, false);
 						if (!result.isValid()) {
 							unavailable.add(model);
 						}
