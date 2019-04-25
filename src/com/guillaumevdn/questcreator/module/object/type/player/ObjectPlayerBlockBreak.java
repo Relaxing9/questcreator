@@ -14,10 +14,14 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.util.BlockCoords;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
@@ -28,6 +32,7 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPBoolean ignoreSilkTouch = addComponent(new PPBoolean("ignore_silk_touch", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESILKTOUCHLORE.getLines()));
+	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
 
 	public ObjectPlayerBlockBreak(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_BREAK, BlockBreakEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -58,6 +63,14 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 		return ignoreSilkTouch.getParsedValue(parser);
 	}
 
+	public PPInteger getSameBlockDelay() {
+		return sameBlockDelay;
+	}
+
+	public Integer getSameBlockDelay(Player parser) {
+		return sameBlockDelay.getParsedValue(parser);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -69,7 +82,23 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
-		if (getLocation().isValid(block.getLocation(), player, leader) && (blockType != null ? blockType.isMat(block) : true) && (getIgnoreSilkTouch(leader) ? !(player.getItemInHand() != null && player.getItemInHand().getEnchantments().containsKey(Enchantment.SILK_TOUCH)) : true)) {
+		if (getLocation().isValid(block.getLocation(), player, leader)
+				&& (blockType != null ? blockType.isMat(block) : true)
+				&& (getIgnoreSilkTouch(leader) ? !(player.getItemInHand() != null && player.getItemInHand().getEnchantments().containsKey(Enchantment.SILK_TOUCH)) : true)
+				&& Utils.isFullyGrown(block, true)) {
+			// watcher
+			Integer delay = getSameBlockDelay(leader);
+			if (delay != null && delay > 0) {
+				ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
+				if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
+				BlockCoords coords = new BlockCoords(block);
+				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+					return CallResult.NONE;
+				}
+				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
+				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+			}
+			// progress
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

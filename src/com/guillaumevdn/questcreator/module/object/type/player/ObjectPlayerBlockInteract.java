@@ -14,10 +14,14 @@ import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.util.BlockCoords;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
@@ -29,6 +33,7 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private LPItem items = addComponent(new LPItem("items", this, false, 20, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPEnum<ClickType> clickType = addComponent(new PPEnum<ClickType>("click_type", this, null, ClickType.class, "click type", false, 21, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CLICKTYPELORE.getLines()));
+	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
 
 	public ObjectPlayerBlockInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_INTERACT, PlayerInteractEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -63,6 +68,14 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 		return clickType.getParsedValue(parser);
 	}
 
+	public PPInteger getSameBlockDelay() {
+		return sameBlockDelay;
+	}
+
+	public Integer getSameBlockDelay(Player parser) {
+		return sameBlockDelay.getParsedValue(parser);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -76,7 +89,23 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 			Player leader = quest.getLeader().toPlayer();
 			Mat blockType = getBlockType(leader);
 			ClickType clickType = getClickType(leader);
-			if (getLocation().isValid(block.getLocation(), player, leader) && (blockType != null ? blockType.isMat(block) : true) && items.contains(player, leader) && (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
+			if (getLocation().isValid(block.getLocation(), player, leader)
+					&& (blockType != null ? blockType.isMat(block) : true)
+					&& items.contains(player, leader)
+					&& (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
+				// watcher
+				Integer delay = getSameBlockDelay(leader);
+				if (delay != null && delay > 0) {
+					ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
+					if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
+					BlockCoords coords = new BlockCoords(block);
+					if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+						return CallResult.NONE;
+					}
+					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
+					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+				}
+				// progress
 				progress.alterCurrent(1D);
 				if (progress.isComplete()) {
 					items.take(player, leader, false);

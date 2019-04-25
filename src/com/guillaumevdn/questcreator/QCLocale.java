@@ -2325,6 +2325,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Se i blocchi si rompono con il tocco di velluto", "&7 sarà ignorato")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY", file,
+			"en_US", Utils.asList("&7Should this block be ignored if the action", "&7 is repeated on it under that delay"),
+			"fr_FR", Utils.asList("&7Est-ce que ce bloc doit être ignoré si l'action", "&7 est répétée dessus sous ce delay")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE", file,
 			"en_US", Utils.asList("&7Health that the player must have at the end"),

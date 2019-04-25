@@ -88,8 +88,10 @@ public class QCUser extends DataElement {
 	 */
 	public int getQuestHistorySize(String modelId) {
 		int count = 0;
-		for (QuestHistoryElement quest : questHistory) {
-			if (quest.getModel().equalsIgnoreCase(modelId)) {
+		for (QuestHistoryElement quest : Utils.asList(questHistory)) {
+			if (quest.getModel() == null) {
+				questHistory.remove(quest);
+			} else if (quest.getModel().equalsIgnoreCase(modelId)) {
 				count++;
 			}
 		}
@@ -130,6 +132,7 @@ public class QCUser extends DataElement {
 	 * @param element the quest history element to add
 	 */
 	public void addQuestHistory(QuestHistoryElement element, boolean push) {
+		if (element == null || element.getFollowedPath() == null || element.getModel() == null || element.getStartCause() == null || element.getStopCause() == null || element.getUniqueId() == null) return;
 		questHistory.add(element);
 		if (push) pushAsync();
 	}
