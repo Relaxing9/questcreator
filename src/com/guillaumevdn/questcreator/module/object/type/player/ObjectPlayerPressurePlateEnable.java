@@ -28,7 +28,7 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractEvent> {
 
 	// base
-	private PPGoto failGoto = addComponent(new PPGoto("fail_goto", this, null, false, 18, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOPRESSUREPLATELORE.getLines()));
+	private PPGoto gotoIfNotValid = addComponent(new PPGoto("goto_if_not_valid", this, null, false, 18, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FAILGOTOPRESSUREPLATELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
 
@@ -37,12 +37,12 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 	}
 
 	// get
-	public PPGoto getFailGoto() {
-		return failGoto;
+	public PPGoto getGotoIfNotValid() {
+		return gotoIfNotValid;
 	}
 
-	public Goto getFailGoto(Player parser) {
-		return failGoto.getParsedValue(parser);
+	public Goto getGotoIfNotValid(Player parser) {
+		return gotoIfNotValid.getParsedValue(parser);
 	}
 
 	public PPInteger getAmount() {
@@ -93,7 +93,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 				}
 				// fail
 				else {
-					Goto failGoto = getFailGoto(leader);
+					Goto failGoto = getGotoIfNotValid(leader);
 					if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
 						activeBranch.getActiveObject().setCustomGoto(failGoto);
 						progress.setCurrent(progress.getGoal());
