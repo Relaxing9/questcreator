@@ -1,6 +1,5 @@
 package com.guillaumevdn.questcreator.task;
 
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -10,7 +9,7 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
 
-public class TaskMinute extends BukkitRunnable {
+public class QuestsCancelTask extends BukkitRunnable {
 
 	@Override
 	public void run() {
@@ -27,17 +26,6 @@ public class TaskMinute extends BukkitRunnable {
 					}
 				}
 			}
-		}
-
-		// quest queues
-		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
-
-		// for players
-		for (Player pl : Utils.getOnlinePlayers()) {
-			// auto start quests
-			QuestCreator.inst().getQuestManager().autoStartQuests(pl);
-			// auto start pools
-			QuestCreator.inst().getQuestManager().autoStartPools(pl);
 		}
 	}
 
