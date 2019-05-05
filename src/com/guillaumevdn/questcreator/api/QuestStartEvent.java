@@ -1,12 +1,14 @@
 package com.guillaumevdn.questcreator.api;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.model.Model;
 
@@ -19,13 +21,13 @@ public class QuestStartEvent extends Event implements Cancellable {
 	private Model model;
 	private StartCause cause;
 	private Player leader;
-	private Collection<Player> coopUsers;
+	private Collection<Player> allPlayers;
 
-	public QuestStartEvent(Model model, StartCause cause, Player leader, Collection<Player> coopUsers) {
+	public QuestStartEvent(Model model, StartCause cause, Player leader, Collection<Player> allPlayers) {
 		this.model = model;
 		this.cause = cause;
 		this.leader = leader;
-		this.coopUsers = coopUsers;
+		this.allPlayers = allPlayers;
 	}
 
 	// get
@@ -41,8 +43,14 @@ public class QuestStartEvent extends Event implements Cancellable {
 		return leader;
 	}
 
-	public Collection<Player> getCoopUsers() {
-		return coopUsers;
+	public Collection<Player> getCoopPlayers() {
+		List<Player> all = Utils.asList(allPlayers);
+		all.remove(leader);
+		return all;
+	}
+
+	public Collection<Player> getAllPlayers() {
+		return allPlayers;
 	}
 
 	// cancellable

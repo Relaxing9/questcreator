@@ -14,6 +14,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
@@ -22,8 +23,6 @@ import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
-import com.guillaumevdn.questcreator.quest.QuestManager.CheckContext;
-import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 
 public class Group extends ContainerParseable {
 
@@ -79,7 +78,6 @@ public class Group extends ContainerParseable {
 		List<Model> completed = new ArrayList<Model>();
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
-		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 		// check all quests
 		for (String modelId : getQuests(player)) {
 			RegModel reg = QuestCreator.inst().getModuleManager().getModelRegistration(modelId);
@@ -101,36 +99,9 @@ public class Group extends ContainerParseable {
 					else if (!user.isCooldownOver(model.getId())) {
 						cooldown.put(model, user.getRemainingCooldown(model.getId()));
 					} else {
-						// unavailable (group)
-						List<String> groupQuests = this.getQuests(player);
-						// max concurrent reached
-						int curr = 0;
-						for (Quest qu : userQuests) {
-							if (groupQuests.contains(qu.getModel().getId())) {
-								++curr;
-							}
-						}
-						int maxConcurrent = this.getMaxConcurrent(player);
-						if (maxConcurrent > 0 && curr > maxConcurrent) {
-							unavailable.add(model);
-							continue;
-						}
-						// previous quest not done
-						if (this.getExecutionOrder(player)) {
-							int index = groupQuests.indexOf(model.getId());
-							if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
-								continue;
-							}
-						}
-						// unavailable (preconditions)
-						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, CheckContext.STATUS, startCause, false);
-						if (!result.isValid()) {
-							unavailable.add(model);
-						}
-						// available
-						else {
-							available.add(model);
-						}
+						// (un)available
+						(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true) ?
+								available : unavailable).add(model);
 					}
 				}
 			}

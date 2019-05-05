@@ -36,8 +36,6 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
-import com.guillaumevdn.questcreator.quest.QuestManager.CheckContext;
-import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 import com.guillaumevdn.questcreator.util.ClickType;
 
 public class ModuleManager {
@@ -483,8 +481,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, parser, null, CheckContext.STATUS, startCause, false);
-				if (!result.isValid()) {
+				if (!QuestCreator.inst().getQuestManager().preconditionsCheck(model, parser, Utils.asList(parser), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}
 				// unavailable
@@ -507,7 +504,7 @@ public class ModuleManager {
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
 								} else {// start attempt
-									if (QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, startCause, parser, null).equals(StartStatus.STARTED)) {
+									if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
 										player.closeInventory();
 									}
 								}

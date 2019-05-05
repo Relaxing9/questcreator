@@ -310,17 +310,17 @@ public class Model extends ContainerParseable {
 	}
 
 	public boolean isWorldAllowed(String world, Player parser) {
-		// whitelist
-		List<String> white = getWorldWhitelist(parser);
-		if (white != null && !white.isEmpty() && Utils.containsIgnoreCase(white, world)) {
-			return true;
-		}
 		// blacklist
 		List<String> black = getWorldBlacklist(parser);
 		if (black != null && !black.isEmpty() && Utils.containsIgnoreCase(black, world)) {
 			return false;
 		}
-		// allowed
+		// has whitelist
+		List<String> white = getWorldWhitelist(parser);
+		if (white != null && !white.isEmpty()) {
+			return Utils.containsIgnoreCase(white, world);
+		}
+		// no whitelist
 		return true;
 	}
 

@@ -6,6 +6,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -50,7 +51,6 @@ public class EventsCitizens implements Listener {
 		// an activator is linked to this NPC
 		final Player player = event.getClicker();
 		final NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(event.getNPC());
-		//Bukkit.getLogger().info("npc " + npc + ", click " + clickType.name());
 		if (npc == null) return;
 		for (final ActivatorCitizensNPC activator : QuestCreator.inst().getModuleManager().getActivators(ActivatorCitizensNPC.class).values()) {
 			if (activator.getLastData().getLastError() != null) continue;
@@ -88,20 +88,16 @@ public class EventsCitizens implements Listener {
 				boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
 				boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
 				boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
-				//Bukkit.getLogger().info("-status : " + status.toString());
 				QGui.buildStatus(player, status, StartCause.NPC_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable, new PostFillCallback() {
 					@Override
 					public boolean postFill(FilledGUI gui) {
 						// enough quests, confirm open
-						//Bukkit.getLogger().info("-gui size " + gui.getRegularItems().size() + ", activator min quests " + activator.getMinQuestsForGui(player));
 						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {
 							return true;
 						}
-						//Bukkit.getLogger().info("-trying first available, available status " + status.getAvailable().toString());
 						// start first available
 						if (!status.getAvailable().isEmpty()) {
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
-							//Bukkit.getLogger().info("-result " + res.name());
+							QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 						// don't open
 						return false;

@@ -25,8 +25,6 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
-import com.guillaumevdn.questcreator.quest.QuestManager.CheckContext;
-import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 
 public abstract class Activator extends ContainerParseable {
 
@@ -44,33 +42,24 @@ public abstract class Activator extends ContainerParseable {
 	}
 
 	public PlayerStatus getStatus(Player player) {
-		return getStatus(player, CheckContext.STATUS);
-	}
-
-	public PlayerStatus getStatus(Player player, CheckContext context) {
 		List<Model> available = new ArrayList<Model>();
 		List<Quest> progress = new ArrayList<Quest>();
 		Map<Model, Long> cooldown = new HashMap<Model, Long>();
 		List<Model> completed = new ArrayList<Model>();
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
-		List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
-		//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] " + player.getName() + " for activator " + getId() + " (" + getType().getId() + ")");
 		// check all registrations
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
 			if (reg.getActivators(player).contains(this.getId())) {
-				//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] -model " + reg.getId());
 				// get model and group
 				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
 				if (model == null) {
-					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --null model");
 					continue;
 				}
 				String groupId = reg.getGroup(player);
 				Group group = null;
 				if (groupId != null) {
 					group = QuestCreator.inst().getModuleManager().getGroup(groupId);
-					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --groupId " + groupId + ", group " + group);
 					if (group == null) {
 						continue;
 					}
@@ -79,61 +68,19 @@ public abstract class Activator extends ContainerParseable {
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
 				if (quest != null) {
 					progress.add(quest);
-					//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --in progress");
 				} else {
 					// completed
 					int maxCompletions = model.getMaxCompletions(player);
 					if (maxCompletions > 0 && user.getQuestHistorySize(model.getId()) >= maxCompletions) {
 						completed.add(model);
-						//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --completed ; completions " + user.getQuestHistorySize(model.getId()) + " >= max " + model.getMaxCompletions(player));
 					}
 					// cooldown
 					else if (!user.isCooldownOver(model.getId())) {
 						cooldown.put(model, user.getRemainingCooldown(model.getId()));
-						//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --cooldown");
 					} else {
-						// unavailable (group)
-						if (group != null) {
-							List<String> groupQuests = group.getQuests(player);
-							// max concurrent reached
-							int curr = 0;
-							for (Quest qu : userQuests) {
-								if (groupQuests.contains(qu.getModel().getId())) {
-									++curr;
-								}
-							}
-							int maxConcurrent = group.getMaxConcurrent(player);
-							if (maxConcurrent > 0 && curr > maxConcurrent) {
-								unavailable.add(model);
-								//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --group max concurrent");
-								continue;
-							}
-							// previous quest not done
-							if (group.getExecutionOrder(player)) {
-								int index = groupQuests.indexOf(model.getId());
-								if (index == -1 || (index > 0 && user.getQuestHistorySize(groupQuests.get(index - 1)) == 0)) {
-									/*if (context.equals(CheckContext.DEBUG)) {
-										if (index == -1) {
-											Bukkit.getLogger().info("[STATUS] --index -1");
-										} else {
-										Bukkit.getLogger().info("[STATUS] --exec order, last is " + groupQuests.get(index - 1) + ", compls" + user.getQuestHistorySize(groupQuests.get(index - 1)));
-										}
-									}*/
-									continue;
-								}
-							}
-						}
-						// unavailable (preconditions)	
-						StartStatus result = QuestCreator.inst().getQuestManager().checkPreconditions(model, player, null, context, null, false);
-						if (!result.isValid()) {
-							unavailable.add(model);
-							//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --unav");
-						}
-						// available
-						else {
-							available.add(model);
-							//if (context.equals(CheckContext.DEBUG)) Bukkit.getLogger().info("[STATUS] --av");
-						}
+						// (un)available
+						(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true) ?
+								available : unavailable).add(model);
 					}
 				}
 			}

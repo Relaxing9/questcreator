@@ -20,7 +20,6 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.model.Model;
-import com.guillaumevdn.questcreator.quest.QuestManager.StartStatus;
 import com.guillaumevdn.questcreator.util.QuestAwaitingQueue;
 
 public class QuestQueue extends DataSingleton {
@@ -87,7 +86,7 @@ public class QuestQueue extends DataSingleton {
 			List<QuestAwaitingQueue> toDelete = new ArrayList<QuestAwaitingQueue>();
 			final int initialSize = queue.size();
 			for (QuestAwaitingQueue awaiting : Utils.asList(queue)) {
-				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, awaiting.getStartCause(), awaiting.getLeader().toPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers())).equals(StartStatus.STARTED)) {
+				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, awaiting.getStartCause(), awaiting.getLeader().toPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers()), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
 					queue.remove(awaiting);
 					toDelete.add(awaiting);
 				}
@@ -104,7 +103,7 @@ public class QuestQueue extends DataSingleton {
 			}
 		}
 	}
-	
+
 	// data
 	private static final class JsonData {
 		private final Map<String, List<QuestAwaitingQueue>> queue;

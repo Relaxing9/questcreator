@@ -47,6 +47,24 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être un pool de quêtes existant."
 			);
 
+	public static final Text MSG_QUESTCREATOR_INVALIDMODEL = new Text(
+			"MSG_QUESTCREATOR_INVALIDMODEL", file,
+			"en_US", "&6QuestCreator >> &cUnknown quest model.",
+			"fr_FR", "&6QuestCreator >> &cModèle de quête invalide."
+			);
+
+	public static final Text MSG_QUESTCREATOR_INVALIDMODELACTIVATOR = new Text(
+			"MSG_QUESTCREATOR_INVALIDMODELACTIVATOR", file,
+			"en_US", "&6QuestCreator >> &cThis quest model has no activator.",
+			"fr_FR", "&6QuestCreator >> &cCe modèle de quête n'a pas d'activateur."
+			);
+
+	public static final Text MSG_QUESTCREATOR_DISALLOWEDSTARTCONTEXT = new Text(
+			"MSG_QUESTCREATOR_DISALLOWEDSTARTCONTEXT", file,
+			"en_US", "&6QuestCreator >> &cYou can't start this quest this way.",
+			"fr_FR", "&6QuestCreator >> &cVous ne pouvez pas démarrer cette quête de la sorte."
+			);
+
 	public static final Text MSG_QUESTCREATOR_NOACTIVEQUEST = new Text(
 			"MSG_QUESTCREATOR_NOACTIVEQUEST", file,
 			"en_US", "&6QuestCreator >> &c{player} &7isn't following any quest.",
@@ -149,6 +167,18 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi abbandonare questi item delle quest.")
 			);
 
+	public static final Text MSG_QUESTCREATOR_NOPOOLTOKEN = new Text(
+			"MSG_QUESTCREATOR_NOPOOLTOKEN", file,
+			"en_US", "&6QuestCreator >> &7You already completed this quest for the current time period.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez déjà complété cette quête pour la période de temps actuelle."
+			);
+
+	public static final Text MSG_QUESTCREATOR_NOPOOLTOKENCOOP = new Text(
+			"MSG_QUESTCREATOR_NOPOOLTOKENCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7already completed this quest for the current time period.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà complété cette quête pour la période de temps actuelle."
+			);
+
 	public static final Text MSG_QUESTCREATOR_QUESTALREADY = new Text(
 			"MSG_QUESTCREATOR_QUESTALREADY", file,
 			"en_US", "&6QuestCreator >> &7You're already following this quest.",
@@ -157,20 +187,58 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Stai già seguendo questa quest.")
 			);
 
+	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTALREADYCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7is already following this quest.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7est déjà en train de suivre cette quête."
+			);
+
 	public static final Text MSG_QUESTCREATOR_QUESTMAX = new Text(
 			"MSG_QUESTCREATOR_QUESTMAX", file,
-			"en_US", "&6QuestCreator >> &7You can't start more than &c{max} &7quest{plural}.",
-			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas commencer plus de &c{max} &7quête{plural}.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能接受多于&c{max}&7个任务{plural}."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi iniziare più di &c{max} &7quest{plural}.")
+			"en_US", "&6QuestCreator >> &7You have too many active quests.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez déjà trop de quêtes actives."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTMAXCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTMAXCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7already has too many actuve quests.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà trop de quêtes active.."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTMAXGROUP = new Text(
+			"MSG_QUESTCREATOR_QUESTMAXGROUP", file,
+			"en_US", "&6QuestCreator >> &7You have too many quests from the same group.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez trop de quêtes du même groupe."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTMAXGROUPCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTMAXGROUPCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7has too many quests from the same group.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a trop de quêtes du même groupe."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTPREVIOUSGROUP = new Text(
+			"MSG_QUESTCREATOR_QUESTPREVIOUSGROUP", file,
+			"en_US", "&6QuestCreator >> &7You need to complete the previous group quest first.",
+			"fr_FR", "&6QuestCreator >> &7Vous devez d'abord compléter la quête précédente du groupe."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTPREVIOUSGROUPCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTPREVIOUSGROUPCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7needs to complete the previous group quest first.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7doit d'abord compléter la quête précédente du groupe."
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOMPLETED = new Text(
 			"MSG_QUESTCREATOR_QUESTALREADYCOMPLETED", file,
-			"en_US", "&6QuestCreator >> &7You already completed quest &c{quest}&7.",
-			"fr_FR", "&6QuestCreator >> &7Vous avez déjà complété la quête &c{quest}&7.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经完成了任务&c{quest}&7."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Hai già completato la quest &c{quest}&7.")
+			"en_US", "&6QuestCreator >> &7You already completed this quest.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez déjà complété cette quête."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOMPLETEDCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTALREADYCOMPLETEDCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7already completed this quest.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà complété cette quête."
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTMAXINSTANCES = new Text(
@@ -179,6 +247,24 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &7Trop de joueurs suivent cette quête.",
 			"zh_CN", Utils.asList("&6QuestCreator >> &7接受这个任务的玩家太多了."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Troppi giocatori stanno seguendo questa quest.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_NOPERMISSIONCOOP = new Text(
+			"MSG_QUESTCREATOR_NOPERMISSIONCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7doesn't has the permission to start this quest.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7n'a pas la permission de démarrer cette quête."
+			);
+
+	public static final Text MSG_QUESTCREATOR_DISALLOWEDWORLD = new Text(
+			"MSG_QUESTCREATOR_DISALLOWEDWORLD", file,
+			"en_US", "&6QuestCreator >> &7You're in a disallowed world for this quest.",
+			"fr_FR", "&6QuestCreator >> &7Vous êtes dans un monde interdit pour cette quête."
+			);
+
+	public static final Text MSG_QUESTCREATOR_DISALLOWEDWORLDCOOP = new Text(
+			"MSG_QUESTCREATOR_DISALLOWEDWORLDCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7is in a disallowed world for this quest.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7est dans un monde interdit pour cette quête."
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPOFFLINE = new Text(
@@ -529,10 +615,14 @@ public class QCLocale {
 
 	public static final Text MSG_QUESTCREATOR_QUESTCOOLDOWN = new Text(
 			"MSG_QUESTCREATOR_QUESTCOOLDOWN", file,
-			"en_US", "&6QuestCreator >> &7You have to wait &c{time} &7to follow quest &c{quest} &7again.",
-			"fr_FR", "&6QuestCreator >> &7Vous devez attendre &c{time} &7pour suivre la quête &c{quest} &7à nouveau.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7你必须等待 &c{time} &7才能再次接受&c{quest}&7任务."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Devi aspettare &c{time} &7per seguire nuovamente la quest &c{quest}.")
+			"en_US", "&6QuestCreator >> &7You have to wait &c{time} &7to follow this quest again.",
+			"fr_FR", "&6QuestCreator >> &7Vous devez attendre &c{time} &7pour suivre cette quête à nouveau."
+			);
+
+	public static final Text MSG_QUESTCREATOR_QUESTCOOLDOWNCOOP = new Text(
+			"MSG_QUESTCREATOR_QUESTCOOLDOWNCOOP", file,
+			"en_US", "&6QuestCreator >> &c{player} &7has to wait &c{time} &7to follow this quest again.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7doit attendre &c{time} &7pour suivre cette quête à nouveau."
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALEMPTY = new Text(
