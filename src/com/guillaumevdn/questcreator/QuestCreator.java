@@ -636,7 +636,7 @@ public class QuestCreator extends GPlugin {
 		// tasks
 		debug("Starting tasks soon");
 		tasks = Utils.asList(
-				new ActionbarUpdateTask().runTaskTimer(this, 100L, 55L),// update actionbar with about 3 secs delay
+				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
 				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
 				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
 				new ParticlesUpdateTask().runTaskTimer(this, 100L, 40L),// update particles every 2 seconds
