@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.model.Model;
@@ -44,7 +45,7 @@ public class ConditionQuestCompleted extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest q) {
 		Model quest = getQuest(parser);
 		Integer amount = getAmount(parser);
 		if (quest == null || amount == null) return false;
@@ -52,7 +53,7 @@ public class ConditionQuestCompleted extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest q) {
 		Model quest = getQuest(parser);
 		Integer amount = getAmount(parser);
 		if (quest == null || amount == null) return;

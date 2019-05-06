@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.sucy.skill.SkillAPI;
 
@@ -33,12 +34,12 @@ public class ConditionSkillAPIGroup extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		return SkillAPI.getPlayerData(player).hasClass(getGroupName(parser));
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 }

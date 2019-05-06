@@ -9,6 +9,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
@@ -32,13 +33,13 @@ public class ConditionXpLevel extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		Integer level = getLevel(parser);
 		return level == null ? false : player.getLevel() >= level;
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 		Integer level = getLevel(parser);
 		if (level == null) return;
 		player.setLevel(player.getLevel() - level);

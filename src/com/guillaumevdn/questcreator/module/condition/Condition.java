@@ -21,6 +21,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 
 public abstract class Condition extends ContainerParseable {
@@ -80,18 +81,20 @@ public abstract class Condition extends ContainerParseable {
 	/**
 	 * @param player the player to check
 	 * @param parser the parsing player
+	 * @param quest TODO
 	 * @return true if the player has the condition
 	 */
-	public abstract boolean isValid(Player player, Player parser);
+	public abstract boolean isValid(Player player, Player parser, Quest quest);
 
 	/**
-	 * @param the players to check
 	 * @param parser the parsing player
+	 * @param quest TODO
+	 * @param the players to check
 	 * @return true if all the players have the condition
 	 */
-	public boolean isValid(Collection<? extends Player> players, Player parser) {
+	public boolean isValid(Collection<? extends Player> players, Player parser, Quest quest) {
 		for (Player player : players) {
-			if (!isValid(player, parser)) {
+			if (!isValid(player, parser, quest)) {
 				return false;
 			}
 		}
@@ -102,17 +105,19 @@ public abstract class Condition extends ContainerParseable {
 	 * Take the condition if applicable
 	 * @param player the player
 	 * @param parser the parsing player
+	 * @param quest TODO
 	 */
-	public abstract void take(Player player, Player parser);
+	public abstract void take(Player player, Player parser, Quest quest);
 
 	/**
 	 * Take the condition if applicable
-	 * @param player the players
 	 * @param parser the parsing player
+	 * @param quest TODO
+	 * @param player the players
 	 */
-	public void take(Collection<? extends Player> players, Player parser) {
+	public void take(Collection<? extends Player> players, Player parser, Quest quest) {
 		for (Player player : players) {
-			take(player, parser);
+			take(player, parser, quest);
 		}
 	}
 

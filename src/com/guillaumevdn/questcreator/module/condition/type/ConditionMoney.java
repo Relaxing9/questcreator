@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
@@ -33,14 +34,14 @@ public class ConditionMoney extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		Double amount = getAmount(parser);
 		if (amount == null || GCore.inst().getVaultIntegration() == null) return false;
 		return GCore.inst().getVaultIntegration().get(player) >= amount;
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 		Double amount = getAmount(parser);
 		if (amount == null || GCore.inst().getVaultIntegration() == null) return;
 		GCore.inst().getVaultIntegration().take(player, amount);

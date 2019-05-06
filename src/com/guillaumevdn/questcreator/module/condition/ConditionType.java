@@ -17,6 +17,7 @@ import com.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionPermission;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompleted;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompletedTime;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestPlayers;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestWentthroughObject;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionTimeOfDay;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionVariable;
@@ -33,6 +34,7 @@ public final class ConditionType implements Comparable<ConditionType> {
 	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class, false);
 	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class, true);
 	public static final ConditionType QUEST_COMPLETED_TIME = registerType("QUEST_COMPLETED_TIME", ConditionQuestCompletedTime.class, true);
+	public static final ConditionType QUEST_PLAYERS = registerType("QUEST_PLAYERS", ConditionQuestPlayers.class, false);
 	public static final ConditionType QUEST_WENTTHROUGH_OBJECT = registerType("QUEST_WENTTHROUGH_OBJECT", ConditionQuestWentthroughObject.class, false);
 	public static final ConditionType TIME_OF_DAY = registerType("TIME_OF_DAY", ConditionTimeOfDay.class, false);
 	public static final ConditionType VARIABLE = registerType("VARIABLE", ConditionVariable.class, false);

@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.sucy.skill.SkillAPI;
 import com.sucy.skill.api.player.PlayerData;
@@ -34,7 +35,7 @@ public class ConditionSkillAPIClass extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		String className = getClassName(parser);
 		PlayerData data = SkillAPI.getPlayerData(player);
 		if (SkillAPI.getClasses().containsKey(className)) {
@@ -44,7 +45,7 @@ public class ConditionSkillAPIClass extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 }
