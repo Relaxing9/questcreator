@@ -378,7 +378,6 @@ public class QuestCreator extends GPlugin {
 	private boolean advancedDebug = false;
 	private List<BukkitTask> tasks = null;
 	private int maxConcurrentQuestsPerPlayer = 1;
-	private int questJournalHotbarSlot = 8;
 
 	// get
 	/**
@@ -407,13 +406,6 @@ public class QuestCreator extends GPlugin {
 	 */
 	public int getMaxConcurrentQuestsPerPlayer() {
 		return maxConcurrentQuestsPerPlayer;
-	}
-
-	/**
-	 * @return the journal hotbar slot
-	 */
-	public int getQuestJournalHotbarSlot() {
-		return questJournalHotbarSlot;
 	}
 
 	// methods
@@ -501,7 +493,6 @@ public class QuestCreator extends GPlugin {
 		// settings
 		advancedDebug = getConfiguration().getBoolean("detailed_debug_informations", false);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
-		questJournalHotbarSlot = getConfiguration().getInt("quest_journal_hotbar_slot", 8);
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);

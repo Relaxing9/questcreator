@@ -22,10 +22,12 @@ public class JournalUtils {
 	// base
 	private String itemName;
 	private List<String> itemLore;
+	private int questJournalHotbarSlot;
 
 	public JournalUtils() {
 		this.itemName = QCLocale.MISC_QUESTCREATOR_JOURNALITEM.getLine();
 		this.itemLore = QCLocale.MISC_QUESTCREATOR_JOURNALITEMLORE.getLines();
+		this.questJournalHotbarSlot = QuestCreator.inst().getConfiguration().getInt("quest_journal_hotbar_slot", 8);
 	}
 
 	// methods
@@ -34,18 +36,32 @@ public class JournalUtils {
 	}
 
 	public boolean has(Player player) {
-		return isJournal(player.getInventory().getItem(QuestCreator.inst().getQuestJournalHotbarSlot()));
+		// not enabled
+		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+			return false;
+		}
+		// check
+		return isJournal(player.getInventory().getItem(questJournalHotbarSlot));
 	}
 
 	public void remove(Player player) {
-		ItemStack it = player.getInventory().getItem(QuestCreator.inst().getQuestJournalHotbarSlot());
+		// not enabled
+		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+			return;
+		}
+		// remove
+		ItemStack it = player.getInventory().getItem(questJournalHotbarSlot);
 		if (isJournal(it)) {
-			player.getInventory().setItem(QuestCreator.inst().getQuestJournalHotbarSlot(), null);
+			player.getInventory().setItem(questJournalHotbarSlot, null);
 			player.updateInventory();
 		}
 	}
 
 	public void give(Player player) {
+		// not enabled
+		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+			return;
+		}
 		// build item
 		ItemStack journal = Mat.WRITTEN_BOOK.getNewCurrentStack();
 		BookMeta meta = (BookMeta) journal.getItemMeta();
@@ -56,7 +72,7 @@ public class JournalUtils {
 		meta.setLore(itemLore);
 		journal.setItemMeta(meta);
 		// copy or drop item on slot if not a quest journal
-		ItemStack it = player.getInventory().getItem(QuestCreator.inst().getQuestJournalHotbarSlot());
+		ItemStack it = player.getInventory().getItem(questJournalHotbarSlot);
 		if (it != null && !Mat.from(it).isAir() && !isJournal(it)) {
 			if (player.getInventory().firstEmpty() == -1) {
 				player.getWorld().dropItem(player.getEyeLocation(), it);
@@ -65,7 +81,7 @@ public class JournalUtils {
 			}
 		}
 		// give book
-		player.getInventory().setItem(QuestCreator.inst().getQuestJournalHotbarSlot(), journal);
+		player.getInventory().setItem(questJournalHotbarSlot, journal);
 		player.updateInventory();
 	}
 
@@ -73,7 +89,7 @@ public class JournalUtils {
 	private List<String> currentPages = null;
 	private List<String> currentPage = null;
 
-	public List<String> buildJournalPages(Player player) {
+	private List<String> buildJournalPages(Player player) {
 		currentPages = new ArrayList<String>();
 		currentPage = new ArrayList<String>();
 		List<JournalEntry> entries = QCUser.get(player).getJournal();
