@@ -12,6 +12,7 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionDayOfWeek;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionGameTime;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionItem;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionLocation;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionPermission;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestCompleted;
@@ -27,6 +28,7 @@ public final class ConditionType implements Comparable<ConditionType> {
 	public static final ConditionType DAY_OF_WEEK = registerType("DAY_OF_WEEK", ConditionDayOfWeek.class, false);
 	public static final ConditionType GAME_TIME = registerType("GAME_TIME", ConditionGameTime.class, false);
 	public static final ConditionType ITEM = registerType("ITEM", ConditionItem.class, true);
+	public static final ConditionType LOCATION = registerType("LOCATION", ConditionLocation.class, false);
 	public static final ConditionType MONEY = registerType("MONEY", ConditionMoney.class, true);
 	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class, false);
 	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class, true);
