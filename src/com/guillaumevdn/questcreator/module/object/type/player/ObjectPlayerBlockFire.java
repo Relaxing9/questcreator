@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -27,7 +27,7 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 
 	// base
-	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
 
@@ -36,12 +36,17 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 	}
 
 	// get
-	public PPMat getBlockType() {
+	public PPMatList getBlockType() {
 		return blockType;
 	}
 
-	public Mat getBlockType(Player parser) {
+	public List<Mat> getBlockType(Player parser) {
 		return blockType.getParsedValue(parser);
+	}
+
+	public boolean isBlockType(Mat mat, Player parser) {
+		List<Mat> types = getBlockType(parser);
+		return types != null ? types.contains(mat) : true;
 	}
 
 	public PPInteger getAmount() {
@@ -70,8 +75,7 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFireBlockEvent event, Player player) {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
-		Mat blockType = getBlockType(leader);
-		if (getLocation().isValid(block.getLocation(), player, leader) && (blockType != null ? blockType.isMat(block) : true)) {
+		if (getLocation().isValid(block.getLocation(), player, leader) && isBlockType(Mat.from(block), leader)) {
 			// watcher
 			Integer delay = getSameBlockDelay(leader);
 			if (delay != null && delay > 0) {
