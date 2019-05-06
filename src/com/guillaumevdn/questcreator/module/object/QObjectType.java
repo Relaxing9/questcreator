@@ -222,15 +222,15 @@ public final class QObjectType implements Comparable<QObjectType> {
 
 	// registration
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed) {
-		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13_2);
+		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, String... requiredPlugins) {
-		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13_2, requiredPlugins);
+		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, ServerVersion minVersion, String... requiredPlugins) {
-		return registerType(id, objectClass, category, locationNeed, minVersion, ServerVersion.MC_1_13_2, requiredPlugins);
+		return registerType(id, objectClass, category, locationNeed, minVersion, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
