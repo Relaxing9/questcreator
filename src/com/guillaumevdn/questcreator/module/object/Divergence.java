@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
@@ -17,8 +17,8 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 public class Divergence extends ContainerParseable {
 
 	// base
-	private PPString text = addComponent(new PPString("text", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE.getLines()));
-	private PPString redoText = addComponent(new PPString("redo_text", this, null, true, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE.getLines()));
+	private PPStringList text = addComponent(new PPStringList("text", this, null, true, 0, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE.getLines()));
+	private PPStringList redoText = addComponent(new PPStringList("redo_text", this, null, true, 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEREDOTEXTLORE.getLines()));
 	private CPConditions conditions = addComponent(new CPConditions("conditions", this, false, false, 2, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICECONDITIONSLORE.getLines()));
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, true, 3, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICEGOTOLORE.getLines()));
 
@@ -27,19 +27,19 @@ public class Divergence extends ContainerParseable {
 	}
 
 	// get
-	public PPString getText() {
+	public PPStringList getText() {
 		return text;
 	}
 
-	public String getText(Player parser) {
+	public List<String> getText(Player parser) {
 		return text.getParsedValue(parser);
 	}
 
-	public PPString getRedoText() {
+	public PPStringList getRedoText() {
 		return redoText;
 	}
 
-	public String getRedoText(Player parser) {
+	public List<String> getRedoText(Player parser) {
 		return redoText.getParsedValue(parser);
 	}
 
