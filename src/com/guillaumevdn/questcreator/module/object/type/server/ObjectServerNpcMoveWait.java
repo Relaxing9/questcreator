@@ -1,6 +1,8 @@
-package com.guillaumevdn.questcreator.module.object.type.npc;
+package com.guillaumevdn.questcreator.module.object.type.server;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -9,6 +11,7 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.npc.navigation.GroupNavigator;
+import com.guillaumevdn.gcore.lib.npc.navigation.PathfindingNavigator;
 import com.guillaumevdn.gcore.lib.npc.navigation.Point;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -23,7 +26,7 @@ import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
-public class ObjectServerNpcMove extends TimerObject {
+public class ObjectServerNpcMoveWait extends TimerObject {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
@@ -32,10 +35,11 @@ public class ObjectServerNpcMove extends TimerObject {
 	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
 	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
 	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
-	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private transient Map<Quest, GroupNavigator> navigators = null;
 
-	public ObjectServerNpcMove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QObjectType.SERVER_NPC_MOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ObjectServerNpcMoveWait(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_NPC_MOVE_WAIT, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
@@ -102,34 +106,49 @@ public class ObjectServerNpcMove extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		Player leader = quest.getLeader().toPlayer();
-		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
-		Integer id = getNpc(leader);
-		NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(id);
-		// unknown npc
-		if (npcData == null || id == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
-			progress.setCurrent(1d);
-			return CallResult.COMPLETE;
+		// already has navigator
+		if (navigators == null) navigators = new HashMap<Quest, GroupNavigator>();
+		if (navigators.containsKey(quest)) {
+			// done
+			GroupNavigator navigator = navigators.get(quest);
+			if (navigator.getState().equals(PathfindingNavigator.State.DONE)) {
+				progress.setCurrent(1d);
+				return CallResult.COMPLETE;
+			}
+			// progress
+			return CallResult.PROGRESS;
 		}
-		// invalid data
-		Location target = getLocation().getLocationOrRandom(leader, online, leader);
-		Integer pathfindingStep = getPathfindingStep(leader);
-		Integer pathfindingSpeed = getPathfindingSpeed(leader);
-		Integer yToleranceUp = getYToleranceUp(leader);
-		Integer yToleranceDown = getYToleranceDown(leader);
-		Double targetDistanceTolerance = getTargetDistanceTolerance(leader);
-		Integer tickPerStep = getTickPerStep(leader);
-		if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d) {
-			logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", (quest " + quest.getModel().getId() + ", object " + getId() + ")");
-			progress.setCurrent(1d);
-			return CallResult.COMPLETE;
+		// initialize navigator
+		else {
+			Player leader = quest.getLeader().toPlayer();
+			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
+			Integer id = getNpc(leader);
+			NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(id);
+			// unknown npc
+			if (npcData == null || id == null) {
+				logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+				return CallResult.COMPLETE;
+			}
+			// invalid data
+			Location target = getLocation().getLocationOrRandom(leader, online, leader);
+			Integer pathfindingStep = getPathfindingStep(leader);
+			Integer pathfindingSpeed = getPathfindingSpeed(leader);
+			Integer yToleranceUp = getYToleranceUp(leader);
+			Integer yToleranceDown = getYToleranceDown(leader);
+			Double targetDistanceTolerance = getTargetDistanceTolerance(leader);
+			Integer tickPerStep = getTickPerStep(leader);
+			if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d) {
+				logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+				progress.setCurrent(1d);
+				return CallResult.COMPLETE;
+			}
+			// start grouped navigation
+			GroupNavigator navigator = new GroupNavigator(id, npcData, quest.getLeader(), quest.getUsers(), new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
+			navigator.start();
+			navigators.put(quest, navigator);
+			// progress
+			return CallResult.PROGRESS;
 		}
-		// start grouped navigation
-		new GroupNavigator(id, npcData, quest.getLeader(), quest.getUsers(), new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue()).start();
-		// success
-		progress.setCurrent(1d);
-		return CallResult.COMPLETE;
 	}
 
 }

@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.module.object.type.npc;
+package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 

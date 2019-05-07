@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.module.object.type.npc;
+package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 
@@ -63,11 +63,8 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> {
 		Npc npc = event.getNpc();
 		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader) && items.contains(player, leader)) {
 			progress.alterCurrent(1D);
-			if (progress.isComplete()) {
-				items.take(player, leader, false);
-				return CallResult.COMPLETE;
-			}
-			return CallResult.PROGRESS;
+			items.take(player, leader, false);
+			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
 		return CallResult.NONE;
 	}
