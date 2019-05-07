@@ -12,6 +12,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.herocraftonline.heroes.Heroes;
 import com.herocraftonline.heroes.characters.Hero;
@@ -64,7 +65,7 @@ public class ConditionHeroesSkill extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		String skillName = getSkillName(parser);
 		Type skillType = getSkillType(parser);
 		Operation operation = getOperation(parser);
@@ -86,7 +87,7 @@ public class ConditionHeroesSkill extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 	// type

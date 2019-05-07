@@ -194,7 +194,7 @@ public class PlayerEvents implements Listener {
 						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
 							return true;
 						} else if (!status.getAvailable().isEmpty()) {// start first available
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
+							QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 						return false;
 					}
@@ -246,7 +246,7 @@ public class PlayerEvents implements Listener {
 						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
 							return true;
 						} else if (!status.getAvailable().isEmpty()) {// start first available
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, null);
+							QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 						return false;
 					}
@@ -326,7 +326,7 @@ public class PlayerEvents implements Listener {
 							if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
 								return true;
 							} else if (!status.getAvailable().isEmpty()) {// start first available
-								QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, null);
+								QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 							}
 							return false;
 						}

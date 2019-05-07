@@ -9,6 +9,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
@@ -41,13 +42,13 @@ public class ConditionGameTime extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		long now = player.getWorld().getTime();
 		return now > getStartTicks(parser) && now < getEndTicks(parser);
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 }

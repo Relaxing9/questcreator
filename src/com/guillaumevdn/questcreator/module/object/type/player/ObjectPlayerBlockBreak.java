@@ -13,7 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -29,7 +29,7 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 
 	// base
-	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPBoolean ignoreSilkTouch = addComponent(new PPBoolean("ignore_silk_touch", this, "false", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESILKTOUCHLORE.getLines()));
 	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
@@ -39,12 +39,17 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 	}
 
 	// get
-	public PPMat getBlockType() {
+	public PPMatList getBlockType() {
 		return blockType;
 	}
 
-	public Mat getBlockType(Player parser) {
+	public List<Mat> getBlockType(Player parser) {
 		return blockType.getParsedValue(parser);
+	}
+
+	public boolean isBlockType(Mat mat, Player parser) {
+		List<Mat> types = getBlockType(parser);
+		return types != null ? types.contains(mat) : true;
 	}
 
 	public PPInteger getAmount() {
@@ -81,9 +86,8 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, BlockBreakEvent event, Player player) {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
-		Mat blockType = getBlockType(leader);
 		if (getLocation().isValid(block.getLocation(), player, leader)
-				&& (blockType != null ? blockType.isMat(block) : true)
+				&& isBlockType(Mat.from(block), leader)
 				&& (getIgnoreSilkTouch(leader) ? !(player.getItemInHand() != null && player.getItemInHand().getEnchantments().containsKey(Enchantment.SILK_TOUCH)) : true)
 				&& Utils.isFullyGrown(block, true)) {
 			// watcher

@@ -310,17 +310,17 @@ public class Model extends ContainerParseable {
 	}
 
 	public boolean isWorldAllowed(String world, Player parser) {
-		// whitelist
-		List<String> white = getWorldWhitelist(parser);
-		if (white != null && !white.isEmpty() && Utils.containsIgnoreCase(white, world)) {
-			return true;
-		}
 		// blacklist
 		List<String> black = getWorldBlacklist(parser);
 		if (black != null && !black.isEmpty() && Utils.containsIgnoreCase(black, world)) {
 			return false;
 		}
-		// allowed
+		// has whitelist
+		List<String> white = getWorldWhitelist(parser);
+		if (white != null && !white.isEmpty()) {
+			return Utils.containsIgnoreCase(white, world);
+		}
+		// no whitelist
 		return true;
 	}
 
@@ -380,7 +380,7 @@ public class Model extends ContainerParseable {
 	}
 
 	public boolean areStartConditionsValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
-		return startConditions.isValid(leader, allPlayers, errorMessage);
+		return startConditions.isValid(leader, allPlayers, errorMessage, null);
 	}
 
 	public boolean isPoolValid(QCUser user, Player parser) {
@@ -433,7 +433,7 @@ public class Model extends ContainerParseable {
 		List<String> errors = Utils.emptyList();
 		for (Condition condition : startConditions.getConditions().getElements().values()) {
 			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
-			if (restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader))) {
+			if (restrictedRole == null ? condition.isValid(allPlayers, leader, null) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader, null) : condition.isValid(coopPlayers, leader, null))) {
 				Text message = condition.getErrorMessage(leader);
 				if (message != null) errors.addAll(message.getLines());
 			}
@@ -442,7 +442,7 @@ public class Model extends ContainerParseable {
 	}
 
 	public void takeStartConditions(Player leader, Collection<Player> allPlayers) {
-		startConditions.take(leader, allPlayers, TakeContext.AFTER_COMPLETION);
+		startConditions.take(leader, allPlayers, TakeContext.AFTER_COMPLETION, null);
 	}
 
 	// overriden methods

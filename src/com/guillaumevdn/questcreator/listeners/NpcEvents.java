@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.event.NpcEvent;
 import com.guillaumevdn.gcore.lib.event.NpcInteractEvent;
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
 import com.guillaumevdn.gcore.lib.npc.Npc;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -86,7 +87,7 @@ public class NpcEvents implements Listener {
 						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
 							return true;
 						} else if (!status.getAvailable().isEmpty()) {// start first available
-							QuestCreator.inst().getQuestManager().attemptQuestAwaiting(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, null);
+							QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 						return false;
 					}

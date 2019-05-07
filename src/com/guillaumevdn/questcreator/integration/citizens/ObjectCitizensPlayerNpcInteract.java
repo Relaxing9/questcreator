@@ -64,11 +64,8 @@ public class ObjectCitizensPlayerNpcInteract extends EventObject<NPCClickEvent> 
 		NPC clicked = event.getNPC();
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader) && items.contains(player, leader)) {
 			progress.alterCurrent(1D);
-			if (progress.isComplete()) {
-				items.take(player, leader, false);
-				return CallResult.COMPLETE;
-			}
-			return CallResult.PROGRESS;
+			items.take(player, leader, false);
+			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
 		return CallResult.NONE;
 	}

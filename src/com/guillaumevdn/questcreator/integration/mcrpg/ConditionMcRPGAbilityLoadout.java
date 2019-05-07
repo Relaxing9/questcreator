@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 
 import us.eunoians.mcrpg.players.PlayerManager;
@@ -44,14 +45,14 @@ public class ConditionMcRPGAbilityLoadout extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		UnlockedAbilities ability = getAbility(parser);
 		Operation operation = getOperation(parser);
 		return operation.equals(PlayerManager.getPlayer(player.getUniqueId()).getAbilityLoadout().contains(ability) ? Operation.HAS : Operation.HAS_NOT);
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 	// operation

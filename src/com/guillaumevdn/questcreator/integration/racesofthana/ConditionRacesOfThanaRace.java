@@ -11,6 +11,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.zthana.racesofthana.Race;
 import com.zthana.racesofthana.RacesOfThana;
@@ -35,14 +36,14 @@ public class ConditionRacesOfThanaRace extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		String raceName = getRaceName(parser);
 		Race race = ((RacesOfThana) Utils.getPlugin("RacesOfThana")).getRaceHandler().getRace(null);
 		return race == null ? false : race.getName().equals(raceName);
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 }

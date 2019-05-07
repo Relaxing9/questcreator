@@ -39,7 +39,7 @@ public class ArgStart extends CommandArgument {
 				for (Player target : Utils.getOnlinePlayers()) {
 					// attempt start
 					boolean self = sender.getName().equalsIgnoreCase(target.getName());
-					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, null);
+					QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, Utils.asList(target), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
 				}
 			}
 			// target
@@ -48,7 +48,7 @@ public class ArgStart extends CommandArgument {
 				if (target != null) {
 					// attempt start
 					boolean self = sender.getName().equalsIgnoreCase(target.getName());
-					QuestCreator.inst().getQuestManager().attemptQuestAwaiting(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, null);
+					QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, self ? StartCause.COMMAND : StartCause.COMMAND_ADMIN, target, Utils.asList(target), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
 				}
 			}
 		}

@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.module.object.type.npc;
+package com.guillaumevdn.questcreator.module.object.type.server;
 
 import java.util.List;
 
@@ -9,13 +9,14 @@ import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.GUser;
 import com.guillaumevdn.gcore.data.ModifiedNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -27,14 +28,19 @@ import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
-public class ObjectServerNpcSetName extends TimerObject {
+public class ObjectServerNpcSetEquipment extends TimerObject {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private PPString npcName = addComponent(new PPString("npc_name", this, "GuillaumeVDN", false, 19, EditorGUI.ICON_STRING, GLocale.GUI_GENERIC_EDITOR_NPC_NAMELORE.getLines()));
+	private CPItem heldItem = addComponent(new CPItem("held_item", this, false, 19, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem heldItemOff = addComponent(new CPItem("held_item_off", this, false, 20, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem boots = addComponent(new CPItem("boots", this, false, 21, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem leggings = addComponent(new CPItem("leggings", this, false, 22, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem chestplate = addComponent(new CPItem("chestplate", this, false, 23, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem helmet = addComponent(new CPItem("helmet", this, false, 24, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
 
-	public ObjectServerNpcSetName(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QObjectType.SERVER_NPC_SET_NAME, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ObjectServerNpcSetEquipment(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_NPC_SET_EQUIPMENT, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
@@ -46,12 +52,52 @@ public class ObjectServerNpcSetName extends TimerObject {
 		return npc.getParsedValue(parser);
 	}
 
-	public PPString getNpcName() {
-		return npcName;
+	public CPItem getHeldItem() {
+		return heldItem;
 	}
 
-	public String getNpcName(Player parser) {
-		return npcName.getParsedValue(parser);
+	public ItemData getHeldItem(Player parser) {
+		return heldItem.getParsedValue(parser);
+	}
+
+	public CPItem getHeldItemOff() {
+		return heldItemOff;
+	}
+
+	public ItemData getHeldItemOff(Player parser) {
+		return heldItemOff.getParsedValue(parser);
+	}
+
+	public CPItem getBoots() {
+		return boots;
+	}
+
+	public ItemData getBoots(Player parser) {
+		return boots.getParsedValue(parser);
+	}
+
+	public CPItem getLeggings() {
+		return leggings;
+	}
+
+	public ItemData getLeggings(Player parser) {
+		return leggings.getParsedValue(parser);
+	}
+
+	public CPItem getChestplate() {
+		return chestplate;
+	}
+
+	public ItemData getChestplate(Player parser) {
+		return chestplate.getParsedValue(parser);
+	}
+
+	public CPItem getHelmet() {
+		return helmet;
+	}
+
+	public ItemData getHelmet(Player parser) {
+		return helmet.getParsedValue(parser);
 	}
 
 	// methods
@@ -70,7 +116,13 @@ public class ObjectServerNpcSetName extends TimerObject {
 			return CallResult.COMPLETE;
 		}
 		// for all users
-		final String name = getNpcName(leader);
+		final ItemData heldItem = getHeldItem(leader);
+		final ItemData heldItemOff = getHeldItemOff(leader);
+		final ItemData boots = getBoots(leader);
+		final ItemData leggings = getLeggings(leader);
+		final ItemData chestplate = getChestplate(leader);
+		final ItemData helmet = getHelmet(leader);
+		final ItemData[] items = { heldItem, heldItemOff, boots, leggings, chestplate, helmet };
 		final Boolean shown = npcData.getShown(leader);
 		for (final UserInfo info : quest.getUsers()) {
 			new GUserOperator(info) {
@@ -79,14 +131,14 @@ public class ObjectServerNpcSetName extends TimerObject {
 					// change data
 					ModifiedNpcData modif = user.getNpc(npcId);
 					if (modif == null) modif = new ModifiedNpcData(npcId, shown);
-					modif.setName(name);
+					modif.setItems(items);
 					user.updateNpc(npcId, modif);
 					// online, rename
 					Player player = info.toPlayer();
 					if (player != null) {
 						Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
 						if (npc != null) {
-							npc.rename(name);
+							npc.setItems(items);
 						}
 					}
 				}

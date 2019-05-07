@@ -13,6 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 
 import su.nightexpress.quantumrpg.api.ItemAPI;
@@ -65,7 +66,7 @@ public class ConditionQuantumRPGItem extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest quest) {
 		Operation operation = getOperation(parser);
 		EModule module = getModule(parser);
 		String itemName = getItemName(parser);
@@ -80,7 +81,7 @@ public class ConditionQuantumRPGItem extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 		if (getTakeAfterCompletion(parser)) {
 			Operation operation = getOperation(parser);
 			if (operation.equals(Operation.HAS)) {

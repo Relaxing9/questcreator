@@ -68,10 +68,10 @@ public class CPConditions extends ContainerParseable {
 
 	// methods
 	public boolean isValid(Quest quest, boolean errorMessage) {
-		return isValid(quest.getLeader().toPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), errorMessage);
+		return isValid(quest.getLeader().toPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), errorMessage, quest);
 	}
 
-	public boolean isValid(Player leader, Collection<Player> allPlayers, boolean errorMessage) {
+	public boolean isValid(Player leader, Collection<Player> allPlayers, boolean errorMessage, Quest quest) {
 		// no conditions
 		if (conditions.getElements().isEmpty()) {
 			return true;
@@ -82,7 +82,7 @@ public class CPConditions extends ContainerParseable {
 		List<Condition> valid = new ArrayList<Condition>(), invalid = new ArrayList<Condition>();
 		for (Condition condition : conditions.getElements().values()) {
 			QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
-			((restrictedRole == null ? condition.isValid(allPlayers, leader) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader) : condition.isValid(coopPlayers, leader)))
+			((restrictedRole == null ? condition.isValid(allPlayers, leader, quest) : (restrictedRole.equals(QuestUserRole.LEADER) ? condition.isValid(leader, leader, quest) : condition.isValid(coopPlayers, leader, quest)))
 					? valid : invalid).add(condition);
 		}
 		// success
@@ -108,21 +108,21 @@ public class CPConditions extends ContainerParseable {
 	}
 
 	public void take(Quest quest, TakeContext context) {
-		take(quest.getLeader().toPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), context);
+		take(quest.getLeader().toPlayer(), UserInfo.getOnlinePlayers(quest.getUsers()), context, quest);
 	}
 
-	public void take(Player leader, Collection<Player> allPlayers, TakeContext context) {
+	public void take(Player leader, Collection<Player> allPlayers, TakeContext context, Quest quest) {
 		List<Player> coopPlayers = Utils.asList(allPlayers);
 		coopPlayers.remove(leader);
 		for (Condition condition : getConditions().getElements().values()) {
 			if (context.equals(TakeContext.AFTER_COMPLETION) ? condition.getTakeAfterCompletion(leader) : context.equals(TakeContext.FORCE)) {
 				QuestUserRole restrictedRole = condition.getOnlyForRole(leader);
 				if (restrictedRole == null) {
-					condition.take(allPlayers, leader);
+					condition.take(allPlayers, leader, quest);
 				} else if (restrictedRole.equals(QuestUserRole.LEADER)) {
-					condition.take(leader, leader);
+					condition.take(leader, leader, quest);
 				} else {
-					condition.take(coopPlayers, leader);
+					condition.take(coopPlayers, leader, quest);
 				}
 			}
 		}

@@ -15,18 +15,6 @@ import com.guillaumevdn.questcreator.module.object.type.ObjectDivergePhysical;
 import com.guillaumevdn.questcreator.module.object.type.ObjectGroup;
 import com.guillaumevdn.questcreator.module.object.type.ObjectNoAction;
 import com.guillaumevdn.questcreator.module.object.type.ObjectRandom;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectPlayerNpcAttack;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectPlayerNpcInteract;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcHide;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcMove;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcMoveWait;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcSetEquipment;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcSetName;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcSetSkin;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcSetStatus;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcSetTargetDistance;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcShow;
-import com.guillaumevdn.questcreator.module.object.type.npc.ObjectServerNpcTeleport;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerAchievementAward;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerBedEnter;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerBedLeave;
@@ -38,8 +26,10 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerBucke
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerButtonClick;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerChat;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerChatVariable;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerConnect;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerContainerManipulate;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerDie;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerDisconnect;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerElytraLand;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerFallDistance;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerFish;
@@ -54,12 +44,15 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemP
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJump;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJumpHorse;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerLeverClick;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerLogStrip;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobDismount;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobKill;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobMount;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobShear;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobSpawnEgg;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerMobTame;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerNpcAttack;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerNpcInteract;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPlayerKill;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPortalEnter;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPortalExit;
@@ -98,6 +91,16 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerMobKi
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerMobSpawn;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerMobTeleport;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerMoneyChange;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcHide;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcMove;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcMoveWait;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcSetEquipment;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcSetName;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcSetSkin;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcSetStatus;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcSetTargetDistance;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcShow;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerNpcTeleport;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerParticlesDisplay;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlayerClear;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlayerDamage;
@@ -133,8 +136,10 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_BUTTON_CLICK = registerType("PLAYER_BUTTON_CLICK", ObjectPlayerButtonClick.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_CHAT = registerType("PLAYER_CHAT", ObjectPlayerChat.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_CHAT_VARIABLE = registerType("PLAYER_CHAT_VARIABLE", ObjectPlayerChatVariable.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_CONNECT = registerType("PLAYER_CONNECT", ObjectPlayerConnect.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_CONTAINER_MANIPULATE = registerType("PLAYER_CONTAINER_MANIPULATE", ObjectPlayerContainerManipulate.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_DIE = registerType("PLAYER_DIE", ObjectPlayerDie.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_DISCONNECT = registerType("PLAYER_DISCONNECT", ObjectPlayerDisconnect.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ELYTRA_LAND = registerType("PLAYER_ELYTRA_LAND", ObjectPlayerElytraLand.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);
 	public static final QObjectType PLAYER_FALL_DISTANCE = registerType("PLAYER_FALL_DISTANCE", ObjectPlayerFallDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_FISH = registerType("PLAYER_FISH", ObjectPlayerFish.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -149,6 +154,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_JUMP = registerType("PLAYER_JUMP", ObjectPlayerJump.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_JUMP_HORSE = registerType("PLAYER_JUMP_HORSE", ObjectPlayerJumpHorse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);
 	public static final QObjectType PLAYER_LEVER_CLICK = registerType("PLAYER_LEVER_CLICK", ObjectPlayerLeverClick.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_LOG_STRIP = registerType("PLAYER_LOG_STRIP", ObjectPlayerLogStrip.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_MOB_DISMOUNT = registerType("PLAYER_MOB_DISMOUNT", ObjectPlayerMobDismount.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_MOB_KILL = registerType("PLAYER_MOB_KILL", ObjectPlayerMobKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_MOB_MOUNT = registerType("PLAYER_MOB_MOUNT", ObjectPlayerMobMount.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -220,15 +226,15 @@ public final class QObjectType implements Comparable<QObjectType> {
 
 	// registration
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed) {
-		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13_2);
+		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, String... requiredPlugins) {
-		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13_2, requiredPlugins);
+		return registerType(id, objectClass, category, locationNeed, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, ServerVersion minVersion, String... requiredPlugins) {
-		return registerType(id, objectClass, category, locationNeed, minVersion, ServerVersion.MC_1_13_2, requiredPlugins);
+		return registerType(id, objectClass, category, locationNeed, minVersion, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
 	public static QObjectType registerType(String id, Class<? extends QObject> objectClass, Category category, CPLocation.Need locationNeed, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {

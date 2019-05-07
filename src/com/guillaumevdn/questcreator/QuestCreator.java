@@ -84,8 +84,15 @@ import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.quest.QuestManager;
-import com.guillaumevdn.questcreator.task.TaskMinute;
-import com.guillaumevdn.questcreator.task.TaskSecond;
+import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
+import com.guillaumevdn.questcreator.task.CameraModeTask;
+import com.guillaumevdn.questcreator.task.CitizensGoalsCleanupTask;
+import com.guillaumevdn.questcreator.task.ParticlesUpdateTask;
+import com.guillaumevdn.questcreator.task.PoolsStartTask;
+import com.guillaumevdn.questcreator.task.QuestQueuesStartTask;
+import com.guillaumevdn.questcreator.task.QuestTimerUpdateTask;
+import com.guillaumevdn.questcreator.task.QuestsCancelTask;
+import com.guillaumevdn.questcreator.task.QuestsStartTask;
 import com.guillaumevdn.questcreator.util.AdapterFollowedObjectData;
 import com.guillaumevdn.questcreator.util.AdapterObjectProgression;
 import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
@@ -369,9 +376,8 @@ public class QuestCreator extends GPlugin {
 
 	// misc
 	private boolean advancedDebug = false;
-	private BukkitTask secondTask = null, minuteTask = null;
+	private List<BukkitTask> tasks = null;
 	private int maxConcurrentQuestsPerPlayer = 1;
-	private int questJournalHotbarSlot = 8;
 
 	// get
 	/**
@@ -400,13 +406,6 @@ public class QuestCreator extends GPlugin {
 	 */
 	public int getMaxConcurrentQuestsPerPlayer() {
 		return maxConcurrentQuestsPerPlayer;
-	}
-
-	/**
-	 * @return the journal hotbar slot
-	 */
-	public int getQuestJournalHotbarSlot() {
-		return questJournalHotbarSlot;
 	}
 
 	// methods
@@ -494,7 +493,6 @@ public class QuestCreator extends GPlugin {
 		// settings
 		advancedDebug = getConfiguration().getBoolean("detailed_debug_informations", false);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
-		questJournalHotbarSlot = getConfiguration().getInt("quest_journal_hotbar_slot", 8);
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
@@ -627,9 +625,18 @@ public class QuestCreator extends GPlugin {
 		isFirstEnable = false;
 
 		// tasks
-		debug("Starting tasks in five seconds");
-		secondTask = new TaskSecond().runTaskTimer(this, 100L, 20L);
-		minuteTask = new TaskMinute().runTaskTimer(this, 100L, 1200L);
+		debug("Starting tasks soon");
+		tasks = Utils.asList(
+				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
+				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
+				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
+				new ParticlesUpdateTask().runTaskTimer(this, 100L, 40L),// update particles every 2 seconds
+				new PoolsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start pools every minute
+				new QuestQueuesStartTask().runTaskTimer(this, 100L, 20L * 60L),// update quest queues every minute
+				new QuestsCancelTask().runTaskTimer(this, 100L, 20L * 60L),// cancel inactive quests every minute
+				new QuestsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start quests every minute
+				new QuestTimerUpdateTask().runTaskTimer(this, 100L, 20L)// update quests with timer every second
+				);
 
 		// events
 		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);
@@ -680,12 +687,12 @@ public class QuestCreator extends GPlugin {
 		PlaceholderParser.unregister("questcreator_globalvariables");
 		PlaceholderParser.unregister("questcreator_variables");
 		// Cancel tasks
-		if (secondTask != null) {
-			secondTask.cancel();
+		for (BukkitTask task : tasks) {
+			if (!task.isCancelled()) {
+				task.cancel();
+			}
 		}
-		if (minuteTask != null) {
-			minuteTask.cancel();
-		}
+		tasks.clear();
 		// cleanup npc goals
 		if (integrationCitizens != null) {
 			integrationCitizens.cleanupNpcGoals(true);

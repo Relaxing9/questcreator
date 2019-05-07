@@ -1,24 +1,21 @@
-package com.guillaumevdn.questcreator.module.object.type.npc;
+package com.guillaumevdn.questcreator.module.object.type.server;
 
 import java.util.List;
 
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.GUser;
 import com.guillaumevdn.gcore.data.ModifiedNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
-import com.guillaumevdn.gcore.lib.npc.NpcStatus;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -28,14 +25,13 @@ import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
-public class ObjectServerNpcSetStatus extends TimerObject {
+public class ObjectServerNpcTeleport extends TimerObject {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private PPEnumList<NpcStatus> status = addComponent(new PPEnumList<NpcStatus>("status", this, Utils.emptyList(), NpcStatus.class, "npc status", false, 19, EditorGUI.ICON_NUMBER, GLocale.GUI_GENERIC_EDITOR_NPC_STATUSLORE.getLines()));
 
-	public ObjectServerNpcSetStatus(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QObjectType.SERVER_NPC_SET_STATUS, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ObjectServerNpcTeleport(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, QObjectType.SERVER_NPC_TELEPORT, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
@@ -47,54 +43,49 @@ public class ObjectServerNpcSetStatus extends TimerObject {
 		return npc.getParsedValue(parser);
 	}
 
-	public PPEnumList<NpcStatus> getStatus() {
-		return status;
-	}
-
-	public List<NpcStatus> getStatus(Player parser) {
-		return status.getParsedValue(parser);
-	}
-
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression branch, ObjectProgression progress) {
+	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
-		final Integer npcId = Utils.integerOrNull(npcData.getId());
+		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
+		final Integer npcId = getNpc(leader);
+		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(npcId);
 		// unknown npc
 		if (npcData == null || npcId == null) {
 			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
-		// for all users
-		final List<NpcStatus> status = getStatus(leader);
-		final Boolean shown = npcData.getShown(leader);
+		// for users
+		final Location location = getLocation().getLocationOrRandom(leader, online, leader);
 		for (final UserInfo info : quest.getUsers()) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
-					// change data
+					// change location
 					ModifiedNpcData modif = user.getNpc(npcId);
-					if (modif == null) modif = new ModifiedNpcData(npcId, shown);
-					modif.setStatus(Utils.asSet(status));
+					if (modif == null) modif = new ModifiedNpcData(npcId, true);
+					modif.setShown(true);
+					modif.setLocation(location);
 					user.updateNpc(npcId, modif);
-					// online, change status
+					// online, teleport
 					Player player = info.toPlayer();
 					if (player != null) {
-						Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
-						if (npc != null) {
-							npc.setStatus(status);
+						if (!GCore.inst().getNpcManager().spawnNpc(player, npcId, npcData, null)) {
+							Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
+							if (npc != null) {
+								npc.teleport(location);
+							}
 						}
 					}
 				}
 			}.operate();
 		}
-		// complete
-		progress.setCurrent(1D);
+		// success
+		progress.setCurrent(1d);
 		return CallResult.COMPLETE;
 	}
 

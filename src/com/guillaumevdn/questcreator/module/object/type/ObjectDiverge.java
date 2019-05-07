@@ -107,7 +107,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 					}
 				}
 				// send text
-				String text = Utils.fillPlaceholderAPI(leader, replacer.apply(redo ? divergence.getRedoText(leader) : divergence.getText(leader)));
+				String text = Utils.random(Utils.fillPlaceholderAPI(leader, replacer.apply(redo ? divergence.getRedoText(leader) : divergence.getText(leader))));
 				for (Player pl : online) {
 					String hover = pl.equals(leader) ? text : cantChoose;
 					String command = pl.equals(leader) ? "/questcreator system -a:diverge -p:" + pl.getName() + " -q:" + quest.getModel().getId() + " -b:" + activeBranch.getBranchId() + " -o:" + getId() + " -d:" + divergence.getId() : null;

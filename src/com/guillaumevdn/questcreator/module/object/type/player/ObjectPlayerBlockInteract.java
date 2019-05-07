@@ -13,7 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -29,7 +29,7 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> {
 
 	// base
-	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private LPItem items = addComponent(new LPItem("items", this, false, 20, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPEnum<ClickType> clickType = addComponent(new PPEnum<ClickType>("click_type", this, null, ClickType.class, "click type", false, 21, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CLICKTYPELORE.getLines()));
@@ -40,12 +40,17 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 	}
 
 	// get
-	public PPMat getBlockType() {
+	public PPMatList getBlockType() {
 		return blockType;
 	}
 
-	public Mat getBlockType(Player parser) {
+	public List<Mat> getBlockType(Player parser) {
 		return blockType.getParsedValue(parser);
+	}
+
+	public boolean isBlockType(Mat mat, Player parser) {
+		List<Mat> types = getBlockType(parser);
+		return types != null ? types.contains(mat) : true;
 	}
 
 	public PPInteger getAmount() {
@@ -87,10 +92,9 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 		if (event.getAction().toString().contains("CLICK_BLOCK")) {
 			Block block = event.getClickedBlock();
 			Player leader = quest.getLeader().toPlayer();
-			Mat blockType = getBlockType(leader);
 			ClickType clickType = getClickType(leader);
 			if (getLocation().isValid(block.getLocation(), player, leader)
-					&& (blockType != null ? blockType.isMat(block) : true)
+					&& isBlockType(Mat.from(block), leader)
 					&& items.contains(player, leader)
 					&& (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
 				// watcher
@@ -107,11 +111,8 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 				}
 				// progress
 				progress.alterCurrent(1D);
-				if (progress.isComplete()) {
-					items.take(player, leader, false);
-					return CallResult.COMPLETE;
-				}
-				return CallResult.PROGRESS;
+				items.take(player, leader, false);
+				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 		}
 		return CallResult.NONE;

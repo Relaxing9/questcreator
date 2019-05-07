@@ -71,7 +71,7 @@ public class ConditionQuestWentthroughObject extends Condition {
 
 	// methods
 	@Override
-	public boolean isValid(Player player, Player parser) {
+	public boolean isValid(Player player, Player parser, Quest q) {
 		// get
 		Model quest = getQuest(parser);
 		if (quest == null) return false;
@@ -116,7 +116,7 @@ public class ConditionQuestWentthroughObject extends Condition {
 	}
 
 	@Override
-	public void take(Player player, Player parser) {
+	public void take(Player player, Player parser, Quest quest) {
 	}
 
 }
