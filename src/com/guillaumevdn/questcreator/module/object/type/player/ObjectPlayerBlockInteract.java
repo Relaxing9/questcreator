@@ -111,11 +111,8 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 				}
 				// progress
 				progress.alterCurrent(1D);
-				if (progress.isComplete()) {
-					items.take(player, leader, false);
-					return CallResult.COMPLETE;
-				}
-				return CallResult.PROGRESS;
+				items.take(player, leader, false);
+				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 		}
 		return CallResult.NONE;

@@ -1181,6 +1181,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Quantità di volte che l'azione", "&7 deve essere ripetuta")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMAMOUNTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMAMOUNTLORE", file,
+			"en_US", Utils.asList("&7Item amount"),
+			"fr_FR", Utils.asList("&7Montant de l'itme")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE", file,
 			"en_US", Utils.asList("&7Value modifier"),
