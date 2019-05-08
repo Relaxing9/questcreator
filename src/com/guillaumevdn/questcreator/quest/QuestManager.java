@@ -888,6 +888,7 @@ public class QuestManager {
 	 * Attempt to update the scoreboard for a player (if config option is toggled)
 	 */
 	public void updateScoreboard(final Player player) {
+		if (!player.isOnline()) return;
 		new Handler() {
 			@Override
 			public void execute() {
