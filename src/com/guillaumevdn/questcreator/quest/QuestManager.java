@@ -685,7 +685,7 @@ public class QuestManager {
 				for (QCUser user : users) {
 					PoolData data = user.getPoolData(pool.getId());
 					PoolDataFrame frame = data != null ? data.getFrame(currentTimePeriod.getA().getId()) : null;
-					if (frame != null && !frame.getLastPeriod().isStartClose(currentTimePeriod.getB())) {// has frame and is current
+					if (frame != null && frame.getLastPeriod().isStartClose(currentTimePeriod.getB())) {// has frame and is current
 						int tokens = frame.getTokens(model.getId());
 						if (tokens > 0) {// has tokens
 							frame.setTokens(model.getId(), tokens - 1);
