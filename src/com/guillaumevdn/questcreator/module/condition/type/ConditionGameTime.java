@@ -43,8 +43,14 @@ public class ConditionGameTime extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
-		long now = player.getWorld().getTime();
-		return now > getStartTicks(parser) && now < getEndTicks(parser);
+		long now = player.getWorld().getTime();// 0 to 24000
+		long start = getStartTicks(parser);
+		long end = getEndTicks(parser);
+		if (end < start) {// going through 2 mc 'tick days' (end is after start, for example start: 23000 / end: 7000)
+			return now > end || now < start;
+		} else {// during a mc 'tick day' (for example start: 7000 / end: 23000)
+			return now > start && now < end;
+		}
 	}
 
 	@Override
