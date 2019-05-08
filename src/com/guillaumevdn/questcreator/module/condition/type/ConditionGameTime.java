@@ -47,7 +47,7 @@ public class ConditionGameTime extends Condition {
 		long start = getStartTicks(parser);
 		long end = getEndTicks(parser);
 		if (end < start) {// going through 2 mc 'tick days' (end is after start, for example start: 23000 / end: 7000)
-			return now > end || now < start;
+			return now > start || now < end;
 		} else {// during a mc 'tick day' (for example start: 7000 / end: 23000)
 			return now > start && now < end;
 		}
