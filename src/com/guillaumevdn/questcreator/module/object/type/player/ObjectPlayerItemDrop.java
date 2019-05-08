@@ -57,7 +57,12 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 		if (getLocation().isValid(drop.getLocation(), false, player, leader) && item.isValid(drop.getItemStack(), false, leader)) {
 			progress.alterCurrent(drop.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {
-				drop.remove();
+				int newAmount = item.getAmount(leader) - drop.getItemStack().getAmount();
+				if (newAmount > 0) {
+					drop.getItemStack().setAmount(newAmount);
+				} else {
+					drop.remove();
+				}
 			}
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
