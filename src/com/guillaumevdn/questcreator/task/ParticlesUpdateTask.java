@@ -13,7 +13,7 @@ public class ParticlesUpdateTask extends BukkitRunnable {
 	@Override
 	public void run() {
 		//Bukkit.getLogger().info("[QCDEBUG] START -------------------------------------------------");
-		long start = System.currentTimeMillis();
+		//long start = System.currentTimeMillis();
 		//Bukkit.getLogger().info("[QCDEBUG] Starting particles update task run at ms " + start);
 		//Bukkit.getLogger().info("[QCDEBUG] Processing " + QuestCreator.inst().getModuleManager().getActivators().size() + " activators");
 		

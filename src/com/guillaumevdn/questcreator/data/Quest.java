@@ -538,8 +538,8 @@ public class Quest extends DataElement {
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (event == null && gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
 			Pair<BranchProgression, QObject> gpsObj = getActivePlayerObject();
-			CPLocation locSetting = gpsObj.getB().getLocation();
-			if (gpsObj != null && locSetting != null) {
+			CPLocation locSetting = gpsObj != null ? gpsObj.getB().getLocation() : null;
+			if (locSetting != null) {
 				Location center = locSetting.getClosestLocationFor(leader, leader);
 				// create GPS
 				if (center != null && (lastGps == null || (!lastGps.getA().equals(gpsObj.getA().getBranchId()) || !lastGps.getB().equals(gpsObj.getB().getId())))) {
