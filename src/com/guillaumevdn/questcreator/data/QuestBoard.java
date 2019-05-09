@@ -245,7 +245,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					Quest quest = new Quest(uuid);
 					quest.jsonPull();
 					// remove if model is invalid
-					if (QuestCreator.inst().getModuleManager().getModel(quest.getModel().getId()) == null) {
+					if (QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
 						toDelete.add(quest);
 						if (!cleanModels.contains(quest.getModel().getId())) cleanModels.add(quest.getModel().getId());
 					}

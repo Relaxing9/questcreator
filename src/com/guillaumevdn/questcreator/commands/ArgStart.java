@@ -74,7 +74,7 @@ public class ArgStart extends CommandArgument {
 					return;
 				}
 				// start
-				awaiting.start(true);
+				QuestCreator.inst().getQuestManager().startQuest(awaiting, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
 			}
 		}
 	}

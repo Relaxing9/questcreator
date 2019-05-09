@@ -123,7 +123,7 @@ public class Quest extends DataElement {
 
 	/**
 	 * @return the quest model
-	 * @throws QuestError if the model doesn't exist anymore
+	 * @throws QuestError if the model doesn't exist anymore, and stops the quest
 	 */
 	public Model getModel() throws QuestError {
 		if (model == null) {
@@ -134,6 +134,13 @@ public class Quest extends DataElement {
 			throw new QuestError("Could not find model " + modelId + ", stopped quest.");
 		}
 		return model;
+	}
+
+	/**
+	 * @return the quest model id (please use {@link #getModel()} in most cases though)
+	 */
+	public String getModelId() {
+		return modelId;
 	}
 
 	/**
@@ -531,8 +538,8 @@ public class Quest extends DataElement {
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (event == null && gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
 			Pair<BranchProgression, QObject> gpsObj = getActivePlayerObject();
-			CPLocation locSetting = gpsObj.getB().getLocation();
-			if (gpsObj != null && locSetting != null) {
+			CPLocation locSetting = gpsObj != null ? gpsObj.getB().getLocation() : null;
+			if (locSetting != null) {
 				Location center = locSetting.getClosestLocationFor(leader, leader);
 				// create GPS
 				if (center != null && (lastGps == null || (!lastGps.getA().equals(gpsObj.getA().getBranchId()) || !lastGps.getB().equals(gpsObj.getB().getId())))) {
@@ -825,12 +832,17 @@ public class Quest extends DataElement {
 		if (stopping) {
 			return;
 		}
-		stopping = true;
 
-		// remove quest and file first, so if there's any error during the execution of code below, it's safe
+		// assign stopped state
+		stopping = true;
+		this.state = QuestState.ENDED;
+		this.ended = System.currentTimeMillis();
+		this.stopCause = stopCause;
+
+		// remove quest and file
 		QuestCreator.inst().getData().getQuests().delete(this.getUniqueId());
 
-		// camera mode settings
+		// reset camera mode
 		if (isCameraMode()) {
 			for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 				// update fly settings
@@ -843,114 +855,117 @@ public class Quest extends DataElement {
 			}
 		}
 
-		// post objects
-		if (executePostObjects) {
-			try {
-				if (succeed) {
-					for (QObject object : getModel().getSuccessObjects().getElements().values()) {
-						runPostObject(object, "Couldn't execute success object " + object.getId() + " for quest " + getModel().getId());
-					}
-				} else {
-					for (QObject object : getModel().getFailObjects().getElements().values()) {
-						runPostObject(object, "Couldn't execute fail object " + object.getId() + " for quest " + getModel().getId());
-					}
-				}
-			} catch (Throwable exception) {
-				exception.printStackTrace();
-				QuestCreator.inst().error("Couldn't execute " + (succeed ? "success" : "fail") + " objects for quest " + getModel().getId());
-			}
-		}
-
-		// cancel objects
-		if (executeCancelObjects) {
-			try {
-				for (QObject object : getModel().getCancelObjects().getElements().values()) {
-					runPostObject(object, "Couldn't execute cancel object " + object.getId() + " for quest " + getModel().getId());
-				}
-			} catch (Throwable exception) {
-				exception.printStackTrace();
-				QuestCreator.inst().error("Couldn't execute cancel objects for quest " + getModel().getId());
-			}
-		}
-
-		// assign stopped state
-		this.state = QuestState.ENDED;
-		this.ended = System.currentTimeMillis();
-		this.stopCause = stopCause;
-
-		// stop gps
+		// more things if model isn't null
 		Player leader = getLeader().toPlayer();
-		Boolean gpsEnable = getModel().getGpsEnable(leader);
-		if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
-			QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
-		}
-
-		// parse cooldown
-		Cooldown cooldown = getModel().getCooldown(leader);
-		QuestUserRole cooldownRole = getModel().getCooldownOnlyForRole(leader);
-		long cooldownMillis = -1L;
-		if (cooldown != null) {
-			if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
-				cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
-			}
-		}
-
-		// players
-		QuestUserRole completeRole = getModel().getCompleteOnlyForRole(leader);
-		for (UserInfo user : users.keySet()) {
-			QCUser qcUser = QCUser.get(user);
-			if (qcUser != null) {
-				// cooldown
-				boolean save = false;
-				if (cooldownMillis > -1L && (cooldownRole == null ? true : hasRole(user, cooldownRole))) {
-					qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis, false);
-					save = true;
-				}
-				// succeed, so set completed
-				if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
-					qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause), false);
-					save = true;
-				}
-				// save
-				if (save) {
-					qcUser.pushAsync();
-				}
-			}
-
-			// message
-			Player player = user.toPlayer();
-			if (player != null && getModel().getSendStatusMessage(leader)) {
-				if (succeed) {
-					QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", getModel().getName(player));
-				} else {
-					Integer timeLimit = getModel().getTimeLimit(player);
-					if (stopCause.equals(StopCause.TIME_LIMIT)) {
-						QCLocale.MSG_QUESTCREATOR_QUESTENDMAXTIME.send(player, "{quest}", getModel().getName(player), "{time}", Utils.formatDurationSeconds(timeLimit * 60));
+		if (model != null) {
+			// post objects
+			if (executePostObjects) {
+				try {
+					if (succeed) {
+						for (QObject object : model.getSuccessObjects().getElements().values()) {
+							runPostObject(object, "Couldn't execute success object " + object.getId() + " for quest " + model.getId());
+						}
 					} else {
-						QCLocale.MSG_QUESTCREATOR_QUESTEND.send(player, "{quest}", getModel().getName(player));
+						for (QObject object : model.getFailObjects().getElements().values()) {
+							runPostObject(object, "Couldn't execute fail object " + object.getId() + " for quest " + model.getId());
+						}
+					}
+				} catch (Throwable exception) {
+					exception.printStackTrace();
+					QuestCreator.inst().error("Couldn't execute " + (succeed ? "success" : "fail") + " objects for quest " + model.getId());
+				}
+			}
+
+			// cancel objects
+			if (executeCancelObjects && model != null) {
+				try {
+					for (QObject object : model.getCancelObjects().getElements().values()) {
+						runPostObject(object, "Couldn't execute cancel object " + object.getId() + " for quest " + model.getId());
+					}
+				} catch (Throwable exception) {
+					exception.printStackTrace();
+					QuestCreator.inst().error("Couldn't execute cancel objects for quest " + model.getId());
+				}
+			}
+
+			// stop gps
+			Boolean gpsEnable = model.getGpsEnable(leader);
+			if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
+				QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
+			}
+
+			// parse cooldown
+			Cooldown cooldown = model.getCooldown(leader);
+			QuestUserRole cooldownRole = model.getCooldownOnlyForRole(leader);
+			long cooldownMillis = -1L;
+			if (cooldown != null) {
+				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
+					cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
+				}
+			}
+
+			// players
+			QuestUserRole completeRole = model.getCompleteOnlyForRole(leader);
+			for (UserInfo user : users.keySet()) {
+				QCUser qcUser = QCUser.get(user);
+				if (qcUser != null) {
+					// cooldown
+					boolean save = false;
+					if (cooldownMillis > -1L && (cooldownRole == null ? true : hasRole(user, cooldownRole))) {
+						qcUser.setCooldownEnd(modelId, System.currentTimeMillis() + cooldownMillis, false);
+						save = true;
+					}
+					// succeed, so set completed
+					if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
+						qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause), false);
+						save = true;
+					}
+					// save
+					if (save) {
+						qcUser.pushAsync();
 					}
 				}
-			}
 
-			// stats
-			String stat = succeed ?
-					"questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_ended"
-					: (stopCause.equals(StopCause.END_FAIL) ? "questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_failed" : null);
-			if (stat != null) {
-				StatisticsBoard stats = GCore.inst().getData().getStatistics();
-				stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
-			}
+				// message
+				Player player = user.toPlayer();
+				if (player != null && model.getSendStatusMessage(leader)) {
+					if (succeed) {
+						QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", model.getName(player));
+					} else {
+						Integer timeLimit = model.getTimeLimit(player);
+						if (stopCause.equals(StopCause.TIME_LIMIT)) {
+							QCLocale.MSG_QUESTCREATOR_QUESTENDMAXTIME.send(player, "{quest}", model.getName(player), "{time}", Utils.formatDurationSeconds(timeLimit * 60));
+						} else {
+							QCLocale.MSG_QUESTCREATOR_QUESTEND.send(player, "{quest}", model.getName(player));
+						}
+					}
+				}
 
-			// scoreboard
-			QuestCreator.inst().getQuestManager().updateScoreboard(player);
+				// stats
+				String stat = succeed ?
+						"questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_ended"
+						: (stopCause.equals(StopCause.END_FAIL) ? "questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_failed" : null);
+				if (stat != null) {
+					StatisticsBoard stats = GCore.inst().getData().getStatistics();
+					stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
+				}
+			}
 		}
 
-		// event
-		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));
+		// update scoreboard for players
+		for (UserInfo user : users.keySet()) {
+			Player player = user.toPlayer();
+			if (player != null) {
+				QuestCreator.inst().getQuestManager().updateScoreboard(player);
+			}
+		}
 
 		// log
 		Set<UserInfo> coop = getCoopUsers();
-		QuestCreator.inst().advancedDebug("Stopped quest " + model.getName(leader) + " for leader " + getLeader().toStringName() + (coop != null && !coop.isEmpty() ? " and " + coop.size() + " coop players" + Utils.getPlural(coop.size()): "") + " (" + stopCause.toString() + ")");
+		QuestCreator.inst().advancedDebug("Stopped quest " + (model == null ? modelId : model.getName(leader)) + " for leader " + getLeader().toStringName() + (coop != null && !coop.isEmpty() ? " and " + coop.size() + " coop players" + Utils.getPlural(coop.size()): "") + " (" + stopCause.toString() + ")");
+
+		// event
+		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));
 
 		// update queues
 		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
