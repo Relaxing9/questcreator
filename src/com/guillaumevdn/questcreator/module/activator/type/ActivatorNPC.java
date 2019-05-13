@@ -1,7 +1,9 @@
 package com.guillaumevdn.questcreator.module.activator.type;
 
 import java.util.List;
+import java.util.Map;
 
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
@@ -14,6 +16,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -240,6 +243,60 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		if (effect != null) {
 			ParticleManager.INSTANCE.send(effect, npc.getLocation().clone().add(0D, offy, 0D), 0F, 1, player);
 		}
+	}
+
+	@Override
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+		// no GCore NPCs
+		if (GCore.inst().getNpcManager() == null) {
+			return null;
+		}
+
+		// npc
+		Integer npcId = getNpcId(player);
+		NpcData data = npcId != null ? QuestCreator.inst().getModuleManager().getNpc(npcId) : null;
+		if (data == null) {
+			return null;
+		}
+
+		// not spawned
+		Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
+		if (npc == null || !npc.isSpawned()) {// same world, and we can see it (< 50 blocks away)
+			return null;
+		}
+
+		// location
+		if (!(player.getWorld().equals(npc.getLocation().getWorld()))) {
+			return null;
+		}
+
+		// offset
+		Double offy = getOffY(player);
+		if (offy == null) {
+			return null;
+		}
+
+		// search for particle
+		PlayerStatus status = getStatus(player);
+		ParticleManager.Type effect = null;
+		if (!status.getProgress().isEmpty()) {
+			effect = getParticleProgress(player);
+		} else if (!status.getAvailable().isEmpty()) {
+			effect = getParticleAvailable(player);
+		} else if (!status.getCooldown().isEmpty()) {
+			effect = getParticleCooldown(player);
+		} else if (!status.getUnavailable().isEmpty()){
+			effect = getParticleUnavailable(player);
+		} else if (!status.getCompleted().isEmpty()){
+			effect = getParticleCompleted(player);
+		}
+		if (effect == null) {
+			return null;
+		}
+
+		// return
+		Map<Location, ParticleManager.Type> result = Utils.asMap(npc.getLocation().clone().add(0.5d, offy, 0.5d), effect);
+		return result;
 	}
 
 }
