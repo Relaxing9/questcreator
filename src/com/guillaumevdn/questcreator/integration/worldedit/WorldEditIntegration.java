@@ -24,7 +24,7 @@ public abstract class WorldEditIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, CPLocation.Need.REQUIRED, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_12, "WorldEdit");
+		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, CPLocation.Need.REQUIRED, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13, "WorldEdit");
 		// register
 		QuestCreator.inst().setIntegrationWorldEdit(this);
 	}
