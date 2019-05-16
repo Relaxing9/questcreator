@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.module.activator.type;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.bukkit.Location;
@@ -226,6 +227,49 @@ public class ActivatorPreciseEntity extends Activator implements ParticleAssigna
 		if (effect != null) {
 			ParticleManager.INSTANCE.send(effect, location.clone().add(0D, offy, 0D), 0F, 1, player);
 		}
+	}
+
+	@Override
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+		// entity
+		Entity entity = Utils.getEntityByUUID(getUUID(player));
+		if (entity == null) {
+			return null;
+		}
+
+		// location
+		Location location = entity.getLocation();
+		if (!(player.getWorld().equals(location.getWorld()))) {
+			return null;
+		}
+
+		// offset
+		Double offy = getOffY(player);
+		if (offy == null) {
+			return null;
+		}
+
+		// search for particle
+		PlayerStatus status = getStatus(player);
+		ParticleManager.Type effect = null;
+		if (!status.getProgress().isEmpty()) {
+			effect = getParticleProgress(player);
+		} else if (!status.getAvailable().isEmpty()) {
+			effect = getParticleAvailable(player);
+		} else if (!status.getCooldown().isEmpty()) {
+			effect = getParticleCooldown(player);
+		} else if (!status.getUnavailable().isEmpty()){
+			effect = getParticleUnavailable(player);
+		} else if (!status.getCompleted().isEmpty()){
+			effect = getParticleCompleted(player);
+		}
+		if (effect == null) {
+			return null;
+		}
+
+		// return
+		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0.5d, offy, 0.5d), effect);
+		return result;
 	}
 
 }

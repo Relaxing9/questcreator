@@ -321,7 +321,7 @@ public class QuestCreator extends GPlugin {
 		registerPluginIntegration("RacesOfThana", RacesOfThanaIntegration.class);
 		registerPluginIntegration("SkillAPI", SkillAPIIntegration.class);
 		registerPluginIntegration("WorldEdit", WorldEditIntegration.class, null, ServerVersion.MC_1_12);
-		registerPluginIntegration("WorldGuard", Utils.IS_1_13 ? WorldGuardIntegration113.class : WorldGuardIntegrationLegacy.class);
+		registerPluginIntegration("WorldGuard", ServerVersion.IS_1_13 ? WorldGuardIntegration113.class : WorldGuardIntegrationLegacy.class);
 	}
 
 	// ----------------------------------------------------------------------
@@ -629,7 +629,7 @@ public class QuestCreator extends GPlugin {
 				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
 				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
 				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
-				new ParticlesUpdateTask().runTaskTimer(this, 100L, 40L),// update particles every 2 seconds
+				new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L),// update particles every second
 				new PoolsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start pools every minute
 				new QuestQueuesStartTask().runTaskTimer(this, 100L, 20L * 60L),// update quest queues every minute
 				new QuestsCancelTask().runTaskTimer(this, 100L, 20L * 60L),// cancel inactive quests every minute

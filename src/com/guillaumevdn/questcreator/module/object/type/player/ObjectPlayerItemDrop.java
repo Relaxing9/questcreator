@@ -55,11 +55,11 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 		Item drop = event.getItemDrop();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(drop.getLocation(), false, player, leader) && item.isValid(drop.getItemStack(), false, leader)) {
+			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(drop.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {
-				int newAmount = item.getAmount(leader) - drop.getItemStack().getAmount();
-				if (newAmount > 0) {
-					drop.getItemStack().setAmount(newAmount);
+				if (drop.getItemStack().getAmount() > remaining) {
+					drop.getItemStack().setAmount(drop.getItemStack().getAmount() - remaining);
 				} else {
 					drop.remove();
 				}

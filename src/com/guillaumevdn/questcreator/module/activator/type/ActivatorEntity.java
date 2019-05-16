@@ -1,7 +1,10 @@
 package com.guillaumevdn.questcreator.module.activator.type;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
@@ -222,6 +225,48 @@ public class ActivatorEntity extends Activator implements ParticleAssignable {
 				}
 			}
 		}
+	}
+
+	@Override
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+		// entity name
+		String name = getName(player);
+		if (name == null) {
+			return null;
+		}
+
+		// offset
+		Double offy = getOffY(player);
+		if (offy == null) {
+			return null;
+		}
+
+		// search for particle
+		PlayerStatus status = getStatus(player);
+		ParticleManager.Type effect = null;
+		if (!status.getProgress().isEmpty()) {
+			effect = getParticleProgress(player);
+		} else if (!status.getAvailable().isEmpty()) {
+			effect = getParticleAvailable(player);
+		} else if (!status.getCooldown().isEmpty()) {
+			effect = getParticleCooldown(player);
+		} else if (!status.getUnavailable().isEmpty()){
+			effect = getParticleUnavailable(player);
+		} else if (!status.getCompleted().isEmpty()){
+			effect = getParticleCompleted(player);
+		}
+		if (effect == null) {
+			return null;
+		}
+
+		// return particles
+		Map<Location, ParticleManager.Type> result = new HashMap<Location, ParticleManager.Type>();
+		for (Entity entity : Utils.getEntitiesInBox(player.getLocation(), 32D, 32D, 32D)) {
+			if (name.equals(entity.getCustomName())) {
+				result.put(entity.getLocation().clone().add(0d, offy, 0d), effect);
+			}
+		}
+		return result;
 	}
 
 }

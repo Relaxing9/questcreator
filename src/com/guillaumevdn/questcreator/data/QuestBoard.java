@@ -247,7 +247,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					// remove if model is invalid
 					if (QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
 						toDelete.add(quest);
-						if (!cleanModels.contains(quest.getModel().getId())) cleanModels.add(quest.getModel().getId());
+						if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
 					}
 					// set as active
 					else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
@@ -302,9 +302,9 @@ public class QuestBoard extends DataBoard<Quest> {
 			Quest quest = new Quest(uuid);
 			quest.mysqlPull(set);
 			// remove if model is invalid
-			if (QuestCreator.inst().getModuleManager().getModel(quest.getModel().getId()) == null) {
+			if (QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
 				toDelete.add(quest);
-				if (!cleanModels.contains(quest.getModel().getId())) cleanModels.add(quest.getModel().getId());
+				if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
 			}
 			// set as active
 			else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {

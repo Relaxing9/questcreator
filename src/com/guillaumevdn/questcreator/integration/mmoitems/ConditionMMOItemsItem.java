@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.integration.mmoitems;
 import java.util.List;
 
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -73,16 +72,11 @@ public class ConditionMMOItemsItem extends Condition {
 		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 		String itemId = getItemId(parser);
 		Integer amount = getAmount(parser);
-		int count = 0;
 		ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.getItems().getItem(itemType, itemId)) : null;
 		if (lookItem == null || lookItem.getItemStack() == null) {
 			return false;
 		}
-		for (ItemStack item : player.getInventory().getContents()) {
-			if (lookItem.isSimilar(item)) {
-				count += item.getAmount();
-			}
-		}
+		int count = lookItem.count(player.getInventory());
 		return count > 0 ? (operation.equals(Operation.HAS) && count >= amount) : operation.equals(Operation.HAS_NOT);
 	}
 
@@ -94,24 +88,12 @@ public class ConditionMMOItemsItem extends Condition {
 				String rawItemType = getItemType(parser);
 				Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 				String itemId = getItemId(parser);
-				ItemData lookItem = new ItemData(null, MMOItems.getItems().getItem(itemType, itemId));
 				Integer amount = getAmount(parser);
-				int count = amount;
-				for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
-					ItemStack item = player.getInventory().getItem(slot);
-					if (item != null && lookItem.isSimilar(item)) {
-						int newCount = item.getAmount() - count;
-						if (newCount <= 0) {
-							count = -newCount;
-							player.getInventory().setItem(slot, null);
-						} else {
-							count = 0;
-							item.setAmount(newCount);
-							player.getInventory().setItem(slot, item);
-						}
-					}
-					if (count == 0) break;
+				ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.getItems().getItem(itemType, itemId)) : null;
+				if (lookItem == null || lookItem.getItemStack() == null) {
+					return;
 				}
+				lookItem.remove(player.getInventory(), amount);
 			}
 		}
 	}

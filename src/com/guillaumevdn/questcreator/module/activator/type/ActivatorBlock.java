@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.module.activator.type;
 
 import java.util.List;
+import java.util.Map;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -13,6 +14,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPLocation;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.module.activator.Activator;
@@ -231,6 +233,48 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 		if (effect != null) {
 			ParticleManager.INSTANCE.send(effect, location.clone().add(0.5D, offy, 0.5D), 0F, 1, player);
 		}
+	}
+
+	@Override
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+		// location
+		Location location = getBlock(player);
+		if (location == null) {
+			return null;
+		}
+
+		// location
+		if (!(player.getWorld().equals(location.getWorld()))) {
+			return null;
+		}
+
+		// offset
+		Double offy = getOffY(player);
+		if (offy == null) {
+			return null;
+		}
+
+		// search for particle
+		PlayerStatus status = getStatus(player);
+		ParticleManager.Type effect = null;
+		if (!status.getProgress().isEmpty()) {
+			effect = getParticleProgress(player);
+		} else if (!status.getAvailable().isEmpty()) {
+			effect = getParticleAvailable(player);
+		} else if (!status.getCooldown().isEmpty()) {
+			effect = getParticleCooldown(player);
+		} else if (!status.getUnavailable().isEmpty()){
+			effect = getParticleUnavailable(player);
+		} else if (!status.getCompleted().isEmpty()){
+			effect = getParticleCompleted(player);
+		}
+		if (effect == null) {
+			return null;
+		}
+
+		// return
+		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0.5d, offy, 0.5d), effect);
+		return result;
 	}
 
 }
