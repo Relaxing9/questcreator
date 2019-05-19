@@ -9,6 +9,7 @@ import org.bukkit.event.inventory.ClickType;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
+import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -29,7 +30,7 @@ public class EditorMainGUI extends EditorGUI {
 	private EditorMainGUI main = this;
 
 	public EditorMainGUI() {
-		super(QuestCreator.inst(), null, "QuestCreator editor", 9, 8);
+		super(QuestCreator.inst(), null, "QuestCreator editor", 9, GUI.SLOTS_0_TO_8);
 	}
 
 	// methods
@@ -155,7 +156,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create and open sub
-				new EditorRegistrationGUI(QuestCreator.inst(), EditorMainGUI.this, "Registration", 9, 8).open(player);
+				new EditorRegistrationGUI(QuestCreator.inst(), EditorMainGUI.this, "Registration", 9, GUI.SLOTS_0_TO_8).open(player);
 			}
 		});
 		// quest pools

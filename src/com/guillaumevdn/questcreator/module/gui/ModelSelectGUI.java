@@ -18,7 +18,7 @@ public abstract class ModelSelectGUI extends GUI {
 
 	// base
 	public ModelSelectGUI(Player player, Collection<Model> models) {
-		super(QuestCreator.inst(), QCLocale.GUI_QUESTCREATOR_MODELSELECTNAME.getLine(), Utils.getInventorySize(models.size()), 53);
+		super(QuestCreator.inst(), QCLocale.GUI_QUESTCREATOR_MODELSELECTNAME.getLine(), Utils.getInventorySize(models.size()), GUI.SLOTS_0_TO_53);
 		// add models
 		for (final Model model : models) {
 			setRegularItem(new ClickeableItem(new ItemData("quest_" + model.getId(), -1, Mat.WRITABLE_BOOK, 1, "§6" + model.getId(), null)) {

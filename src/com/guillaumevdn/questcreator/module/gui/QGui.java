@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
+import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -189,7 +190,7 @@ public class QGui extends ContainerParseable {
 	public FilledGUI build(final Player parser, final StartCause startCause) {
 		String name = getName(parser);
 		int size = Utils.getInventorySize(getSize(parser));
-		return new FilledGUI(QuestCreator.inst(), name, size, size - 1) {
+		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);
@@ -246,7 +247,7 @@ public class QGui extends ContainerParseable {
 		// create GUI
 		String name = QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
 		int size = Utils.getInventorySize(content.size());
-		return new FilledGUI(QuestCreator.inst(), name, size, size - 1) {
+		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);
@@ -278,7 +279,7 @@ public class QGui extends ContainerParseable {
 		// create GUI
 		String name = QCLocale.GUI_QUESTCREATOR_SELECTQUESTNAME.getLine();
 		int size = Utils.getInventorySize(content.size());
-		return new FilledGUI(QuestCreator.inst(), name, size, size - 1) {
+		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
 			@Override
 			protected void fill() {
 				QCUser user = QCUser.get(parser);

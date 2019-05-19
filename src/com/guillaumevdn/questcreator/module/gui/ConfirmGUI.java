@@ -16,7 +16,7 @@ public abstract class ConfirmGUI extends GUI {
 
 	// base
 	public ConfirmGUI(String actionMessageId) {
-		super(QuestCreator.inst(), GLocale.GUI_GENERIC_CONFIRMNAME.getLine(), 9, 8);
+		super(QuestCreator.inst(), GLocale.GUI_GENERIC_CONFIRMNAME.getLine(), 9, GUI.SLOTS_0_TO_8);
 
 		// confirm
 		setRegularItem(new ClickeableItem(new ItemData("confirm", 2, Mat.DIAMOND, 1, QCLocale.GUI_QUESTCREATOR_CONFIRMITEMCONFIRM.getLine(), QCLocale.GUI_QUESTCREATOR_CONFIRMITEMCONFIRMLORE.getLines())) {

@@ -52,7 +52,7 @@ public class ObjectServerItemsRemove extends TimerObject {
 		Integer amount = getAmount(leader);
 		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
 			for (int i = 0; i < amount; ++i) {
-				items.take(player, leader, false);
+				items.take(player, leader, true);
 			}
 		}
 		progress.setCurrent(1D);
