@@ -47,7 +47,6 @@ import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.Quest.PauseResult;
-import com.guillaumevdn.questcreator.data._ArgImportPre5Quests;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import com.guillaumevdn.questcreator.integration.dynmap.DynmapIntegration;
@@ -657,7 +656,6 @@ public class QuestCreator extends GPlugin {
 		// commands
 		CommandRoot root = new ArgRoot();
 		registerCommand(root, QCPerm.QUESTCREATOR_ADMIN);
-		root.addChild(new _ArgImportPre5Quests());
 		root.addChild(new ArgSystem());
 		root.addChild(new ArgEdit());
 		root.addChild(new ArgVariable());
