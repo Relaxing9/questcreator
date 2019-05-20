@@ -56,8 +56,7 @@ public class ObjectPlayerChat extends EventObject<AsyncPlayerChatEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String chatMessage = getChatMessage(leader);
-		//QuestCreator.inst().advancedDebug("PLAYER_CHAT, chatMessage '" + chatMessage + "', message '" + Utils.unformat(event.getMessage().toLowerCase()) + "', contains " + Utils.unformat(event.getMessage().toLowerCase()).contains(chatMessage));
-		if (getLocation().isValid(player, leader) && (chatMessage != null ? Utils.unformat(event.getMessage().toLowerCase()).contains(chatMessage) : true)) {
+		if (getLocation().isValid(player, leader) && (chatMessage != null ? Utils.unformat(event.getMessage().toLowerCase()).contains(chatMessage.toLowerCase()) : true)) {
 			progress.alterCurrent(1D);
 			// do not return "complete", so the quest will be continued next timer call if ended (because we come from an async thread due to the event, it'd just throw errors everywhere)
 			return CallResult.PROGRESS;

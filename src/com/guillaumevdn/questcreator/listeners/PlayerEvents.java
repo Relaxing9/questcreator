@@ -26,6 +26,7 @@ import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.event.PlayerFireBlockEvent;
@@ -136,15 +137,25 @@ public class PlayerEvents implements Listener {
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(PlayerCommandPreprocessEvent event) {
-		if (!QuestCreator.inst().getQuestManager().check(event)) {
-			QuestCreator.inst().getQuestManager().check(new AsyncPlayerChatEvent(event.isAsynchronous(), event.getPlayer(), event.getMessage(), event.getRecipients()));
-		}
+	public void event(final PlayerCommandPreprocessEvent event) {
+		new BukkitRunnable() {
+			@Override
+			public void run() {
+				if (!QuestCreator.inst().getQuestManager().check(event)) {
+					QuestCreator.inst().getQuestManager().check(new AsyncPlayerChatEvent(event.isAsynchronous(), event.getPlayer(), event.getMessage(), event.getRecipients()));
+				}
+			}
+		}.runTask(QuestCreator.inst());
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(AsyncPlayerChatEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+	public void event(final AsyncPlayerChatEvent event) {
+		new BukkitRunnable() {
+			@Override
+			public void run() {
+				QuestCreator.inst().getQuestManager().check(event);
+			}
+		}.runTask(QuestCreator.inst());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
