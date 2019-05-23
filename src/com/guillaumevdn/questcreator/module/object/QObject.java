@@ -8,6 +8,7 @@ import org.bukkit.event.inventory.ClickType;
 
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
@@ -271,7 +272,7 @@ public abstract class QObject extends ContainerParseable {
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// create sub GUI
 				String name = Utils.getNewInventoryName(gui.getName(), "type");
-				EditorGUI sub = new EditorGUI(getLastData().getPlugin(), gui, name, 9, 7) {
+				EditorGUI sub = new EditorGUI(getLastData().getPlugin(), gui, name, 9, GUI.SLOTS_0_TO_7) {
 					private EditorGUI subThis = this;
 					@Override
 					protected void fill() {
@@ -282,7 +283,7 @@ public abstract class QObject extends ContainerParseable {
 							@Override
 							protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 								// selection gui
-								EditorGUI subSelection = new EditorGUI(getLastData().getPlugin(), gui, Utils.getNewInventoryName(gui.getName(), "Select"), 54, 44) {
+								EditorGUI subSelection = new EditorGUI(getLastData().getPlugin(), gui, Utils.getNewInventoryName(gui.getName(), "Select"), 54, GUI.SLOTS_0_TO_44) {
 									@Override
 									protected void fill() {
 										// add values
@@ -309,7 +310,7 @@ public abstract class QObject extends ContainerParseable {
 														onModif.callback(subThis, player);
 														// create result GUI
 														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
-														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorMaxRegularSlot()) {
+														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
 															private EditorGUI compThis = this;
 															@Override
 															protected void fill() {

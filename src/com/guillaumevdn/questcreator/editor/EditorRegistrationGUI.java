@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.editor;
 
 import java.io.File;
+import java.util.List;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -26,8 +27,8 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 public class EditorRegistrationGUI extends EditorGUI {
 
 	// base
-	public EditorRegistrationGUI(GPlugin plugin, EditorGUI parent, String name, int size, int maxRegularSlot) {
-		super(plugin, parent, name, size, maxRegularSlot);
+	public EditorRegistrationGUI(GPlugin plugin, EditorGUI parent, String name, int size, List<Integer> regularItemSlots) {
+		super(plugin, parent, name, size, regularItemSlots);
 	}
 
 	// methods
