@@ -1,9 +1,5 @@
 package com.guillaumevdn.questcreator.integration.worldedit;
 
-import java.io.File;
-
-import org.bukkit.Location;
-
 import com.guillaumevdn.gcore.lib.integration.PluginIntegration;
 import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -11,13 +7,20 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 
-public abstract class WorldEditIntegration extends PluginIntegration {
+public class WorldEditIntegration extends PluginIntegration {
 
 	// base
+	private WorldEditUtils utils;
 	public QObjectType OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = null;
 
-	public WorldEditIntegration(String pluginName) {
+	public WorldEditIntegration(String pluginName) throws Throwable {
 		super(pluginName);
+		this.utils = ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_13) ? new WorldEditUtils113() : new WorldEditUtilsLegacy();
+	}
+
+	// get
+	public WorldEditUtils getUtils() {
+		return utils;
 	}
 
 	// methods
@@ -36,8 +39,5 @@ public abstract class WorldEditIntegration extends PluginIntegration {
 		// unregister
 		QuestCreator.inst().setIntegrationWorldEdit(null);
 	}
-
-	// abstract
-	public abstract void pasteSchematic(Location location, File schematicFile) throws Throwable;
 
 }
