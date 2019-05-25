@@ -26,7 +26,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 
 	// base
 	private Class<T> eventClass;
-	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, getLocation() != null ? 14 : 13, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
+	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, getLocation() != null ? 17 : 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
 
 	public EventObject(String id, QObjectType type, Class<T> eventClass, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, type, parent, mandatory, editorSlot, editorIcon, editorDescription);
