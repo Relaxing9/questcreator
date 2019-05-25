@@ -56,10 +56,15 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 		Item pickup = event.getItem();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(pickup.getLocation(), false, player, leader) && item.isValid(pickup.getItemStack(), false, leader)) {
+			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(pickup.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {
 				event.setCancelled(true);
-				pickup.remove();
+				if (pickup.getItemStack().getAmount() > remaining) {
+					pickup.getItemStack().setAmount(pickup.getItemStack().getAmount() - remaining);
+				} else {
+					pickup.remove();
+				}
 			}
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
