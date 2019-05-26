@@ -132,7 +132,7 @@ public class ObjectServerActionList extends TimerObject {
 				return checkProgress(quest, activeBranch, progress).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'TITLE [fade_in] [duration] [fade_out] [title],[subtitle]'
-			if (action.equals("MESSAGE")) {
+			if (action.equals("TITLE")) {
 				if (!messageReplacers.containsKey(quest)) messageReplacers.put(quest, quest.getMessageReplacers(true, true));
 				String[] params = parameters.split(" ");
 				int fadeIn = Integer.parseInt(params[0]);

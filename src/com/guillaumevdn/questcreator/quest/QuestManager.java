@@ -643,7 +643,7 @@ public class QuestManager {
 			String modelName = awaiting.getModel().getName(leader);
 			QCLocale.MSG_QUESTCREATOR_COOPNEW.send(leader, "{quest}", modelName);
 			if (awaiting.getPlayersCount() >= min) QCLocale.MSG_QUESTCREATOR_COOPCANSTART.send(leader, "{quest}", modelName);
-			
+
 			// success
 			return true;
 		}
@@ -893,7 +893,8 @@ public class QuestManager {
 			@Override
 			public void execute() {
 				// not toggled
-				if (!QCUser.get(player).isScoreboardToggle()) {
+				QCUser user = QCUser.get(player);
+				if (user == null || !user.isScoreboardToggle()) {
 					return;
 				}
 				// update scoreboard

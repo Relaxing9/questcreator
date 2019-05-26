@@ -51,7 +51,7 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 		}
 		// copy
 		try {
-			QuestCreator.inst().getIntegrationWorldEdit().pasteSchematic(getLocation().getBase(leader), schematicFile);
+			QuestCreator.inst().getIntegrationWorldEdit().getUtils().pasteSchematic(getLocation().getBase(leader), schematicFile);
 		} catch (Throwable exception) {
 			exception.printStackTrace();
 			logError("could not load schematic from file " + schematicFile.getPath() + " (see above)");

@@ -9,12 +9,7 @@ import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.WorldVector;
 import com.sk89q.worldedit.bukkit.BukkitWorld;
 
-public class WorldEditIntegrationLegacy extends WorldEditIntegration {
-
-	// base
-	public WorldEditIntegrationLegacy(String pluginName) {
-		super(pluginName);
-	}
+public class WorldEditUtilsLegacy implements WorldEditUtils {
 
 	// methods
 	@Override

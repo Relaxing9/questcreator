@@ -27,6 +27,7 @@ public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemEvent> {
 	public ObjectPlayerItemCraft(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_ITEM_CRAFT, PlayerCraftedItemEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
+
 	// get
 	public CPItem getItem() {
 		return item;
