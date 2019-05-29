@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPPotionEffect;
@@ -40,7 +39,7 @@ public class ObjectServerPlayerEffectsGive extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
-		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers())) {
+		for (Player player : getAllowedOnlinePlayers(quest, leader)) {
 			for (CPPotionEffect effect : effects.getElements().values()) {
 				effect.give(player, leader);
 			}

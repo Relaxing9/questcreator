@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -48,7 +47,7 @@ public class ObjectServerActionbarSend extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		String actionbar = getActionbar(leader);
 		String line = Utils.fillPlaceholderAPI(quest.getLeader().toPlayer(), new Replacer(quest.getMessageReplacers(true, true)).apply(actionbar));
-		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
 			Compat.INSTANCE.sendActionBar(pl, line);
 		}
 		progress.setCurrent(1D);

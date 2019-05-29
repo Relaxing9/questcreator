@@ -71,7 +71,7 @@ public class ObjectServerVariableChange extends TimerObject {
 		final String variable = getVariable(leader);
 		final Operation operation = getOperation(leader);
 		final String value = PlaceholderParser.parseAll(leader, getValue(leader));
-		for (UserInfo info : quest.getUsers(getOnlyForRole(leader))) {
+		for (UserInfo info : getAllowedUsers(quest, leader)) {
 			final QCUser user = QCUser.get(info);
 			// online
 			if (user != null) {

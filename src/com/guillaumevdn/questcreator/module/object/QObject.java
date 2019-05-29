@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.module.object;
 
 import java.util.List;
+import java.util.Set;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -169,6 +170,14 @@ public abstract class QObject extends ContainerParseable {
 
 	public Goto getTimeLimitFailGoto(Player parser) {
 		return timeLimitFailGoto.getParsedValue(parser);
+	}
+
+	public List<Player> getAllowedOnlinePlayers(Quest quest, Player parser) {
+		return UserInfo.getOnlinePlayers(getAllowedUsers(quest, parser));
+	}
+
+	public Set<UserInfo> getAllowedUsers(Quest quest, Player parser) {
+		return quest.getUsers(getOnlyForRole(parser));
 	}
 
 	// clone

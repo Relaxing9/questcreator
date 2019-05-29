@@ -59,7 +59,7 @@ public class ObjectServerNpcShow extends TimerObject {
 			return CallResult.COMPLETE;
 		}
 		// for all users
-		for (final UserInfo info : quest.getUsers()) {
+		for (final UserInfo info : getAllowedUsers(quest, leader)) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {

@@ -907,6 +907,7 @@ public class Quest extends DataElement {
 			// players
 			QuestUserRole completeRole = model.getCompleteOnlyForRole(leader);
 			for (UserInfo user : users.keySet()) {
+				// qc user
 				QCUser qcUser = QCUser.get(user);
 				if (qcUser != null) {
 					// cooldown
@@ -926,37 +927,33 @@ public class Quest extends DataElement {
 					}
 				}
 
-				// message
+				// player
 				Player player = user.toPlayer();
-				if (player != null && model.getSendStatusMessage(leader)) {
-					if (succeed) {
-						QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", model.getName(player));
-					} else {
-						Integer timeLimit = model.getTimeLimit(player);
-						if (stopCause.equals(StopCause.TIME_LIMIT)) {
-							QCLocale.MSG_QUESTCREATOR_QUESTENDMAXTIME.send(player, "{quest}", model.getName(player), "{time}", Utils.formatDurationSeconds(timeLimit * 60));
+				if (player != null) {
+					// success message
+					if (model.getSendStatusMessage(leader)) {
+						if (succeed) {
+							QCLocale.MSG_QUESTCREATOR_QUESTENDSUCCESS.send(player, "{quest}", model.getName(player));
 						} else {
-							QCLocale.MSG_QUESTCREATOR_QUESTEND.send(player, "{quest}", model.getName(player));
+							Integer timeLimit = model.getTimeLimit(player);
+							if (stopCause.equals(StopCause.TIME_LIMIT)) {
+								QCLocale.MSG_QUESTCREATOR_QUESTENDMAXTIME.send(player, "{quest}", model.getName(player), "{time}", Utils.formatDurationSeconds(timeLimit * 60));
+							} else {
+								QCLocale.MSG_QUESTCREATOR_QUESTEND.send(player, "{quest}", model.getName(player));
+							}
 						}
 					}
+					// stats
+					String stat = succeed ?
+							"questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_ended"
+							: (stopCause.equals(StopCause.END_FAIL) ? "questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_failed" : null);
+					if (stat != null) {
+						StatisticsBoard stats = GCore.inst().getData().getStatistics();
+						stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
+					}
+					// scoreboard
+					QuestCreator.inst().getQuestManager().updateScoreboard(player);
 				}
-
-				// stats
-				String stat = succeed ?
-						"questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_ended"
-						: (stopCause.equals(StopCause.END_FAIL) ? "questcreator_" + (users.size() > 1 ? "coop_" : "") + "quests_failed" : null);
-				if (stat != null) {
-					StatisticsBoard stats = GCore.inst().getData().getStatistics();
-					stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
-				}
-			}
-		}
-
-		// update scoreboard for players
-		for (UserInfo user : users.keySet()) {
-			Player player = user.toPlayer();
-			if (player != null) {
-				QuestCreator.inst().getQuestManager().updateScoreboard(player);
 			}
 		}
 
@@ -1073,8 +1070,8 @@ public class Quest extends DataElement {
 		Player leader = getLeader().toPlayer();
 
 		// variables
-		if (includeVariables && leader.isOnline()) {
-			QCUser user = QCUser.get(leader.getPlayer());
+		if (includeVariables && leader != null) {
+			QCUser user = QCUser.get(leader);
 			for (String variable : user.getVariables()) {
 				replacers.add("{variable:" + variable + "}");
 				replacers.add(user.getVariable(variable));
@@ -1082,7 +1079,7 @@ public class Quest extends DataElement {
 		}
 
 		// progression
-		if (includeProgression) {
+		if (includeProgression && leader != null) {
 			String currentObjectiveName = null;
 			String currentObjectiveProgress = null;
 			String currentObjectiveGoal = null;
@@ -1115,13 +1112,13 @@ public class Quest extends DataElement {
 		}
 
 		// misc
-		String modelName = getModel().getName(leader);
+		String modelName = leader != null ? getModel().getName(leader) : null;
 		replacers.add("{quest}");
 		replacers.add(modelName);
 		replacers.add("{name}");
 		replacers.add(modelName);
 		replacers.add("{player}");
-		replacers.add(leader.getName());
+		replacers.add(getLeader().toOfflinePlayer().getName());
 
 		// return
 		return replacers.toArray();

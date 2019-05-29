@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -44,7 +43,7 @@ public class ObjectServerPlayerDamage extends TimerObject {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Double amount = getAmount(leader);
-		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
 			pl.damage(amount);
 		}
 		progress.setCurrent(1D);

@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.Achievement;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -45,7 +44,7 @@ public class ObjectServerAchievementGive extends TimerObject {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Achievement achievementType = getAchievementType(leader);
-		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
+		for (Player player : getAllowedOnlinePlayers(quest, leader)) {
 			if (!player.hasAchievement(achievementType)) {
 				player.awardAchievement(achievementType);
 			}

@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPTitle;
@@ -39,7 +38,7 @@ public class ObjectServerTitleSend extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
-		title.getParsed(leader).send(UserInfo.getOnlinePlayers(quest.getUsers()), quest.getMessageReplacers(true, true));
+		title.getParsed(leader).send(getAllowedOnlinePlayers(quest, leader), quest.getMessageReplacers(true, true));
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
 	}

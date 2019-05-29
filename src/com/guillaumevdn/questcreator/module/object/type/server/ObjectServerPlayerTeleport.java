@@ -32,7 +32,7 @@ public class ObjectServerPlayerTeleport extends TimerObject {
 		// teleport
 		if (getLocation().canGetRandom()) {
 			Player leader = quest.getLeader().toPlayer();
-			for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+			for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
 				pl.teleport(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader));
 			}
 		}
