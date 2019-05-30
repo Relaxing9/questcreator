@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.module.object.type.server;
 
 import java.util.List;
+import java.util.Set;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -126,7 +127,8 @@ public class ObjectServerNpcMove extends TimerObject {
 			return CallResult.COMPLETE;
 		}
 		// start grouped navigation
-		new GroupNavigator(id, npcData, quest.getLeader(), quest.getUsers(), new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue()).start();
+		Set<UserInfo> users = getAllowedUsers(quest, leader);
+		new GroupNavigator(id, npcData, users.iterator().next(), users, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue()).start();
 		// success
 		progress.setCurrent(1d);
 		return CallResult.COMPLETE;

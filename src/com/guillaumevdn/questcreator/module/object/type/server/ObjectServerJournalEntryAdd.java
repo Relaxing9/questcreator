@@ -69,7 +69,7 @@ public class ObjectServerJournalEntryAdd extends TimerObject {
 		final String entryId = getEntryId(leader);
 		final String entryTitle = getEntryTitle(leader);
 		final String entryDetail = getEntryDetail(leader);
-		for (final UserInfo info : quest.getUsers(getOnlyForRole(leader))) {
+		for (final UserInfo info : getAllowedUsers(quest, leader)) {
 			final QCUser user = QCUser.get(info);
 			// online
 			if (user != null) {

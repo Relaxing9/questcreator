@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -65,7 +64,7 @@ public class ObjectServerCommandsPerform extends TimerObject {
 		ExecutionType executionType = getExecutionType(leader);
 		List<String> commands = getCommands(leader);
 		if (executionType != null && commands != null) {
-			for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
+			for (Player player : getAllowedOnlinePlayers(quest, leader)) {
 				for (String command : commands) {
 					boolean allowed = true;
 					for (String disallowed : disallowedCommands) {

@@ -43,13 +43,13 @@ public class WorldGuardIntegration113 extends WorldGuardIntegration {
 			Object regionMin = region.getClass().getMethod("getMinimumPoint").invoke(region);
 			Object regionMax = region.getClass().getMethod("getMaximumPoint").invoke(region);
 			Location min = new Location(world,
-					(double) regionMin.getClass().getMethod("getX").invoke(regionMin),
-					(double) regionMin.getClass().getMethod("getY").invoke(regionMin),
-					(double) regionMin.getClass().getMethod("getZ").invoke(regionMin));
+					(int) regionMin.getClass().getMethod("getX").invoke(regionMin),
+					(int) regionMin.getClass().getMethod("getY").invoke(regionMin),
+					(int) regionMin.getClass().getMethod("getZ").invoke(regionMin));
 			Location max = new Location(world,
-					(double) regionMax.getClass().getMethod("getX").invoke(regionMax),
-					(double) regionMax.getClass().getMethod("getY").invoke(regionMax),
-					(double) regionMax.getClass().getMethod("getZ").invoke(regionMax));
+					(int) regionMax.getClass().getMethod("getX").invoke(regionMax),
+					(int) regionMax.getClass().getMethod("getY").invoke(regionMax),
+					(int) regionMax.getClass().getMethod("getZ").invoke(regionMax));
 			return new Pair<Location, Location>(min, max);
 		} catch (Throwable exception) {
 			exception.printStackTrace();

@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -62,7 +61,7 @@ public class ObjectServerItemsGive extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		Integer amount = getAmount(leader);
 		Boolean preventAbandonment = getPreventAbandonment(leader);
-		for (Player player : UserInfo.getOnlinePlayers(quest.getUsers(getOnlyForRole(leader)))) {
+		for (Player player : getAllowedOnlinePlayers(quest, leader)) {
 			for (int i = 0; i < amount; i++) {
 				QCUtils.giveItems(items, player, player, preventAbandonment ? quest : null);
 			}

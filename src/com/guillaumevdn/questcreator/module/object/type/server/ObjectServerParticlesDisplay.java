@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -69,9 +68,10 @@ public class ObjectServerParticlesDisplay extends TimerObject {
 		Integer amount = getAmount(leader);
 		Boolean questPlayersOnly = getQuestsPlayerOnly(leader);
 		if (getLocation().isValid()) {
+			List<Player> users = getAllowedOnlinePlayers(quest, leader);
 			for (int i = 0; i < amount; i++) {
-				Location locat = getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader);
-				ParticleManager.INSTANCE.send(particleType, locat, 1.0F, 1, questPlayersOnly ? UserInfo.getOnlinePlayers(quest.getUsers()) : locat.getWorld().getPlayers());
+				Location locat = getLocation().getLocationOrRandom(leader, users, leader);
+				ParticleManager.INSTANCE.send(particleType, locat, 1.0F, 1, questPlayersOnly ? users : locat.getWorld().getPlayers());
 			}
 		}
 		progress.setCurrent(1D);
