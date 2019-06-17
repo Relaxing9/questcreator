@@ -38,7 +38,7 @@ public class NpcEvents implements Listener {
 
 	private void clickEvent(NpcEvent event, ClickType clickType) {
 		// update quests
-		if (QuestCreator.inst().getQuestManager().check(event)) {
+		if (QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer())) {
 			return;
 		}
 

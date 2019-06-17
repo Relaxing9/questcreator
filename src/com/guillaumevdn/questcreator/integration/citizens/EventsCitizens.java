@@ -1,5 +1,7 @@
 package com.guillaumevdn.questcreator.integration.citizens;
 
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -29,7 +31,10 @@ public class EventsCitizens implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(NPCDeathEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		Entity npc = event.getNPC().getEntity();
+		if (npc instanceof LivingEntity) {
+			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, ((LivingEntity) npc).getKiller());
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -44,7 +49,7 @@ public class EventsCitizens implements Listener {
 
 	private void npcClickEvent(NPCClickEvent event, ClickType clickType) {
 		// update quests
-		if (QuestCreator.inst().getQuestManager().check(event)) {
+		if (QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getClicker())) {
 			return;
 		}
 

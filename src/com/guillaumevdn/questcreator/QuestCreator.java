@@ -374,6 +374,7 @@ public class QuestCreator extends GPlugin {
 
 	// misc
 	private boolean advancedDebug = false;
+	private boolean concurrentQuestsProgression = true;
 	private List<BukkitTask> tasks = null;
 	private int maxConcurrentQuestsPerPlayer = 1;
 
@@ -397,6 +398,13 @@ public class QuestCreator extends GPlugin {
 	 */
 	public JournalUtils getJournalUtils() {
 		return journalUtils;
+	}
+
+	/**
+	 * @return if concurrent quests progression should be allowed for the same event
+	 */
+	public boolean getConcurrentQuestsProgression() {
+		return concurrentQuestsProgression;
 	}
 
 	/**
@@ -490,6 +498,7 @@ public class QuestCreator extends GPlugin {
 
 		// settings
 		advancedDebug = getConfiguration().getBoolean("detailed_debug_informations", false);
+		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 
 		// global variables

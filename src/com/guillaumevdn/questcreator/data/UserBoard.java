@@ -221,7 +221,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			@Override
 			public void callback() {
 				// progress quests eventually
-				QuestCreator.inst().getQuestManager().check(event, event.getPlayer());
+				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 			}
 		});
 	}
@@ -240,7 +240,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	@EventHandler(priority = EventPriority.HIGH)
 	public void event(PlayerQuitEvent event) {
 		// progress quests eventually
-		QuestCreator.inst().getQuestManager().check(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 		// unload user
 		unloadUser(new UserInfo(event.getPlayer()));
 	}

@@ -18,25 +18,37 @@ data:
 #    pass: pwd
 
 # Detailed debug informations
+# Default : true
 detailed_debug_informations: true
 
 # Delay quest load (so extensions that hook into QuestCreator will have the time to register types)
+# Default : false
 delay_quest_load: false
 
 # Cancel quests after X inactivity minutes (set it to -1 to disable this option)
+# Default : -1
 cancel_delay: -1
 
 # Max active quests per player
+# Default : 10
 max_active_quests_player: 10
 
 # Quest journal hotbar slot
+# Default : 8
 quest_journal_hotbar_slot: 8
 
 # Progress name line length limit (GUI display only)
+# Default : 50
 progress_name_line_length_limit: 50
+
+# Allow concurrent quests progression for a single event (can two quests be progressed by the same event, so for example should
+#  one broken block progress two different running quests the player has)
+# Default : true
+allow_concurrent_quests_progression: true
 
 # Dynmap quest marker icon
 # Default icons list : https://github.com/webbukkit/dynmap/wiki/Using-markers
+# Default : exclamation
 dynmap_quest_marker_icon: 'exclamation'
 
 # Disallowed commands for object SERVER_COMMANDS_PERFORM
