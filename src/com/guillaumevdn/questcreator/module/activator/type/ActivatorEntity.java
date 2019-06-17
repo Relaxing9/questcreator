@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -189,46 +190,12 @@ public class ActivatorEntity extends Activator implements ParticleAssignable {
 
 	// methods
 	@Override
-	public void displayParticles(Player player) {
-		// entity name
-		String name = getName(player);
-		if (name == null) {
-			return;
-		}
-
-		// offset
-		Double offy = getOffY(player);
-		if (offy == null) {
-			return;
-		}
-
-		// search for particle
-		PlayerStatus status = getStatus(player);
-		ParticleManager.Type effect = null;
-		if (!status.getProgress().isEmpty()) {
-			effect = getParticleProgress(player);
-		} else if (!status.getAvailable().isEmpty()) {
-			effect = getParticleAvailable(player);
-		} else if (!status.getCooldown().isEmpty()) {
-			effect = getParticleCooldown(player);
-		} else if (!status.getUnavailable().isEmpty()){
-			effect = getParticleUnavailable(player);
-		} else if (!status.getCompleted().isEmpty()){
-			effect = getParticleCompleted(player);
-		}
-
-		// play particle
-		if (effect != null) {
-			for (Entity entity : Utils.getEntitiesInBox(player.getLocation(), 32D, 32D, 32D)) {
-				if (name.equals(entity.getCustomName())) {
-					ParticleManager.INSTANCE.send(effect, entity.getLocation().clone().add(0D, offy, 0D), 0F, 1, player);
-				}
-			}
-		}
+	public Location calculateParticlesBaseLocation(Player player) {
+		return new Location(Bukkit.getWorlds().get(0), 0d, 0d, 0d);// return a random loc to fool the matrix
 	}
 
 	@Override
-	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location) {
 		// entity name
 		String name = getName(player);
 		if (name == null) {

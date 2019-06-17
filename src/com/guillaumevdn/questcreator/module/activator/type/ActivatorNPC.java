@@ -199,54 +199,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 
 	// methods
 	@Override
-	public void displayParticles(Player player) {
-		// no GCore NPCs
-		if (GCore.inst().getNpcManager() == null) {
-			return;
-		}
-
-		// npc
-		Integer npcId = getNpcId(player);
-		NpcData data = npcId != null ? QuestCreator.inst().getModuleManager().getNpc(npcId) : null;
-		if (data == null) {
-			return;
-		}
-
-		// not spawned
-		Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
-		if (npc == null || !npc.isSpawned()) {// same world, and we can see it (< 50 blocks away)
-			return;
-		}
-
-		// offset
-		Double offy = getOffY(player);
-		if (offy == null) {
-			return;
-		}
-
-		// search for particle
-		PlayerStatus status = getStatus(player);
-		ParticleManager.Type effect = null;
-		if (!status.getProgress().isEmpty()) {
-			effect = getParticleProgress(player);
-		} else if (!status.getAvailable().isEmpty()) {
-			effect = getParticleAvailable(player);
-		} else if (!status.getCooldown().isEmpty()) {
-			effect = getParticleCooldown(player);
-		} else if (!status.getUnavailable().isEmpty()){
-			effect = getParticleUnavailable(player);
-		} else if (!status.getCompleted().isEmpty()){
-			effect = getParticleCompleted(player);
-		}
-
-		// play particle
-		if (effect != null) {
-			ParticleManager.INSTANCE.send(effect, npc.getLocation().clone().add(0D, offy, 0D), 0F, 1, player);
-		}
-	}
-
-	@Override
-	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
+	public Location calculateParticlesBaseLocation(Player player) {
 		// no GCore NPCs
 		if (GCore.inst().getNpcManager() == null) {
 			return null;
@@ -266,10 +219,11 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		}
 
 		// location
-		if (!(player.getWorld().equals(npc.getLocation().getWorld()))) {
-			return null;
-		}
+		return player.getWorld().equals(npc.getLocation().getWorld()) ? npc.getLocation() : null;
+	}
 
+	@Override
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location) {
 		// offset
 		Double offy = getOffY(player);
 		if (offy == null) {
@@ -295,7 +249,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 		}
 
 		// return
-		Map<Location, ParticleManager.Type> result = Utils.asMap(npc.getLocation().clone().add(0.5d, offy, 0.5d), effect);
+		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0d, offy, 0d), effect);
 		return result;
 	}
 

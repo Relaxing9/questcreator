@@ -9,7 +9,8 @@ import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 
 public interface ParticleAssignable {
 
-	public void displayParticles(Player player);
-	public Map<Location, ParticleManager.Type> calculateParticles(Player player);
+	public Location calculateParticlesBaseLocation(Player player);
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location);
+	// I'll admit that this system is fucked - future me, please forgive me for my sins
 
 }

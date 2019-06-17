@@ -197,10 +197,10 @@ public class ActivatorCitizensNPC extends Activator implements ParticleAssignabl
 
 	// methods
 	@Override
-	public void displayParticles(Player player) {
+	public Location calculateParticlesBaseLocation(Player player) {
 		// citizens isn't hooked
 		if (QuestCreator.inst().getIntegrationCitizens() == null) {
-			return;
+			return null;
 		}
 
 		// location
@@ -208,56 +208,15 @@ public class ActivatorCitizensNPC extends Activator implements ParticleAssignabl
 		NpcData npc = npcId != null ? QuestCreator.inst().getIntegrationCitizens().getNpc(npcId) : null;
 		Location location = null;
 		if (npc == null || (location = npc.getLocation()) == null || !(player.getWorld().equals(location.getWorld()))) {
-			return;
+			return null;
 		}
 
-		// offset
-		Double offy = getOffY(player);
-		if (offy == null) {
-			return;
-		}
-
-		// search for particle
-		PlayerStatus status = getStatus(player);
-		ParticleManager.Type effect = null;
-		if (!status.getProgress().isEmpty()) {
-			effect = getParticleProgress(player);
-		} else if (!status.getAvailable().isEmpty()) {
-			effect = getParticleAvailable(player);
-		} else if (!status.getCooldown().isEmpty()) {
-			effect = getParticleCooldown(player);
-		} else if (!status.getUnavailable().isEmpty()){
-			effect = getParticleUnavailable(player);
-		} else if (!status.getCompleted().isEmpty()){
-			effect = getParticleCompleted(player);
-		}
-
-		// play particle
-		if (effect != null) {
-			ParticleManager.INSTANCE.send(effect, location.clone().add(0D, offy, 0D), 0F, 1, player);
-		}
+		// return
+		return player.getWorld().equals(location.getWorld()) ? location : null;
 	}
 
 	@Override
-	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
-		// citizens isn't hooked
-		if (QuestCreator.inst().getIntegrationCitizens() == null) {
-			return null;
-		}
-
-		// location
-		Integer npcId = getNpcId(player);
-		NpcData npc = npcId != null ? QuestCreator.inst().getIntegrationCitizens().getNpc(npcId) : null;
-		Location location = null;
-		if (npc == null || (location = npc.getLocation()) == null || !(player.getWorld().equals(location.getWorld()))) {
-			return null;
-		}
-
-		// location
-		if (!(player.getWorld().equals(location.getWorld()))) {
-			return null;
-		}
-
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location) {
 		// offset
 		Double offy = getOffY(player);
 		if (offy == null) {
@@ -283,7 +242,7 @@ public class ActivatorCitizensNPC extends Activator implements ParticleAssignabl
 		}
 
 		// return
-		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0.5d, offy, 0.5d), effect);
+		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0d, offy, 0d), effect);
 		return result;
 	}
 

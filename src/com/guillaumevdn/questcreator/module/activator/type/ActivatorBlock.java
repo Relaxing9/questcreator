@@ -196,58 +196,13 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 
 	// methods
 	@Override
-	public void displayParticles(Player player) {
-		// location
+	public Location calculateParticlesBaseLocation(Player player) {
 		Location location = getBlock(player);
-		if (location == null) {
-			return;
-		}
-
-		// location
-		if (!(player.getWorld().equals(location.getWorld()))) {
-			return;
-		}
-
-		// offset
-		Double offy = getOffY(player);
-		if (offy == null) {
-			return;
-		}
-
-		// search for particle
-		PlayerStatus status = getStatus(player);
-		ParticleManager.Type effect = null;
-		if (!status.getProgress().isEmpty()) {
-			effect = getParticleProgress(player);
-		} else if (!status.getAvailable().isEmpty()) {
-			effect = getParticleAvailable(player);
-		} else if (!status.getCooldown().isEmpty()) {
-			effect = getParticleCooldown(player);
-		} else if (!status.getUnavailable().isEmpty()){
-			effect = getParticleUnavailable(player);
-		} else if (!status.getCompleted().isEmpty()){
-			effect = getParticleCompleted(player);
-		}
-
-		// play particle
-		if (effect != null) {
-			ParticleManager.INSTANCE.send(effect, location.clone().add(0.5D, offy, 0.5D), 0F, 1, player);
-		}
+		return player.getWorld().equals(location.getWorld()) ? location : null;
 	}
 
 	@Override
-	public Map<Location, ParticleManager.Type> calculateParticles(Player player) {
-		// location
-		Location location = getBlock(player);
-		if (location == null) {
-			return null;
-		}
-
-		// location
-		if (!(player.getWorld().equals(location.getWorld()))) {
-			return null;
-		}
-
+	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location) {
 		// offset
 		Double offy = getOffY(player);
 		if (offy == null) {

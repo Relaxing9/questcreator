@@ -87,6 +87,7 @@ import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
 import com.guillaumevdn.questcreator.task.CameraModeTask;
 import com.guillaumevdn.questcreator.task.CitizensGoalsCleanupTask;
 import com.guillaumevdn.questcreator.task.ParticlesUpdateTask;
+import com.guillaumevdn.questcreator.task.ParticlesUpdateTask114;
 import com.guillaumevdn.questcreator.task.PoolsStartTask;
 import com.guillaumevdn.questcreator.task.QuestQueuesStartTask;
 import com.guillaumevdn.questcreator.task.QuestTimerUpdateTask;
@@ -637,7 +638,8 @@ public class QuestCreator extends GPlugin {
 				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
 				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
 				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
-				new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L),// update particles every second
+				(ServerVersion.IS_1_14 ? new ParticlesUpdateTask114().runTaskTimer(this, 100L, 20L)
+						: new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L)),// update particles every second
 				new PoolsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start pools every minute
 				new QuestQueuesStartTask().runTaskTimer(this, 100L, 20L * 60L),// update quest queues every minute
 				new QuestsCancelTask().runTaskTimer(this, 100L, 20L * 60L),// cancel inactive quests every minute
