@@ -47,6 +47,7 @@ import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.Quest.PauseResult;
+import com.guillaumevdn.questcreator.integration.autosell.AutoSellIntegration;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import com.guillaumevdn.questcreator.integration.dynmap.DynmapIntegration;
@@ -68,6 +69,7 @@ import com.guillaumevdn.questcreator.integration.worldedit.WorldEditIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration113;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegrationLegacy;
+import com.guillaumevdn.questcreator.listeners.BlockBreakEventsRegular;
 import com.guillaumevdn.questcreator.listeners.BlockEvents;
 import com.guillaumevdn.questcreator.listeners.EntityEvents;
 import com.guillaumevdn.questcreator.listeners.Events_1_9_4;
@@ -128,6 +130,8 @@ public class QuestCreator extends GPlugin {
 	// ----------------------------------------------------------------------
 
 	// fields
+	private AutoSellIntegration integrationAutoSell = null;
+	private BlockBreakEventsRegular blockBreakRegularListeners = new BlockBreakEventsRegular();
 	private CitizensIntegration integrationCitizens = null;
 	private DungeonsXLIntegration integrationDungeonsXL = null;
 	private DynmapIntegration integrationDynmap = null;
@@ -149,6 +153,18 @@ public class QuestCreator extends GPlugin {
 	private WorldGuardIntegration integrationWorldGuard = null;
 
 	// integration getters
+	public AutoSellIntegration getIntegrationAutoSell() {
+		return integrationAutoSell;
+	}
+
+	public void setIntegrationAutoSell(AutoSellIntegration integrationAutoSell) {
+		this.integrationAutoSell = integrationAutoSell;
+	}
+	
+	public BlockBreakEventsRegular getBlockBreakRegularListeners() {
+		return blockBreakRegularListeners;
+	}
+	
 	public CitizensIntegration getIntegrationCitizens() {
 		return integrationCitizens;
 	}
@@ -303,6 +319,7 @@ public class QuestCreator extends GPlugin {
 
 	// methods
 	private void initializeIntegration() {
+		registerPluginIntegration("AutoSell", AutoSellIntegration.class);
 		registerPluginIntegration("Citizens", CitizensIntegration.class);
 		registerPluginIntegration("DungeonsXL", DungeonsXLIntegration.class);
 		registerPluginIntegration("dynmap", DynmapIntegration.class);
@@ -649,6 +666,7 @@ public class QuestCreator extends GPlugin {
 
 		// events
 		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);
+		Bukkit.getPluginManager().registerEvents(blockBreakRegularListeners, this);
 		Bukkit.getPluginManager().registerEvents(new EntityEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new ItemEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new NpcEvents(), this);
