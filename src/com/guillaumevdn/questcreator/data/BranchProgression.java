@@ -156,6 +156,7 @@ public class BranchProgression {
 				// limit is passed
 				activeObject.setTimeLimit(--limit);
 				if (limit == 0) {
+					QuestCreator.inst().advancedDebug("Time limit reached 0 for object " + activeObject.getObjectId() + " of branch " + getBranchId() + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 					// has fail goto
 					QObject obj = quest.getValidBranchObject(branchId, activeObject.getObjectId());
 					Goto failGoto = obj.getTimeLimitFailGoto(leader);
@@ -360,11 +361,13 @@ public class BranchProgression {
 		Integer timeLimit = object.getTimeLimit(leader);
 		if (timeLimit != null && timeLimit > 0) {
 			activeObject.setTimeLimit(timeLimit + 1);
+			QuestCreator.inst().advancedDebug("Initialized time limit of " + timeLimit + "s for object " + activeObject.getObjectId() + " of branch " + getBranchId() + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 		}
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
 			activeObject.setWaitingTime(wait + 1);
+			QuestCreator.inst().advancedDebug("Initialized waiting time of " + wait + "s for object " + activeObject.getObjectId() + " of branch " + getBranchId() + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 			return;
 		}
 		// start instantly if no waiting time
