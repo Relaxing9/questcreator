@@ -1,8 +1,6 @@
 package com.guillaumevdn.questcreator.module.object.type.player;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.bukkit.entity.Player;
 
@@ -25,7 +23,6 @@ public class ObjectPlayerSneak extends TimerObject {
 
 	// base
 	private PPInteger time = addComponent(new PPInteger("time", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMESNEAKLORE.getLines()));
-	private transient Map<Quest, Integer> seconds = null;
 
 	public ObjectPlayerSneak(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_SNEAK, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -48,30 +45,13 @@ public class ObjectPlayerSneak extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		if (seconds == null) seconds = new HashMap<Quest, Integer>();
 		// not sneaking
 		if (!isSneaking(quest)) {
-			seconds.remove(quest);
 			return CallResult.NONE;
 		}
-		// increment time
-		if (seconds.containsKey(quest)) {
-			int time = seconds.get(quest);
-			progress.setCurrent(++time);
-		}
-		// initialize
-		else {
-			seconds.put(quest, 0);
-		}
-		// done
-		if (progress.isComplete()) {
-			seconds.remove(quest);
-			return CallResult.COMPLETE;
-		}
 		// progress
-		else {
-			return CallResult.PROGRESS;
-		}
+		progress.alterCurrent(1d);
+		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 	}
 
 	private boolean isSneaking(Quest quest) {
