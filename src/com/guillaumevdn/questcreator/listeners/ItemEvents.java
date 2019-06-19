@@ -27,7 +27,7 @@ public class ItemEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(PlayerPickupItemEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
@@ -54,27 +54,27 @@ public class ItemEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(PlayerDropItemEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR)
+	@EventHandler(priority = EventPriority.HIGHEST)
 	public void event(PlayerCraftedItemEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EnchantItemEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEnchanter());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(FurnaceExtractEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerItemConsumeEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}

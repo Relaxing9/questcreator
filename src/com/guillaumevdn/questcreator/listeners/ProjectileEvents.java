@@ -16,17 +16,17 @@ import com.guillaumevdn.questcreator.QuestCreator;
 
 public class ProjectileEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PotionSplashEvent event) {
 		projectileChecks(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(ProjectileHitEvent event) {
 		projectileChecks(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(ExpBottleEvent event) {
 		projectileChecks(event, event.getEntity());
 	}

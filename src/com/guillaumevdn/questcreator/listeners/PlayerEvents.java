@@ -52,7 +52,7 @@ import com.guillaumevdn.questcreator.util.ClickType;
 
 public class PlayerEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerSpawnedMobEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
@@ -71,7 +71,7 @@ public class PlayerEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerMoveEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
@@ -94,22 +94,22 @@ public class PlayerEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerFireBlockEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerToggleSneakEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(PlayerDeathEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerKillEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
@@ -136,7 +136,7 @@ public class PlayerEvents implements Listener {
 		// TODO : respawn object
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final PlayerCommandPreprocessEvent event) {
 		new BukkitRunnable() {
 			@Override
@@ -148,7 +148,7 @@ public class PlayerEvents implements Listener {
 		}.runTask(QuestCreator.inst());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final AsyncPlayerChatEvent event) {
 		new BukkitRunnable() {
 			@Override
@@ -425,32 +425,32 @@ public class PlayerEvents implements Listener {
 		return false;
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBedEnterEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBedLeaveEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBucketFillEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerExpChangeEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerFishEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerShearEntityEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}

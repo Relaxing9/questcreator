@@ -25,22 +25,22 @@ import com.guillaumevdn.questcreator.data.Quest;
 
 public class EntityEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDeathEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityMountEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDismountEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityTameEvent event) {
 		AnimalTamer owner = event.getOwner();
 		if (Utils.instanceOf(owner, Player.class)) {
@@ -48,17 +48,17 @@ public class EntityEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityBlockFormEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityPortalEnterEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityPortalExitEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
@@ -109,7 +109,7 @@ public class EntityEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(HorseJumpEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
 	}

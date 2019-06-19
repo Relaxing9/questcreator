@@ -9,7 +9,7 @@ import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
 
 public class QuestEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(QuestDivergeEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}

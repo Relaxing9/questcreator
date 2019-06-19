@@ -26,12 +26,12 @@ import com.guillaumevdn.questcreator.util.ClickType;
 
 public class NpcEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(NpcAttackEvent event) {
 		clickEvent(event, ClickType.LEFT_CLICK);
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(NpcInteractEvent event) {
 		clickEvent(event, ClickType.RIGHT_CLICK);
 	}
