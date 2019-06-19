@@ -25,9 +25,10 @@ public class ArgGoto extends CommandArgument {
 	private static final Param paramObject = new Param(Utils.asList("object", "o"), "id", null, false, false);
 	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_QUEST_GOTO_OTHERS, false, false);
 	private static final Param paramStopBranch = new Param(Utils.asList("stopbranch", "sb"), "id", null, false, false);
+	private static final Param paramSilent = new Param(Utils.asList("silent", "s"), null, QCPerm.QUESTCREATOR_COMMAND_SILENT, false, false);
 
 	public ArgGoto() {
-		super(QuestCreator.inst(), Utils.asList("goto"), "go to a specific object (debug purposes)", QCPerm.QUESTCREATOR_COMMAND_QUEST_GOTO, false, paramQuest, paramBranch, paramObject, paramPlayer, paramStopBranch);
+		super(QuestCreator.inst(), Utils.asList("goto"), "go to a specific object (debug purposes)", QCPerm.QUESTCREATOR_COMMAND_QUEST_GOTO, false, paramQuest, paramBranch, paramObject, paramPlayer, paramStopBranch, paramSilent);
 	}
 
 	@Override
@@ -36,6 +37,7 @@ public class ArgGoto extends CommandArgument {
 		final Player target = paramPlayer.getPlayer(call, true);
 		if (target != null) {
 			final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+			final boolean silent = paramSilent.has(call);
 			// specified model
 			if (paramQuest.has(call)) {
 				Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
@@ -85,7 +87,7 @@ public class ArgGoto extends CommandArgument {
 							activeBranch.initializeActiveObject(object.getId());
 							// notify
 							QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
-							if (!self) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
+							if (!self && !silent) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 						}
 					}
 				}
@@ -94,7 +96,7 @@ public class ArgGoto extends CommandArgument {
 			else {
 				// no quests
 				if (QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target)).isEmpty()) {
-					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(call.getSenderAsPlayer(), "{player}", target.getName());
+					QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(sender, "{player}", target.getName());
 					return;
 				}
 				// open quest selector
@@ -147,7 +149,7 @@ public class ArgGoto extends CommandArgument {
 									activeBranch.initializeActiveObject(object.getId());
 									// notify
 									QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
-									if (!self) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
+									if (!self && !silent) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 								}
 							}
 						}

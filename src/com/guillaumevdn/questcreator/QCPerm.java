@@ -22,6 +22,7 @@ public class QCPerm {
 
 	public static final Perm QUESTCREATOR_COMMAND_EDIT = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.edit");
 	public static final Perm QUESTCREATOR_COMMAND_LIST = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.list");
+	public static final Perm QUESTCREATOR_COMMAND_SILENT = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.silent");
 
 	public static final Perm QUESTCREATOR_COMMAND_STOP = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stop");
 	public static final Perm QUESTCREATOR_COMMAND_STOP_OTHERS = new Perm(QUESTCREATOR_COMMAND_STOP, "questcreator.command.stop.others");

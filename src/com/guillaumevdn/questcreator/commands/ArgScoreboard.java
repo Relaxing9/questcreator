@@ -10,6 +10,7 @@ import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 
+// TODO : add -player
 public class ArgScoreboard extends CommandArgument {
 
 	public ArgScoreboard() {

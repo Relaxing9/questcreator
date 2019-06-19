@@ -16,19 +16,22 @@ public class ArgJournal extends CommandArgument {
 
 	private static final Param paramReset = new Param(Utils.asList("reset"), null, QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET, false, false);
 	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_JOURNAL_RESET_OTHERS, false, false);
+	private static final Param paramSilent = new Param(Utils.asList("silent", "s"), null, QCPerm.QUESTCREATOR_COMMAND_SILENT, false, false);
 
 	public ArgJournal() {
-		super(QuestCreator.inst(), Utils.asList("journal", "j"), "toggle your quest journal", QCPerm.QUESTCREATOR_COMMAND_JOURNAL, false, paramReset, paramPlayer);
+		super(QuestCreator.inst(), Utils.asList("journal", "j"), "toggle your quest journal", QCPerm.QUESTCREATOR_COMMAND_JOURNAL, false, paramReset, paramPlayer, paramSilent);
 	}
 
 	@Override
 	public void perform(CommandCall call) {
+		// get target
 		CommandSender sender = call.getSender();
-		// reset
-		if (paramReset.has(call)) {
-			final Player target = paramPlayer.getPlayer(call, true);
-			if (target != null) {
-				final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+		final Player target = paramPlayer.getPlayer(call, true);
+		if (target != null) {
+			final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+			final boolean silent = paramSilent.has(call);
+			// reset
+			if (paramReset.has(call)) {
 				// reset
 				QCUser user = QCUser.get(target);
 				user.clearJournal();
@@ -38,24 +41,24 @@ public class ArgJournal extends CommandArgument {
 				}
 				// messages
 				QCLocale.MSG_QUESTCREATOR_JOURNALRESET.send(sender, "{player}", target.getName());
-				if (!self) QCLocale.MSG_QUESTCREATOR_JOURNALRESETBY.send(target, "{player}", sender.getName(), "{quest}");
+				if (!self && !silent) QCLocale.MSG_QUESTCREATOR_JOURNALRESETBY.send(target, "{player}", sender.getName(), "{quest}");
 			}
-		}
-		// toggle
-		else if (call.ensureSenderIsPlayer()) {
-			Player player = (Player) sender;
-			QCUser user = QCUser.get(player);
-			user.setJournalToggle(!user.isJournalToggle());
-			if (user.isJournalToggle()) {
-				if (!QuestCreator.inst().getJournalUtils().has(player)) {
-					QuestCreator.inst().getJournalUtils().give(player);
+			// toggle
+			else if (call.ensureSenderIsPlayer()) {
+				QCUser user = QCUser.get(target);
+				user.setJournalToggle(!user.isJournalToggle());
+				if (user.isJournalToggle()) {
+					if (!QuestCreator.inst().getJournalUtils().has(target)) {
+						QuestCreator.inst().getJournalUtils().give(target);
+					}
+				} else {
+					if (QuestCreator.inst().getJournalUtils().has(target)) {
+						QuestCreator.inst().getJournalUtils().remove(target);
+					}
 				}
-			} else {
-				if (QuestCreator.inst().getJournalUtils().has(player)) {
-					QuestCreator.inst().getJournalUtils().remove(player);
-				}
+				if (silent ? self : true) (user.isJournalToggle() ? QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEON : QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEOFF).send(target);
+				if (!self)  (user.isJournalToggle() ? QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEONSENDER : QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEOFFSENDER).send(sender, "{player}", target.getName());
 			}
-			(user.isJournalToggle() ? QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEON : QCLocale.MSG_QUESTCREATOR_JOURNALTOGGLEOFF).send(player);
 		}
 	}
 }

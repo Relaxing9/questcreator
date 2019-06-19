@@ -437,6 +437,26 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il tuo giornale delle quest è &anel tuo inventario&7.")
 			);
 
+	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEOFF = new Text(
+			"MSG_QUESTCREATOR_JOURNALTOGGLEOFF", file,
+			"en_US", "&6QuestCreator >> &7Your quest journal was &cremoved from your inventory&7.",
+			"fr_FR", "&6QuestCreator >> &7Votre journal de quêtes a été &cretiré de votre inventaire&7.",
+			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已从你的背包内移除."),
+			"it_IT", Utils.asList("&6QuestCreator >> &7Il giornale delle quest è stato rimosso dal tuo inventario.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEONSENDER = new Text(
+			"MSG_QUESTCREATOR_JOURNALTOGGLEONSENDER", file,
+			"en_US", "&6QuestCreator >> &7The quest journal of &a{player} &7is now &ain his inventory&7.",
+			"fr_FR", "&6QuestCreator >> &7Le journal de quêtes de &a{player} &7est maintenant &adans son inventaire&7."
+			);
+
+	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEOFFSENDER = new Text(
+			"MSG_QUESTCREATOR_JOURNALTOGGLEOFFSENDER", file,
+			"en_US", "&6QuestCreator >> &7The quest journal of &c{player} &7was &cremoved from his inventory&7.",
+			"fr_FR", "&6QuestCreator >> &7Le journal de quêtes de &c{player} &7a été &cretiré de son inventaire&7."
+			);
+
 	public static final Text MSG_QUESTCREATOR_SCOREBOARDTOGGLEOFF = new Text(
 			"MSG_QUESTCREATOR_SCOREBOARDTOGGLEOFF", file,
 			"en_US", "&6QuestCreator >> &7Your quest scoreboard is no longer shown.",
@@ -452,15 +472,7 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已显示你的任务计分版."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7La scoreboard delle quest è attiva.")
 			);
-
-	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEOFF = new Text(
-			"MSG_QUESTCREATOR_JOURNALTOGGLEOFF", file,
-			"en_US", "&6QuestCreator >> &7Your quest journal was removed from your inventory.",
-			"fr_FR", "&6QuestCreator >> &7Votre journal de quêtes a été retiré de votre inventaire.",
-			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已从你的背包内移除."),
-			"it_IT", Utils.asList("&6QuestCreator >> &7Il giornale delle quest è stato rimosso dal tuo inventario.")
-			);
-
+	
 	public static final Text MSG_QUESTCREATOR_STATS = new Text(
 			"MSG_QUESTCREATOR_STATS", file,
 			"en_US", Utils.asList("&2QuestCreator >> Statistics ({player}) :", "&aActive quests : &7{active_quests}", "&aCompleted quests : &7{completed_quests}"),
