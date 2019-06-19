@@ -35,6 +35,7 @@ public class ObjectActionWatcher<K> {
 		if (objectTypeId == null) return;
 		Map<K, Long> last = this.last.get(objectTypeId.toLowerCase());
 		if (last == null) this.last.put(objectTypeId.toLowerCase(), last = new HashMap<K, Long>());
+		last.put(key, lastMillis);
 	}
 
 }
