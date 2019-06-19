@@ -15,14 +15,14 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
-public class ConditionItem extends Condition {
+public class ConditionItems extends Condition {
 
 	// base
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 9, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 	private LPItem items = addComponent(new LPItem("items", this, true, 10, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE.getLines()));
 
-	public ConditionItem(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, ConditionType.ITEM, parent, mandatory, editorSlot, editorIcon, editorDescription);
+	public ConditionItems(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+		super(id, ConditionType.ITEMS, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	public PPEnum<Operation> getOperation() {
