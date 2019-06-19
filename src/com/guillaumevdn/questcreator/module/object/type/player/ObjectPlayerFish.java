@@ -1,5 +1,6 @@
 package com.guillaumevdn.questcreator.module.object.type.player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.bukkit.entity.Item;
@@ -57,19 +58,34 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 		progress.setGoal(itemAmount > 1 ? itemAmount : getAmount(leader).doubleValue());
 	}
 
+	private List<Player> BITE = new ArrayList<Player>();
+
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
+		PlayerFishEvent.State state = event.getState();
+		// update bite state
+		if (state.equals(PlayerFishEvent.State.BITE)) {
+			BITE.add(player);
+		} else {
+			BITE.remove(player);
+		}
+		// caught an entity
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY)) {
 			if (mob.isValid(event.getCaught(), leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
-		} else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH)) {
-			ItemStack stack = ((Item) event.getCaught()).getItemStack();
-			if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
-				progress.alterCurrent(stack.getAmount());
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		}
+		// caught a fish
+		else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH)) {
+			// make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
+			if (BITE.contains(player)) {
+				ItemStack stack = ((Item) event.getCaught()).getItemStack();
+				if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+					progress.alterCurrent(stack.getAmount());
+					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				}
 			}
 		}
 		return CallResult.NONE;
