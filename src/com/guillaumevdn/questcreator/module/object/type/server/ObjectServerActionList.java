@@ -147,7 +147,7 @@ public class ObjectServerActionList extends TimerObject {
 							next = true;
 							String[] split = word.split(",");
 							title += split[0];
-							subtitle = split[1];
+							subtitle = split[1] + " ";
 						} else {
 							title += word + " ";
 						}
