@@ -67,6 +67,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerTreeG
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleDistance;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleEnter;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleExit;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVillagerTrade;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWait;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWalk;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWalkDistance;
@@ -178,6 +179,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_VEHICLE_DISTANCE = registerType("PLAYER_VEHICLE_DISTANCE", ObjectPlayerVehicleDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_VEHICLE_ENTER = registerType("PLAYER_VEHICLE_ENTER", ObjectPlayerVehicleEnter.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_VEHICLE_EXIT = registerType("PLAYER_VEHICLE_EXIT", ObjectPlayerVehicleExit.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_VILLAGER_TRADE = registerType("PLAYER_VILLAGER_TRADE", ObjectPlayerVillagerTrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_WAIT = registerType("PLAYER_WAIT", ObjectPlayerWait.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_WALK = registerType("PLAYER_WALK", ObjectPlayerWalk.class, Category.PLAYER, CPLocation.Need.REQUIRED);
 	public static final QObjectType PLAYER_WALK_DISTANCE = registerType("PLAYER_WALK_DISTANCE", ObjectPlayerWalkDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);

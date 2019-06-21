@@ -2455,10 +2455,22 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Se i blocchi si rompono con il tocco di velluto", "&7 sarà ignorato")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY", file,
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE", file,
 			"en_US", Utils.asList("&7Should this block be ignored if the action", "&7 is repeated on it under that delay"),
 			"fr_FR", Utils.asList("&7Est-ce que ce bloc doit être ignoré si l'action", "&7 est répétée dessus sous ce delay")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE", file,
+			"en_US", Utils.asList("&7What items should be given in the trade", "&7 (set no items for any trade)"),
+			"fr_FR", Utils.asList("&7Quels items devraient être donnés dans l'échange", "&7 (ne mettez aucun item pour tous les échanges)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE", file,
+			"en_US", Utils.asList("&7What items should be received in the trade", "&7 (set no items for any trade)"),
+			"fr_FR", Utils.asList("&7Quels items devraient être reçus dans l'échange", "&7 (ne mettez aucun item pour tous les échanges)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE = new Text(
