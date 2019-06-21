@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -43,11 +44,11 @@ public class ObjectServerActionbarSend extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		String actionbar = getActionbar(leader);
 		String line = Utils.fillPlaceholderAPI(quest.getLeader().toPlayer(), new Replacer(quest.getMessageReplacers(true, true)).apply(actionbar));
-		for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
+		for (Player pl : affected) {
 			Compat.INSTANCE.sendActionBar(pl, line);
 		}
 		progress.setCurrent(1D);

@@ -42,10 +42,10 @@ public class ObjectPlayerWait extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// not everybody is in a valid zone
 		Player leader = quest.getLeader().toPlayer();
-		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+		for (Player pl : affected) {
 			if (!getLocation().isValid(pl, leader)) {
 				return CallResult.NONE;
 			}

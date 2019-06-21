@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -41,7 +42,7 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// unknown file
 		Player leader = quest.getLeader().toPlayer();
 		File schematicFile = new File(QuestCreator.inst().getDataFolder().getParent() + "/WorldEdit/schematics/" + getSchematicFile(leader));

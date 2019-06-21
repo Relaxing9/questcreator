@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPTab;
@@ -36,9 +37,9 @@ public class ObjectServerTabChange extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		tab.getParsed(leader).send(getAllowedOnlinePlayers(quest, leader), quest.getMessageReplacers(true, true));
+		tab.getParsed(leader).send(affected, quest.getMessageReplacers(true, true));
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;
 	}

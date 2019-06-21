@@ -9,13 +9,11 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
@@ -44,9 +42,9 @@ public class ObjectPlayerSneak extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// not sneaking
-		if (!isSneaking(quest)) {
+		if (!isSneaking(quest, affected)) {
 			return CallResult.NONE;
 		}
 		// progress
@@ -54,11 +52,7 @@ public class ObjectPlayerSneak extends TimerObject {
 		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 	}
 
-	private boolean isSneaking(Quest quest) {
-		// get affected players
-		Player leader = quest.getLeader().toPlayer();
-		QuestUserRole restrictedRole = getOnlyForRole(leader);
-		List<Player> affected = Utils.asList(UserInfo.getOnlinePlayers(quest.getUsers(restrictedRole)));
+	private boolean isSneaking(Quest quest, List<Player> affected) {
 		// check players
 		for (Player player : affected) {
 			if (!player.isSneaking()) {

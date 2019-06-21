@@ -65,13 +65,13 @@ public class ObjectServerVariableChange extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// set
 		Player leader = quest.getLeader().toPlayer();
 		final String variable = getVariable(leader);
 		final Operation operation = getOperation(leader);
 		final String value = PlaceholderParser.parseAll(leader, getValue(leader));
-		for (UserInfo info : getAllowedUsers(quest, leader)) {
+		for (UserInfo info : affectedUsers) {
 			final QCUser user = QCUser.get(info);
 			// online
 			if (user != null) {

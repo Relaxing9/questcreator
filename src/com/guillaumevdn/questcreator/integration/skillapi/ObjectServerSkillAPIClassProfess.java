@@ -44,7 +44,7 @@ public class ObjectServerSkillAPIClassProfess extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		String className = getClassName(leader);
 		if (SkillAPI.getClasses().containsKey(className)) {

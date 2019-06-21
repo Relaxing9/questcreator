@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.module.object.type.server;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -106,7 +105,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// already has navigator
 		if (navigators == null) navigators = new HashMap<Quest, GroupNavigator>();
 		if (navigators.containsKey(quest)) {
@@ -144,8 +143,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 				return CallResult.COMPLETE;
 			}
 			// start grouped navigation
-			Set<UserInfo> users = getAllowedUsers(quest, leader);
-			GroupNavigator navigator = new GroupNavigator(id, npcData, users.iterator().next(), users, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
+			GroupNavigator navigator = new GroupNavigator(id, npcData, affectedUsers.get(0), affectedUsers, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
 			navigator.start();
 			navigators.put(quest, navigator);
 			// progress

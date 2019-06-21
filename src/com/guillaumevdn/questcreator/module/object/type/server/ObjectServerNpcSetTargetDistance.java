@@ -60,7 +60,7 @@ public class ObjectServerNpcSetTargetDistance extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
 		final Integer npcId = Utils.integerOrNull(npcData.getId());
@@ -72,7 +72,7 @@ public class ObjectServerNpcSetTargetDistance extends TimerObject {
 		// for all users
 		final Double targetDistance = getTargetDistance(leader);
 		final Boolean shown = npcData.getShown(leader);
-		for (final UserInfo info : getAllowedUsers(quest, leader)) {
+		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {

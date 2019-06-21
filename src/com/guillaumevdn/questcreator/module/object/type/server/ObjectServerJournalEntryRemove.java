@@ -44,11 +44,11 @@ public class ObjectServerJournalEntryRemove extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// set
 		Player leader = quest.getLeader().toPlayer();
 		final String entryId = getEntryId(leader);
-		for (final UserInfo info : getAllowedUsers(quest, leader)) {
+		for (final UserInfo info : affectedUsers) {
 			final QCUser user = QCUser.get(info);
 			// online
 			if (user != null) {

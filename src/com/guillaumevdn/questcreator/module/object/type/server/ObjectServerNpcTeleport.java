@@ -49,7 +49,7 @@ public class ObjectServerNpcTeleport extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		final Integer npcId = getNpc(leader);
@@ -61,7 +61,7 @@ public class ObjectServerNpcTeleport extends TimerObject {
 		}
 		// for users
 		final Location location = getLocation().getLocationOrRandom(leader, online, leader);
-		for (final UserInfo info : getAllowedUsers(quest, leader)) {
+		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {

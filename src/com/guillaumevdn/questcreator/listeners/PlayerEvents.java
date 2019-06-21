@@ -133,7 +133,8 @@ public class PlayerEvents implements Listener {
 			player.updateInventory();
 			QuestCreator.inst().getData().getBoard().clearRespawnGive(player);
 		}
-		// TODO : respawn object
+		// respawn object
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

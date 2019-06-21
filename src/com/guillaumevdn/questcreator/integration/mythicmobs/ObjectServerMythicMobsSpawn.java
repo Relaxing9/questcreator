@@ -66,7 +66,7 @@ public class ObjectServerMythicMobsSpawn extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		String mobId = getMobId(leader);
 		Integer amount = getAmount(leader);

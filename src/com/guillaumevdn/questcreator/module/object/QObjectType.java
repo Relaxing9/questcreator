@@ -59,6 +59,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPorta
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPotionThrow;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPressurePlateEnable;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerProjectileShoot;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerRespawn;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSneak;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSneakToggle;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSprintDistance;
@@ -169,6 +170,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_POTION_THROW = registerType("PLAYER_POTION_THROW", ObjectPlayerPotionThrow.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PRESSURE_PLATE_ENABLE = registerType("PLAYER_PRESSURE_PLATE_ENABLE", ObjectPlayerPressurePlateEnable.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PROJECTILE_SHOOT = registerType("PLAYER_PROJECTILE_SHOOT", ObjectPlayerProjectileShoot.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_RESPAWN = registerType("PLAYER_RESPAWN", ObjectPlayerRespawn.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SNEAK = registerType("PLAYER_SNEAK", ObjectPlayerSneak.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SNEAK_TOGGLE = registerType("PLAYER_SNEAK_TOGGLE", ObjectPlayerSneakToggle.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SPRINT_DISTANCE = registerType("PLAYER_SPRINT_DISTANCE", ObjectPlayerSprintDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);

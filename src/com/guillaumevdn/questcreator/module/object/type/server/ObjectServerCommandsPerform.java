@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
@@ -54,7 +55,7 @@ public class ObjectServerCommandsPerform extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		List<String> disallowedCommands = Utils.emptyList();
 		for (String command : QuestCreator.inst().getConfiguration().getListFormatted("disallowed_server_commands_perform", disallowedCommands)) {
 			disallowedCommands.add(command.toLowerCase());
@@ -64,7 +65,7 @@ public class ObjectServerCommandsPerform extends TimerObject {
 		ExecutionType executionType = getExecutionType(leader);
 		List<String> commands = getCommands(leader);
 		if (executionType != null && commands != null) {
-			for (Player player : getAllowedOnlinePlayers(quest, leader)) {
+			for (Player player : affected) {
 				for (String command : commands) {
 					boolean allowed = true;
 					for (String disallowed : disallowedCommands) {
