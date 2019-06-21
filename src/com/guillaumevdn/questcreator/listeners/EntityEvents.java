@@ -27,7 +27,7 @@ public class EntityEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDeathEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getKiller());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
