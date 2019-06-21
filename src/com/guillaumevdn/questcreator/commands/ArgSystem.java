@@ -32,6 +32,7 @@ import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
@@ -181,6 +182,13 @@ public class ArgSystem extends CommandArgument {
 								exception.printStackTrace();
 								Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, "QuestCreator", "Skipped type " + type.getId());
 							}
+						}
+					}
+					// sound list
+					else if (wikiType.equals("soundlist")) {
+						lines = new ArrayList<String>();
+						for (Sound sound : Sound.values()) {
+							lines.add(sound.name());
 						}
 					}
 					// export
