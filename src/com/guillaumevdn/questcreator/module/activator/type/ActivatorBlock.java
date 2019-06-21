@@ -31,19 +31,21 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 	private PPEnum<ClickType> interactionClick = addComponent(new PPEnum<ClickType>("interaction_click", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_INTERACTIONCLICKTYPELORE.getLines()));
 	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 4, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
 	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "1.5", Double.MIN_VALUE, Double.MAX_VALUE, false, 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 6, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleProgress = addComponent(new PPEnum<ParticleManager.Type>("particle_progress", this, null, ParticleManager.Type.class, "particle type", false, 7, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEPROGRESSLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 8, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 11, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 12, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
-	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 14, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
-	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 15, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
-	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
-	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
-	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
+	private PPDouble offx = addComponent(new PPDouble("particle_offx", this, "0.5", Double.MIN_VALUE, Double.MAX_VALUE, false, 6, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFXLORE.getLines()));
+	private PPDouble offz = addComponent(new PPDouble("particle_offz", this, "0.5", Double.MIN_VALUE, Double.MAX_VALUE, false, 7, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFZLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 8, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleProgress = addComponent(new PPEnum<ParticleManager.Type>("particle_progress", this, null, ParticleManager.Type.class, "particle type", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEPROGRESSLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 11, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 12, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
+	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
+	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
+	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
+	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 19, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
+	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
 	public ActivatorBlock(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ActivatorType.BLOCK, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -88,6 +90,22 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 
 	public Double getOffY(Player parser) {
 		return offy.getParsedValue(parser);
+	}
+
+	public PPDouble getOffX() {
+		return offx;
+	}
+
+	public Double getOffX(Player parser) {
+		return offx.getParsedValue(parser);
+	}
+
+	public PPDouble getOffZ() {
+		return offz;
+	}
+
+	public Double getOffZ(Player parser) {
+		return offz.getParsedValue(parser);
 	}
 
 	public PPEnum<ParticleManager.Type> getParticleAvailable() {
@@ -205,7 +223,9 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 	public Map<Location, ParticleManager.Type> calculateParticles(Player player, Location location) {
 		// offset
 		Double offy = getOffY(player);
-		if (offy == null) {
+		Double offx = getOffX(player);
+		Double offz = getOffZ(player);
+		if (offy == null || offx == null || offz == null) {
 			return null;
 		}
 
@@ -228,7 +248,7 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 		}
 
 		// return
-		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(0.5d, offy, 0.5d), effect);
+		Map<Location, ParticleManager.Type> result = Utils.asMap(location.clone().add(offx, offy, offz), effect);
 		return result;
 	}
 

@@ -1755,6 +1755,22 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Offset delle particelle sull'asse Y.")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_OFFXLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_OFFXLORE", file,
+			"en_US", Utils.asList("&7X axis particle offset"),
+			"fr_FR", Utils.asList("&7Différence de particule sur l'axe X"),
+			"zh_CN", Utils.asList("&7X 轴粒子偏移"),
+			"it_IT", Utils.asList("&7Offset delle particelle sull'asse X.")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_OFFZLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_OFFZLORE", file,
+			"en_US", Utils.asList("&7Z axis particle offset"),
+			"fr_FR", Utils.asList("&7Différence de particule sur l'axe Z"),
+			"zh_CN", Utils.asList("&7Z 轴粒子偏移"),
+			"it_IT", Utils.asList("&7Offset delle particelle sull'asse Z.")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ENTITYNAMELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_ENTITYNAMELORE", file,
 			"en_US", Utils.asList("&7Name of entity (can be secret)"),
