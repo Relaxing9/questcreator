@@ -935,6 +935,18 @@ public class QCLocale {
 	// GUI texts
 	// ----------------------------------------------------------------------
 
+	public static final Text GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME = new Text(
+			"GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME", file,
+			"en_US", "&cStop quest {quest}",
+			"fr_FR", "&cAnnuler la quête {quest}"
+			);
+
+	public static final Text GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME = new Text(
+			"GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME", file,
+			"en_US", "&aStart quest {quest}",
+			"fr_FR", "&aDémarrer la quête {quest}"
+			);
+
 	public static final Text GUI_QUESTCREATOR_SELECTQUESTNAME = new Text(
 			"GUI_QUESTCREATOR_SELECTQUESTNAME", file,
 			"en_US", "Select a quest",

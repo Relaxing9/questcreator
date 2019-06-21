@@ -188,7 +188,7 @@ public class ArgSystem extends CommandArgument {
 					else if (wikiType.equals("soundlist")) {
 						lines = new ArrayList<String>();
 						for (Sound sound : Sound.values()) {
-							lines.add(sound.name());
+							lines.add(sound.name() + "<br>");
 						}
 					}
 					// export

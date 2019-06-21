@@ -170,28 +170,30 @@ public class PlayerEvents implements Listener {
 			if (!activator.getName(player).equals(entity.getCustomName())) continue;
 			// found our entity
 			// sneak, cancel quest
-			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-				new ConfirmGUI("confirm_gui_quest_cancel") {
+			final PlayerStatus status = activator.getStatus(player);
+			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+				final Quest toStop = active.get(0);
+				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player);
-						for (Quest quest : status.getProgress()) {
-							// can't stop
-							Player leader = quest.getLeader().toPlayer();
-							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-								return;
-							}
-							// stop
-							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
+						// can't stop
+						Player leader = toStop.getLeader().toPlayer();
+						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+							return;
 						}
+						// stop
+						toStop.stop(StopCause.ENTITY_CANCEL, false, false, true);
+					}
+					@Override
+					protected void onCancel() {
 					}
 				}.open(player);
 			}
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
@@ -222,28 +224,30 @@ public class PlayerEvents implements Listener {
 			if (!activator.getUUID(player).equals(entity.getUniqueId())) continue;
 			// found our entity
 			// sneak, cancel quest
-			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-				new ConfirmGUI("confirm_gui_quest_cancel") {
+			final PlayerStatus status = activator.getStatus(player);
+			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+				final Quest toStop = active.get(0);
+				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player);
-						for (Quest quest : status.getProgress()) {
-							// can't stop
-							Player leader = quest.getLeader().toPlayer();
-							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-								return;
-							}
-							// stop
-							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
+						// can't stop
+						Player leader = toStop.getLeader().toPlayer();
+						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+							return;
 						}
+						// stop
+						toStop.stop(StopCause.ENTITY_CANCEL, false, false, true);
+					}
+					@Override
+					protected void onCancel() {
 					}
 				}.open(player);
 			}
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
@@ -302,28 +306,30 @@ public class PlayerEvents implements Listener {
 				if (!clickType.equals(activator.getInteractionClick(player))) return;
 				// found our entity and click type is correct
 				// sneak, cancel quest
-				if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-					new ConfirmGUI("confirm_gui_quest_cancel") {
+				final PlayerStatus status = activator.getStatus(player);
+				if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+					List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+					final Quest toStop = active.get(0);
+					new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 						@Override
 						protected void onConfirm() {
-							PlayerStatus status = activator.getStatus(player);
-							for (Quest quest : status.getProgress()) {
-								// can't stop
-								Player leader = quest.getLeader().toPlayer();
-								if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-									return;
-								}
-								// stop
-								quest.stop(StopCause.BLOCK_CANCEL, false, false, true);
+							// can't stop
+							Player leader = toStop.getLeader().toPlayer();
+							if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+								return;
 							}
+							// stop
+							toStop.stop(StopCause.BLOCK_CANCEL, false, false, true);
+						}
+						@Override
+						protected void onCancel() {
 						}
 					}.open(player);
 				}
 				// not cancelling
 				else {
 					// build GUI
-					final PlayerStatus status = activator.getStatus(player);
 					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);

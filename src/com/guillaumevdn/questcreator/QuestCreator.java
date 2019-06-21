@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -374,6 +375,13 @@ public class QuestCreator extends GPlugin {
 			}
 			// exists
 			return pool;
+		}
+	};
+	
+	public static final Comparator<Quest> QUEST_START_DATE_SORTER = new Comparator<Quest>() {
+		@Override
+		public int compare(Quest o1, Quest o2) {
+			return Long.compare(o1.getStarted(), o2.getStarted());
 		}
 	};
 

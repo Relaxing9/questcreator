@@ -28,6 +28,7 @@ import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.gui.ConfirmGUI;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem.Type;
 import com.guillaumevdn.questcreator.module.gui.QGui;
@@ -421,7 +422,7 @@ public class ModuleManager {
 			ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
-				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+				public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 					if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 					} else if (clickTypeStop != null && ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -431,8 +432,17 @@ public class ModuleManager {
 						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel
-							quest.stop(StopCause.GUI_CANCEL, false, false, true);
-							player.closeInventory();
+							new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", quest.getModel().getName(player)), null) {
+								@Override
+								protected void onConfirm() {
+									quest.stop(StopCause.GUI_CANCEL, false, false, true);
+									player.closeInventory();
+								}
+								@Override
+								protected void onCancel() {
+									gui.open(player);
+								}
+							}.open(player);
 						}
 					}
 					return true;
@@ -495,7 +505,7 @@ public class ModuleManager {
 					ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
-						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+						public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 							if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 							} else if (clickTypeStart != null && ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -504,9 +514,18 @@ public class ModuleManager {
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
 								} else {// start attempt
-									if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
-										player.closeInventory();
-									}
+									new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME.getLine("{quest}", model.getName(player)), null) {
+										@Override
+										protected void onConfirm() {
+											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
+												player.closeInventory();
+											}
+										}
+										@Override
+										protected void onCancel() {
+											gui.open(player);
+										}
+									}.open(player);
 								}
 							}
 							return true;
