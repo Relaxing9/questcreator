@@ -9,6 +9,7 @@ import org.bukkit.event.Event;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -43,6 +44,11 @@ public abstract class TimerObject extends QObject {
 				Player leader = quest.getLeader().toPlayer();
 				QuestUserRole restrictedRole = getOnlyForRole(leader);
 				affectedUsers.addAll(quest.getUsers(restrictedRole));
+			}
+			// progress chance
+			Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
+			if (progressChance != null && Utils.random(0, 100) > progressChance) {
+				return CallResult.NONE;
 			}
 			// check progress
 			return checkProgress(quest, activeBranch, progress, affectedUsers, UserInfo.getOnlinePlayers(affectedUsers));

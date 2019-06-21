@@ -2187,6 +2187,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Chance in percentuale per questo obbiettivo ", "&7 per essere inziato (altrimenti &6goto &7viene", "&7 chiamato direttamente) (0.0-100.0)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE", file,
+			"en_US", Utils.asList("&7Chance percentage for this object to be", "&7 progressed (when the progression could be", "&7 added) (0.0-100.0)"),
+			"fr_FR", Utils.asList("&7Pourcentage de chance pour cet objet d'être", "&7 progressé (lorsque la progression pourrait", "&7 être augmentée) (0.0-100.0)")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE", file,
 			"en_US", Utils.asList("&7Actions forbidden when this object is running"),

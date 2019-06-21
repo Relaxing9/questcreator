@@ -52,11 +52,12 @@ public abstract class QObject extends ContainerParseable {
 	private CPSound sound = addComponent(new CPSound("sound", this, false, 5, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
 	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 6, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
 	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 7, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
+	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 8, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
 
-	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
-	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE.getLines()));
-	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 11, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
-	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 12, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
+	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE.getLines()));
+	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 10, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
+	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 11, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
+	private PPInteger progressChance = addComponent(new PPInteger("progress_chance", this, "100", 0, 100, false, 12, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE.getLines()));// TODO : make this a double
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 13, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
 	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
 	private PPString gotoIndividualBranch;
@@ -138,6 +139,14 @@ public abstract class QObject extends ContainerParseable {
 
 	public Integer getChance(Player parser) {
 		return chance.getParsedValue(parser);
+	}
+
+	public PPInteger getProgressChance() {
+		return progressChance;
+	}
+
+	public Integer getProgressChance(Player parser) {
+		return progressChance.getParsedValue(parser);
 	}
 
 	public PPEnumList<ForbiddenActionType> getForbidden() {
