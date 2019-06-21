@@ -17,7 +17,9 @@ public class PoolQuest extends ContainerParseable {
 	// base
 	private PPBoolean stop = addComponent(new PPBoolean("stop", this, "false", false, 0, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSTOPLORE.getLines()));
 	private PPBoolean reset = addComponent(new PPBoolean("reset", this, "false", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTRESETLORE.getLines()));
-	private PPInteger tokens = addComponent(new PPInteger("tokens", this, "1", 1, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTTOKENSLORE.getLines()));
+	private PPBoolean forceStop = addComponent(new PPBoolean("force_stop", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCESTOPLORE.getLines()));
+	private PPBoolean forceReset = addComponent(new PPBoolean("force_reset", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCERESETLORE.getLines()));
+	private PPInteger tokens = addComponent(new PPInteger("tokens", this, "1", 1, Integer.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTTOKENSLORE.getLines()));
 
 	public PoolQuest(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "pool quest", mandatory, editorSlot, editorIcon, editorDescription);
@@ -38,6 +40,22 @@ public class PoolQuest extends ContainerParseable {
 
 	public Boolean getReset(Player parser) {
 		return reset.getParsedValue(parser);
+	}
+
+	public PPBoolean getForceStop() {
+		return forceStop;
+	}
+
+	public Boolean getForceStop(Player parser) {
+		return forceStop.getParsedValue(parser);
+	}
+
+	public PPBoolean getForceReset() {
+		return forceReset;
+	}
+
+	public Boolean getForceReset(Player parser) {
+		return forceReset.getParsedValue(parser);
 	}
 
 	public PPInteger getTokens() {

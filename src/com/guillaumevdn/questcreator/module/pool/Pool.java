@@ -113,6 +113,18 @@ public class Pool extends ContainerParseable {
 		} else {
 			poolDataFrame.setLastPeriod(currentPeriod.getB());
 		}
+		// force stop and reset quests
+		for (PoolQuest poolQuest : quests.getElements().values()) {
+			if (poolQuest.getForceStop(player)) {
+				Quest q = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), poolQuest.getId());
+				if (q != null) {
+					q.stop(StopCause.POOL_CANCEL, false, false, true);
+				}
+			}
+			if (poolQuest.getForceReset(player)) {
+				user.removeQuestHistory(poolQuest.getId(), false);// will be pushed below, don't push here
+			}
+		}
 		// find quests in progress
 		List<String> remaining = Utils.asList(quests.getElements().keySet());
 		QuestCreator.inst().getModuleManager().sortByRegistrationOrder(remaining);

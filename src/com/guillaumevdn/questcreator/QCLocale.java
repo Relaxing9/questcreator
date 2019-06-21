@@ -1337,6 +1337,17 @@ public class QCLocale {
 			);
 
 	// editor : quest pool
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCESTOPLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCESTOPLORE", file,
+			"en_US", Utils.asList("&7Before the pool starts a processing, should this", "&7 quest be stopped first if active for the player"),
+			"fr_FR", Utils.asList("&7Avant que le pool commence son processing, est-ce que", "&7 cette quête doit être arrêtée si active pour le joueur")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCERESETLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTFORCERESETLORE", file,
+			"en_US", Utils.asList("&7Before the pool starts a processing, should the", "&7 history of this quest be reset for the player"),
+			"fr_FR", Utils.asList("&7Avant que le pool commence son processing, est-ce que", "&7 l'historique de cette quête doit être", "&7 réinitialisé pour le joueur")
+			);
 	public static final Text GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSTOPLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSTOPLORE", file,
 			"en_US", Utils.asList("&7When this quest is selected by the pool,", "&7 should it be stopped if active for the player"),
