@@ -84,7 +84,11 @@ public abstract class EventObject<T extends Event> extends QObject {
 		}
 		// progress chance
 		Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
-		if (progressChance != null && Utils.random(0, 100) > progressChance) {
+		if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
+			return CallResult.NONE;
+		}
+		// progress conditions
+		if (!getProgressConditions().isValid(quest, false)) {
 			return CallResult.NONE;
 		}
 		// progress

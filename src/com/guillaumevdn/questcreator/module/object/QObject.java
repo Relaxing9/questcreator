@@ -35,6 +35,7 @@ import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
+import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
@@ -58,8 +59,9 @@ public abstract class QObject extends ContainerParseable {
 	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 10, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
 	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 11, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
 	private PPInteger progressChance = addComponent(new PPInteger("progress_chance", this, "100", 0, 100, false, 12, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE.getLines()));// TODO : make this a double
-	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 13, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
-	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
+	private CPConditions progressConditions = addComponent(new CPConditions("progress_conditions", this, true, false, 13, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCONDITIONSLORE.getLines()));
+	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 14, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
+	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
 	private PPString gotoIndividualBranch;
 	private CPLocation location;
 
@@ -67,7 +69,7 @@ public abstract class QObject extends ContainerParseable {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
 		// slot
-		int slot = 14;
+		int slot = 15;
 		this.gotoIndividualBranch = type.getCategory().equals(Category.PLAYER) ? addComponent(new PPString("goto_individual_branch", this, null, false, ++slot, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines())) : null;
 		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), ++slot, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
@@ -147,6 +149,10 @@ public abstract class QObject extends ContainerParseable {
 
 	public Integer getProgressChance(Player parser) {
 		return progressChance.getParsedValue(parser);
+	}
+
+	public CPConditions getProgressConditions() {
+		return progressConditions;
 	}
 
 	public PPEnumList<ForbiddenActionType> getForbidden() {

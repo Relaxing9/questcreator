@@ -2264,6 +2264,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Lista delle condizioni")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCONDITIONSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCONDITIONSLORE", file,
+			"en_US", Utils.asList("&7List of conditions required to progress the object"),
+			"fr_FR", Utils.asList("&7Liste de conditions requises pour progresser l'objet")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE", file,
 			"en_US", Utils.asList("&7How many conditions needs to be valid"),
