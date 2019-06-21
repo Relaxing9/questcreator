@@ -2473,6 +2473,12 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Quels items devraient être reçus dans l'échange", "&7 (ne mettez aucun item pour tous les échanges)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CAUGHTTOLERANCELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CAUGHTTOLERANCELORE", file,
+			"en_US", Utils.asList("&7What can the player grab (fish and/or", "&7 entity (including dropped items))"),
+			"fr_FR", Utils.asList("&7Qu'est-ce que le joueur peut attrabber", "&7 (poisson ou entités (y compris les items droppés))")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE", file,
 			"en_US", Utils.asList("&7Health that the player must have at the end"),
