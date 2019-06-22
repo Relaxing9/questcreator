@@ -32,7 +32,7 @@ public abstract class TimerObject extends QObject {
 		if (rawEvent == null && player == null) {
 			// individual branch
 			List<UserInfo> affectedUsers = new ArrayList<UserInfo>();
-			if (activeBranch.getIndividual() != null) {
+			if (activeBranch != null && activeBranch.getIndividual() != null) {
 				Player individual = activeBranch.getIndividual().toPlayer();
 				if (individual == null) {// not online
 					return CallResult.NONE;

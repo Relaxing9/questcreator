@@ -3116,6 +3116,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Id delle Citizens NPC")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE", file,
+			"en_US", Utils.asList("&7An error message displayed when", "&7 the player hasn't the items"),
+			"fr_FR", Utils.asList("&7Un message d'erreur affiché quand", "&7 le joueur n'a pas les items")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE", file,
 			"en_US", Utils.asList("&7Id of NPC"),

@@ -40,6 +40,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemC
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemDrop;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemEnchant;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemFurnaceExtract;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemHas;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemPickup;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJump;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJumpHorse;
@@ -153,6 +154,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_ITEM_ENCHANT = registerType("PLAYER_ITEM_ENCHANT", ObjectPlayerItemEnchant.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ITEM_FURNACE_EXTRACT = registerType("PLAYER_ITEM_FURNACE_EXTRACT", ObjectPlayerItemFurnaceExtract.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ITEM_PICKUP = registerType("PLAYER_ITEM_PICKUP", ObjectPlayerItemPickup.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_ITEM_HAS = registerType("PLAYER_ITEM_HAS", ObjectPlayerItemHas.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_JUMP = registerType("PLAYER_JUMP", ObjectPlayerJump.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_JUMP_HORSE = registerType("PLAYER_JUMP_HORSE", ObjectPlayerJumpHorse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);
 	public static final QObjectType PLAYER_LEVER_CLICK = registerType("PLAYER_LEVER_CLICK", ObjectPlayerLeverClick.class, Category.PLAYER, CPLocation.Need.OPTIONAL);

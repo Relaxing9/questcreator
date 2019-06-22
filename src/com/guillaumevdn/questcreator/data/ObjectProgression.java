@@ -66,7 +66,7 @@ public class ObjectProgression {
 	}
 
 	public void alterCurrent(double delta) {
-		this.current += delta;
+		current += delta;
 		getQuest().mustSave();
 	}
 
