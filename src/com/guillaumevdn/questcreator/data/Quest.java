@@ -234,7 +234,7 @@ public class Quest extends DataElement {
 				for (String objectId : branch.getActiveObject().getObjectsIds()) {
 					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getProgressName(leader) != null && object.getType().isPlayerRunObject()) {
+						if (object.getProgressName(leader) != null && object.getType().showActionbar()) {
 							return new Pair<BranchProgression, QObject>(branch, object);
 						}
 					}
@@ -247,7 +247,7 @@ public class Quest extends DataElement {
 				for (String objectId : branch.getActiveObject().getObjectsIds()) {
 					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getType().isPlayerRunObject()) {
+						if (object.getType().showActionbar()) {
 							return new Pair<BranchProgression, QObject>(branch, object);
 						}
 					}

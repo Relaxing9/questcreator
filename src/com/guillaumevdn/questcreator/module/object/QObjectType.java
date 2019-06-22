@@ -288,7 +288,11 @@ public final class QObjectType implements Comparable<QObjectType> {
 	}
 
 	public boolean isPlayerRunObject() {
-		return category.equals(Category.PLAYER) || equals(DIVERGE);
+		return category.equals(Category.PLAYER) || equals(DIVERGE) || equals(DIVERGE_PHYSICAL);
+	}
+	
+	public boolean showActionbar() {
+		return category.equals(Category.PLAYER) || equals(DIVERGE) || equals(DIVERGE_PHYSICAL) || equals(CONDITIONS);
 	}
 
 	public CPLocation.Need getLocationNeed() {
