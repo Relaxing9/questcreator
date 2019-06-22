@@ -221,7 +221,12 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			@Override
 			public void callback() {
 				// progress quests eventually
-				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+				new BukkitRunnable() {
+					@Override
+					public void run() {
+						QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+					}
+				}.runTask(QuestCreator.inst());
 			}
 		});
 	}
