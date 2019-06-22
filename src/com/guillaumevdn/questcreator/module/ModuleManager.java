@@ -26,6 +26,7 @@ import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
+import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.gui.ConfirmGUI;
@@ -50,6 +51,7 @@ public class ModuleManager {
 	private Map<String, ActivatorType> activatorTypes = new HashMap<String, ActivatorType>();
 	private Map<String, TimeFrameType> timeFrameTypes = new HashMap<String, TimeFrameType>();
 	private Map<String, Model> models = new HashMap<String, Model>();// LOWER CASE KEY
+	private Map<String, Condition> conditions = new HashMap<String, Condition>();// LOWER CASE KEY
 	private Map<String, Activator> activators = new HashMap<String, Activator>();// LOWER CASE KEY
 	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();// LOWER CASE KEY (value map)
 	private Map<String, Group> groups = new HashMap<String, Group>();// LOWER CASE KEY
@@ -117,6 +119,14 @@ public class ModuleManager {
 			}
 		}
 		return null;
+	}
+	
+	public Map<String, Condition> getConditions() {
+		return conditions;
+	}
+	
+	public Condition getCondition(String id) {
+		return id == null ? null : conditions.get(id.toLowerCase());
 	}
 
 	public Map<String, Activator> getActivators() {
@@ -224,8 +234,23 @@ public class ModuleManager {
 		guis.clear();
 		// load models
 		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
+		// load conditions
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/conditions.yml"), "quests/conditions.yml", true, true);
+		for (String id : config.getKeysForSection("conditions", false)) {
+			ConfigData data = new ConfigData(QuestCreator.inst(), "condition " + id, config, "conditions." + id);
+			Condition condition = Condition.load(id, null, data, false, -1, EditorGUI.ICON_CONDITION, null);
+			if (condition != null) {
+				conditions.put(id.toLowerCase(), condition);
+				// log
+				if (!condition.hasErrors()) {
+					QuestCreator.inst().success("Loaded condition " + id);
+				} else {
+					QuestCreator.inst().warning("Loaded condition " + id + " but some parts failed to load");
+				}
+			}
+		}
 		// load activators
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
+		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
 			ConfigData data = new ConfigData(QuestCreator.inst(), "activator " + id, config, "activators." + id);
 			Activator activator = Activator.load(id, null, data, false, -1, EditorGUI.ICON_TECHNICAL, null);

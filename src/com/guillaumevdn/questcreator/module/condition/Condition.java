@@ -139,7 +139,7 @@ public abstract class Condition extends ContainerParseable {
 	}
 
 	@Override
-	protected void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
+	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
 		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override

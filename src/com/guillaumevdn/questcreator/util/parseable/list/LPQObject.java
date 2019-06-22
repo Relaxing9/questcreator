@@ -13,7 +13,7 @@ public class LPQObject extends ListParseable<QObject> {
 
 	// base
 	public LPQObject(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "quest object", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

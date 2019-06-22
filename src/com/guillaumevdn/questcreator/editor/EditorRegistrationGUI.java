@@ -66,7 +66,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, true);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "model registration " + element.getId(), config, "quests." + element.getId()));
 								config.save();
 							}
@@ -75,7 +75,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						RegModel element = new RegModel(id, null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "model registration " + element.getId(), config, "quests." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getRegistration().put(id, element);
@@ -83,7 +83,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void deleteElement(RegModel element) {
 						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 						config.set(element.getId(), null);
 						config.save();
 					}
@@ -116,7 +116,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, true);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "activator " + element.getId(), config, "activators." + element.getId()));
 								config.save();
 							}
@@ -125,7 +125,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						Activator element = new ActivatorEnabled(id, null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "activator " + element.getId(), config, "activators." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getActivators().put(id, element);
@@ -133,7 +133,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void deleteElement(Activator element) {
 						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 						config.set(element.getId(), null);
 						config.save();
 					}
@@ -166,7 +166,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 						element.createEditor(this, player, new ModifCallback() {
 							@Override
 							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, true);
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 								element.save(new ConfigData(QuestCreator.inst(), "group " + element.getId(), config, "groups." + element.getId()));
 								config.save();
 							}
@@ -175,7 +175,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void createElement(String id) {
 						Group element = new Group(id, null, false, -1, null, null);
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "group " + element.getId(), config, "groups." + element.getId()));
 						config.save();
 						QuestCreator.inst().getModuleManager().getGroups().put(id, element);
@@ -183,7 +183,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void deleteElement(Group element) {
 						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
-						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), null, true, true);
+						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 						config.set(element.getId(), null);
 						config.save();
 					}

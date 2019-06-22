@@ -13,7 +13,7 @@ public class LPTimeFrame extends ListParseable<TimeFrame> {
 
 	// base
 	public LPTimeFrame(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "time frame", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "time frame", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

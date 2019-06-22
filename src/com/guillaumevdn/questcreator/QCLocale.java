@@ -1056,6 +1056,17 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Crea e modifica le variabili globali")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITORCONDITIONS = new Text(
+			"GUI_QUESTCREATOR_EDITORCONDITIONS", file,
+			"en_US", "&6Conditions"
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORCONDITIONSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORCONDITIONSLORE", file,
+			"en_US", Utils.asList("&7Create and edit the global conditions"),
+			"fr_FR", Utils.asList("&7Créez et éditez les conditions globales")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITORREGISTRATION = new Text(
 			"GUI_QUESTCREATOR_EDITORREGISTRATION", file,
 			"en_US", "&6Registration and activators",
@@ -1544,6 +1555,31 @@ public class QCLocale {
 			);
 
 	// editor : condition
+	public static final Text GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE = new Text(
+			"GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE", file,
+			"en_US", Utils.asList("&e{current}", "", "&7Edit the id", "", "&a&lLeft-click to edit", "&a&lRight-click to delete"),
+			"fr_FR", Utils.asList("&e{current}", "", "&7Éditer l'ID", "", "&a&lClic gauche pour éditer", "&a&lClic droit pour supprimer"),
+			"it_IT", Utils.asList("&e{current}", "", "&7Modifica il ID valore", "", "&a&lTasto sinistro per modificare", "&a&lTasto destro per eliminare")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE = new Text(
+			"GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE", file,
+			"en_US", Utils.asList("&6Change mode"),
+			"fr_FR", Utils.asList("&6Changer de mode")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOLOCALLORE = new Text(
+			"GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOLOCALLORE", file,
+			"en_US", Utils.asList("&7Current mode : &ereferenced IDs (conditions are registered in", "&e conditions.yml and only referenced here)", "", "&c&lThis action is irreversible", "&cClick to switch to local elements (conditions configuration will", "&c be in this file)", "&cAny referenced condition here will be copy/pasted locally"),
+			"fr_FR", Utils.asList("&7Mode actuel : &eIDs référencés (les conditions sont enregistrées", "&e dans conditions.yml et seulement référencées ici)", "", "&c&lCette action est irréversible", "&cClic pour passer aux éléments locaux (la configuration des conditions", "&c sera dans ce fichier)", "&cLes conditions référencées ici seront copié/collées localement")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOREFERENCELORE = new Text(
+			"GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOREFERENCELORE", file,
+			"en_US", Utils.asList("&7Current mode : &elocal (conditions configuration is in this file)", "", "&c&lThis action is irreversible", "&cClick to switch to referenced IDs (conditions will be registered", "&c in conditions.yml and only references here)", "&cAny local condition here will be copy/pasted in", "&c conditions.yml and referenced here"),
+			"fr_FR", Utils.asList("&7Mode actuel : &elocal (la configuration des conditions", "&e se trouve dans ce fichier", "", "&c&lCette action est irréversible", "&cClic pour passer aux IDs référencés (les conditions seront enregistrées", "&c dans conditions.yml et seulement référencées ici)", "&cLes conditions locales ici seront copié/collées dans", "&c conditions.yml et référencées ici")
+			);
+	
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE", file,
 			"en_US", Utils.asList("&7Type of condition"),
