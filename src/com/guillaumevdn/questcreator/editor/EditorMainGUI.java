@@ -29,8 +29,6 @@ import com.guillaumevdn.questcreator.module.pool.Pool;
 public class EditorMainGUI extends EditorGUI {
 
 	// base
-	private EditorMainGUI main = this;
-
 	public EditorMainGUI() {
 		super(QuestCreator.inst(), null, "QuestCreator editor", 9, GUI.SLOTS_0_TO_8);
 	}
@@ -43,7 +41,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<Model>(QuestCreator.inst(), main, "Quest models") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<Model>(QuestCreator.inst(), EditorMainGUI.this, "Quest models") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -102,7 +100,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<Condition>(QuestCreator.inst(), getParent(), "Conditions") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<Condition>(QuestCreator.inst(), EditorMainGUI.this, "Conditions") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -152,7 +150,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create sub GUI
-				EditorSelectionGUI sub = new EditorSelectionGUI<String>(QuestCreator.inst(), main, "Global variables") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<String>(QuestCreator.inst(), EditorMainGUI.this, "Global variables") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -216,7 +214,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<Pool>(QuestCreator.inst(), main, "GUIs") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<Pool>(QuestCreator.inst(), EditorMainGUI.this, "GUIs") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -268,7 +266,7 @@ public class EditorMainGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<QGui>(QuestCreator.inst(), main, "GUIs") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<QGui>(QuestCreator.inst(), EditorMainGUI.this, "GUIs") {
 					@Override
 					protected void fill() {
 						super.fill();

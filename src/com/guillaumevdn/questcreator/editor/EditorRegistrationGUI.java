@@ -39,7 +39,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<RegModel>(QuestCreator.inst(), getParent(), "Model registration") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<RegModel>(QuestCreator.inst(), EditorRegistrationGUI.this, "Model registration") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -77,8 +77,9 @@ public class EditorRegistrationGUI extends EditorGUI {
 						RegModel element = new RegModel(id, null, false, -1, null, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "model registration " + element.getId(), config, "quests." + element.getId()));
+						config.set("quests." + id + ".activators", Utils.emptyList());// otherwise it doesn't load below
 						config.save();
-						QuestCreator.inst().getModuleManager().getRegistration().put(id, element);
+						QuestCreator.inst().getModuleManager().loadRegistration();
 					}
 					@Override
 					protected void deleteElement(RegModel element) {
@@ -97,7 +98,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<Activator>(QuestCreator.inst(), getParent(), "Activators") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<Activator>(QuestCreator.inst(), EditorRegistrationGUI.this, "Activators") {
 					@Override
 					protected void fill() {
 						super.fill();
@@ -147,7 +148,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
-				EditorSelectionGUI sub = new EditorSelectionGUI<Group>(QuestCreator.inst(), getParent(), "Groups") {
+				EditorSelectionGUI sub = new EditorSelectionGUI<Group>(QuestCreator.inst(), EditorRegistrationGUI.this, "Groups") {
 					@Override
 					protected void fill() {
 						super.fill();

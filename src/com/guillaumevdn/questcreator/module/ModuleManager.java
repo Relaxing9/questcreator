@@ -120,11 +120,11 @@ public class ModuleManager {
 		}
 		return null;
 	}
-	
+
 	public Map<String, Condition> getConditions() {
 		return conditions;
 	}
-	
+
 	public Condition getCondition(String id) {
 		return id == null ? null : conditions.get(id.toLowerCase());
 	}
@@ -282,20 +282,7 @@ public class ModuleManager {
 			}
 		}
 		// load registration
-		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-		for (String id : config.getKeysForSection("quests", false)) {
-			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
-			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
-			regModel.load(data);
-			registration.put(id.toLowerCase(), regModel);
-			sortedRegistration.add(regModel);
-			// log
-			if (!regModel.hasErrors()) {
-				QuestCreator.inst().success("Loaded quest model registration " + id);
-			} else {
-				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
-			}
-		}
+		loadRegistration();
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
 		// load npcs if npc manager is initialized
@@ -332,6 +319,25 @@ public class ModuleManager {
 				QuestCreator.inst().success("Loaded quest pool " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded quest pool " + id + " but some parts failed to load");
+			}
+		}
+	}
+
+	public void loadRegistration() {
+		registration.clear();
+		sortedRegistration.clear();
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
+		for (String id : config.getKeysForSection("quests", false)) {
+			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
+			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
+			regModel.load(data);
+			registration.put(id.toLowerCase(), regModel);
+			sortedRegistration.add(regModel);
+			// log
+			if (!regModel.hasErrors()) {
+				QuestCreator.inst().success("Loaded quest model registration " + id);
+			} else {
+				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
 			}
 		}
 	}
