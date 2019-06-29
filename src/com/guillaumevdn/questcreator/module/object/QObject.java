@@ -13,7 +13,6 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
-import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -35,6 +34,7 @@ import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
+import com.guillaumevdn.questcreator.util.parseable.ObjectContainer;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
@@ -69,9 +69,8 @@ public abstract class QObject extends ContainerParseable {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
 		// slot
-		int slot = 15;
-		this.gotoIndividualBranch = type.getCategory().equals(Category.PLAYER) ? addComponent(new PPString("goto_individual_branch", this, null, false, ++slot, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines())) : null;
-		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), ++slot, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
+		this.gotoIndividualBranch = type.getCategory().equals(Category.PLAYER) ? addComponent(new PPString("goto_individual_branch", this, null, false, 16, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines())) : null;
+		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 26, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
 
 	// get
@@ -315,7 +314,7 @@ public abstract class QObject extends ContainerParseable {
 									@Override
 									protected void fill() {
 										// add values
-										for (final QObjectType val : QObjectType.values()) {
+										for (final QObjectType val : Utils.asSortedList(QObjectType.values(), Utils.objectSorter)) {
 											final String valName = val.getId();
 											setRegularItem(new EditorItem("value_" + valName, -1, Mat.ENDER_CHEST, "§6" + valName, null) {
 												@Override
@@ -330,10 +329,8 @@ public abstract class QObject extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														if (Utils.instanceOf(QObject.this.getParent(), ContainerParseable.class)) {
-															((ContainerParseable) QObject.this.getParent()).addComponent(result);
-														} else if (Utils.instanceOf(QObject.this.getParent(), ListParseable.class)) {
-															((ListParseable<QObject>) QObject.this.getParent()).addElement(result);
+														if (Utils.instanceOf(QObject.this.getParent(), ObjectContainer.class)) {
+															((ObjectContainer) QObject.this.getParent()).replace(result);
 														}
 														onModif.callback(subThis, player);
 														// create result GUI
@@ -343,15 +340,15 @@ public abstract class QObject extends ContainerParseable {
 															@Override
 															protected void fill() {
 																result.fillEditor(compThis, player, onModif);
+																// back item (do it there after filling the other GUI because otherwise it doesn't appear somehow)
+																compThis.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+																	@Override
+																	protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																		gui.getParent().open(player);
+																	}
+																});
 															}
 														};
-														// back item
-														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
-															@Override
-															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
-																gui.getParent().open(player);
-															}
-														});
 														// open it
 														comp.open(player);
 													}
