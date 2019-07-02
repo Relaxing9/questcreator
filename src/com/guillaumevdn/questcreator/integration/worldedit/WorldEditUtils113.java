@@ -22,21 +22,17 @@ public class WorldEditUtils113 implements WorldEditUtils {
 	// methods
 	@Override
 	public void pasteSchematic(Location location, File schematicFile) throws Throwable {
-		try {
-			ClipboardFormat format = ClipboardFormats.findByFile(schematicFile);
-			ClipboardReader reader = format.getReader(new FileInputStream(schematicFile));
-			Clipboard clipboard = reader.read();
-			EditSession session = WorldEdit.getInstance().getEditSessionFactory().getEditSession(new BukkitWorld(location.getWorld()), -1);
-			Operation operation = new ClipboardHolder(clipboard)
-					.createPaste(session)
-					.to(BlockVector3.at(location.getBlockX(), location.getBlockY(), location.getBlockZ()))
-					.ignoreAirBlocks(false)
-					.build();
-			Operations.complete(operation);
-			reader.close();
-		} catch (Throwable exception) {
-			exception.printStackTrace();
-		}
+		ClipboardFormat format = ClipboardFormats.findByFile(schematicFile);
+		ClipboardReader reader = format.getReader(new FileInputStream(schematicFile));
+		Clipboard clipboard = reader.read();
+		EditSession session = WorldEdit.getInstance().getEditSessionFactory().getEditSession(new BukkitWorld(location.getWorld()), -1);
+		Operation operation = new ClipboardHolder(clipboard)
+				.createPaste(session)
+				.to(BlockVector3.at(location.getBlockX(), location.getBlockY(), location.getBlockZ()))
+				.ignoreAirBlocks(false)
+				.build();
+		Operations.complete(operation);
+		reader.close();
 	}
 
 }

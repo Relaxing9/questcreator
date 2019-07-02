@@ -338,7 +338,7 @@ public class QuestCreator extends GPlugin {
 		registerPluginIntegration("QuantumRPG", QuantumRPGIntegration.class);
 		registerPluginIntegration("RacesOfThana", RacesOfThanaIntegration.class);
 		registerPluginIntegration("SkillAPI", SkillAPIIntegration.class);
-		registerPluginIntegration("WorldEdit", WorldEditIntegration.class, null, ServerVersion.MC_1_12);
+		registerPluginIntegration("WorldEdit", WorldEditIntegration.class);
 		registerPluginIntegration("WorldGuard", ServerVersion.IS_1_13 ? WorldGuardIntegration113.class : WorldGuardIntegrationLegacy.class);
 	}
 
