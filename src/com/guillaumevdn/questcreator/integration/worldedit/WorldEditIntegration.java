@@ -15,7 +15,9 @@ public class WorldEditIntegration extends PluginIntegration {
 
 	public WorldEditIntegration(String pluginName) throws Throwable {
 		super(pluginName);
-		this.utils = ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_13) ? new WorldEditUtils113() : new WorldEditUtilsLegacy();
+		this.utils = ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_13) ?
+				new WorldEditUtils113()
+				: new WorldEditUtilsLegacy();
 	}
 
 	// get
