@@ -74,7 +74,7 @@ public class EventsCitizens implements Listener {
 					protected void onConfirm() {
 						// can't stop
 						Player leader = toStop.getLeader().toPlayer();
-						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+						if (toStop.getModel().getAllowStop(leader) ? false : !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
 							return;
 						}
