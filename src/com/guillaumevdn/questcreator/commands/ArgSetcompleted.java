@@ -71,7 +71,7 @@ public class ArgSetcompleted extends CommandArgument {
 		}
 		long now = System.currentTimeMillis();
 		for (int i = 0; i < amount; ++i) {
-			user.addQuestHistory(new QuestHistoryElement(UUID.randomUUID(), model.getId(), followedPath, now, now, now, StartCause.COMMAND_ADMIN, StopCause.END_SUCCESS), false);
+			user.addQuestHistory(new QuestHistoryElement(UUID.randomUUID(), model.getId(), followedPath, now, now, now, 0L, StartCause.COMMAND_ADMIN, StopCause.END_SUCCESS), false);
 		}
 		user.pushAsync();
 		String modelName = model.getName(target.getPlayer());

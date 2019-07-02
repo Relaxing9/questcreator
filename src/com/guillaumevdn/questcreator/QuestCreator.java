@@ -26,6 +26,7 @@ import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.libs.com.google.gson.Gson;
 import com.guillaumevdn.gcore.libs.me.cybermaxke.enderbox.api.resource.ResourceExtractor;
+import com.guillaumevdn.gcore.libs.org.apache.commons.io.FileUtils;
 import com.guillaumevdn.questcreator.commands.ArgEdit;
 import com.guillaumevdn.questcreator.commands.ArgGoto;
 import com.guillaumevdn.questcreator.commands.ArgInvite;
@@ -105,7 +106,6 @@ import com.guillaumevdn.questcreator.util.JournalUtils;
 // TODO : later for NPCs, particles patterns (such as GParticles)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)
-// TODO : object 'SERVER_QUEST_ACTIONS' with branch/object start/stop (multiple ones) --> actually put that in SERVER_ACTION_LIST
 // TODO : object 'SERVER_STRUCTURE_PASTE' (command /qc savestructure --id [id] --saveair, to structure files)
 public class QuestCreator extends GPlugin {
 
@@ -161,11 +161,11 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationAutoSell(AutoSellIntegration integrationAutoSell) {
 		this.integrationAutoSell = integrationAutoSell;
 	}
-	
+
 	public BlockBreakEventsRegular getBlockBreakRegularListeners() {
 		return blockBreakRegularListeners;
 	}
-	
+
 	public CitizensIntegration getIntegrationCitizens() {
 		return integrationCitizens;
 	}
@@ -377,7 +377,7 @@ public class QuestCreator extends GPlugin {
 			return pool;
 		}
 	};
-	
+
 	public static final Comparator<Quest> QUEST_START_DATE_SORTER = new Comparator<Quest>() {
 		@Override
 		public int compare(Quest o1, Quest o2) {
@@ -503,6 +503,17 @@ public class QuestCreator extends GPlugin {
 
 	@Override
 	protected boolean preEnable() {
+		// move NPCs file to GCore
+		File old = new File(getDataFolder() + "/npcs.yml");
+		if (old.exists()) {
+			try {
+				FileUtils.moveFile(old, new File(getDataFolder().getParentFile() + "/GCore/npcs.yml"));
+				success("Moved npcs.yml file to the GCore data directory");
+			} catch (IOException exception) {
+				exception.printStackTrace();
+				error("Couldn't move npcs.yml file to the GCore data directory");
+			}
+		}
 		// spigot resource id
 		this.spigotResourceId = 38734;
 		// success

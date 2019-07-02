@@ -12,17 +12,18 @@ public class QuestHistoryElement {
 	private UUID uuid;
 	private String modelId;
 	private List<FollowedObjectData> followedPath;
-	private long started, lastUpdate, ended;
+	private long started, lastUpdate, ended, pauseTime;
 	private StartCause startCause;
 	private StopCause stopCause;
 
-	public QuestHistoryElement(UUID uuid, String modelId, List<FollowedObjectData> followedPath, long started, long lastUpdate, long ended, StartCause startCause, StopCause stopCause) {
+	public QuestHistoryElement(UUID uuid, String modelId, List<FollowedObjectData> followedPath, long started, long lastUpdate, long ended, long pauseTime, StartCause startCause, StopCause stopCause) {
 		this.uuid = uuid;
 		this.modelId = modelId;
 		this.followedPath = followedPath;
 		this.started = started;
 		this.lastUpdate = lastUpdate;
 		this.ended = ended;
+		this.pauseTime = pauseTime;
 		this.startCause = startCause;
 		this.stopCause = stopCause;
 	}
@@ -59,6 +60,10 @@ public class QuestHistoryElement {
 
 	public long getEnded() {
 		return ended;
+	}
+
+	public long getPauseTime() {
+		return pauseTime;
 	}
 
 	public StartCause getStartCause() {

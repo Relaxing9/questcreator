@@ -9,13 +9,11 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.util.Utils;
@@ -58,7 +56,6 @@ public class ModuleManager {
 	private Map<String, RegModel> registration = new HashMap<String, RegModel>();// LOWER CASE KEY
 	private List<RegModel> sortedRegistration = new ArrayList<RegModel>();
 	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
-	private Map<Integer, NpcData> npcs = new HashMap<Integer, NpcData>();
 	private Map<String, Pool> pools = new HashMap<String, Pool>();
 
 	public ModuleManager() {
@@ -208,14 +205,6 @@ public class ModuleManager {
 		return id == null ? null : guis.get(id.toLowerCase());
 	}
 
-	public Map<Integer, NpcData> getNpcs() {
-		return npcs;
-	}
-
-	public NpcData getNpc(Integer id) {
-		return npcs.get(id);
-	}
-
 	public Map<String, Pool> getPools() {
 		return pools;
 	}
@@ -285,28 +274,6 @@ public class ModuleManager {
 		loadRegistration();
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
-		// load npcs if npc manager is initialized
-		if (GCore.inst().getNpcManager() != null) {
-			config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/npcs.yml"), "npcs.yml", true, true);
-			for (String rawId : config.getKeysForSection("npcs", false)) {
-				Integer id = Utils.integerOrNull(rawId);
-				if (id == null || id <= 0 || id > 10000) {
-					QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
-					continue;
-				}
-				ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
-				final NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
-				// register npc
-				npc.load(data);
-				npcs.put(id, npc);
-				// log
-				if (!npc.hasErrors()) {
-					QuestCreator.inst().success("Loaded npc data " + id);
-				} else {
-					QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
-				}
-			}
-		}
 		// load pools
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
 		for (String id : config.getKeysForSection("pools", false)) {

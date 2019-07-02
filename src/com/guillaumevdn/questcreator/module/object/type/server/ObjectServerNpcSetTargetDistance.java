@@ -19,7 +19,6 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -31,7 +30,7 @@ public class ObjectServerNpcSetTargetDistance extends TimerObject {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private PPDouble targetDistance = addComponent(new PPDouble("target_distance", this, "5", 0d, Double.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, GLocale.GUI_GENERIC_EDITOR_NPC_TARGEDISTANCELORE.getLines()));
+	private PPDouble targetDistance = addComponent(new PPDouble("target_distance", this, "5", 0d, Double.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, GLocale.GUI_GENERIC_EDITOR_NPC_TARGETDISTANCELORE.getLines()));
 
 	public ObjectServerNpcSetTargetDistance(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_NPC_SET_TARGET_DISTANCE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -62,7 +61,7 @@ public class ObjectServerNpcSetTargetDistance extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
+		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
 		final Integer npcId = Utils.integerOrNull(npcData.getId());
 		// unknown npc
 		if (npcData == null || npcId == null) {

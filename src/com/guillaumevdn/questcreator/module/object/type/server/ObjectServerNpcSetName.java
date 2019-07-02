@@ -19,7 +19,6 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -62,7 +61,7 @@ public class ObjectServerNpcSetName extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
+		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
 		final Integer npcId = Utils.integerOrNull(npcData.getId());
 		// unknown npc
 		if (npcData == null || npcId == null) {

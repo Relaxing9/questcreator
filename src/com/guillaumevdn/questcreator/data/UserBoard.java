@@ -118,8 +118,8 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			public void run() {
 				// spawn npcs
 				if (GCore.inst().getNpcManager() != null) {
-					for (Integer id : QuestCreator.inst().getModuleManager().getNpcs().keySet()) {
-						GCore.inst().getNpcManager().spawnNpc(player, id, QuestCreator.inst().getModuleManager().getNpc(id), null);
+					for (Integer id : GCore.inst().getNpcManager().getNpcsData().keySet()) {
+						GCore.inst().getNpcManager().spawnNpc(player, id, GCore.inst().getNpcManager().getNpcData(id), null);
 					}
 				}
 				// pull quests

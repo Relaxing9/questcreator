@@ -75,7 +75,7 @@ public class Quest extends DataElement {
 	private UUID uuid;
 	private String modelId;
 	private QuestState state = QuestState.RUNNING;
-	private long started = -1L, lastUpdate = -1L, ended = -1L;
+	private long started = -1L, lastUpdate = -1L, ended = -1L, pauseTime = 0L;
 	private StartCause startCause = null;
 	private StopCause stopCause = null;
 	private Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
@@ -176,6 +176,27 @@ public class Quest extends DataElement {
 	 */
 	public long getEnded() {
 		return ended;
+	}
+
+	/**
+	 * @return the amount of milliseconds the quest was stopped for (doesn't count the current pause if paused, see <code>getLastUpdate</code>)
+	 */
+	public long getPauseTime() {
+		return pauseTime;
+	}
+
+	/**
+	 * @param pauseTime the new amount of millis seconds the quest was stopped for
+	 */
+	public void setPauseTime(long pauseTime) {
+		this.pauseTime = pauseTime;
+	}
+
+	/**
+	 * @return the amount of milliseconds the quest was up for (without pauses ; doesn't count the current pause if paused, see <code>getLastUpdate</code>)
+	 */
+	public long getTotalUptime() {
+		return state.equals(QuestState.ENDED) ? ended - started - pauseTime : System.currentTimeMillis() - started - pauseTime;
 	}
 
 	/**
@@ -793,6 +814,7 @@ public class Quest extends DataElement {
 
 		// state
 		this.state = QuestState.PAUSED;
+		this.lastUpdate = System.currentTimeMillis();
 		mustSave();
 
 		// camera mode settings
@@ -827,8 +849,12 @@ public class Quest extends DataElement {
 			return false;
 		}
 
+		// add pause time
+		pauseTime += System.currentTimeMillis() - lastUpdate;
+
 		// state
-		this.state = QuestState.RUNNING;
+		state = QuestState.RUNNING;
+		lastUpdate = System.currentTimeMillis();
 		mustSave();
 
 		// camera mode settings
@@ -1007,7 +1033,7 @@ public class Quest extends DataElement {
 					}
 					// succeed, so set completed
 					if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
-						qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause), false);
+						qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, pauseTime, startCause, stopCause), false);
 						save = true;
 					}
 					// save
@@ -1412,7 +1438,7 @@ public class Quest extends DataElement {
 		// settings
 		private final String modelId;
 		private final QuestState state;
-		private final long started, lastUpdate, ended;
+		private final long started, lastUpdate, ended, pauseTime;
 		private final StartCause startCause;
 		private final StopCause stopCause;
 		private final Map<UserInfo, QuestUserRole> users;
@@ -1420,7 +1446,6 @@ public class Quest extends DataElement {
 		private final Map<String, BranchProgression> currentBranches;
 		private final List<FollowedObjectData> followedPath;
 		private final Pair<String, String> lastPlayerObject;
-		@Deprecated private final Pair<String, String> lastProgressedObject = null; // TODO : remove this 
 		private final boolean cameraMode;
 		// items and mobs
 		private final List<String> items;
@@ -1432,6 +1457,7 @@ public class Quest extends DataElement {
 			this.started = quest.started;
 			this.lastUpdate = quest.lastUpdate;
 			this.ended = quest.ended;
+			this.pauseTime = quest.pauseTime;
 			this.startCause = quest.startCause;
 			this.stopCause = quest.stopCause;
 			this.users = quest.users;
@@ -1470,11 +1496,11 @@ public class Quest extends DataElement {
 		this.ended = data.ended;
 		this.startCause = data.startCause;
 		this.stopCause = data.stopCause;
+		this.pauseTime = data.pauseTime;
 		this.users.putAll(data.users);
 		this.currentBranches.putAll(data.currentBranches);
 		this.followedPath.addAll(data.followedPath);
 		this.lastPlayerObject = data.lastPlayerObject != null ? data.lastPlayerObject.clone() : null;
-		if (data.lastProgressedObject != null) this.lastPlayerObject = data.lastProgressedObject.clone();
 		this.cameraMode = data.cameraMode;
 		this.items.addAll(data.items);
 		this.mobs.addAll(data.mobs);

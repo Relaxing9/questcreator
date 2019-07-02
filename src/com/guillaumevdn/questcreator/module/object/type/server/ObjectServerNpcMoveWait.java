@@ -7,6 +7,7 @@ import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
@@ -18,7 +19,6 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -123,7 +123,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 			Player leader = quest.getLeader().toPlayer();
 			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 			Integer id = getNpc(leader);
-			NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(id);
+			NpcData npcData = GCore.inst().getNpcManager().getNpcData(id);
 			// unknown npc
 			if (npcData == null || id == null) {
 				logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");

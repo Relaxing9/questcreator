@@ -19,7 +19,6 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
@@ -225,7 +224,7 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 
 		// npc
 		Integer npcId = getNpcId(player);
-		NpcData data = npcId != null ? QuestCreator.inst().getModuleManager().getNpc(npcId) : null;
+		NpcData data = npcId != null ? GCore.inst().getNpcManager().getNpcData(npcId) : null;
 		if (data == null) {
 			return null;
 		}

@@ -17,7 +17,6 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -53,7 +52,7 @@ public class ObjectServerNpcTeleport extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		final Integer npcId = getNpc(leader);
-		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(npcId);
+		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(npcId);
 		// unknown npc
 		if (npcData == null || npcId == null) {
 			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
