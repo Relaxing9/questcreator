@@ -84,8 +84,9 @@ public class EditorRegistrationGUI extends EditorGUI {
 					@Override
 					protected void deleteElement(RegModel element) {
 						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
+						QuestCreator.inst().getModuleManager().getSortedRegistration().remove(element);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-						config.set(element.getId(), null);
+						config.set("quests." + element.getId(), null);
 						config.save();
 					}
 				};
@@ -133,9 +134,9 @@ public class EditorRegistrationGUI extends EditorGUI {
 					}
 					@Override
 					protected void deleteElement(Activator element) {
-						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
+						QuestCreator.inst().getModuleManager().getActivators().remove(element.getId().toLowerCase());
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
-						config.set(element.getId(), null);
+						config.set("activators." + element.getId(), null);
 						config.save();
 					}
 				};
@@ -183,9 +184,9 @@ public class EditorRegistrationGUI extends EditorGUI {
 					}
 					@Override
 					protected void deleteElement(Group element) {
-						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
+						QuestCreator.inst().getModuleManager().getGroups().remove(element.getId().toLowerCase());
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
-						config.set(element.getId(), null);
+						config.set("groups." + element.getId(), null);
 						config.save();
 					}
 				};
