@@ -138,8 +138,10 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
-								QObject inst = type.createNew("object", null, new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object"), false, false, -1, null, null);
+								ConfigData data = new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object");
+								QObject inst = type.createNew("object", null, data, false, false, -1, null, null);
 								if (inst == null) continue;
+								inst.load(data);
 								lines.add("### " + type.getId() + "\n");
 								lines.add(type.isPlayerRunObject() ? "This object is something that the quest players will have to do.\n" : "This object is something that the server will do for the quest players.\n");
 								lines.add("```YAML");
