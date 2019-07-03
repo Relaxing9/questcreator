@@ -15,7 +15,9 @@ public class WorldEditIntegration extends PluginIntegration {
 
 	public WorldEditIntegration(String pluginName) throws Throwable {
 		super(pluginName);
-		this.utils = ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_13) ? new WorldEditUtils113() : new WorldEditUtilsLegacy();
+		this.utils = ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_13) ?
+				new WorldEditUtils113()
+				: new WorldEditUtilsLegacy();
 	}
 
 	// get
@@ -27,7 +29,7 @@ public class WorldEditIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, CPLocation.Need.REQUIRED, ServerVersion.UNSUPPORTED, ServerVersion.MC_1_13, "WorldEdit");
+		this.OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE = QObjectType.registerType("SERVER_WORLDEDIT_SCHEMATIC_PASTE", ObjectServerWorldEditSchematicPaste.class, Category.SERVER, CPLocation.Need.REQUIRED, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, "WorldEdit");
 		// register
 		QuestCreator.inst().setIntegrationWorldEdit(this);
 	}

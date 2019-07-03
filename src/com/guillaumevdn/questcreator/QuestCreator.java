@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,7 @@ import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.libs.com.google.gson.Gson;
 import com.guillaumevdn.gcore.libs.me.cybermaxke.enderbox.api.resource.ResourceExtractor;
+import com.guillaumevdn.gcore.libs.org.apache.commons.io.FileUtils;
 import com.guillaumevdn.questcreator.commands.ArgEdit;
 import com.guillaumevdn.questcreator.commands.ArgGoto;
 import com.guillaumevdn.questcreator.commands.ArgInvite;
@@ -47,6 +49,7 @@ import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.Quest.PauseResult;
+import com.guillaumevdn.questcreator.integration.autosell.AutoSellIntegration;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import com.guillaumevdn.questcreator.integration.dynmap.DynmapIntegration;
@@ -68,6 +71,7 @@ import com.guillaumevdn.questcreator.integration.worldedit.WorldEditIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration113;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegrationLegacy;
+import com.guillaumevdn.questcreator.listeners.BlockBreakEventsRegular;
 import com.guillaumevdn.questcreator.listeners.BlockEvents;
 import com.guillaumevdn.questcreator.listeners.EntityEvents;
 import com.guillaumevdn.questcreator.listeners.Events_1_9_4;
@@ -87,6 +91,7 @@ import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
 import com.guillaumevdn.questcreator.task.CameraModeTask;
 import com.guillaumevdn.questcreator.task.CitizensGoalsCleanupTask;
 import com.guillaumevdn.questcreator.task.ParticlesUpdateTask;
+import com.guillaumevdn.questcreator.task.ParticlesUpdateTask114;
 import com.guillaumevdn.questcreator.task.PoolsStartTask;
 import com.guillaumevdn.questcreator.task.QuestQueuesStartTask;
 import com.guillaumevdn.questcreator.task.QuestTimerUpdateTask;
@@ -101,7 +106,6 @@ import com.guillaumevdn.questcreator.util.JournalUtils;
 // TODO : later for NPCs, particles patterns (such as GParticles)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)
-// TODO : object 'SERVER_QUEST_ACTIONS' with branch/object start/stop (multiple ones) --> actually put that in SERVER_ACTION_LIST
 // TODO : object 'SERVER_STRUCTURE_PASTE' (command /qc savestructure --id [id] --saveair, to structure files)
 public class QuestCreator extends GPlugin {
 
@@ -127,6 +131,8 @@ public class QuestCreator extends GPlugin {
 	// ----------------------------------------------------------------------
 
 	// fields
+	private AutoSellIntegration integrationAutoSell = null;
+	private BlockBreakEventsRegular blockBreakRegularListeners = new BlockBreakEventsRegular();
 	private CitizensIntegration integrationCitizens = null;
 	private DungeonsXLIntegration integrationDungeonsXL = null;
 	private DynmapIntegration integrationDynmap = null;
@@ -148,6 +154,18 @@ public class QuestCreator extends GPlugin {
 	private WorldGuardIntegration integrationWorldGuard = null;
 
 	// integration getters
+	public AutoSellIntegration getIntegrationAutoSell() {
+		return integrationAutoSell;
+	}
+
+	public void setIntegrationAutoSell(AutoSellIntegration integrationAutoSell) {
+		this.integrationAutoSell = integrationAutoSell;
+	}
+
+	public BlockBreakEventsRegular getBlockBreakRegularListeners() {
+		return blockBreakRegularListeners;
+	}
+
 	public CitizensIntegration getIntegrationCitizens() {
 		return integrationCitizens;
 	}
@@ -302,6 +320,7 @@ public class QuestCreator extends GPlugin {
 
 	// methods
 	private void initializeIntegration() {
+		registerPluginIntegration("AutoSell", AutoSellIntegration.class);
 		registerPluginIntegration("Citizens", CitizensIntegration.class);
 		registerPluginIntegration("DungeonsXL", DungeonsXLIntegration.class);
 		registerPluginIntegration("dynmap", DynmapIntegration.class);
@@ -319,7 +338,7 @@ public class QuestCreator extends GPlugin {
 		registerPluginIntegration("QuantumRPG", QuantumRPGIntegration.class);
 		registerPluginIntegration("RacesOfThana", RacesOfThanaIntegration.class);
 		registerPluginIntegration("SkillAPI", SkillAPIIntegration.class);
-		registerPluginIntegration("WorldEdit", WorldEditIntegration.class, null, ServerVersion.MC_1_12);
+		registerPluginIntegration("WorldEdit", WorldEditIntegration.class);
 		registerPluginIntegration("WorldGuard", ServerVersion.IS_1_13 ? WorldGuardIntegration113.class : WorldGuardIntegrationLegacy.class);
 	}
 
@@ -359,6 +378,13 @@ public class QuestCreator extends GPlugin {
 		}
 	};
 
+	public static final Comparator<Quest> QUEST_START_DATE_SORTER = new Comparator<Quest>() {
+		@Override
+		public int compare(Quest o1, Quest o2) {
+			return Long.compare(o1.getStarted(), o2.getStarted());
+		}
+	};
+
 	// storage
 	public static final Gson GSON = Utils.createGsonBuilder()
 			.registerTypeAdapter(QObjectType.class, new AdapterQuestObjectType())
@@ -374,6 +400,7 @@ public class QuestCreator extends GPlugin {
 
 	// misc
 	private boolean advancedDebug = false;
+	private boolean concurrentQuestsProgression = true;
 	private List<BukkitTask> tasks = null;
 	private int maxConcurrentQuestsPerPlayer = 1;
 
@@ -397,6 +424,13 @@ public class QuestCreator extends GPlugin {
 	 */
 	public JournalUtils getJournalUtils() {
 		return journalUtils;
+	}
+
+	/**
+	 * @return if concurrent quests progression should be allowed for the same event
+	 */
+	public boolean getConcurrentQuestsProgression() {
+		return concurrentQuestsProgression;
 	}
 
 	/**
@@ -469,6 +503,17 @@ public class QuestCreator extends GPlugin {
 
 	@Override
 	protected boolean preEnable() {
+		// move NPCs file to GCore
+		File old = new File(getDataFolder() + "/npcs.yml");
+		if (old.exists()) {
+			try {
+				FileUtils.moveFile(old, new File(getDataFolder().getParentFile() + "/GCore/npcs.yml"));
+				success("Moved npcs.yml file to the GCore data directory");
+			} catch (IOException exception) {
+				exception.printStackTrace();
+				error("Couldn't move npcs.yml file to the GCore data directory");
+			}
+		}
 		// spigot resource id
 		this.spigotResourceId = 38734;
 		// success
@@ -490,6 +535,7 @@ public class QuestCreator extends GPlugin {
 
 		// settings
 		advancedDebug = getConfiguration().getBoolean("detailed_debug_informations", false);
+		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 
 		// global variables
@@ -628,7 +674,8 @@ public class QuestCreator extends GPlugin {
 				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
 				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
 				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
-				new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L),// update particles every second
+				(ServerVersion.IS_1_14 ? new ParticlesUpdateTask114().runTaskTimer(this, 100L, 20L)
+						: new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L)),// update particles every second
 				new PoolsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start pools every minute
 				new QuestQueuesStartTask().runTaskTimer(this, 100L, 20L * 60L),// update quest queues every minute
 				new QuestsCancelTask().runTaskTimer(this, 100L, 20L * 60L),// cancel inactive quests every minute
@@ -638,6 +685,7 @@ public class QuestCreator extends GPlugin {
 
 		// events
 		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);
+		Bukkit.getPluginManager().registerEvents(blockBreakRegularListeners, this);
 		Bukkit.getPluginManager().registerEvents(new EntityEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new ItemEvents(), this);
 		Bukkit.getPluginManager().registerEvents(new NpcEvents(), this);

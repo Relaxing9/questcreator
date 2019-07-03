@@ -1,8 +1,6 @@
 package com.guillaumevdn.questcreator.module.object.type.player;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.bukkit.entity.Player;
 
@@ -11,13 +9,11 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
@@ -25,7 +21,6 @@ public class ObjectPlayerSneak extends TimerObject {
 
 	// base
 	private PPInteger time = addComponent(new PPInteger("time", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMESNEAKLORE.getLines()));
-	private transient Map<Quest, Integer> seconds = null;
 
 	public ObjectPlayerSneak(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_SNEAK, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -47,38 +42,17 @@ public class ObjectPlayerSneak extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		if (seconds == null) seconds = new HashMap<Quest, Integer>();
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// not sneaking
-		if (!isSneaking(quest)) {
-			seconds.remove(quest);
+		if (!isSneaking(quest, affected)) {
 			return CallResult.NONE;
 		}
-		// increment time
-		if (seconds.containsKey(quest)) {
-			int time = seconds.get(quest);
-			progress.setCurrent(++time);
-		}
-		// initialize
-		else {
-			seconds.put(quest, 0);
-		}
-		// done
-		if (progress.isComplete()) {
-			seconds.remove(quest);
-			return CallResult.COMPLETE;
-		}
 		// progress
-		else {
-			return CallResult.PROGRESS;
-		}
+		progress.alterCurrent(1d);
+		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 	}
 
-	private boolean isSneaking(Quest quest) {
-		// get affected players
-		Player leader = quest.getLeader().toPlayer();
-		QuestUserRole restrictedRole = getOnlyForRole(leader);
-		List<Player> affected = Utils.asList(UserInfo.getOnlinePlayers(quest.getUsers(restrictedRole)));
+	private boolean isSneaking(Quest quest, List<Player> affected) {
 		// check players
 		for (Player player : affected) {
 			if (!player.isSneaking()) {

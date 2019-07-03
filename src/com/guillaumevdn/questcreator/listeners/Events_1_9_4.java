@@ -11,7 +11,7 @@ public class Events_1_9_4 implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(EntityToggleGlideEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
 }

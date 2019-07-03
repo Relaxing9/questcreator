@@ -26,12 +26,12 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 	public ObjectPlayerWalk(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_WALK, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
-	
+
 	// get
 	public PPEnum<WalkType> getWalkType() {
 		return walkType;
 	}
-	
+
 	public WalkType getWalkType(Player parser) {
 		return walkType.getParsedValue(parser);
 	}
@@ -42,8 +42,8 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		if (getDistance(quest) == 0D) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		if (getDistance(quest, affected) == 0D) {
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
 		}
@@ -51,7 +51,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 	}
 
 	@Override
-	public double getDistance(Quest quest) {
+	public double getDistance(Quest quest, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		WalkType walkType = getWalkType(leader);
 		if (walkType != null) {
@@ -59,7 +59,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 			if (walkType.equals(WalkType.WALK_TO)) {
 				// check remaining distance
 				double remaining = 0D;
-				for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+				for (Player pl : affected) {
 					if (!getLocation().isValid(pl, leader)) {
 						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {
@@ -76,7 +76,7 @@ public class ObjectPlayerWalk extends TimerObject implements DistanceQObject {
 			else if (walkType.equals(WalkType.WALK_AWAY_FROM)) {
 				// check remaining distance
 				double remaining = 0D;
-				for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+				for (Player pl : affected) {
 					if (getLocation().isValid(pl, leader)) {
 						double dist = getLocation().getRemainingDistanceFor(pl, leader);
 						if (dist >= 0D) {

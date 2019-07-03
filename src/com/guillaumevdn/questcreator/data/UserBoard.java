@@ -118,8 +118,8 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			public void run() {
 				// spawn npcs
 				if (GCore.inst().getNpcManager() != null) {
-					for (Integer id : QuestCreator.inst().getModuleManager().getNpcs().keySet()) {
-						GCore.inst().getNpcManager().spawnNpc(player, id, QuestCreator.inst().getModuleManager().getNpc(id), null);
+					for (Integer id : GCore.inst().getNpcManager().getNpcsData().keySet()) {
+						GCore.inst().getNpcManager().spawnNpc(player, id, GCore.inst().getNpcManager().getNpcData(id), null);
 					}
 				}
 				// pull quests
@@ -221,7 +221,12 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			@Override
 			public void callback() {
 				// progress quests eventually
-				QuestCreator.inst().getQuestManager().check(event, event.getPlayer());
+				new BukkitRunnable() {
+					@Override
+					public void run() {
+						QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+					}
+				}.runTask(QuestCreator.inst());
 			}
 		});
 	}
@@ -240,7 +245,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	@EventHandler(priority = EventPriority.HIGH)
 	public void event(PlayerQuitEvent event) {
 		// progress quests eventually
-		QuestCreator.inst().getQuestManager().check(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 		// unload user
 		unloadUser(new UserInfo(event.getPlayer()));
 	}

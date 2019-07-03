@@ -20,7 +20,6 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -106,9 +105,9 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(getNpc(leader));
+		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
 		final Integer npcId = Utils.integerOrNull(npcData.getId());
 		// unknown npc
 		if (npcData == null || npcId == null) {
@@ -124,7 +123,7 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 		final ItemData helmet = getHelmet(leader);
 		final ItemData[] items = { heldItem, heldItemOff, boots, leggings, chestplate, helmet };
 		final Boolean shown = npcData.getShown(leader);
-		for (final UserInfo info : getAllowedUsers(quest, leader)) {
+		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {

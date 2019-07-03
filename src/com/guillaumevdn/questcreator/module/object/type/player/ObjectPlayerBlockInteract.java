@@ -8,12 +8,14 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -33,7 +35,8 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private LPItem items = addComponent(new LPItem("items", this, false, 20, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPEnum<ClickType> clickType = addComponent(new PPEnum<ClickType>("click_type", this, null, ClickType.class, "click type", false, 21, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CLICKTYPELORE.getLines()));
-	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAY.getLines()));
+	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 23, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerBlockInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_INTERACT, PlayerInteractEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -81,6 +84,14 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 		return sameBlockDelay.getParsedValue(parser);
 	}
 
+	public PPText getItemErrorMessage() {
+		return itemErrorMessage;
+	}
+
+	public Text getItemErrorMessage(Player parser) {
+		return itemErrorMessage.getParsedValue(parser);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -95,7 +106,6 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 			ClickType clickType = getClickType(leader);
 			if (getLocation().isValid(block.getLocation(), player, leader)
 					&& isBlockType(Mat.from(block), leader)
-					&& items.contains(player, leader)
 					&& (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
 				// watcher
 				Integer delay = getSameBlockDelay(leader);
@@ -109,10 +119,18 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
 				}
-				// progress
-				progress.alterCurrent(1D);
-				items.take(player, leader, false);
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				// has items
+				if (items.contains(player, leader)) {
+					progress.alterCurrent(1D);
+					items.take(player, leader, false);
+					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				}
+				// hasn't the items
+				else {
+					Text message = getItemErrorMessage(leader);
+					if (message != null) message.send(player);
+					return CallResult.PROGRESS;// return PROGRESS so it doesn't open the menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
+				}
 			}
 		}
 		return CallResult.NONE;

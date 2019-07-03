@@ -25,9 +25,9 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 public class CPConditions extends ContainerParseable {
 
 	// base
-	private LPCondition conditions = addComponent(new LPCondition("conditions", this, true, 18, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
-	private PPInteger requiredValid = addComponent(new PPInteger("required_valid", this, "9999", 0, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE.getLines()));
-	private PPInteger requiredNotValid = addComponent(new PPInteger("required_not_valid", this, "0", 0, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE.getLines()));
+	private LPCondition conditions = addComponent(new LPCondition("conditions", this, true, 0, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
+	private PPInteger requiredValid = addComponent(new PPInteger("required_valid", this, "9999", 0, Integer.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE.getLines()));
+	private PPInteger requiredNotValid = addComponent(new PPInteger("required_not_valid", this, "0", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE.getLines()));
 	private PPGoto gotoIfNotValid = null;
 
 	public CPConditions(String id, Parseable parent, boolean gotoIfNotValid, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {

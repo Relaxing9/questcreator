@@ -52,9 +52,9 @@ import com.guillaumevdn.questcreator.util.ClickType;
 
 public class PlayerEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerSpawnedMobEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -71,9 +71,9 @@ public class PlayerEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerMoveEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -94,24 +94,24 @@ public class PlayerEvents implements Listener {
 		}
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerFireBlockEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerToggleSneakEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(PlayerDeathEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerKillEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -133,27 +133,28 @@ public class PlayerEvents implements Listener {
 			player.updateInventory();
 			QuestCreator.inst().getData().getBoard().clearRespawnGive(player);
 		}
-		// TODO : respawn object
+		// respawn object
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final PlayerCommandPreprocessEvent event) {
 		new BukkitRunnable() {
 			@Override
 			public void run() {
-				if (!QuestCreator.inst().getQuestManager().check(event)) {
-					QuestCreator.inst().getQuestManager().check(new AsyncPlayerChatEvent(event.isAsynchronous(), event.getPlayer(), event.getMessage(), event.getRecipients()));
+				if (!QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer())) {
+					QuestCreator.inst().getQuestManager().checkPlayerEvent(new AsyncPlayerChatEvent(event.isAsynchronous(), event.getPlayer(), event.getMessage(), event.getRecipients()), event.getPlayer());
 				}
 			}
 		}.runTask(QuestCreator.inst());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final AsyncPlayerChatEvent event) {
 		new BukkitRunnable() {
 			@Override
 			public void run() {
-				QuestCreator.inst().getQuestManager().check(event);
+				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 			}
 		}.runTask(QuestCreator.inst());
 	}
@@ -169,28 +170,30 @@ public class PlayerEvents implements Listener {
 			if (!activator.getName(player).equals(entity.getCustomName())) continue;
 			// found our entity
 			// sneak, cancel quest
-			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-				new ConfirmGUI("confirm_gui_quest_cancel") {
+			final PlayerStatus status = activator.getStatus(player);
+			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+				final Quest toStop = active.get(0);
+				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player);
-						for (Quest quest : status.getProgress()) {
-							// can't stop
-							Player leader = quest.getLeader().toPlayer();
-							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-								return;
-							}
-							// stop
-							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
+						// can't stop
+						Player leader = toStop.getLeader().toPlayer();
+						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+							return;
 						}
+						// stop
+						toStop.stop(StopCause.ENTITY_CANCEL, false, false, true);
+					}
+					@Override
+					protected void onCancel() {
 					}
 				}.open(player);
 			}
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
@@ -221,28 +224,30 @@ public class PlayerEvents implements Listener {
 			if (!activator.getUUID(player).equals(entity.getUniqueId())) continue;
 			// found our entity
 			// sneak, cancel quest
-			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-				new ConfirmGUI("confirm_gui_quest_cancel") {
+			final PlayerStatus status = activator.getStatus(player);
+			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+				final Quest toStop = active.get(0);
+				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player);
-						for (Quest quest : status.getProgress()) {
-							// can't stop
-							Player leader = quest.getLeader().toPlayer();
-							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-								return;
-							}
-							// stop
-							quest.stop(StopCause.ENTITY_CANCEL, false, false, true);
+						// can't stop
+						Player leader = toStop.getLeader().toPlayer();
+						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+							return;
 						}
+						// stop
+						toStop.stop(StopCause.ENTITY_CANCEL, false, false, true);
+					}
+					@Override
+					protected void onCancel() {
 					}
 				}.open(player);
 			}
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
@@ -286,7 +291,7 @@ public class PlayerEvents implements Listener {
 		}
 
 		// update quests
-		if (QuestCreator.inst().getQuestManager().check(event)) {
+		if (QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer())) {
 			return;
 		}
 
@@ -301,28 +306,30 @@ public class PlayerEvents implements Listener {
 				if (!clickType.equals(activator.getInteractionClick(player))) return;
 				// found our entity and click type is correct
 				// sneak, cancel quest
-				if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-					new ConfirmGUI("confirm_gui_quest_cancel") {
+				final PlayerStatus status = activator.getStatus(player);
+				if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+					List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+					final Quest toStop = active.get(0);
+					new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 						@Override
 						protected void onConfirm() {
-							PlayerStatus status = activator.getStatus(player);
-							for (Quest quest : status.getProgress()) {
-								// can't stop
-								Player leader = quest.getLeader().toPlayer();
-								if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-									return;
-								}
-								// stop
-								quest.stop(StopCause.BLOCK_CANCEL, false, false, true);
+							// can't stop
+							Player leader = toStop.getLeader().toPlayer();
+							if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+								return;
 							}
+							// stop
+							toStop.stop(StopCause.BLOCK_CANCEL, false, false, true);
+						}
+						@Override
+						protected void onCancel() {
 						}
 					}.open(player);
 				}
 				// not cancelling
 				else {
 					// build GUI
-					final PlayerStatus status = activator.getStatus(player);
 					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
@@ -411,7 +418,7 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(InventoryClickEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getWhoClicked());
 	}
 
 	private boolean isLinked(List<Quest> quests, ItemStack item) {
@@ -425,34 +432,34 @@ public class PlayerEvents implements Listener {
 		return false;
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBedEnterEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBedLeaveEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerBucketFillEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerExpChangeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerFishEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerShearEntityEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 }

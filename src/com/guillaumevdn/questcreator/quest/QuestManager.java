@@ -11,6 +11,7 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
@@ -168,63 +169,104 @@ public class QuestManager {
 	}
 
 	/**
-	 * Check some things such as quest progression
-	 * @param event the event to check, if there is any
+	 * Check quest progression due to an event WITH A PLAYER
+	 * @param event the event to check
+	 * @param mainPlayer the main player of the event ; if it's null or not an instance of Player, no further progress checks will be performed
 	 * @return true if any action has been applied due to the event OR if the event made progress to any quest
 	 */
-	public boolean check(Event event) {
-		return check(event, event == null ? null : Utils.getEventActor(event));
-	}
+	public boolean checkPlayerEvent(Event event, Entity player) {
+		// ensure event and actor are valid
+		if (event == null) throw new IllegalArgumentException("event can't be null");
+		if (player == null || !Utils.instanceOf(player, Player.class)) return false;
+		Player actor = (Player) player;
 
-	/**
-	 * Check some things such as quest progression
-	 * @param event the event to check, or null for timer checks
-	 * @param mainPlayer the main player of the event (if any), or null
-	 * @return true if any action has been applied due to the event OR if the event made progress to any quest
-	 */
-	public boolean check(Event event, Player mainPlayer) {
-		// get actor so we check if he's a member of the quest before checking it, so prevent useless check
-		Player actor = event == null ? null : (mainPlayer == null ? Utils.getEventActor(event) : mainPlayer);
-		UserInfo actorUser = actor == null ? null : new UserInfo(actor.getUniqueId());
-
-		Quest lastTimer = null;
-		for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
-			// event check
-			if (event != null && actor != null) {
-				if (quest.isUser(actorUser)) {
-					// player world isn't allowed so don't update
-					Model model = quest.getModel();
-					Player leader = quest.getLeader().toPlayer();
-					if (!model.isWorldAllowed(actor.getWorld().getName(), leader)) {
-						continue;
-					}
-					// check
-					Quest.CheckResult result = quest.check(event, actor);
-					if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
-						lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
-						// actionbar and scoreboard
-						List<Player> pls = UserInfo.getOnlinePlayers(quest.getUsers());
-						quest.sendActionbar(pls);
-						for (Player pl : pls) {
-							updateScoreboard(pl);
-						}
-						// success
-						return true;
-					}
+		// check actor quests
+		UserInfo actorUser = new UserInfo(actor.getUniqueId());
+		boolean progressed = false;
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(actorUser)) {// no need to copy the array here because it's a generated one
+			if (quest.isUser(actorUser)) {
+				// player world isn't allowed so don't update
+				Player leader = quest.getLeader().toPlayer();
+				if (!quest.getModel().isWorldAllowed(actor.getWorld().getName(), leader)) {
+					continue;
 				}
-			}
-			// timer check
-			else {
-				// don't return if progressed here because it prevents other quests to progress with timer
-				Quest.CheckResult result = quest.check(null, null);
+				// check
+				Quest.CheckResult result = quest.check(event, actor);
 				if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
-					lastTimer = quest;
 					lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
+					// actionbar and scoreboard
+					List<Player> pls = UserInfo.getOnlinePlayers(quest.getUsers());
+					quest.sendActionbar(pls);
+					for (Player pl : pls) {
+						updateScoreboard(pl);
+					}
+					// return if no progress was made yet and 'concurrent progression' option is false ; or just set progressed to true
+					if (!progressed && QuestCreator.inst().getConcurrentQuestsProgression()) {
+						return true;
+					} else {
+						progressed = true;
+					}
 				}
 			}
 		}
 
-		// has at least one timer quest updated
+		// done
+		return progressed;
+	}
+
+	/**
+	 * Check quest progression due to a non-player event
+	 * @param event the event to check
+	 * @param world the world in which the event happened (used to check if the world is allowed for a quest), or null if no world check should be performed
+	 * @return true if any action has been applied due to the event OR if the event made progress to any quest
+	 */
+	public boolean checkNonPlayerEvent(Event event, World world) {
+		// ensure event is valid
+		if (event == null) throw new IllegalArgumentException("event can't be null");
+
+		// check all quests
+		for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
+			// world isn't allowed so don't update
+			if (world != null) {
+				Player leader = quest.getLeader().toPlayer();
+				if (!quest.getModel().isWorldAllowed(world.getName(), leader)) {
+					continue;
+				}
+			}
+			// check (don't return if progressed here because it prevents other quests to progress with that non-player event, so option 'concurrent progression' isn't applicable here)
+			Quest.CheckResult result = quest.check(event, null);
+			if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
+				lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
+				// actionbar and scoreboard
+				List<Player> pls = UserInfo.getOnlinePlayers(quest.getUsers());
+				quest.sendActionbar(pls);
+				for (Player pl : pls) {
+					updateScoreboard(pl);
+				}
+			}
+		}
+
+		// nothing was done
+		return false;
+	}
+
+	/**
+	 * Check some things such as quest progression
+	 * @return true if any action has been applied due to this check
+	 */
+	public boolean checkTimer() {
+		// check all quests
+		Quest lastTimer = null;
+		for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
+			// don't return if progressed here because it prevents other quests to progress with timer
+			Quest.CheckResult result = quest.check(null, null);
+			if (result.isAtLeast(Quest.CheckResult.PROGRESSED)) {
+				lastTimer = quest;
+				lastProgressedQuests.put(quest.getLeader().toPlayer(), quest);
+			}
+		}
+
+		// has at least one timer quest updated (for actionbar and scoreboard)
 		if (lastTimer != null) {
 			// actionbar and scoreboard for timer
 			List<Player> pls = UserInfo.getOnlinePlayers(lastTimer.getUsers());

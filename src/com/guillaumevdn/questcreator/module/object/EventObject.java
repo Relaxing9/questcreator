@@ -26,7 +26,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 
 	// base
 	private Class<T> eventClass;
-	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, getLocation() != null ? 17 : 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
+	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, 25, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
 
 	public EventObject(String id, QObjectType type, Class<T> eventClass, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, type, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -59,20 +59,37 @@ public abstract class EventObject<T extends Event> extends QObject {
 			if (!quest.isUser(new UserInfo(player))) {
 				return CallResult.NONE;
 			}
-			// restricted role
-			Player leader = quest.getLeader().toPlayer();
-			QuestUserRole restrictedRole = getOnlyForRole(leader);
-			if (restrictedRole != null) {
-				if (restrictedRole.equals(QuestUserRole.LEADER)) {// leader only
-					if (!player.equals(leader)) {// it's a coop player, can't
-						return CallResult.NONE;
-					}
-				} else if (restrictedRole.equals(QuestUserRole.PLAYER)) {// coop only
-					if (player.equals(leader)) {// it's the leader, can't
-						return CallResult.NONE;
+			// not the individual player
+			if (activeBranch.getIndividual() != null) {
+				if (!activeBranch.getIndividual().equals(new UserInfo(player))) {
+					return CallResult.NONE;
+				}
+			}
+			// restricted role (only if it's a general branch)
+			else {
+				Player leader = quest.getLeader().toPlayer();
+				QuestUserRole restrictedRole = getOnlyForRole(leader);
+				if (restrictedRole != null) {
+					if (restrictedRole.equals(QuestUserRole.LEADER)) {// leader only
+						if (!player.equals(leader)) {// it's a coop player, can't
+							return CallResult.NONE;
+						}
+					} else if (restrictedRole.equals(QuestUserRole.PLAYER)) {// coop only
+						if (player.equals(leader)) {// it's the leader, can't
+							return CallResult.NONE;
+						}
 					}
 				}
 			}
+		}
+		// progress chance
+		Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
+		if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
+			return CallResult.NONE;
+		}
+		// progress conditions
+		if (!getProgressConditions().isValid(quest, false)) {
+			return CallResult.NONE;
 		}
 		// progress
 		T event = (T) rawEvent;

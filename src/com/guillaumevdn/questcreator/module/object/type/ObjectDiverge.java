@@ -4,7 +4,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -16,6 +18,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -120,15 +123,25 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 		}
 	}
 
-	private void sendClickable(Player player, String text, String hover, String command) {
-		MessageSpecial special = new MessageSpecial();
+	private void sendClickable(final Player player, String text, String hover, String command) {
+		final MessageSpecial special = new MessageSpecial();
 		JComp comp = special.newJComp(text);
 		comp.addHoverText(hover);
 		if (command != null) {
 			comp.addCommandExecutor(command);
 		}
 		comp.build(special);
-		special.send(player);
+		// resync if needed
+		if (Bukkit.isPrimaryThread()) {
+			special.send(player);
+		} else {
+			new BukkitRunnable() {
+				@Override
+				public void run() {
+					special.send(player);
+				}
+			}.runTask(QuestCreator.inst());
+		}
 	}
 
 	private transient Map<Quest, Long> lastSendChoice = new HashMap<Quest, Long>();

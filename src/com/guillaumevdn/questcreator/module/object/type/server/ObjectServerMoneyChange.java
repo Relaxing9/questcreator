@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -53,11 +54,11 @@ public class ObjectServerMoneyChange extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		Operation operation = getOperation(leader);
 		Integer value = getValue(leader);
-		for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
+		for (Player pl : affected) {
 			if (operation.equals(Operation.ADD)) {
 				if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().add(pl, value);
 			} else if (operation.equals(Operation.SET)) {

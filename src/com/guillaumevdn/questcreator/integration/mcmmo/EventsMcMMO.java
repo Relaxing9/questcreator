@@ -12,12 +12,12 @@ public class EventsMcMMO implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(McMMOPlayerXpGainEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(McMMOPlayerLevelUpEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 }

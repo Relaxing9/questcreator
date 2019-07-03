@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -50,11 +51,11 @@ public class ObjectServerXpChange extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		Operation operation = getOperation(leader);
 		Integer amount = getAmount(leader);
-		for (Player pl : getAllowedOnlinePlayers(quest, leader)) {
+		for (Player pl : affected) {
 			if (operation.equals(Operation.ADD)) {
 				pl.giveExp(amount);
 			} else if (operation.equals(Operation.SET)) {

@@ -1,5 +1,7 @@
 package com.guillaumevdn.questcreator.listeners;
 
+import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -26,19 +28,19 @@ import com.guillaumevdn.questcreator.util.ClickType;
 
 public class NpcEvents implements Listener {
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(NpcAttackEvent event) {
 		clickEvent(event, ClickType.LEFT_CLICK);
 	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(NpcInteractEvent event) {
 		clickEvent(event, ClickType.RIGHT_CLICK);
 	}
 
 	private void clickEvent(NpcEvent event, ClickType clickType) {
 		// update quests
-		if (QuestCreator.inst().getQuestManager().check(event)) {
+		if (QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer())) {
 			return;
 		}
 
@@ -51,28 +53,30 @@ public class NpcEvents implements Listener {
 			if (!clickType.equals(activator.getInteractionClick(player))) return;
 			// found our npc and click type is correct
 			// sneak, cancel quest
-			if (player.isSneaking() && activator.getSneakClickCancel(player)) {
-				new ConfirmGUI("confirm_gui_quest_cancel") {
+			final PlayerStatus status = activator.getStatus(player);
+			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
+				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
+				final Quest toStop = active.get(0);
+				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
 					@Override
 					protected void onConfirm() {
-						PlayerStatus status = activator.getStatus(player);
-						for (Quest quest : status.getProgress()) {
-							// can't stop
-							Player leader = quest.getLeader().toPlayer();
-							if (!quest.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
-								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(leader));
-								return;
-							}
-							// stop
-							quest.stop(StopCause.NPC_CANCEL, false, false, true);
+						// can't stop
+						Player leader = toStop.getLeader().toPlayer();
+						if (!toStop.getModel().getAllowStop(leader) && !QCPerm.QUESTCREATOR_ADMIN.has(player)) {
+							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", toStop.getModel().getName(leader));
+							return;
 						}
+						// stop
+						toStop.stop(StopCause.NPC_CANCEL, false, false, true);
+					}
+					@Override
+					protected void onCancel() {
 					}
 				}.open(player);
 			}
 			// not cancelling
 			else {
 				// build GUI
-				final PlayerStatus status = activator.getStatus(player);
 				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
 				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
 				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);

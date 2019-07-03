@@ -12,7 +12,7 @@ public class LPBranch extends ListParseable<Branch> {
 
 	// base
 	public LPBranch(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "branch", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "branch", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

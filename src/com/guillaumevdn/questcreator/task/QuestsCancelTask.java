@@ -18,10 +18,10 @@ public class QuestsCancelTask extends BukkitRunnable {
 		if (inactivityCancelDelay > 0) {
 			for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
 				if (!quest.isPaused()) {
-					long delay = System.currentTimeMillis() - quest.getLastUpdate();// TODO : add a "pauseTime" field in Quest, so the quest pause time isn't counted in the limit
 					// was inactive for more than the allowed delay so stop it
-					if (delay >= inactivityCancelDelay) {
-						QCLocale.MSG_QUESTCREATOR_QUESTENDINACTIVE.send(UserInfo.getOnlinePlayers(quest.getUsers()), "{quest}", quest.getModel().getName(quest.getLeader().toPlayer()), "{time}", Utils.formatDurationMillis(delay));
+					long uptime = quest.getTotalUptime();
+					if (uptime >= inactivityCancelDelay) {
+						QCLocale.MSG_QUESTCREATOR_QUESTENDINACTIVE.send(UserInfo.getOnlinePlayers(quest.getUsers()), "{quest}", quest.getModel().getName(quest.getLeader().toPlayer()), "{time}", Utils.formatDurationMillis(uptime));
 						quest.stop(StopCause.EXPIRED, false, false, true);
 					}
 				}

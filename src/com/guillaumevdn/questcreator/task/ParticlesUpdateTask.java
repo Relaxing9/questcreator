@@ -17,23 +17,25 @@ public class ParticlesUpdateTask extends BukkitRunnable {
 
 	@Override
 	public void run() {
-		// calculate particles
+		// calculate particles (asynchronously)
 		final Map<Player, Map<Location, ParticleManager.Type>> particles = new HashMap<Player, Map<Location, ParticleManager.Type>>();
 		for (Activator activator : QuestCreator.inst().getModuleManager().getActivators().values()) {
 			if (activator.getLastData().getLastError() == null && activator instanceof ParticleAssignable) {
 				for (Player player : Utils.getOnlinePlayers()) {
-					//((ParticleAssignable) activator).displayParticles(player);
-					Map<Location, ParticleManager.Type> calculated = ((ParticleAssignable) activator).calculateParticles(player);
-					if (calculated != null) {
-						Map<Location, ParticleManager.Type> contains = particles.get(player);
-						if (contains == null) particles.put(player, contains = calculated);
-						else contains.putAll(calculated);
+					Location location = ((ParticleAssignable) activator).calculateParticlesBaseLocation(player);
+					if (location != null) {
+						Map<Location, ParticleManager.Type> calculated = ((ParticleAssignable) activator).calculateParticles(player, location);
+						if (calculated != null) {
+							Map<Location, ParticleManager.Type> contains = particles.get(player);
+							if (contains == null) particles.put(player, contains = calculated);
+							else contains.putAll(calculated);
+						}
 					}
 				}
 			}
 		}
 
-		// show particles
+		// show particles (synchronously)
 		new BukkitRunnable() {
 			@Override
 			public void run() {

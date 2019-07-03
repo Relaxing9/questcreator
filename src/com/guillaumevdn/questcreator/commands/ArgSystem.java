@@ -32,6 +32,7 @@ import com.guillaumevdn.gcore.lib.parseable.PrimitiveParseable;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
@@ -137,8 +138,10 @@ public class ArgSystem extends CommandArgument {
 						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
-								QObject inst = type.createNew("object", null, new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object"), false, false, -1, null, null);
+								ConfigData data = new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object");
+								QObject inst = type.createNew("object", null, data, false, false, -1, null, null);
 								if (inst == null) continue;
+								inst.load(data);
 								lines.add("### " + type.getId() + "\n");
 								lines.add(type.isPlayerRunObject() ? "This object is something that the quest players will have to do.\n" : "This object is something that the server will do for the quest players.\n");
 								lines.add("```YAML");
@@ -181,6 +184,13 @@ public class ArgSystem extends CommandArgument {
 								exception.printStackTrace();
 								Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, "QuestCreator", "Skipped type " + type.getId());
 							}
+						}
+					}
+					// sound list
+					else if (wikiType.equals("soundlist")) {
+						lines = new ArrayList<String>();
+						for (Sound sound : Sound.values()) {
+							lines.add(sound.name() + "<br>");
 						}
 					}
 					// export

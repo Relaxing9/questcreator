@@ -15,22 +15,22 @@ public class EventsMcRPG implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(AbilityActivateEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getUser().getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(AbilityUpgradeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getMcRPGPlayer().getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(McRPGPlayerLevelChangeEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getMcMMOPlayer().getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(McRPGPlayerExpGainEvent event) {
-		QuestCreator.inst().getQuestManager().check(event);
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getMcMMOPlayer().getPlayer());
 	}
 
 }

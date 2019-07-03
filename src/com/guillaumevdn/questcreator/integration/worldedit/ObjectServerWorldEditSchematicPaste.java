@@ -3,8 +3,11 @@ package com.guillaumevdn.questcreator.integration.worldedit;
 import java.io.File;
 import java.util.List;
 
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -41,7 +44,7 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// unknown file
 		Player leader = quest.getLeader().toPlayer();
 		File schematicFile = new File(QuestCreator.inst().getDataFolder().getParent() + "/WorldEdit/schematics/" + getSchematicFile(leader));
@@ -51,8 +54,10 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 		}
 		// copy
 		try {
-			QuestCreator.inst().getIntegrationWorldEdit().getUtils().pasteSchematic(getLocation().getBase(leader), schematicFile);
+			Location loc = getLocation().getBase(leader);
+			QuestCreator.inst().getIntegrationWorldEdit().getUtils().pasteSchematic(loc, schematicFile);
 		} catch (Throwable exception) {
+			Bukkit.getLogger().info("5");
 			exception.printStackTrace();
 			logError("could not load schematic from file " + schematicFile.getPath() + " (see above)");
 			return CallResult.NONE;

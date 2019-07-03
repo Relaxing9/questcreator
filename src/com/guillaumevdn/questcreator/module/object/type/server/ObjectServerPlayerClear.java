@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -26,8 +27,8 @@ public class ObjectServerPlayerClear extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
-		for (Player pl : getAllowedOnlinePlayers(quest, quest.getLeader().toPlayer())) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		for (Player pl : affected) {
 			pl.getInventory().clear();
 			pl.updateInventory();
 		}

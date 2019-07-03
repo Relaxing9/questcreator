@@ -9,13 +9,11 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.util.Utils;
@@ -26,8 +24,10 @@ import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
+import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.gui.ConfirmGUI;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem;
 import com.guillaumevdn.questcreator.module.gui.QClickeableItem.Type;
 import com.guillaumevdn.questcreator.module.gui.QGui;
@@ -49,13 +49,13 @@ public class ModuleManager {
 	private Map<String, ActivatorType> activatorTypes = new HashMap<String, ActivatorType>();
 	private Map<String, TimeFrameType> timeFrameTypes = new HashMap<String, TimeFrameType>();
 	private Map<String, Model> models = new HashMap<String, Model>();// LOWER CASE KEY
+	private Map<String, Condition> conditions = new HashMap<String, Condition>();// LOWER CASE KEY
 	private Map<String, Activator> activators = new HashMap<String, Activator>();// LOWER CASE KEY
 	private Map<Class<? extends Activator>, Map<String, Activator>> activatorsByClass = new HashMap<Class<? extends Activator>, Map<String, Activator>>();// LOWER CASE KEY (value map)
 	private Map<String, Group> groups = new HashMap<String, Group>();// LOWER CASE KEY
 	private Map<String, RegModel> registration = new HashMap<String, RegModel>();// LOWER CASE KEY
 	private List<RegModel> sortedRegistration = new ArrayList<RegModel>();
 	private Map<String, QGui> guis = new HashMap<String, QGui>();// LOWER CASE KEY
-	private Map<Integer, NpcData> npcs = new HashMap<Integer, NpcData>();
 	private Map<String, Pool> pools = new HashMap<String, Pool>();
 
 	public ModuleManager() {
@@ -116,6 +116,14 @@ public class ModuleManager {
 			}
 		}
 		return null;
+	}
+
+	public Map<String, Condition> getConditions() {
+		return conditions;
+	}
+
+	public Condition getCondition(String id) {
+		return id == null ? null : conditions.get(id.toLowerCase());
 	}
 
 	public Map<String, Activator> getActivators() {
@@ -197,14 +205,6 @@ public class ModuleManager {
 		return id == null ? null : guis.get(id.toLowerCase());
 	}
 
-	public Map<Integer, NpcData> getNpcs() {
-		return npcs;
-	}
-
-	public NpcData getNpc(Integer id) {
-		return npcs.get(id);
-	}
-
 	public Map<String, Pool> getPools() {
 		return pools;
 	}
@@ -223,8 +223,23 @@ public class ModuleManager {
 		guis.clear();
 		// load models
 		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
+		// load conditions
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/conditions.yml"), "quests/conditions.yml", true, true);
+		for (String id : config.getKeysForSection("conditions", false)) {
+			ConfigData data = new ConfigData(QuestCreator.inst(), "condition " + id, config, "conditions." + id);
+			Condition condition = Condition.load(id, null, data, false, -1, EditorGUI.ICON_CONDITION, null);
+			if (condition != null) {
+				conditions.put(id.toLowerCase(), condition);
+				// log
+				if (!condition.hasErrors()) {
+					QuestCreator.inst().success("Loaded condition " + id);
+				} else {
+					QuestCreator.inst().warning("Loaded condition " + id + " but some parts failed to load");
+				}
+			}
+		}
 		// load activators
-		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
+		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
 			ConfigData data = new ConfigData(QuestCreator.inst(), "activator " + id, config, "activators." + id);
 			Activator activator = Activator.load(id, null, data, false, -1, EditorGUI.ICON_TECHNICAL, null);
@@ -256,44 +271,9 @@ public class ModuleManager {
 			}
 		}
 		// load registration
-		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
-		for (String id : config.getKeysForSection("quests", false)) {
-			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
-			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
-			regModel.load(data);
-			registration.put(id.toLowerCase(), regModel);
-			sortedRegistration.add(regModel);
-			// log
-			if (!regModel.hasErrors()) {
-				QuestCreator.inst().success("Loaded quest model registration " + id);
-			} else {
-				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
-			}
-		}
+		loadRegistration();
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
-		// load npcs if npc manager is initialized
-		if (GCore.inst().getNpcManager() != null) {
-			config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/npcs.yml"), "npcs.yml", true, true);
-			for (String rawId : config.getKeysForSection("npcs", false)) {
-				Integer id = Utils.integerOrNull(rawId);
-				if (id == null || id <= 0 || id > 10000) {
-					QuestCreator.inst().warning("Id " + id + " for npc data is invalid, it must be a number between 1 and 10000");
-					continue;
-				}
-				ConfigData data = new ConfigData(QuestCreator.inst(), "npc " + id, config, "npcs." + id);
-				final NpcData npc = new NpcData(id.toString(), null, false, -1, EditorGUI.ICON_NPC, null);
-				// register npc
-				npc.load(data);
-				npcs.put(id, npc);
-				// log
-				if (!npc.hasErrors()) {
-					QuestCreator.inst().success("Loaded npc data " + id);
-				} else {
-					QuestCreator.inst().warning("Loaded npc data " + id + " but some parts failed to load");
-				}
-			}
-		}
 		// load pools
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
 		for (String id : config.getKeysForSection("pools", false)) {
@@ -306,6 +286,25 @@ public class ModuleManager {
 				QuestCreator.inst().success("Loaded quest pool " + id);
 			} else {
 				QuestCreator.inst().warning("Loaded quest pool " + id + " but some parts failed to load");
+			}
+		}
+	}
+
+	public void loadRegistration() {
+		registration.clear();
+		sortedRegistration.clear();
+		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/registration.yml"), "quests/registration.yml", true, true);
+		for (String id : config.getKeysForSection("quests", false)) {
+			ConfigData data = new ConfigData(QuestCreator.inst(), "quest registration " + id, config, "quests." + id);
+			RegModel regModel = new RegModel(id, null, false, -1, EditorGUI.ICON_QUEST, null);
+			regModel.load(data);
+			registration.put(id.toLowerCase(), regModel);
+			sortedRegistration.add(regModel);
+			// log
+			if (!regModel.hasErrors()) {
+				QuestCreator.inst().success("Loaded quest model registration " + id);
+			} else {
+				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
 			}
 		}
 	}
@@ -421,7 +420,7 @@ public class ModuleManager {
 			ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
-				public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+				public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 					if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 					} else if (clickTypeStop != null && ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -431,8 +430,17 @@ public class ModuleManager {
 						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel
-							quest.stop(StopCause.GUI_CANCEL, false, false, true);
-							player.closeInventory();
+							new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", quest.getModel().getName(player)), null) {
+								@Override
+								protected void onConfirm() {
+									quest.stop(StopCause.GUI_CANCEL, false, false, true);
+									player.closeInventory();
+								}
+								@Override
+								protected void onCancel() {
+									gui.open(player);
+								}
+							}.open(player);
 						}
 					}
 					return true;
@@ -495,7 +503,7 @@ public class ModuleManager {
 					ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
-						public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+						public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 							if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 							} else if (clickTypeStart != null && ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -504,9 +512,18 @@ public class ModuleManager {
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
 								} else {// start attempt
-									if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
-										player.closeInventory();
-									}
+									new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME.getLine("{quest}", model.getName(player)), null) {
+										@Override
+										protected void onConfirm() {
+											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
+												player.closeInventory();
+											}
+										}
+										@Override
+										protected void onCancel() {
+											gui.open(player);
+										}
+									}.open(player);
 								}
 							}
 							return true;

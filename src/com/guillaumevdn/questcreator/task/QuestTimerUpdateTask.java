@@ -9,7 +9,7 @@ public class QuestTimerUpdateTask extends BukkitRunnable {
 	@Override
 	public void run() {
 		// update quests with timer
-		QuestCreator.inst().getQuestManager().check(null);
+		QuestCreator.inst().getQuestManager().checkTimer();
 	}
 
 }

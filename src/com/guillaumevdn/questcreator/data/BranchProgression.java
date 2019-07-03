@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.data;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
@@ -11,6 +12,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
+import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -41,17 +43,29 @@ public class BranchProgression {
 
 	private UUID questUUID;
 	private String branchId;
-	ActiveBranchObject activeObject = null;
-	String latestCheckpointId = null;
-	boolean ended = false;
+	private ActiveBranchObject activeObject = null;
+	private String latestCheckpointId = null;
+	private boolean ended = false;
+	private UserInfo individual;
+	private String forIndividual;
 
 	public BranchProgression(Quest quest, Branch branch) {
-		this(quest.getUniqueId(), branch.getId());
+		this(quest.getUniqueId(), branch.getId(), null);
+	}
+
+	public BranchProgression(Quest quest, Branch branch, UserInfo individual) {
+		this(quest.getUniqueId(), branch.getId(), individual);
 	}
 
 	public BranchProgression(UUID questUUID, String branchId) {
+		this(questUUID, branchId, null);
+	}
+
+	public BranchProgression(UUID questUUID, String branchId, UserInfo individual) {
 		this.questUUID = questUUID;
 		this.branchId = branchId;
+		this.individual = individual;
+		this.forIndividual = individual == null ? "" : " (for individual " + individual.toStringName() + ")";
 	}
 
 	// ------------------------------------------------------------
@@ -90,6 +104,11 @@ public class BranchProgression {
 		return activeObject;
 	}
 
+	/** @return the player for whom this branch is restricted, or null if it's not an individual player branch **/
+	public UserInfo getIndividual() {
+		return individual;
+	}
+
 	/*** @return true if the branch is ended */
 	public boolean isEnded() {
 		return ended;
@@ -108,12 +127,22 @@ public class BranchProgression {
 		this.latestCheckpointId = latestCheckpointId;
 	}
 
+	/** @return the affected online players for the current object */
+	public List<Player> getAllowedOnlinePlayers(Quest quest, QObject object, Player parser) {
+		return UserInfo.getOnlinePlayers(getAllowedUsers(quest, object, parser));
+	}
+
+	/** @return the affected users for the current object */
+	public Set<UserInfo> getAllowedUsers(Quest quest, QObject object, Player parser) {
+		return individual != null ? Utils.asSet(individual) : quest.getUsers(object.getOnlyForRole(parser));
+	}
+
 	/*** End the branch */
 	public void end() {
 		if (!ended) {
 			this.ended = true;
 			Bukkit.getPluginManager().callEvent(new QuestBranchCompleteEvent(getQuest(), getBranch()));
-			QuestCreator.inst().advancedDebug("Ended branch " + getBranchId() + " in quest " + getQuest().getModel().getId() + " (leader " + getQuest().getLeader().toPlayer().getName() + ")");
+			QuestCreator.inst().advancedDebug("Ended branch " + getBranchId() + forIndividual + " in quest " + getQuest().getModel().getId() + " (leader " + getQuest().getLeader().toPlayer().getName() + ")");
 		}
 	}
 
@@ -156,6 +185,7 @@ public class BranchProgression {
 				// limit is passed
 				activeObject.setTimeLimit(--limit);
 				if (limit == 0) {
+					QuestCreator.inst().advancedDebug("Time limit reached 0 for object " + activeObject.getObjectId() + " of branch " + getBranchId() + forIndividual + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 					// has fail goto
 					QObject obj = quest.getValidBranchObject(branchId, activeObject.getObjectId());
 					Goto failGoto = obj.getTimeLimitFailGoto(leader);
@@ -165,7 +195,7 @@ public class BranchProgression {
 					}
 					// no custom goto, error
 					else {
-						QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
+						QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + forIndividual + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
 					}
 				}
 			}
@@ -360,11 +390,13 @@ public class BranchProgression {
 		Integer timeLimit = object.getTimeLimit(leader);
 		if (timeLimit != null && timeLimit > 0) {
 			activeObject.setTimeLimit(timeLimit + 1);
+			QuestCreator.inst().advancedDebug("Initialized time limit of " + timeLimit + "s for object " + activeObject.getObjectId() + " of branch " + getBranchId() + forIndividual + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 		}
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
 			activeObject.setWaitingTime(wait + 1);
+			QuestCreator.inst().advancedDebug("Initialized waiting time of " + wait + "s for object " + activeObject.getObjectId() + " of branch " + getBranchId() + forIndividual + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 			return;
 		}
 		// start instantly if no waiting time

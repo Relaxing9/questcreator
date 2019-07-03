@@ -40,6 +40,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemC
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemDrop;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemEnchant;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemFurnaceExtract;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemHas;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerItemPickup;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJump;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerJumpHorse;
@@ -59,6 +60,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPorta
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPotionThrow;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerPressurePlateEnable;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerProjectileShoot;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerRespawn;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSneak;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSneakToggle;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerSprintDistance;
@@ -66,6 +68,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerTreeG
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleDistance;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleEnter;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVehicleExit;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerVillagerTrade;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWait;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWalk;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerWalkDistance;
@@ -151,6 +154,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_ITEM_ENCHANT = registerType("PLAYER_ITEM_ENCHANT", ObjectPlayerItemEnchant.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ITEM_FURNACE_EXTRACT = registerType("PLAYER_ITEM_FURNACE_EXTRACT", ObjectPlayerItemFurnaceExtract.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ITEM_PICKUP = registerType("PLAYER_ITEM_PICKUP", ObjectPlayerItemPickup.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_ITEM_HAS = registerType("PLAYER_ITEM_HAS", ObjectPlayerItemHas.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_JUMP = registerType("PLAYER_JUMP", ObjectPlayerJump.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_JUMP_HORSE = registerType("PLAYER_JUMP_HORSE", ObjectPlayerJumpHorse.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);
 	public static final QObjectType PLAYER_LEVER_CLICK = registerType("PLAYER_LEVER_CLICK", ObjectPlayerLeverClick.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -169,6 +173,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_POTION_THROW = registerType("PLAYER_POTION_THROW", ObjectPlayerPotionThrow.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PRESSURE_PLATE_ENABLE = registerType("PLAYER_PRESSURE_PLATE_ENABLE", ObjectPlayerPressurePlateEnable.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_PROJECTILE_SHOOT = registerType("PLAYER_PROJECTILE_SHOOT", ObjectPlayerProjectileShoot.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_RESPAWN = registerType("PLAYER_RESPAWN", ObjectPlayerRespawn.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SNEAK = registerType("PLAYER_SNEAK", ObjectPlayerSneak.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SNEAK_TOGGLE = registerType("PLAYER_SNEAK_TOGGLE", ObjectPlayerSneakToggle.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_SPRINT_DISTANCE = registerType("PLAYER_SPRINT_DISTANCE", ObjectPlayerSprintDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -176,6 +181,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_VEHICLE_DISTANCE = registerType("PLAYER_VEHICLE_DISTANCE", ObjectPlayerVehicleDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_VEHICLE_ENTER = registerType("PLAYER_VEHICLE_ENTER", ObjectPlayerVehicleEnter.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_VEHICLE_EXIT = registerType("PLAYER_VEHICLE_EXIT", ObjectPlayerVehicleExit.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
+	public static final QObjectType PLAYER_VILLAGER_TRADE = registerType("PLAYER_VILLAGER_TRADE", ObjectPlayerVillagerTrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_WAIT = registerType("PLAYER_WAIT", ObjectPlayerWait.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_WALK = registerType("PLAYER_WALK", ObjectPlayerWalk.class, Category.PLAYER, CPLocation.Need.REQUIRED);
 	public static final QObjectType PLAYER_WALK_DISTANCE = registerType("PLAYER_WALK_DISTANCE", ObjectPlayerWalkDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
@@ -284,7 +290,11 @@ public final class QObjectType implements Comparable<QObjectType> {
 	}
 
 	public boolean isPlayerRunObject() {
-		return category.equals(Category.PLAYER) || equals(DIVERGE);
+		return category.equals(Category.PLAYER) || equals(DIVERGE) || equals(DIVERGE_PHYSICAL);
+	}
+	
+	public boolean showActionbar() {
+		return category.equals(Category.PLAYER) || equals(DIVERGE) || equals(DIVERGE_PHYSICAL) || equals(CONDITIONS);
 	}
 
 	public CPLocation.Need getLocationNeed() {

@@ -1,5 +1,6 @@
 package com.guillaumevdn.questcreator.module.object.type.player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.bukkit.entity.Item;
@@ -12,6 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -26,7 +28,8 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 	// base
 	private CPMob mob = addComponent(new CPMob("mob", this, false, 18, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MOBLORE.getLines()));
 	private CPItem item = addComponent(new CPItem("item", this, false, 19, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<CaughtTolerance> caughtTolerance = addComponent(new PPEnum<CaughtTolerance>("caught_tolerance", this, CaughtTolerance.FISH.name(), CaughtTolerance.class, "caught tolerance", false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAUGHTTOLERANCELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerFish(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_FISH, PlayerFishEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -39,6 +42,14 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 
 	public CPItem getItem() {
 		return item;
+	}
+
+	public PPEnum getCaughtTolerance() {
+		return caughtTolerance;
+	}
+
+	public CaughtTolerance getCaughtTolerance(Player parser) {
+		return caughtTolerance.getParsedValue(parser);
 	}
 
 	public PPInteger getAmount() {
@@ -57,22 +68,66 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 		progress.setGoal(itemAmount > 1 ? itemAmount : getAmount(leader).doubleValue());
 	}
 
+	private List<Player> BITE = new ArrayList<Player>();
+
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY)) {
+		PlayerFishEvent.State state = event.getState();
+		CaughtTolerance caughtTolerance = getCaughtTolerance(leader);
+		if (caughtTolerance == null) return CallResult.NONE;
+		// caught an entity
+		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && caughtTolerance.getAllowEntity()) {
 			if (mob.isValid(event.getCaught(), leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
-		} else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH)) {
-			ItemStack stack = ((Item) event.getCaught()).getItemStack();
-			if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
-				progress.alterCurrent(stack.getAmount());
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		}
+		// caught a fish
+		else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && caughtTolerance.getAllowFish()) {
+			// make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
+			if (BITE.contains(player)) {
+				ItemStack stack = ((Item) event.getCaught()).getItemStack();
+				if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+					progress.alterCurrent(stack.getAmount());
+					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				}
 			}
 		}
+		// update bite state
+		if (state.equals(PlayerFishEvent.State.BITE)) {
+			BITE.add(player);
+		} else {
+			BITE.remove(player);
+		}
 		return CallResult.NONE;
+	}
+
+	// caught tolerance
+	public static enum CaughtTolerance {
+
+		// values
+		FISH_AND_ENTITY(true, true),
+		FISH(true, false),
+		ENTITY(false, true);
+
+		// base
+		private boolean allowFish, allowEntity;
+
+		private CaughtTolerance(boolean allowFish, boolean allowEntity) {
+			this.allowFish = allowFish;
+			this.allowEntity = allowEntity;
+		}
+
+		// get
+		public boolean getAllowFish() {
+			return allowFish;
+		}
+
+		public boolean getAllowEntity() {
+			return allowEntity;
+		}
+
 	}
 
 }

@@ -12,7 +12,7 @@ public class LPPoolQuest extends ListParseable<PoolQuest> {
 
 	// base
 	public LPPoolQuest(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "pool quest", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "pool quest", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

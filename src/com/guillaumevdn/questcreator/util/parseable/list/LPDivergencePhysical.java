@@ -12,7 +12,7 @@ public class LPDivergencePhysical extends ListParseable<DivergencePhysical> {
 
 	// base
 	public LPDivergencePhysical(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "physical divergence", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "physical divergence", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

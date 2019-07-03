@@ -3,11 +3,11 @@ package com.guillaumevdn.questcreator.module.object.type.server;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.NpcData;
@@ -19,7 +19,6 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -106,7 +105,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 	}
 
 	@Override
-	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// already has navigator
 		if (navigators == null) navigators = new HashMap<Quest, GroupNavigator>();
 		if (navigators.containsKey(quest)) {
@@ -124,7 +123,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 			Player leader = quest.getLeader().toPlayer();
 			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 			Integer id = getNpc(leader);
-			NpcData npcData = QuestCreator.inst().getModuleManager().getNpc(id);
+			NpcData npcData = GCore.inst().getNpcManager().getNpcData(id);
 			// unknown npc
 			if (npcData == null || id == null) {
 				logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
@@ -144,8 +143,7 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 				return CallResult.COMPLETE;
 			}
 			// start grouped navigation
-			Set<UserInfo> users = getAllowedUsers(quest, leader);
-			GroupNavigator navigator = new GroupNavigator(id, npcData, users.iterator().next(), users, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
+			GroupNavigator navigator = new GroupNavigator(id, npcData, affectedUsers.get(0), affectedUsers, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
 			navigator.start();
 			navigators.put(quest, navigator);
 			// progress

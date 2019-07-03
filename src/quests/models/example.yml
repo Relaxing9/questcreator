@@ -144,6 +144,8 @@ gui:
 # --------------------------------------------------
 
 start_conditions:
+  required_valid: 1
+  required_not_valid: 0
   conditions:
     1:
       type: MONEY
@@ -151,8 +153,10 @@ start_conditions:
       take_after_completion: true
       for_leader_only: false
       error_message: '&2[ExampleQuest] &aUh, I''m sorry, but you don''t have enough money to start the example quest. You need {gvariable:quest_example_moneyneeded}$ !'
-  required_valid: 1
-  required_not_valid: 0
+  # You could also set it like this :
+  #conditions:
+  #  - registered_condition
+  # ... and register the condition in conditions.yml ; this one is really specific to this quest though so it's not really needed
 
 # --------------------------------------------------
 # Quest branches

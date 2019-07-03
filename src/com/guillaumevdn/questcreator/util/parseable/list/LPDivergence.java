@@ -12,7 +12,7 @@ public class LPDivergence extends ListParseable<Divergence> {
 
 	// base
 	public LPDivergence(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, parent, "divergence", CaseType.LOWER, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, parent, "divergence", mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// methods

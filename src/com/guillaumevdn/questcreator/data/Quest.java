@@ -72,29 +72,29 @@ public class Quest extends DataElement {
 	// ------------------------------------------------------------
 
 	// settings
-	UUID uuid;
-	String modelId;
-	QuestState state = QuestState.RUNNING;
-	long started = -1L, lastUpdate = -1L, ended = -1L;
-	StartCause startCause = null;
-	StopCause stopCause = null;
-	Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
+	private UUID uuid;
+	private String modelId;
+	private QuestState state = QuestState.RUNNING;
+	private long started = -1L, lastUpdate = -1L, ended = -1L, pauseTime = 0L;
+	private StartCause startCause = null;
+	private StopCause stopCause = null;
+	private Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
 
 	// branches and objects
-	Map<String, BranchProgression> currentBranches = new HashMap<String, BranchProgression>();
-	List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
-	Pair<String, String> lastPlayerObject = new Pair<String, String>(null, null);
-	boolean cameraMode = false;
+	private Map<String, BranchProgression> currentBranches = new HashMap<String, BranchProgression>();
+	private Map<UserInfo, Map<String, BranchProgression>> currentIndividualBranches = new HashMap<UserInfo, Map<String, BranchProgression>>();
+	private List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
+	private Pair<String, String> lastPlayerObject = new Pair<String, String>(null, null);
+	private boolean cameraMode = false;
 
 	// items and mobs
-	List<String> items = new ArrayList<String>();
-	List<UUID> mobs = new ArrayList<UUID>();
+	private List<String> items = new ArrayList<String>();
+	private List<UUID> mobs = new ArrayList<UUID>();
 
 	// transient
 	private transient Pair<String, String> lastGps = null;
 	private transient Model model = null;
 	private transient boolean mustSave = false;
-	transient boolean forceSave = false;
 
 	// base
 	public Quest(UUID questUUID) {
@@ -179,6 +179,27 @@ public class Quest extends DataElement {
 	}
 
 	/**
+	 * @return the amount of milliseconds the quest was stopped for (doesn't count the current pause if paused, see <code>getLastUpdate</code>)
+	 */
+	public long getPauseTime() {
+		return pauseTime;
+	}
+
+	/**
+	 * @param pauseTime the new amount of millis seconds the quest was stopped for
+	 */
+	public void setPauseTime(long pauseTime) {
+		this.pauseTime = pauseTime;
+	}
+
+	/**
+	 * @return the amount of milliseconds the quest was up for (without pauses ; doesn't count the current pause if paused, see <code>getLastUpdate</code>)
+	 */
+	public long getTotalUptime() {
+		return state.equals(QuestState.ENDED) ? ended - started - pauseTime : System.currentTimeMillis() - started - pauseTime;
+	}
+
+	/**
 	 * @return the quest start cause
 	 */
 	public StartCause getStartCause() {
@@ -234,7 +255,7 @@ public class Quest extends DataElement {
 				for (String objectId : branch.getActiveObject().getObjectsIds()) {
 					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getProgressName(leader) != null && object.getType().isPlayerRunObject()) {
+						if (object.getProgressName(leader) != null && object.getType().showActionbar()) {
 							return new Pair<BranchProgression, QObject>(branch, object);
 						}
 					}
@@ -247,7 +268,7 @@ public class Quest extends DataElement {
 				for (String objectId : branch.getActiveObject().getObjectsIds()) {
 					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
 						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getType().isPlayerRunObject()) {
+						if (object.getType().showActionbar()) {
 							return new Pair<BranchProgression, QObject>(branch, object);
 						}
 					}
@@ -424,8 +445,10 @@ public class Quest extends DataElement {
 		branchResult.result = activeBranch.check(event, player, playerChecks);
 		// progress
 		if (branchResult.result.isAtLeast(CallResult.PROGRESS)) {
+			UserInfo individual = activeBranch.getIndividual();
+			String forIndividual = individual == null ? "" : " (for individual " + individual.toStringName() + ")";
 			// log
-			QuestCreator.inst().advancedDebug("Checking " + (event == null ? "timer" : "event " + event.getClass().getSimpleName()) + " for branch " + activeBranch.getBranchId() + " (objects " + activeBranch.getActiveObject().getObjectId() + ") in quest " + modelId + " (leader " + getLeader().toStringName() + ") : " + branchResult.result.toString());
+			QuestCreator.inst().advancedDebug("Checking " + (event == null ? "timer" : "event " + event.getClass().getSimpleName()) + " for branch " + activeBranch.getBranchId() + " (objects " + activeBranch.getActiveObject().getObjectId() + ")"  + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : " + branchResult.result.toString());
 			// branch has completed current objects
 			if (branchResult.result.equals(CallResult.COMPLETE)) {
 				// post message and sound
@@ -448,6 +471,32 @@ public class Quest extends DataElement {
 					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser, playerChecks);
 					if (subBranchResult.questEnd) {
 						branchResult.questEnd = true;
+					}
+				}
+				// has individual goto
+				String gotoIndividualBranch = object.getGotoIndividualBranch(parser);
+				if (gotoIndividualBranch != null && player != null) {
+					// is already in an individual branch
+					if (individual != null) {
+						QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : we're already in an individual branch");
+						branchResult.result = CallResult.NONE;
+					}
+					// general branch
+					else {
+						individual = new UserInfo(player);
+						// not a player object
+						if (!object.getType().getCategory().equals(Category.PLAYER)) {
+							QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : this option can only be used on PLAYER objects");
+							branchResult.result = CallResult.NONE;
+						}
+						// we can start
+						else if (getCurrentIndividualBranch(individual, gotoIndividualBranch) == null) {
+							QuestCreator.inst().advancedDebug("Starting branch " + gotoIndividualBranch + forIndividual + " in quest " + getModel().getId() + " (leader " + getLeader().toStringName() + ")");
+							Branch newBranch = getValidBranch(gotoIndividualBranch);
+							BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+							newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
+							setCurrentIndividualBranch(individual, newBranchProgress);
+						}
 					}
 				}
 			}
@@ -534,6 +583,29 @@ public class Quest extends DataElement {
 			return CheckResult.STOPPED;
 		}
 
+		// check individual branches
+		for (UserInfo individual : currentIndividualBranches.keySet()) {
+			for (BranchProgression activeBranch : Utils.asList(currentIndividualBranches.get(individual).values())) {
+				if (!activeBranch.isEnded()) {
+					// check branch
+					BranchCallResult result = checkBranch(activeBranch, event, player, leader, playerChecks);
+					// quest end
+					if (result.questEnd) {
+						return CheckResult.STOPPED;
+					}
+					// at least progressed, so increment
+					if (result.result.isAtLeast(CallResult.PROGRESS)) {
+						progressedBranches++;
+					}
+					// end branch if no running objects
+					if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
+						QuestCreator.inst().error("Individual branch " + activeBranch.getBranchId() + " of quest " + modelId + " for individual " + individual.toStringName() + " has no active objects, ending it (INVALID)");
+						activeBranch.end();
+					}
+				}
+			}
+		}
+
 		// update gps (only on timer calls)
 		Boolean gpsEnable = getModel().getGpsEnable(leader);
 		if (event == null && gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
@@ -586,29 +658,45 @@ public class Quest extends DataElement {
 		if (objectGoto != null) {
 			// goes to object
 			Player leader = getLeader().toPlayer();
+			String forIndividual = activeBranch.getIndividual() != null ? " for individual " + activeBranch.getIndividual().toStringName() : "";
 			if (objectGoto.getType().equals(Goto.Type.OBJECT)) {
 				// check for chance
 				QObject nextObj = getValidBranchObject(activeBranch.getBranchId(), objectGoto.getSetting());
 				// if unlucky, we skip and apply goto of this object
 				Integer chance = nextObj.getChance(leader);
 				if (chance != null && chance >= 0 && chance <= 100 && Utils.random(0, 100) > chance) {
-					QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : no chance, so skip it and apply GOTO instantly");
+					QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : no chance, so skip it and apply GOTO instantly");
 					return applyGoto(activeBranch, nextObj.getGoto(leader));
 				}
 				// initialize next object and continue
-				QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
+				QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
 				activeBranch.initializeActiveObject(nextObj.getId());
 				return ApplyGotoResult.OBJECT;
 			}
 			// goes to branch
 			if (objectGoto.getType().equals(Goto.Type.BRANCH)) {
-				String branchId = objectGoto.getSetting();
-				if (!getCurrentBranchesIds().contains(branchId)) {
-					QuestCreator.inst().advancedDebug("Starting branch " + branchId + " in quest " + getModel().getId() + " (leader " + getLeader().toStringName() + ")");
-					Branch newBranch = getValidBranch(branchId);
-					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
-					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					setCurrentBranch(newBranchProgress);
+				// invidivual
+				UserInfo individual = activeBranch.getIndividual();
+				if (individual != null) {
+					String branchId = objectGoto.getSetting();
+					if (getCurrentIndividualBranch(individual, branchId) == null) {
+						QuestCreator.inst().advancedDebug("Starting branch " + branchId + " in quest " + getModel().getId() + forIndividual + " (leader " + getLeader().toStringName() + ")");
+						Branch newBranch = getValidBranch(branchId);
+						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+						setCurrentIndividualBranch(individual, newBranchProgress);
+					}
+				}
+				// general
+				else {
+					String branchId = objectGoto.getSetting();
+					if (!getCurrentBranchesIds().contains(branchId)) {
+						QuestCreator.inst().advancedDebug("Starting branch " + branchId + " in quest " + getModel().getId() + forIndividual + " (leader " + getLeader().toStringName() + ")");
+						Branch newBranch = getValidBranch(branchId);
+						BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
+						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+						setCurrentBranch(newBranchProgress);
+					}
 				}
 				return ApplyGotoResult.BRANCH;
 			}
@@ -667,15 +755,37 @@ public class Quest extends DataElement {
 		return currentBranches.get(branchId);
 	}
 
-	/**
-	 * @return a list containing the ids of the current branches
-	 */
+	/** @return a list containing the ids of the current branches */
 	public List<String> getCurrentBranchesIds() {
 		return Utils.asList(currentBranches.keySet());
 	}
 
 	public void setCurrentBranch(BranchProgression branch) {
 		currentBranches.put(branch.getBranchId(), branch);
+		mustSave();
+	}
+
+	/**
+	 * @param branchId the branch id
+	 * @return an active branch
+	 */
+	public BranchProgression getCurrentIndividualBranch(UserInfo individual, String branchId) {
+		return getCurrentIndividualBranches(individual).get(branchId);
+	}
+
+	/** @return a list containing the ids of the current branches */
+	public List<String> getCurrentIndividualBranchesIds(UserInfo individual) {
+		return Utils.asList(getCurrentIndividualBranches(individual).keySet());
+	}
+
+	private Map<String, BranchProgression> getCurrentIndividualBranches(UserInfo individual) {
+		Map<String, BranchProgression> map = currentIndividualBranches.get(individual);
+		if (map == null) currentIndividualBranches.put(individual, map = new HashMap<String, BranchProgression>());
+		return map;
+	}
+
+	public void setCurrentIndividualBranch(UserInfo individual, BranchProgression branch) {
+		getCurrentIndividualBranches(individual).put(branch.getBranchId(), branch);
 		mustSave();
 	}
 
@@ -704,6 +814,7 @@ public class Quest extends DataElement {
 
 		// state
 		this.state = QuestState.PAUSED;
+		this.lastUpdate = System.currentTimeMillis();
 		mustSave();
 
 		// camera mode settings
@@ -738,8 +849,12 @@ public class Quest extends DataElement {
 			return false;
 		}
 
+		// add pause time
+		pauseTime += System.currentTimeMillis() - lastUpdate;
+
 		// state
-		this.state = QuestState.RUNNING;
+		state = QuestState.RUNNING;
+		lastUpdate = System.currentTimeMillis();
 		mustSave();
 
 		// camera mode settings
@@ -918,7 +1033,7 @@ public class Quest extends DataElement {
 					}
 					// succeed, so set completed
 					if (succeed && (completeRole == null ? true : hasRole(user, completeRole))) {
-						qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, startCause, stopCause), false);
+						qcUser.addQuestHistory(new QuestHistoryElement(uuid, modelId, followedPath, started, lastUpdate, ended, pauseTime, startCause, stopCause), false);
 						save = true;
 					}
 					// save
@@ -1093,7 +1208,7 @@ public class Quest extends DataElement {
 					if (objectProgress != null) {// has progression
 						if (active.getB() instanceof DistanceQObject) {// distance object
 							DistanceQObject distanceObject = (DistanceQObject) active.getB();
-							currentObjectiveProgress = Utils.round(distanceObject.getDistance(this));
+							currentObjectiveProgress = Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)));
 							currentObjectiveGoal = "-";
 						} else {// regular object
 							currentObjectiveProgress = Utils.round(objectProgress.getCurrent());
@@ -1164,7 +1279,7 @@ public class Quest extends DataElement {
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
 						detailedProgression.addAll(msg.getLines(
 								"{objective_detail_name}", progressName,
-								"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))));
+								"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this, activeBranch.getAllowedOnlinePlayers(this, object, leader)))));
 					} else {
 						ObjectProgression objectProgress = activeBranch.getActiveObject().getObjectProgression().get(objectId);
 						Text msg = scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECT;
@@ -1211,7 +1326,7 @@ public class Quest extends DataElement {
 							DistanceQObject distanceObject = (DistanceQObject) active.getB();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
-									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))).get(0);
+									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)))).get(0);
 						} else {// regular object
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
@@ -1266,7 +1381,7 @@ public class Quest extends DataElement {
 							DistanceQObject distanceObject = (DistanceQObject) active.getB();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
-									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this))).get(0);
+									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)))).get(0);
 						} else {// regular object
 							double percentage = objectProgress.calculatePercentage();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBAR.getLines(
@@ -1323,7 +1438,7 @@ public class Quest extends DataElement {
 		// settings
 		private final String modelId;
 		private final QuestState state;
-		private final long started, lastUpdate, ended;
+		private final long started, lastUpdate, ended, pauseTime;
 		private final StartCause startCause;
 		private final StopCause stopCause;
 		private final Map<UserInfo, QuestUserRole> users;
@@ -1331,7 +1446,6 @@ public class Quest extends DataElement {
 		private final Map<String, BranchProgression> currentBranches;
 		private final List<FollowedObjectData> followedPath;
 		private final Pair<String, String> lastPlayerObject;
-		@Deprecated private final Pair<String, String> lastProgressedObject = null; // TODO : remove this 
 		private final boolean cameraMode;
 		// items and mobs
 		private final List<String> items;
@@ -1343,6 +1457,7 @@ public class Quest extends DataElement {
 			this.started = quest.started;
 			this.lastUpdate = quest.lastUpdate;
 			this.ended = quest.ended;
+			this.pauseTime = quest.pauseTime;
 			this.startCause = quest.startCause;
 			this.stopCause = quest.stopCause;
 			this.users = quest.users;
@@ -1381,11 +1496,11 @@ public class Quest extends DataElement {
 		this.ended = data.ended;
 		this.startCause = data.startCause;
 		this.stopCause = data.stopCause;
+		this.pauseTime = data.pauseTime;
 		this.users.putAll(data.users);
 		this.currentBranches.putAll(data.currentBranches);
 		this.followedPath.addAll(data.followedPath);
 		this.lastPlayerObject = data.lastPlayerObject != null ? data.lastPlayerObject.clone() : null;
-		if (data.lastProgressedObject != null) this.lastPlayerObject = data.lastProgressedObject.clone();
 		this.cameraMode = data.cameraMode;
 		this.items.addAll(data.items);
 		this.mobs.addAll(data.mobs);
@@ -1393,7 +1508,7 @@ public class Quest extends DataElement {
 
 	@Override
 	protected final void jsonPush() {
-		if (forceSave || (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave)) {
+		if (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave) {
 			File file = getBoard().getJsonFile(this);
 			if (Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON)) {
 				mustSave = false;
@@ -1425,7 +1540,7 @@ public class Quest extends DataElement {
 
 	@Override
 	protected final Query getMySQLPushQuery() {
-		if (forceSave || (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave)) {
+		if (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave) {
 			mustSave = false;
 			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), GCore.UNPRETTY_GSON.toJson(new JsonData(this)));
 		} else {
