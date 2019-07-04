@@ -504,11 +504,20 @@ public class QuestCreator extends GPlugin {
 	@Override
 	protected boolean preEnable() {
 		// move NPCs file to GCore
-		File old = new File(getDataFolder() + "/npcs.yml");
-		if (old.exists()) {
+		File oldFile = new File(getDataFolder() + "/npcs.yml");
+		if (oldFile.exists()) {
 			try {
-				FileUtils.moveFile(old, new File(getDataFolder().getParentFile() + "/GCore/npcs.yml"));
-				success("Moved npcs.yml file to the GCore data directory");
+				File newFile = new File(getDataFolder().getParentFile() + "/GCore/npcs.yml");
+				if (newFile.exists()) {
+					newFile = new File(getDataFolder().getParentFile() + "/GCore/npcs_old_questcreator.yml");
+					if (newFile.exists()) {
+						newFile = null;
+					}
+				}
+				if (newFile != null) {
+					FileUtils.moveFile(oldFile, newFile);
+					success("Moved npcs.yml file to the GCore data directory");
+				}
 			} catch (IOException exception) {
 				exception.printStackTrace();
 				error("Couldn't move npcs.yml file to the GCore data directory");
