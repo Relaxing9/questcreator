@@ -62,7 +62,7 @@ public class ObjectServerNpcSetName extends TimerObject {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
-		final Integer npcId = Utils.integerOrNull(npcData.getId());
+		final Integer npcId = npcData != null ? Utils.integerOrNull(npcData.getId()) : null;
 		// unknown npc
 		if (npcData == null || npcId == null) {
 			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
