@@ -17,7 +17,7 @@ data:
 #    user: username
 #    pass: pwd
 
-# Detailed debug informations
+# Detailed debug informations in a log file located in /plugins/QuestCreator/
 # Default : true
 detailed_debug_informations: true
 

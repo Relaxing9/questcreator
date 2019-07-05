@@ -65,7 +65,7 @@ public class ObjectServerCheckpointRestart extends TimerObject {
 		Goto restartGoto = ((ObjectServerCheckpointCreate) obj).getRestartGoto(leader);
 		if (restartGoto != null) branch.getActiveObject().setCustomGoto(restartGoto);
 		// log
-		QuestCreator.inst().advancedDebug("Restarting to checkpoint " + obj.getId() + " for branch " + branch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+		QuestCreator.inst().pluginLog(quest, branch.getIndividual() == null ? null : "for individual " + branch.getIndividual(), branch.getBranchId(), obj.getId(), null, "Restarted to this checkpoint");
 		// return
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

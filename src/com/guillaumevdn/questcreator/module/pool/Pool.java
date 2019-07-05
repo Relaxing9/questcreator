@@ -84,18 +84,15 @@ public class Pool extends ContainerParseable {
 	 * @return a result depending on the attempt
 	 */
 	public AttemptResult attemptProcess(Player player) {
-		//Bukkit.getLogger().info("[POOL] " + getId() + " for " + player.getName());
 		// try to parse everything
 		Integer activeAmount = getActiveAmount(player);
 		StartType startType = getStartType(player);
 		if (activeAmount == null || startType == null) {
-			//Bukkit.getLogger().info("[POOL] -invalid");
 			return AttemptResult.INVALID;
 		}
 		// get the current time frame and period
 		Pair<TimeFrame, Period> currentPeriod = getFirstCurrentPeriod(player);
 		if (currentPeriod == null) {
-			//Bukkit.getLogger().info("[POOL] -no time frame");
 			return AttemptResult.NO_TIME_FRAME;
 		}
 		// we already tried with this pool successfully before in this period
@@ -104,7 +101,6 @@ public class Pool extends ContainerParseable {
 		if (poolData == null) poolData = new PoolData(getId());
 		PoolDataFrame poolDataFrame = poolData.getFrame(currentPeriod.getA().getId());
 		if (poolDataFrame != null && poolDataFrame.getLastPeriod() != null && poolDataFrame.getLastPeriod().isStartClose(currentPeriod.getB())) {
-			//Bukkit.getLogger().info("[POOL] -already done for time frame");
 			return AttemptResult.ALREADY_DONE_FOR_TIME_FRAME;
 		}
 		// update time frame in data
@@ -161,8 +157,7 @@ public class Pool extends ContainerParseable {
 		// update history (so also push the user data)
 		user.updatePoolData(getId(), poolData);
 		// log
-		QuestCreator.inst().advancedDebug("Processed quest pool " + getId() + " for " + player.getName() + ", tokens " + poolDataFrame.getTokens());
-		//Bukkit.getLogger().info("[POOL] -new tokens " + poolDataFrame.getTokens() + ", active " + active);
+		QuestCreator.inst().pluginLog(null, "player " + player.getName(), null, null, getId(), "Processed pool tokens = " + poolDataFrame.getTokens());
 		// done
 		return AttemptResult.SUCCESS;
 	}

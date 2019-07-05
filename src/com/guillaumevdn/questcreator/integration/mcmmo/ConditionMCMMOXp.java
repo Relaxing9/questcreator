@@ -58,15 +58,17 @@ public class ConditionMCMMOXp extends Condition {
 		String skillName = getSkillName(parser);
 		Operation operation = getOperation(parser);
 		Integer value = getValue(parser);
-		if (operation.equals(Operation.EQUALS)) {
-			return ExperienceAPI.getXP(player, skillName) == value;
-		} else if (operation.equals(Operation.DIFFERENT)) {
-			return ExperienceAPI.getXP(player, skillName) == value ? false : true;
-		} else if (operation.equals(Operation.AT_LEAST)) {
-			return ExperienceAPI.getXP(player, skillName) >= value;
-		} else if (operation.equals(Operation.LESS_THAN)) {
-			return ExperienceAPI.getXP(player, skillName) < value;
-		}
+		try {
+			if (operation.equals(Operation.EQUALS)) {
+				return ExperienceAPI.getXP(player, skillName) == value;
+			} else if (operation.equals(Operation.DIFFERENT)) {
+				return ExperienceAPI.getXP(player, skillName) == value ? false : true;
+			} else if (operation.equals(Operation.AT_LEAST)) {
+				return ExperienceAPI.getXP(player, skillName) >= value;
+			} else if (operation.equals(Operation.LESS_THAN)) {
+				return ExperienceAPI.getXP(player, skillName) < value;
+			}
+		} catch (Throwable ignored) {}// McMMOPlayerNotFoundException
 		return false;
 	}
 

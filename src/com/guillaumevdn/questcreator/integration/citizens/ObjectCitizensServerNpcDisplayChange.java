@@ -61,7 +61,7 @@ public class ObjectCitizensServerNpcDisplayChange extends TimerObject {
 		NPC ent = npc.getNpc();
 		// unknown npc
 		if (ent == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.NONE;
 		}
 		// hide

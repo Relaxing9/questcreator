@@ -7,17 +7,15 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -70,11 +68,10 @@ public class ObjectServerNpcSetSkin extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
-		final Integer npcId = npcData != null ? Utils.integerOrNull(npcData.getId()) : null;
+		final Integer npcId = getNpc(leader);
 		// unknown npc
-		if (npcData == null || npcId == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
+			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
 		// unknown data
@@ -85,17 +82,15 @@ public class ObjectServerNpcSetSkin extends TimerObject {
 			return CallResult.COMPLETE;
 		}
 		// for all users
-		final Boolean shown = npcData.getShown(leader);
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
 					// change data
-					ModifiedNpcData modif = user.getNpc(npcId);
-					if (modif == null) modif = new ModifiedNpcData(npcId, shown);
-					modif.setSkinData(skinData);
-					modif.setSkinSignature(skinSignature);
-					user.updateNpc(npcId, modif);
+					GUserNpcData userNpc = user.getUserNpcData(npcId);
+					userNpc.setSkinData(skinData);
+					userNpc.setSkinSignature(skinSignature);
+					user.updateNpc(npcId, userNpc);
 					// online, change skin
 					Player player = info.toPlayer();
 					if (player != null) {

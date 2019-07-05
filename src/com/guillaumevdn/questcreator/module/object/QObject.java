@@ -14,6 +14,7 @@ import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.ParseableContainment;
 import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
@@ -34,7 +35,6 @@ import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
-import com.guillaumevdn.questcreator.util.parseable.ObjectContainer;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
@@ -329,9 +329,9 @@ public abstract class QObject extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														if (Utils.instanceOf(QObject.this.getParent(), ObjectContainer.class)) {
-															((ObjectContainer) QObject.this.getParent()).replace(result);
-														}
+														try {
+															((ParseableContainment<QObject>) QObject.this.getParent()).replaceContaining(result);
+														} catch (Throwable ignored) {}
 														onModif.callback(subThis, player);
 														// create result GUI
 														String name = Utils.getNewInventoryName(gui.getName(), result.getId());

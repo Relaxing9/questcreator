@@ -1,7 +1,10 @@
 package com.guillaumevdn.questcreator;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -14,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.GPlugin;
 import com.guillaumevdn.gcore.lib.command.CommandRoot;
 import com.guillaumevdn.gcore.lib.command.Param;
@@ -399,7 +403,7 @@ public class QuestCreator extends GPlugin {
 	private JournalUtils journalUtils = null;
 
 	// misc
-	private boolean advancedDebug = false;
+	private boolean pluginLog = false;
 	private boolean concurrentQuestsProgression = true;
 	private List<BukkitTask> tasks = null;
 	private int maxConcurrentQuestsPerPlayer = 1;
@@ -441,9 +445,64 @@ public class QuestCreator extends GPlugin {
 	}
 
 	// methods
-	public void advancedDebug(String message) {
-		if (advancedDebug) {
-			debug(message);
+	private File logFile = null;
+	private SimpleDateFormat logFileDateFormat = new SimpleDateFormat("HH':'mm");
+	private List<String> toLog = new ArrayList<String>();
+
+	public void pluginLog(Quest quest, String forIndividual, String branchId, String objectId, String poolId, String message) {
+		// not enabled
+		if (!pluginLog) {
+			return;
+		}
+		try {
+			// create file
+			if (logFile == null) {
+				logFile = new File(getDataFolder() + "/plugin_log.log");
+			}
+			if (!logFile.getParentFile().exists()) {
+				logFile.getParentFile().mkdirs();
+			}
+			if (!logFile.exists()) {
+				logFile.createNewFile();
+			}
+			// build line
+			String line = "[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] ";
+			if (quest != null) line += "{quest " + quest.getModelId() + ", leader " + quest.getLeader().toOfflinePlayer().getName() + ", " + quest.getCoopUsers().size() + " coop}";
+			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "}";
+			if (branchId != null) line += "{branch " + branchId + "}";
+			if (objectId != null) line += "{object " + objectId + "}";
+			if (poolId != null) line += "{pool " + poolId + "}";
+			line += message;
+			// add line
+			toLog.add(line);
+		} catch (Exception exception) {
+			exception.printStackTrace();
+			error("Couldn't log '" + message + "'");
+		}
+	}
+
+	public void savePluginLog() {
+		if (toLog.isEmpty()) return;
+		try {
+			// create file
+			if (logFile == null) {
+				logFile = new File(getDataFolder() + "/advanced_log.log");
+			}
+			if (!logFile.getParentFile().exists()) {
+				logFile.getParentFile().mkdirs();
+			}
+			if (!logFile.exists()) {
+				logFile.createNewFile();
+			}
+			// write lines
+			BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true));
+			for (String line : toLog) {
+				writer.write(line + "\n");
+			}
+			writer.close();
+			// clear logs
+			toLog.clear();
+		} catch (Throwable ignored) {
 		}
 	}
 
@@ -543,7 +602,7 @@ public class QuestCreator extends GPlugin {
 		reloadLocale(QCLocale.file);
 
 		// settings
-		advancedDebug = getConfiguration().getBoolean("detailed_debug_informations", false);
+		pluginLog = getConfiguration().getBoolean("detailed_debug_informations", false);
 		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 
@@ -689,7 +748,13 @@ public class QuestCreator extends GPlugin {
 				new QuestQueuesStartTask().runTaskTimer(this, 100L, 20L * 60L),// update quest queues every minute
 				new QuestsCancelTask().runTaskTimer(this, 100L, 20L * 60L),// cancel inactive quests every minute
 				new QuestsStartTask().runTaskTimer(this, 100L, 20L * 60L),// auto start quests every minute
-				new QuestTimerUpdateTask().runTaskTimer(this, 100L, 20L)// update quests with timer every second
+				new QuestTimerUpdateTask().runTaskTimer(this, 100L, 20L),// update quests with timer every second
+				new BukkitRunnable() {
+					@Override
+					public void run() {
+						savePluginLog();
+					}
+				}.runTaskTimer(this, 20L, 20L)
 				);
 
 		// events

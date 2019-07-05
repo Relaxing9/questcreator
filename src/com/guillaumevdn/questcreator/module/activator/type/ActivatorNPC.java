@@ -7,9 +7,10 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.data.GUser;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
@@ -224,8 +225,8 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 
 		// npc
 		Integer npcId = getNpcId(player);
-		NpcData data = npcId != null ? GCore.inst().getNpcManager().getNpcData(npcId) : null;
-		if (data == null) {
+		GUserNpcData userNpc = npcId == null ? null : GUser.get(player).getUserNpcData(npcId);
+		if (userNpc == null) {
 			return null;
 		}
 

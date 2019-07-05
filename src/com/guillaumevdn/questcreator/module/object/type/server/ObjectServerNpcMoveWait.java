@@ -8,9 +8,11 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.data.GUser;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
+import com.guillaumevdn.gcore.lib.npc.Npc;
 import com.guillaumevdn.gcore.lib.npc.navigation.GroupNavigator;
 import com.guillaumevdn.gcore.lib.npc.navigation.PathfindingNavigator;
 import com.guillaumevdn.gcore.lib.npc.navigation.Point;
@@ -122,11 +124,10 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 		else {
 			Player leader = quest.getLeader().toPlayer();
 			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
-			Integer id = getNpc(leader);
-			NpcData npcData = GCore.inst().getNpcManager().getNpcData(id);
+			Integer npcId = getNpc(leader);
 			// unknown npc
-			if (npcData == null || id == null) {
-				logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
+				logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 				return CallResult.COMPLETE;
 			}
 			// invalid data
@@ -137,13 +138,34 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 			Integer yToleranceDown = getYToleranceDown(leader);
 			Double targetDistanceTolerance = getTargetDistanceTolerance(leader);
 			Integer tickPerStep = getTickPerStep(leader);
-			if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d) {
-				logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			Location start = null;
+			for (UserInfo user : affectedUsers) {// get start location by actual spawned npcs
+				Npc npc = GCore.inst().getNpcManager().getNpc(user.toPlayer(), npcId);
+				if (npc != null && npc.getLocation() != null) {
+					start = npc.getLocation();
+					break;
+				}
+			}
+			if (start == null) {
+				for (UserInfo user : affectedUsers) {// get start location by stored npc data
+					GUserNpcData userNpc = GUser.get(user).getUserNpcData(npcId);
+					if (userNpc != null && userNpc.getLocation() != null) {
+						start = userNpc.getLocation();
+						break;
+					}
+				}
+			}
+			if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d || start == null) {
+				logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", start " + start + " (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 				progress.setCurrent(1d);
 				return CallResult.COMPLETE;
 			}
+			if (!start.getWorld().equals(target.getWorld())) {
+				logError("Npc " + npcId + " isn't in target world, using leader location as a starting point (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+				start = leader.getLocation().clone();
+			}
 			// start grouped navigation
-			GroupNavigator navigator = new GroupNavigator(id, npcData, affectedUsers.get(0), affectedUsers, new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
+			GroupNavigator navigator = new GroupNavigator(npcId, affectedUsers, start.getWorld(), new Point(start), new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue());
 			navigator.start();
 			navigators.put(quest, navigator);
 			// progress
