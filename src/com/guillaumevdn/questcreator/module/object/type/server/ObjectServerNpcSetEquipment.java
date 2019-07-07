@@ -104,6 +104,7 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress
 		Player leader = quest.getLeader().toPlayer();
 		final Integer npcId = getNpc(leader);
 		// unknown npc
@@ -111,6 +112,11 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for all users
 		final ItemData heldItem = getHeldItem(leader);
 		final ItemData heldItemOff = getHeldItemOff(leader);

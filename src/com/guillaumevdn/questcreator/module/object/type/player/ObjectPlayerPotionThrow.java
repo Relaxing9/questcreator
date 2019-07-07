@@ -59,7 +59,9 @@ public class ObjectPlayerPotionThrow extends EventObject<PotionSplashEvent> {
 		ThrownPotion potion = event.getPotion();
 		Player leader = quest.getLeader().toPlayer();
 		PotionEffectType effect = getEffect(leader);
-		if (getLocation().isValid(potion.getLocation(), player, leader) && (effect != null ? hasEffect(potion, effect) : true)) {
+		if (getLocation().isValid(potion.getLocation(), player, leader)
+				&& (effect != null ? hasEffect(potion, effect) : true)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

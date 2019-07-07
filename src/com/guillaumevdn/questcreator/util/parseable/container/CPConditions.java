@@ -13,6 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -28,12 +29,13 @@ public class CPConditions extends ContainerParseable {
 	private LPCondition conditions = addComponent(new LPCondition("conditions", this, true, 0, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSLORE.getLines()));
 	private PPInteger requiredValid = addComponent(new PPInteger("required_valid", this, "9999", 0, Integer.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDVALIDLORE.getLines()));
 	private PPInteger requiredNotValid = addComponent(new PPInteger("required_not_valid", this, "0", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSREQUIREDNOTVALIDLORE.getLines()));
+	private PPText generalErrorMessage = addComponent(new PPText("general_error_message", this, null, false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGENERALERRORMESSAGELORE.getLines()));
 	private PPGoto gotoIfNotValid = null;
 
 	public CPConditions(String id, Parseable parent, boolean gotoIfNotValid, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "conditions settings", mandatory, editorSlot, editorIcon, editorDescription);
 		if (gotoIfNotValid) {
-			this.gotoIfNotValid = addComponent(new PPGoto("goto_if_not_valid", this, null, false, 21, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE.getLines()));
+			this.gotoIfNotValid = addComponent(new PPGoto("goto_if_not_valid", this, null, false, 4, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE.getLines()));
 		}
 	}
 
@@ -56,6 +58,14 @@ public class CPConditions extends ContainerParseable {
 
 	public Integer getRequiredNotValid(Player parser) {
 		return requiredNotValid.getParsedValue(parser);
+	}
+
+	public PPText getGeneralErrorMessage() {
+		return generalErrorMessage;
+	}
+
+	public Text getGeneralErrorMessage(Player parser) {
+		return generalErrorMessage.getParsedValue(parser);
 	}
 
 	public PPGoto getGotoIfNotValid() {
@@ -96,10 +106,18 @@ public class CPConditions extends ContainerParseable {
 		// invalid
 		else {
 			if (errorMessage) {
-				for (Condition condition : conditions.getElements().values()) {
-					Text message = condition.getErrorMessage(leader);
-					if (message != null) {
-						message.send(leader);
+				// general error message
+				Text general = generalErrorMessage.getValue() == null || generalErrorMessage.getValue().isEmpty() ? null : generalErrorMessage.getParsedValue(leader);
+				if (general != null) {
+					general.send(allPlayers);
+				}
+				// all other messages
+				else {
+					for (Condition condition : conditions.getElements().values()) {
+						Text message = condition.getErrorMessage(leader);
+						if (message != null) {
+							message.send(allPlayers);
+						}
 					}
 				}
 			}

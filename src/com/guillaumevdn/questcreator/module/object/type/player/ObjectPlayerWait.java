@@ -50,6 +50,10 @@ public class ObjectPlayerWait extends TimerObject {
 				return CallResult.NONE;
 			}
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
 		// progress
 		progress.alterCurrent(1D);
 		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;

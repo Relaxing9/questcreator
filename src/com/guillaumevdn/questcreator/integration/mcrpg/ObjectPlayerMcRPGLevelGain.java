@@ -56,7 +56,10 @@ public class ObjectPlayerMcRPGLevelGain extends EventObject<McRPGPlayerLevelChan
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, McRPGPlayerLevelChangeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
-		if (event.getNextLevel() > event.getPreviousLevel() && getLocation().isValid(player, leader) && event.getSkillLeveled().getName().equalsIgnoreCase(skillName)) {
+		if (event.getNextLevel() > event.getPreviousLevel()
+				&& getLocation().isValid(player, leader)
+				&& event.getSkillLeveled().getName().equalsIgnoreCase(skillName)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent((double) event.getNextLevel() - event.getPreviousLevel());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

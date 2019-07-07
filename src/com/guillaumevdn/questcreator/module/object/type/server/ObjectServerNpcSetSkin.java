@@ -81,6 +81,11 @@ public class ObjectServerNpcSetSkin extends TimerObject {
 			logError("Unknown skin data or signature (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for all users
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {

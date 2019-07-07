@@ -105,6 +105,7 @@ public class ObjectServerNpcMove extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		Integer npcId = getNpc(leader);
@@ -144,6 +145,11 @@ public class ObjectServerNpcMove extends TimerObject {
 			progress.setCurrent(1d);
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		if (!start.getWorld().equals(target.getWorld())) {
 			logError("Npc " + npcId + " isn't in target world, using leader location as a starting point (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			start = leader.getLocation().clone();

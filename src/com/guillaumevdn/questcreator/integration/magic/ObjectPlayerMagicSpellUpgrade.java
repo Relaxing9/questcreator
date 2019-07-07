@@ -65,7 +65,10 @@ public class ObjectPlayerMagicSpellUpgrade extends EventObject<SpellUpgradeEvent
 		Player leader = quest.getLeader().toPlayer();
 		String spellId = getSpellId(leader);
 		String wandId = getWandId(leader);
-		if ((spellId == null ? true : spellId.equals(event.getNewSpell().getKey())) && (wandId == null ? true : wandId.equals(event.getWand().getId())) && getLocation().isValid(player, leader)) {
+		if ((spellId == null ? true : spellId.equals(event.getNewSpell().getKey()))
+				&& (wandId == null ? true : wandId.equals(event.getWand().getId()))
+				&& getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

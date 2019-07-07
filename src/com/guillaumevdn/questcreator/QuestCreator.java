@@ -446,7 +446,7 @@ public class QuestCreator extends GPlugin {
 
 	// methods
 	private File logFile = null;
-	private SimpleDateFormat logFileDateFormat = new SimpleDateFormat("HH':'mm");
+	private SimpleDateFormat logFileDateFormat = new SimpleDateFormat("HH':'mm':'ss");
 	private List<String> toLog = new ArrayList<String>();
 
 	public void pluginLog(Quest quest, String forIndividual, String branchId, String objectId, String poolId, String message) {
@@ -467,14 +467,17 @@ public class QuestCreator extends GPlugin {
 			}
 			// build line
 			String line = "[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] ";
-			if (quest != null) line += "{quest " + quest.getModelId() + ", leader " + quest.getLeader().toOfflinePlayer().getName() + ", " + quest.getCoopUsers().size() + " coop}";
-			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "}";
-			if (branchId != null) line += "{branch " + branchId + "}";
-			if (objectId != null) line += "{object " + objectId + "}";
-			if (poolId != null) line += "{pool " + poolId + "}";
-			line += message;
+			if (quest != null) {
+				int coop = quest.getCoopUsers().size();
+				line += "{QUEST " + quest.getModelId() + "} {LEADER " + quest.getLeader().toOfflinePlayer().getName() + "} " + (coop > 0 ? " {COOP " + coop + "} " : "");
+			}
+			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "} ";
+			if (branchId != null) line += "{BRANCH " + branchId + "} ";
+			if (objectId != null) line += "{OBJECT " + objectId + "} ";
+			if (poolId != null) line += "{POOL " + poolId + "} ";
+			line += "-> " + message;
 			// add line
-			toLog.add(line);
+			toLog.add( line);
 		} catch (Exception exception) {
 			exception.printStackTrace();
 			error("Couldn't log '" + message + "'");
@@ -807,9 +810,7 @@ public class QuestCreator extends GPlugin {
 		PlaceholderParser.unregister("questcreator_variables");
 		// Cancel tasks
 		for (BukkitTask task : tasks) {
-			if (!task.isCancelled()) {
-				task.cancel();
-			}
+			task.cancel();
 		}
 		tasks.clear();
 		// cleanup npc goals

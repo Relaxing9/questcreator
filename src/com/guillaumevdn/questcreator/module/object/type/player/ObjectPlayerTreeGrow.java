@@ -57,7 +57,9 @@ public class ObjectPlayerTreeGrow extends EventObject<StructureGrowEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, StructureGrowEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		TreeType treeType = getTreeType(leader);
-		if (getLocation().isValid(event.getLocation(), player, leader) && (treeType == null ? true : treeType.equals(event.getSpecies()))) {
+		if (getLocation().isValid(event.getLocation(), player, leader)
+				&& (treeType == null ? true : treeType.equals(event.getSpecies()))
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

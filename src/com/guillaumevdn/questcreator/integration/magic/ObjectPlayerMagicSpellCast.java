@@ -55,7 +55,9 @@ public class ObjectPlayerMagicSpellCast extends EventObject<CastEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, CastEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String spellId = getSpellId(leader);
-		if ((spellId == null ? true : spellId.equals(event.getSpell().getKey())) && getLocation().isValid(player, leader)) {
+		if ((spellId == null ? true : spellId.equals(event.getSpell().getKey()))
+				&& getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

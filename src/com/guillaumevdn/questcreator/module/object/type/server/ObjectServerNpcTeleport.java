@@ -56,6 +56,11 @@ public class ObjectServerNpcTeleport extends TimerObject {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for users
 		final Location location = getLocation().getLocationOrRandom(leader, online, leader);
 		for (final UserInfo info : affectedUsers) {

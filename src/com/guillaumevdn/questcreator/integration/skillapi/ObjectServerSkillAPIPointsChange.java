@@ -64,6 +64,11 @@ public class ObjectServerSkillAPIPointsChange extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		Player leader = quest.getLeader().toPlayer();
 		String className = getClassName(leader);
 		Operation operation = getOperation(leader);

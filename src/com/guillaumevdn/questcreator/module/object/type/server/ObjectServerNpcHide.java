@@ -47,6 +47,11 @@ public class ObjectServerNpcHide extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		Player leader = quest.getLeader().toPlayer();
 		final Integer npcId = getNpc(leader);
 		// unknown npc

@@ -44,7 +44,8 @@ public class ObjectPlayerRespawn extends EventObject<PlayerRespawnEvent> {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerRespawnEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(player, leader)) {
+		if (getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

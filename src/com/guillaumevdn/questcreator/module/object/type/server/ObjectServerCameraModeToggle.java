@@ -43,6 +43,11 @@ public class ObjectServerCameraModeToggle extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// set camera mode
 		Player leader = quest.getLeader().toPlayer();
 		Boolean toggle = getToggle(leader);

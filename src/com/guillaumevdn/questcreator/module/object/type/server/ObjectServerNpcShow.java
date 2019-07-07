@@ -54,7 +54,12 @@ public class ObjectServerNpcShow extends TimerObject {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
-		// for all users
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
+	// for all users
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override

@@ -36,6 +36,7 @@ import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
+import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
@@ -242,6 +243,16 @@ public abstract class QObject extends ContainerParseable {
 		}
 		// sound
 		getPostSound().play(players, leader);
+	}
+
+	public boolean checkAndTakeProgressConditions(Quest quest) {
+		// check progress conditions
+		if (!getProgressConditions().isValid(quest, true)) {
+			return false;
+		}
+		// take progress conditions
+		getProgressConditions().take(quest, TakeContext.AFTER_COMPLETION);
+		return true;
 	}
 
 	/**

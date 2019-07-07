@@ -56,7 +56,8 @@ public class ObjectPlayerDungeonsXLFloorStart extends EventObject<DGroupStartFlo
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, DGroupStartFloorEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String dungeonName = getDungeonName(leader);
-		if (dungeonName != null ? dungeonName.equals(event.getGameWorld().getDungeon().getName()) : true) {
+		if ((dungeonName != null ? dungeonName.equals(event.getGameWorld().getDungeon().getName()) : true)
+			&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

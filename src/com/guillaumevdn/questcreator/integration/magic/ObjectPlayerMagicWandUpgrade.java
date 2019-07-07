@@ -56,7 +56,9 @@ public class ObjectPlayerMagicWandUpgrade extends EventObject<PathUpgradeEvent> 
 		if (event.getWand() != null) {
 			Player leader = quest.getLeader().toPlayer();
 			String wandId = getWandId(leader);
-			if ((wandId == null ? true : wandId.equals(event.getWand().getId())) && getLocation().isValid(player, leader)) {
+			if ((wandId == null ? true : wandId.equals(event.getWand().getId()))
+					&& getLocation().isValid(player, leader)
+					&& checkAndTakeProgressConditions(quest)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}

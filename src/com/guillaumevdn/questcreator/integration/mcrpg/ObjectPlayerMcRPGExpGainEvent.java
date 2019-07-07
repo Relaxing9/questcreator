@@ -56,7 +56,10 @@ public class ObjectPlayerMcRPGExpGainEvent extends EventObject<McRPGPlayerExpGai
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, McRPGPlayerExpGainEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
-		if (event.getExpGained() > 0 && getLocation().isValid(player, leader) && event.getSkillGained().getName().equalsIgnoreCase(skillName)) {
+		if (event.getExpGained() > 0
+				&& getLocation().isValid(player, leader)
+				&& event.getSkillGained().getName().equalsIgnoreCase(skillName)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent((double) event.getExpGained());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

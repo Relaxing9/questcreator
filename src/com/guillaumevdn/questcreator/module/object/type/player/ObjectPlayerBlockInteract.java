@@ -109,28 +109,34 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 					&& (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
 				// watcher
 				Integer delay = getSameBlockDelay(leader);
+				ObjectActionWatcher<BlockCoords> watcher = null;
+				BlockCoords coords = new BlockCoords(block);
 				if (delay != null && delay > 0) {
-					ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
+					watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
 					if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
-					BlockCoords coords = new BlockCoords(block);
 					if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 						return CallResult.NONE;
 					}
-					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
-					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
-				}
-				// has items
-				if (items.contains(player, leader)) {
-					progress.alterCurrent(1D);
-					items.take(player, leader, false);
-					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 				}
 				// hasn't the items
-				else {
+				if (!items.contains(player, leader)) {
 					Text message = getItemErrorMessage(leader);
 					if (message != null) message.send(player);
 					return CallResult.PROGRESS;// return PROGRESS so it doesn't open the menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
 				}
+				// progress conditions
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
+				// set watcher data
+				if (watcher != null) {
+					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
+					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+				}
+				// take items and progress
+				progress.alterCurrent(1D);
+				items.take(player, leader, false);
+				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 		}
 		return CallResult.NONE;

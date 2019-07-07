@@ -71,6 +71,11 @@ public class ObjectServerActionList extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// must wait
 		if (waitingEnd.containsKey(quest)) {
 			if (System.currentTimeMillis() < waitingEnd.get(quest)) {

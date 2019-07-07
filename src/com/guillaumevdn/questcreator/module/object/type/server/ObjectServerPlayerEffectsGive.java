@@ -39,6 +39,11 @@ public class ObjectServerPlayerEffectsGive extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		Player leader = quest.getLeader().toPlayer();
 		for (Player player : affected) {
 			for (CPPotionEffect effect : effects.getElements().values()) {

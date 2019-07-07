@@ -50,7 +50,9 @@ public class ObjectPlayerMobMount extends EventObject<EntityMountEvent> {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityMountEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(event.getMount().getLocation(), player, leader) && mob.isValid(event.getMount(), leader)) {
+		if (getLocation().isValid(event.getMount().getLocation(), player, leader)
+				&& mob.isValid(event.getMount(), leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

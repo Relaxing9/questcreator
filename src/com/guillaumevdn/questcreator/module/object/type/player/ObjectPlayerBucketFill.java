@@ -72,7 +72,7 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 		BucketType bucketType = getBucketType(leader);
 		if (getLocation().isValid(player, leader)
 				&& (bucketType != null ? bucketType.equals(blockBucketType != null ? blockBucketType : BucketType.MILK) : true)) {
-			// watcher
+			// watcher and progress conditions
 			Integer delay = getSameBlockDelay(leader);
 			if (delay != null && delay > 0) {
 				ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
@@ -81,8 +81,17 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 					return CallResult.NONE;
 				}
+				// progress conditions
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
+				// set watcher data
 				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+			} else {
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
 			}
 			// progress
 			progress.alterCurrent(1D);

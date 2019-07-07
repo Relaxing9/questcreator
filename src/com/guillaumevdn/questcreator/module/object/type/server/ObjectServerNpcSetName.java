@@ -65,6 +65,11 @@ public class ObjectServerNpcSetName extends TimerObject {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for all users
 		final String name = getNpcName(leader);
 		for (final UserInfo info : affectedUsers) {

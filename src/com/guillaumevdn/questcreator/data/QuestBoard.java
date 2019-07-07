@@ -240,8 +240,14 @@ public class QuestBoard extends DataBoard<Quest> {
 			// iterate through files
 			for (File questFile : root.listFiles()) {
 				if (questFile.getName().endsWith(".json")) {
-					// decode quest
-					UUID uuid = UUID.fromString(questFile.getName().substring(0, questFile.getName().length() - 5));
+					// decode quest UUID
+					UUID uuid;
+					try {
+						uuid = UUID.fromString(questFile.getName().substring(0, questFile.getName().length() - 5));
+					} catch (Throwable ignored) {
+						continue;
+					}
+					// pull quest
 					Quest quest = new Quest(uuid);
 					quest.jsonPull();
 					// remove if model is invalid

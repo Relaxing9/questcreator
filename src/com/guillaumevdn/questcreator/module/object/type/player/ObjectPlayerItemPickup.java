@@ -55,7 +55,9 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerPickupItemEvent event, Player player) {
 		Item pickup = event.getItem();
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(pickup.getLocation(), false, player, leader) && item.isValid(pickup.getItemStack(), false, leader)) {
+		if (getLocation().isValid(pickup.getLocation(), false, player, leader)
+				&& item.isValid(pickup.getItemStack(), false, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(pickup.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

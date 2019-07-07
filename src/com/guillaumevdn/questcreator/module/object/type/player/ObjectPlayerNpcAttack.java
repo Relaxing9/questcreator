@@ -61,7 +61,9 @@ public class ObjectPlayerNpcAttack extends EventObject<NpcAttackEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NpcAttackEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		Npc npc = event.getNpc();
-		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader) && items.contains(player, leader)) {
+		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader)
+				&& items.contains(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			items.take(player, leader, false);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;

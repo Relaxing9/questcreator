@@ -56,7 +56,8 @@ public class ObjectPlayerQuantumRPGConsumeItemUse extends EventObject<QuantumPla
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerConsumeItemEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String itemId = getItemId(leader);
-		if (itemId != null ? event.getConsumeItem().getId().equals(itemId) : true) {
+		if ((itemId != null ? event.getConsumeItem().getId().equals(itemId) : true)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(event.getItem().getAmount());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

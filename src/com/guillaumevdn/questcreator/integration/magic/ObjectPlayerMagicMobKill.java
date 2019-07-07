@@ -56,7 +56,9 @@ public class ObjectPlayerMagicMobKill extends EventObject<MagicMobDeathEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, MagicMobDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String mobId = getMobId(leader);
-		if ((mobId == null ? true : mobId.equals(event.getEntityData().getKey())) && getLocation().isValid(player, leader)) {
+		if ((mobId == null ? true : mobId.equals(event.getEntityData().getKey()))
+				&& getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

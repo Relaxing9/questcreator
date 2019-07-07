@@ -119,6 +119,10 @@ public class ObjectPlayerMMOItemsCitizensNpcInteract extends EventObject<NPCClic
 				if (getMustHaveInHand(leader)) {
 					ItemStack check = player.getItemInHand();
 					if (check != null && check.isSimilar(item) && check.getAmount() > item.getAmount()) {
+						// progress conditions
+						if (!checkAndTakeProgressConditions(quest)) {
+							return CallResult.NONE;
+						}
 						// take
 						if (getRemoveAfterAction(leader)) {
 							int newAmount = check.getAmount() - item.getAmount();
@@ -133,24 +137,31 @@ public class ObjectPlayerMMOItemsCitizensNpcInteract extends EventObject<NPCClic
 						progress.alterCurrent(1D);
 						return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 					}
+					return CallResult.NONE;
 				}
 				// check inventory
-				for (int slot = 0; slot < player.getInventory().getSize(); ++slot) {
-					ItemStack cont = player.getInventory().getContents()[slot];
-					if (cont != null && cont.isSimilar(item) && cont.getAmount() > item.getAmount()) {
-						// take
-						if (getRemoveAfterAction(leader)) {
-							int newAmount = cont.getAmount() - item.getAmount();
-							if (newAmount > 0) {
-								cont.setAmount(newAmount);
-								player.getInventory().setItem(slot, cont);
-							} else {
-								player.getInventory().setItem(slot, null);
+				else {
+					for (int slot = 0; slot < player.getInventory().getSize(); ++slot) {
+						ItemStack cont = player.getInventory().getContents()[slot];
+						if (cont != null && cont.isSimilar(item) && cont.getAmount() > item.getAmount()) {
+							// progress conditions
+							if (!checkAndTakeProgressConditions(quest)) {
+								return CallResult.NONE;
 							}
+							// take
+							if (getRemoveAfterAction(leader)) {
+								int newAmount = cont.getAmount() - item.getAmount();
+								if (newAmount > 0) {
+									cont.setAmount(newAmount);
+									player.getInventory().setItem(slot, cont);
+								} else {
+									player.getInventory().setItem(slot, null);
+								}
+							}
+							// progress
+							progress.alterCurrent(1D);
+							return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 						}
-						// progress
-						progress.alterCurrent(1D);
-						return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 					}
 				}
 			} catch (Throwable ignored) {

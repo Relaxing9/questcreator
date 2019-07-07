@@ -2890,7 +2890,7 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&7多少个条件需要不满足")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE = new Text(
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE = new Text(// FIXME THERE ARE DUPLICATES ?????????? I SUKK
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGOTOIFNOTVALIDLORE", file,
 			"en_US", Utils.asList("&7If specified, and if the conditions are", "&7 not completed, this goto will be called"),
 			"fr_FR", Utils.asList("&7Si spécifié, et si les conditions ne sont", "&7 pas complétées, ce goto sera appelé"),
@@ -2898,6 +2898,12 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Se specificato, e se le condizioni non sono", "&7 complete, il goto sarà chiamato"),
 			"pt_BR", Utils.asList("&7Se especificado, e se as condições", "&7não forem completadas, isso irá se chamar"),
 			"zh_CN", Utils.asList("&7如果设置了这项, 如条件未完成,", "&7将执行这个goto")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGENERALERRORMESSAGELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_CONDITIONSGENERALERRORMESSAGELORE", file,
+			"en_US", Utils.asList("&7If this is specified, then this message will be", "&7 sent if the conditions are not completed", "&7 instead of all the conditions error messages"),
+			"fr_FR", Utils.asList("&7Si ceci est spécifié, alors ce message sera", "&7 envoyé si les conditions ne sont pas complétées", "&7 au lieu de tous les messages d'erreurs des conditions")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_CHOICETEXTLORE = new Text(

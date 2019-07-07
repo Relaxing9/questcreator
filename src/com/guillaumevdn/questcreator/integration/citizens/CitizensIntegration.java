@@ -61,10 +61,10 @@ public class CitizensIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		this.OBJECT_PLAYER_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_CITIZENS_NPC_INTERACT", ObjectCitizensPlayerNpcInteract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
-		this.OBJECT_PLAYER_CITIZENS_NPC_KILL = QObjectType.registerType("PLAYER_CITIZENS_NPC_KILL", ObjectCitizensPlayerNpcKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
-		this.OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_CITIZENS_NPC_DISPLAY_CHANGE", ObjectCitizensServerNpcDisplayChange.class, Category.SERVER, CPLocation.Need.USELESS, "Citizens");
-		this.OBJECT_SERVER_CITIZENS_NPC_MOVE = QObjectType.registerType("SERVER_CITIZENS_NPC_MOVE", ObjectCitizensServerNpcMove.class, Category.SERVER, CPLocation.Need.REQUIRED, "Citizens");
+		this.OBJECT_PLAYER_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_CITIZENS_NPC_INTERACT", ObjectPlayerCitizensNpcInteract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_PLAYER_CITIZENS_NPC_KILL = QObjectType.registerType("PLAYER_CITIZENS_NPC_KILL", ObjectPlayerCitizensNpcKill.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "Citizens");
+		this.OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE = QObjectType.registerType("SERVER_CITIZENS_NPC_DISPLAY_CHANGE", ObjectServerCitizensNpcDisplayChange.class, Category.SERVER, CPLocation.Need.USELESS, "Citizens");
+		this.OBJECT_SERVER_CITIZENS_NPC_MOVE = QObjectType.registerType("SERVER_CITIZENS_NPC_MOVE", ObjectServerCitizensNpcMove.class, Category.SERVER, CPLocation.Need.REQUIRED, "Citizens");
 		// events
 		Bukkit.getPluginManager().registerEvents(listeners = new EventsCitizens(), QuestCreator.inst());
 		// register

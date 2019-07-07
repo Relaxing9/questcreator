@@ -68,11 +68,14 @@ public class ObjectPlayerQuantumRPGItemIdentify extends EventObject<QuantumPlaye
 		String itemName = getItemName(leader);
 		if ((tomeId != null ? tomeId.equals(event.getTome().getId()) : true)) {
 			if (itemName != null) {
-				if (event.getResult().getItemMeta().getDisplayName().equals(itemName)) {
+				if (event.getResult().getItemMeta().getDisplayName().equals(itemName)
+						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(event.getResult().getAmount());
 				}
 			} else {
-				progress.alterCurrent(event.getResult().getAmount());
+				if (checkAndTakeProgressConditions(quest)) {
+					progress.alterCurrent(event.getResult().getAmount());
+				}
 			}
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

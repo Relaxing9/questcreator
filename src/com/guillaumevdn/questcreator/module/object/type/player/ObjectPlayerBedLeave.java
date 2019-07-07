@@ -43,7 +43,7 @@ public class ObjectPlayerBedLeave extends EventObject<PlayerBedLeaveEvent> {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBedLeaveEvent event, Player player) {
-		if (getLocation().isValid(event.getBed().getLocation(), player, quest.getLeader().toPlayer())) {
+		if (getLocation().isValid(event.getBed().getLocation(), player, quest.getLeader().toPlayer()) && checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

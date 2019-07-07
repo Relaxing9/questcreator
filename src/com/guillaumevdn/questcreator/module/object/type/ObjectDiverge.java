@@ -65,7 +65,7 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuestDivergeEvent event, Player player) {
-		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId())) {
+		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId()) && checkAndTakeProgressConditions(quest)) {
 			activeBranch.getActiveObject().setCustomGoto(event.getChoice().getGoto(quest.getLeader().toPlayer()));
 			quest.getFollowedPath().add(new FollowedObjectData(activeBranch.getBranchId(), getId(), event.getChoice().getId()));
 			progress.setCurrent(1D);

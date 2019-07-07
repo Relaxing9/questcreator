@@ -22,13 +22,13 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 import net.citizensnpcs.api.event.DespawnReason;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectCitizensServerNpcDisplayChange extends TimerObject {
+public class ObjectServerCitizensNpcDisplayChange extends TimerObject {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
 	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "SHOW", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 
-	public ObjectCitizensServerNpcDisplayChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public ObjectServerCitizensNpcDisplayChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_SERVER_CITIZENS_NPC_DISPLAY_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
@@ -62,6 +62,10 @@ public class ObjectCitizensServerNpcDisplayChange extends TimerObject {
 		// unknown npc
 		if (ent == null) {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			return CallResult.NONE;
+		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
 			return CallResult.NONE;
 		}
 		// hide

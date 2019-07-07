@@ -44,7 +44,11 @@ public class ObjectPlayerSneak extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// not sneaking
-		if (!isSneaking(quest, affected)) {
+		if (!areSneaking(affected)) {
+			return CallResult.NONE;
+		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
 			return CallResult.NONE;
 		}
 		// progress
@@ -52,7 +56,7 @@ public class ObjectPlayerSneak extends TimerObject {
 		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 	}
 
-	private boolean isSneaking(Quest quest, List<Player> affected) {
+	private boolean areSneaking(List<Player> affected) {
 		// check players
 		for (Player player : affected) {
 			if (!player.isSneaking()) {

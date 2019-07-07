@@ -21,7 +21,7 @@ public class ObjectPlayerJump extends EventObject<PlayerMoveEvent> {
 
 	// base
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	
+
 	public ObjectPlayerJump(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_JUMP, PlayerMoveEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
@@ -45,7 +45,8 @@ public class ObjectPlayerJump extends EventObject<PlayerMoveEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		if (event.getTo().getY() - event.getFrom().getY() >= 0.4D) {
 			Player leader = quest.getLeader().toPlayer();
-			if (getLocation().isValid(player, leader)) {
+			if (getLocation().isValid(player, leader)
+					&& checkAndTakeProgressConditions(quest)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}

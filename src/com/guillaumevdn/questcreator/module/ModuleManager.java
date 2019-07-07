@@ -221,9 +221,7 @@ public class ModuleManager {
 		groups.clear();
 		models.clear();
 		guis.clear();
-		// load models
-		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
-		// load conditions
+		// load conditions BEFORE models u idiot #153
 		YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/conditions.yml"), "quests/conditions.yml", true, true);
 		for (String id : config.getKeysForSection("conditions", false)) {
 			ConfigData data = new ConfigData(QuestCreator.inst(), "condition " + id, config, "conditions." + id);
@@ -238,6 +236,8 @@ public class ModuleManager {
 				}
 			}
 		}
+		// load models
+		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
 		// load activators
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {

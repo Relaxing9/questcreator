@@ -96,6 +96,10 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 					return CallResult.NONE;
 				}
 			}
+			// progress conditions
+			if (!checkAndTakeProgressConditions(quest)) {
+				return CallResult.NONE;
+			}
 			// valid
 			QCUser.get(leader).setVariable(getVariable(leader), value);
 			progress.setCurrent(1D);

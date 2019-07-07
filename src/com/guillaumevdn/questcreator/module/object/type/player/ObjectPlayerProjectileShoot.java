@@ -70,7 +70,10 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
 		ProjectileType projectileType = getProjectileType(leader);
-		if (getLocation().isValid(entity.getLocation(), player, leader) && (blockType != null ? blockType.isMat(event.getHitBlock()) : true) && (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)) {
+		if (getLocation().isValid(entity.getLocation(), player, leader)
+				&& (blockType != null ? blockType.isMat(event.getHitBlock()) : true)
+				&& (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

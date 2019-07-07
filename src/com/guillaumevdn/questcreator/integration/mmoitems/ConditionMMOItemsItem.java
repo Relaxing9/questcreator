@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator.integration.mmoitems;
 import java.util.List;
 
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -18,6 +19,7 @@ import com.guillaumevdn.questcreator.module.condition.Condition;
 
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
+import net.Indyuce.mmoitems.api.item.NBTItem;
 
 public class ConditionMMOItemsItem extends Condition {
 
@@ -72,11 +74,17 @@ public class ConditionMMOItemsItem extends Condition {
 		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
 		String itemId = getItemId(parser);
 		Integer amount = getAmount(parser);
-		ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.getItems().getItem(itemType, itemId)) : null;
-		if (lookItem == null || lookItem.getItemStack() == null) {
-			return false;
+		// count in inventory
+		int count = 0;
+		for (ItemStack item : player.getInventory()) {
+			if (item != null && Mat.from(item).isAir())  {
+				NBTItem nbtItem = NBTItem.get(item);
+				if (nbtItem.getType().equals(itemType) && itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID"))) {
+					++count;
+				}
+			}
 		}
-		int count = lookItem.count(player.getInventory());
+		// return result
 		return count > 0 ? (operation.equals(Operation.HAS) && count >= amount) : operation.equals(Operation.HAS_NOT);
 	}
 

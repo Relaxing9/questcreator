@@ -68,7 +68,7 @@ public class ObjectServerParticlesDisplay extends TimerObject {
 		ParticleManager.Type particleType = getParticleType(leader);
 		Integer amount = getAmount(leader);
 		Boolean questPlayersOnly = getQuestsPlayerOnly(leader);
-		if (getLocation().isValid()) {
+		if (getLocation().isValid() && checkAndTakeProgressConditions(quest)) {
 			List<Player> users = affected;
 			for (int i = 0; i < amount; i++) {
 				Location locat = getLocation().getLocationOrRandom(leader, users, leader);
