@@ -52,6 +52,11 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 			logError("schematic file " + schematicFile.getPath() + " doesn't exist");
 			return CallResult.NONE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// copy
 		try {
 			Location loc = getLocation().getBase(leader);

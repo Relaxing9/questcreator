@@ -50,7 +50,9 @@ public class ObjectPlayerMobDismount extends EventObject<EntityDismountEvent> {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityDismountEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(event.getDismounted().getLocation(), player, leader) && mob.isValid(event.getDismounted(), leader)) {
+		if (getLocation().isValid(event.getDismounted().getLocation(), player, leader)
+				&& mob.isValid(event.getDismounted(), leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

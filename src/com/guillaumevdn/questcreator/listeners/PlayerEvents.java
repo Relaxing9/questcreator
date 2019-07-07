@@ -92,6 +92,8 @@ public class PlayerEvents implements Listener {
 				}
 			}
 		}
+		// progress quests
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -102,11 +104,6 @@ public class PlayerEvents implements Listener {
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerToggleSneakEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
-	}
-
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void eventMonitor(PlayerDeathEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

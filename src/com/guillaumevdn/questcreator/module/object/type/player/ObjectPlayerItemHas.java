@@ -65,6 +65,12 @@ public class ObjectPlayerItemHas extends TimerObject {
 		}
 		// done ?
 		if (progress.isComplete()) {
+			// progress conditions
+			if (!checkAndTakeProgressConditions(quest)) {
+				progress.setCurrent(0d);
+				return CallResult.NONE;
+			}
+			// take and complete
 			int remaining = (int) progress.getGoal();
 			for (Player player : have) {
 				remaining -= item.remove(player, leader, remaining, false);

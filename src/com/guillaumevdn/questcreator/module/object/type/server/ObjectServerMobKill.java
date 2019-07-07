@@ -51,7 +51,7 @@ public class ObjectServerMobKill extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
-		if (getLocation().isValid()) {
+		if (getLocation().isValid() && checkAndTakeProgressConditions(quest)) {
 			Player leader = quest.getLeader().toPlayer();
 			Integer amount = getAmount(leader);
 			World world = getLocation().isWorld() ? getLocation().getWorld(leader) : getLocation().getBase(leader).getWorld();

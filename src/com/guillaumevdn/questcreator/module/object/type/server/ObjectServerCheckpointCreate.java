@@ -44,10 +44,15 @@ public class ObjectServerCheckpointCreate extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
-		// set checkpoing
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
+		// set checkpoingue
 		activeBranch.setLatestCheckpointId(this.getId());
 		// log
-		QuestCreator.inst().advancedDebug("Set latest checkpoint to object " + this.getId() + " for branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+		QuestCreator.inst().pluginLog(quest, activeBranch.getIndividual() == null ? null : "for individual " + activeBranch.getIndividual(), activeBranch.getBranchId(), getId(), null, "Created checkpoint");
 		// return
 		progress.setCurrent(1D);
 		return CallResult.COMPLETE;

@@ -22,11 +22,11 @@ public class ObjectPlayerXpBottleThrow extends EventObject<ExpBottleEvent> {
 
 	// base
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	
+
 	public ObjectPlayerXpBottleThrow(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_XP_BOTTLE_THROW, ExpBottleEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
-	  
+
 	// get
 	public PPInteger getAmount() {
 		return amount;
@@ -41,12 +41,13 @@ public class ObjectPlayerXpBottleThrow extends EventObject<ExpBottleEvent> {
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
-  
+
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ExpBottleEvent event, Player player) {
 		ThrownExpBottle bottle = event.getEntity();
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(bottle.getLocation(), player, leader)) {
+		if (getLocation().isValid(bottle.getLocation(), player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

@@ -56,7 +56,8 @@ public class ObjectPlayerQuantumRPGCustomItemUse extends EventObject<QuantumPlay
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerCustomItemUseEvent  event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String itemId = getItemId(leader);
-		if (itemId != null ? event.getCustomItem().getId().equals(itemId) : true) {
+		if ((itemId != null ? event.getCustomItem().getId().equals(itemId) : true)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(event.getItem().getAmount());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

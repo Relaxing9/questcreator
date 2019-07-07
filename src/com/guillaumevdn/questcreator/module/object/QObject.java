@@ -14,6 +14,7 @@ import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.ParseableContainment;
 import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
@@ -34,8 +35,8 @@ import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
-import com.guillaumevdn.questcreator.util.parseable.ObjectContainer;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
+import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
@@ -244,6 +245,16 @@ public abstract class QObject extends ContainerParseable {
 		getPostSound().play(players, leader);
 	}
 
+	public boolean checkAndTakeProgressConditions(Quest quest) {
+		// check progress conditions
+		if (!getProgressConditions().isValid(quest, true)) {
+			return false;
+		}
+		// take progress conditions
+		getProgressConditions().take(quest, TakeContext.AFTER_COMPLETION);
+		return true;
+	}
+
 	/**
 	 * Initializes the object (load settings such as NPC or location instances) and set the progress goal and progress. Goal should at least be 1 in every case.
 	 * @param quest the quest
@@ -329,9 +340,9 @@ public abstract class QObject extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														if (Utils.instanceOf(QObject.this.getParent(), ObjectContainer.class)) {
-															((ObjectContainer) QObject.this.getParent()).replace(result);
-														}
+														try {
+															((ParseableContainment<QObject>) QObject.this.getParent()).replaceContaining(result);
+														} catch (Throwable ignored) {}
 														onModif.callback(subThis, player);
 														// create result GUI
 														String name = Utils.getNewInventoryName(gui.getName(), result.getId());

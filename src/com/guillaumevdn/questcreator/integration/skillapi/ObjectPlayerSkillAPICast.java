@@ -55,7 +55,9 @@ public class ObjectPlayerSkillAPICast extends EventObject<PlayerCastSkillEvent> 
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerCastSkillEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
-		if (getLocation().isValid(player, leader) && (skillName == null ? true : event.getSkill().getData().getName().equals(skillName))) {
+		if (getLocation().isValid(player, leader)
+				&& (skillName == null ? true : event.getSkill().getData().getName().equals(skillName))
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

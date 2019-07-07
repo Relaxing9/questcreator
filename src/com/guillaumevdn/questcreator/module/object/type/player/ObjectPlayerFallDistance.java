@@ -46,7 +46,8 @@ public class ObjectPlayerFallDistance extends EventObject<PlayerMoveEvent> {
 		double offy = event.getFrom().getY() - event.getTo().getY();
 		if (offy >= 0.4D) {
 			Player leader = quest.getLeader().toPlayer();
-			if (getLocation().isValid(event.getFrom(), player, leader)) {
+			if (getLocation().isValid(event.getFrom(), player, leader)
+					&& checkAndTakeProgressConditions(quest)) {
 				/*double distance = Utils.distance(event.getFrom(), event.getTo());
 				if (distance > 0D) {
 					progress.alterCurrent(distance);

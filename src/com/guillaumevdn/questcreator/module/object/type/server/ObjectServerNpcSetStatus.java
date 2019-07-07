@@ -7,11 +7,10 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.npc.NpcStatus;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -62,25 +61,27 @@ public class ObjectServerNpcSetStatus extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
-		final Integer npcId = Utils.integerOrNull(npcData.getId());
+		final Integer npcId = getNpc(leader);
 		// unknown npc
-		if (npcData == null || npcId == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
+			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for all users
 		final List<NpcStatus> status = getStatus(leader);
-		final Boolean shown = npcData.getShown(leader);
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
 					// change data
-					ModifiedNpcData modif = user.getNpc(npcId);
-					if (modif == null) modif = new ModifiedNpcData(npcId, shown);
-					modif.setStatus(Utils.asSet(status));
-					user.updateNpc(npcId, modif);
+					GUserNpcData userNpc = user.getUserNpcData(npcId);
+					userNpc.setStatus(Utils.asSet(status));
+					user.updateNpc(npcId, userNpc);
 					// online, change status
 					Player player = info.toPlayer();
 					if (player != null) {

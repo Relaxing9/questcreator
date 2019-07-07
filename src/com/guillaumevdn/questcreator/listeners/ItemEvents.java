@@ -12,7 +12,7 @@ import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.data.UserInfo;
-import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
+import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemsEvent;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -60,7 +60,7 @@ public class ItemEvents implements Listener {
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST)
-	public void event(PlayerCraftedItemEvent event) {
+	public void event(PlayerCraftedItemsEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 

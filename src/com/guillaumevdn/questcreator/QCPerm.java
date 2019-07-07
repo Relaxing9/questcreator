@@ -10,7 +10,7 @@ public class QCPerm {
 	public static final Perm QUESTCREATOR_GUI_ROOT = new Perm(QUESTCREATOR_ROOT, "questcreator.gui.*");
 	public static final Perm QUESTCREATOR_GUI_START = new Perm(QUESTCREATOR_GUI_ROOT, "questcreator.gui.start");
 	public static final Perm QUESTCREATOR_GUI_STOP = new Perm(QUESTCREATOR_GUI_ROOT, "questcreator.gui.stop");
-	public static final Perm QUESTCREATOR_GUI_SEE_ROOT = new Perm(QUESTCREATOR_GUI_ROOT, "questcreator.gui.see");
+	public static final Perm QUESTCREATOR_GUI_SEE_ROOT = new Perm(QUESTCREATOR_GUI_ROOT, "questcreator.gui.see.*");
 	public static final Perm QUESTCREATOR_GUI_SEE_AVAILABLE = new Perm(QUESTCREATOR_GUI_SEE_ROOT, "questcreator.gui.see.available");
 	public static final Perm QUESTCREATOR_GUI_SEE_PROGRESS = new Perm(QUESTCREATOR_GUI_SEE_ROOT, "questcreator.gui.see.progress");
 	public static final Perm QUESTCREATOR_GUI_SEE_COOLDOWN = new Perm(QUESTCREATOR_GUI_SEE_ROOT, "questcreator.gui.see.cooldown");

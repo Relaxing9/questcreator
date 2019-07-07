@@ -70,11 +70,14 @@ public class ObjectPlayerQuantumRPGItemPickup extends EventObject<QuantumEntityI
 		String itemName = getItemName(leader);
 		if ((module != null ? module.equals(event.getModule()) : true)) {
 			if (itemName != null) {
-				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)) {
+				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)
+						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(event.getItem().getAmount());
 				}
 			} else {
-				progress.alterCurrent(event.getItem().getAmount());
+				if (checkAndTakeProgressConditions(quest)) {
+					progress.alterCurrent(event.getItem().getAmount());
+				}
 			}
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

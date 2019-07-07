@@ -6,11 +6,11 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.ParseableContainment;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
-import com.guillaumevdn.questcreator.util.parseable.ObjectContainer;
 
-public class LPQObject extends ListParseable<QObject> implements ObjectContainer {
+public class LPQObject extends ListParseable<QObject> implements ParseableContainment<QObject> {
 
 	// base
 	public LPQObject(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
@@ -42,7 +42,7 @@ public class LPQObject extends ListParseable<QObject> implements ObjectContainer
 	}
 
 	@Override
-	public void replace(QObject object) {
+	public void replaceContaining(QObject object) {
 		addElement(object);
 	}
 

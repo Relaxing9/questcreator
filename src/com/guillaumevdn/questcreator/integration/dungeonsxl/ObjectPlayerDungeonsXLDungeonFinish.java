@@ -56,7 +56,8 @@ public class ObjectPlayerDungeonsXLDungeonFinish extends EventObject<DGroupFinis
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, DGroupFinishDungeonEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String dungeonName = getDungeonName(leader);
-		if (dungeonName != null ? dungeonName.equals(event.getDungeon().getName()) : true) {
+		if ((dungeonName != null ? dungeonName.equals(event.getDungeon().getName()) : true)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

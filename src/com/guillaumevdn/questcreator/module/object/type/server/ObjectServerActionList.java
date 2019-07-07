@@ -71,6 +71,11 @@ public class ObjectServerActionList extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// must wait
 		if (waitingEnd.containsKey(quest)) {
 			if (System.currentTimeMillis() < waitingEnd.get(quest)) {
@@ -216,7 +221,7 @@ public class ObjectServerActionList extends TimerObject {
 						BranchProgression newBranchProgress = new BranchProgression(quest, newBranch, individual);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
 						quest.setCurrentIndividualBranch(individual, newBranchProgress);
-						QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + quest.getModel().getId() + " for individual " + individual.toStringName() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 					}
 				}
 				// general branch
@@ -226,7 +231,7 @@ public class ObjectServerActionList extends TimerObject {
 						BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
 						quest.setCurrentBranch(newBranchProgress);
-						QuestCreator.inst().advancedDebug("Started branch " + newBranchProgress.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 					}
 				}
 				return checkProgress(quest, activeBranch, progress, affectedUsers, affected).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
@@ -240,9 +245,9 @@ public class ObjectServerActionList extends TimerObject {
 					if (quest.getCurrentIndividualBranchesIds(individual).contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentIndividualBranch(individual, branchId);
 						branchProgression.end();
-						QuestCreator.inst().advancedDebug("Stopped branch " + branchId + " in quest " + quest.getModel().getId() + " for individual " + individual.toStringName() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "STOPPED BRANCH");
 					} else {
-						QuestCreator.inst().advancedDebug("Couldn't stop unknown branch " + branchId + " in quest " + quest.getModel().getId() + " for individual " + individual.toStringName() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");
 					}
 				}
 				// general branch
@@ -250,9 +255,9 @@ public class ObjectServerActionList extends TimerObject {
 					if (quest.getCurrentBranchesIds().contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentBranch(branchId);
 						branchProgression.end();
-						QuestCreator.inst().advancedDebug("Stopped branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "STOPPED BRANCH");
 					} else {
-						QuestCreator.inst().advancedDebug("Couldn't stop unknown branch " + branchId + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");
 					}
 				}
 				return checkProgress(quest, activeBranch, progress, affectedUsers, affected).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;

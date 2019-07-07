@@ -47,7 +47,8 @@ public class ObjectPlayerPhatlootsLootDE extends EventObject<PlayerLootEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerLootEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		Block block = event.getChest().getBlock();
-		if (getLocation().isValid(block.getLocation(), player, leader)) {
+		if (getLocation().isValid(block.getLocation(), player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

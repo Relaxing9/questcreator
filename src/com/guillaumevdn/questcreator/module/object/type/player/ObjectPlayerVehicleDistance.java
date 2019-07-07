@@ -62,7 +62,8 @@ public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 			Player leader = quest.getLeader().toPlayer();
 			if ((vehicleType == null ? true : vehicleType.equals(VehicleType.get(vehicle))) && getLocation().isValid(event.getFrom(), player, leader)) {
 				double distance = Utils.distance(event.getFrom(), event.getTo());
-				if (distance > 0D) {
+				if (distance > 0D
+						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(distance);
 					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 				}

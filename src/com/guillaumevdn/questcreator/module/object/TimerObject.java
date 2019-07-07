@@ -50,10 +50,6 @@ public abstract class TimerObject extends QObject {
 			if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
 				return CallResult.NONE;
 			}
-			// progress conditions
-			if (!getProgressConditions().isValid(quest, false)) {
-				return CallResult.NONE;
-			}
 			// check progress
 			return checkProgress(quest, activeBranch, progress, affectedUsers, UserInfo.getOnlinePlayers(affectedUsers));
 		}

@@ -23,7 +23,7 @@ import com.guillaumevdn.questcreator.module.object.EventObject;
 import net.citizensnpcs.api.event.NPCClickEvent;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectCitizensPlayerNpcInteract extends EventObject<NPCClickEvent> {
+public class ObjectPlayerCitizensNpcInteract extends EventObject<NPCClickEvent> {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
@@ -31,7 +31,7 @@ public class ObjectCitizensPlayerNpcInteract extends EventObject<NPCClickEvent> 
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 21, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
-	public ObjectCitizensPlayerNpcInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public ObjectPlayerCitizensNpcInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_PLAYER_CITIZENS_NPC_INTERACT, NPCClickEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
@@ -77,9 +77,12 @@ public class ObjectCitizensPlayerNpcInteract extends EventObject<NPCClickEvent> 
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
 			// has items
 			if (items.contains(player, leader)) {
-				progress.alterCurrent(1D);
-				items.take(player, leader, false);
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				// progress conditions
+				if (checkAndTakeProgressConditions(quest)) {
+					progress.alterCurrent(1D);
+					items.take(player, leader, false);
+					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				}
 			}
 			// hasn't the items
 			else {

@@ -55,7 +55,10 @@ public class ObjectPlayerMcMMOXpGain extends EventObject<McMMOPlayerXpGainEvent>
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, McMMOPlayerXpGainEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
-		if (getLocation().isValid(player, leader) && event.getSkill().getName().equalsIgnoreCase(skillName) && event.getRawXpGained() > 0F) {
+		if (event.getSkill().getName().equalsIgnoreCase(skillName)
+				&& event.getRawXpGained() > 0F
+				&& getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent((double) event.getRawXpGained());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

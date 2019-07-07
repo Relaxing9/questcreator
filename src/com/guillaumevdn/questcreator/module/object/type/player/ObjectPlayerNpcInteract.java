@@ -76,6 +76,11 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> {
 		if (npc.getId() == getNpc(leader) && getLocation().isValid(npc.getLocation(), player, leader)) {
 			// has items
 			if (items.contains(player, leader)) {
+				// progress conditions
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
+				// progress and take items
 				progress.alterCurrent(1D);
 				items.take(player, leader, false);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
@@ -84,7 +89,7 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> {
 			else {
 				Text message = getItemErrorMessage(leader);
 				if (message != null) message.send(player);
-				return CallResult.PROGRESS;// return PROGRESS so it doesn't open the menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
+				return CallResult.PROGRESS;// return PROGRESS so it doesn't open the activator menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
 			}
 		}
 		return CallResult.NONE;

@@ -71,7 +71,8 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 		if ((mobId == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
 				Utils.equals(event.getMob().getFaction(), mobId)
 				: Utils.equals(event.getMob().getType().getInternalName(), mobId)))))
-				&& getLocation().isValid(player, leader)) {
+				&& getLocation().isValid(player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

@@ -52,7 +52,9 @@ public class ObjectPlayerItemConsume extends EventObject<PlayerItemConsumeEvent>
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerItemConsumeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(player, leader) && item.isValid(event.getItem(), false, quest.getLeader().toPlayer())) {
+		if (getLocation().isValid(player, leader)
+				&& item.isValid(event.getItem(), false, quest.getLeader().toPlayer())
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

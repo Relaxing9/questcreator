@@ -450,25 +450,25 @@ public class QuestManager {
 	public boolean preconditionsCheck(Model model, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
 		// checkModel
 		if (!preconditionsCheckModel(model, leader)) {
-			if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : unknown quest model");
+			if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, unknown model");
 			if (sendError) QCLocale.MSG_QUESTCREATOR_INVALIDMODEL.send(allPlayers);
 			return false;
 		}
 		// checkModelHasActivator
 		if (checkModelHasActivator && !preconditionsCheckModelHasActivator(model, leader)) {
-			if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : quest model has no activator");
+			if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, model has no activator");
 			if (sendError) QCLocale.MSG_QUESTCREATOR_INVALIDMODELACTIVATOR.send(allPlayers);
 			return false;
 		}
 		// checkStartAllowed
 		if (checkStartAllowed && !preconditionsCheckStartAllowed(model, leader, autoStartContext)) {
-			if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : start context isn't allowed");
+			if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, start context isn't allowed");
 			if (sendError) QCLocale.MSG_QUESTCREATOR_DISALLOWEDSTARTCONTEXT.send(allPlayers);
 			return false;
 		}
 		// checkMaxInstances
 		if (checkMaxInstances && !preconditionsCheckMaxInstances(model, leader)) {
-			if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : max instances reached for this quest");
+			if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, max instances reached for this quest");
 			if (sendError) QCLocale.MSG_QUESTCREATOR_QUESTMAXINSTANCES.send(allPlayers);
 			return false;
 		}
@@ -476,7 +476,7 @@ public class QuestManager {
 		if (checkNoPermission) {
 			Player fault = preconditionsCheckNoPermission(model, leader, allPlayers);
 			if (fault != null) {
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + fault.getName() + " doesn't have permission");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + fault.getName() + " doesn't have permission");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_NOPERMISSIONCOOP.send(allPlayers, "{player}", fault.getName());
@@ -491,7 +491,7 @@ public class QuestManager {
 		if (checkDisallowedWorld) {
 			Player fault = preconditionsCheckDisallowedWorld(model, leader, allPlayers);
 			if (fault != null) {
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + fault.getName() + " is in invalid world " + fault.getWorld().getName());
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + fault.getName() + " is in invalid world " + fault.getWorld().getName());
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_DISALLOWEDWORLDCOOP.send(allPlayers, "{player}", fault.getName());
@@ -508,7 +508,7 @@ public class QuestManager {
 			UserInfo fault = preconditionsCheckAlreadyActive(model, leader, allUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " is already following it");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " is already following it");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTALREADYCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -524,7 +524,7 @@ public class QuestManager {
 			UserInfo fault = preconditionsCheckGroupMaxInstances(model, leader, allUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has too many active quests from group");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has too many active quests from group");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTMAXGROUPCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -544,7 +544,7 @@ public class QuestManager {
 			QCUser fault = preconditionsCheckGroupPreviousQuest(model, leader, allQcUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.getInfo().toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " hasn't completed the previous group quest");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " hasn't completed the previous group quest");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTPREVIOUSGROUPCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -560,7 +560,7 @@ public class QuestManager {
 			UserInfo fault = preconditionsCheckMaxUserActive(model, leader, allUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has too many active quests");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has too many active quests");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTMAXCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -576,7 +576,7 @@ public class QuestManager {
 			QCUser fault = preconditionsCheckMaxCompletions(model, leader, allQcUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.getInfo().toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has already completed this quest");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has already completed this quest");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTALREADYCOMPLETEDCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -592,7 +592,7 @@ public class QuestManager {
 			QCUser fault = preconditionsCheckCooldown(model, leader, allQcUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.getInfo().toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has a cooldown");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has a cooldown");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_QUESTCOOLDOWNCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString(), "{time}", Utils.formatDurationMillis(fault.getRemainingCooldown(model.getId())));
@@ -608,7 +608,7 @@ public class QuestManager {
 			QCUser fault = preconditionsCheckPoolTokens(model, leader, allQcUsers);
 			if (fault != null) {
 				Player faultPlayer = fault.getInfo().toPlayer();
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has no pool token");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, member " + (faultPlayer != null ? faultPlayer.getName() : fault.toString()) + " has no pool token");
 				if (sendError) {
 					if (allPlayers.size() > 1) {
 						QCLocale.MSG_QUESTCREATOR_NOPOOLTOKENCOOP.send(allPlayers, "{player}", faultPlayer != null ? faultPlayer.getName() : fault.toString());
@@ -622,7 +622,7 @@ public class QuestManager {
 		// checkStartConditions
 		if (checkStartConditions) {
 			if (!preconditionsCheckStartConditions(model, leader, allPlayers, sendError)) {
-				if (logError) QuestCreator.inst().advancedDebug("Couldn't start quest " + model.getId() + " for player " + leader.getName() + " : start conditions aren't complete");
+				if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, start conditions aren't complete");
 				return false;
 			}
 		}
@@ -744,7 +744,7 @@ public class QuestManager {
 		coopPlayers.remove(leader);
 		Quest quest = new Quest(model, new UserInfo(leader), UserInfo.getUsers(coopPlayers));
 		// log and notify
-		QuestCreator.inst().advancedDebug("Starting quest " + model.getId() + " for player " + leader.getName() + " and " + coopPlayers.size() + " coop player" + Utils.getPlural(coopPlayers.size()) + " (" + startCause.toString() + ")");
+		QuestCreator.inst().pluginLog(quest, null, null, null, null, "STARTED QUEST");
 		if (allPlayers.size() > 1) QCLocale.MSG_QUESTCREATOR_COOPSTART.send(allPlayers, "{quest}", model.getName(leader));
 		// stats
 		GCore.inst().getData().getStatistics().add(allPlayers.size() == 1 ? "questcreator_quests_started" : "questcreator_coop_quests_started_as_leader", leader.getUniqueId(), 1);

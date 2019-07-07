@@ -7,11 +7,10 @@ import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
@@ -52,12 +51,16 @@ public class ObjectServerNpcTeleport extends TimerObject {
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
 		final Integer npcId = getNpc(leader);
-		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(npcId);
 		// unknown npc
-		if (npcData == null || npcId == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
+			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for users
 		final Location location = getLocation().getLocationOrRandom(leader, online, leader);
 		for (final UserInfo info : affectedUsers) {
@@ -65,15 +68,14 @@ public class ObjectServerNpcTeleport extends TimerObject {
 				@Override
 				protected void process(GUser user) {
 					// change location
-					ModifiedNpcData modif = user.getNpc(npcId);
-					if (modif == null) modif = new ModifiedNpcData(npcId, true);
-					modif.setShown(true);
-					modif.setLocation(location);
-					user.updateNpc(npcId, modif);
+					GUserNpcData userNpc = user.getUserNpcData(npcId);
+					userNpc.setShown(true);
+					userNpc.setLocation(location);
+					user.updateNpc(npcId, userNpc);
 					// online, teleport
 					Player player = info.toPlayer();
 					if (player != null) {
-						if (!GCore.inst().getNpcManager().spawnNpc(player, npcId, npcData, null)) {
+						if (!GCore.inst().getNpcManager().spawnNpc(player, npcId, null)) {
 							Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
 							if (npc != null) {
 								npc.teleport(location);

@@ -21,12 +21,12 @@ public class ObjectPlayerXpGain extends EventObject<PlayerExpChangeEvent> {
 
 	// base
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	
+
 
 	public ObjectPlayerXpGain(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_XP_GAIN, PlayerExpChangeEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
-	  
+
 	// get
 	public PPInteger getAmount() {
 		return amount;
@@ -41,11 +41,13 @@ public class ObjectPlayerXpGain extends EventObject<PlayerExpChangeEvent> {
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
-  
+
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerExpChangeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(player, leader) && event.getAmount() > 0) {
+		if (getLocation().isValid(player, leader)
+				&& event.getAmount() > 0
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent((double) event.getAmount());
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

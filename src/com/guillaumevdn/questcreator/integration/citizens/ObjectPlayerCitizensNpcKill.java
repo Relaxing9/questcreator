@@ -19,12 +19,12 @@ import com.guillaumevdn.questcreator.module.object.EventObject;
 import net.citizensnpcs.api.event.NPCDeathEvent;
 import net.citizensnpcs.api.npc.NPC;
 
-public class ObjectCitizensPlayerNpcKill extends EventObject<NPCDeathEvent> {
+public class ObjectPlayerCitizensNpcKill extends EventObject<NPCDeathEvent> {
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
 
-	public ObjectCitizensPlayerNpcKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public ObjectPlayerCitizensNpcKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_PLAYER_CITIZENS_NPC_KILL, NPCDeathEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
@@ -46,7 +46,9 @@ public class ObjectCitizensPlayerNpcKill extends EventObject<NPCDeathEvent> {
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		NPC clicked = event.getNPC();
-		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
+		if (clicked.getId() == getNpc(leader)
+				&& getLocation().isValid(clicked.getEntity().getLocation(), player, leader)
+				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			return CallResult.COMPLETE;
 		}

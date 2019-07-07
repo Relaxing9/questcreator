@@ -7,18 +7,16 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.ModifiedNpcData;
+import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -106,14 +104,19 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress
 		Player leader = quest.getLeader().toPlayer();
-		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(getNpc(leader));
-		final Integer npcId = Utils.integerOrNull(npcData.getId());
+		final Integer npcId = getNpc(leader);
 		// unknown npc
-		if (npcData == null || npcId == null) {
-			logError("NPC with id " + npc.getId() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
+			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// for all users
 		final ItemData heldItem = getHeldItem(leader);
 		final ItemData heldItemOff = getHeldItemOff(leader);
@@ -121,23 +124,25 @@ public class ObjectServerNpcSetEquipment extends TimerObject {
 		final ItemData leggings = getLeggings(leader);
 		final ItemData chestplate = getChestplate(leader);
 		final ItemData helmet = getHelmet(leader);
-		final ItemData[] items = { heldItem, heldItemOff, boots, leggings, chestplate, helmet };
-		final Boolean shown = npcData.getShown(leader);
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override
 				protected void process(GUser user) {
 					// change data
-					ModifiedNpcData modif = user.getNpc(npcId);
-					if (modif == null) modif = new ModifiedNpcData(npcId, shown);
-					modif.setItems(items);
-					user.updateNpc(npcId, modif);
+					GUserNpcData userNpc = user.getUserNpcData(npcId);
+					userNpc.setHeldItem(heldItem);
+					userNpc.setHeldItemOff(heldItemOff);
+					userNpc.setBoots(boots);
+					userNpc.setLeggings(leggings);
+					userNpc.setChestplate(chestplate);
+					userNpc.setHelmet(helmet);
+					user.updateNpc(npcId, userNpc);
 					// online, rename
 					Player player = info.toPlayer();
 					if (player != null) {
 						Npc npc = GCore.inst().getNpcManager().getNpc(player, npcId);
 						if (npc != null) {
-							npc.setItems(items);
+							npc.setItems(new ItemData[] { heldItem, heldItemOff, boots, leggings, chestplate, helmet });
 						}
 					}
 				}

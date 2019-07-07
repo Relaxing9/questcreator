@@ -76,7 +76,7 @@ public class ObjectPlayerBlockPlace extends EventObject<BlockPlaceEvent> {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(block.getLocation(), player, leader) && isBlockType(Mat.from(block), leader)) {
-			// watcher
+			// watcher and progress conditions
 			Integer delay = getSameBlockDelay(leader);
 			if (delay != null && delay > 0) {
 				ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
@@ -85,8 +85,17 @@ public class ObjectPlayerBlockPlace extends EventObject<BlockPlaceEvent> {
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 					return CallResult.NONE;
 				}
+				// progress conditions
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
+				// set watcher data
 				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+			} else {
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
 			}
 			// progress
 			progress.alterCurrent(1D);

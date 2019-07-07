@@ -26,8 +26,8 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerEvent> {
 
 	// base
-	private LPItem givenItems = addComponent(new LPItem("given_items", this, true, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE.getLines()));
-	private LPItem receivedItems = addComponent(new LPItem("received_items", this, true, 19, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE.getLines()));
+	private LPItem givenItems = addComponent(new LPItem("given_items", this, false, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE.getLines()));
+	private LPItem receivedItems = addComponent(new LPItem("received_items", this, false, 19, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerVillagerTrade(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
@@ -83,6 +83,10 @@ public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerE
 			if (!containsAll(event.getReceived().values(), received)) {
 				return CallResult.NONE;
 			}
+		}
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
 		}
 		// progress
 		progress.alterCurrent(1);

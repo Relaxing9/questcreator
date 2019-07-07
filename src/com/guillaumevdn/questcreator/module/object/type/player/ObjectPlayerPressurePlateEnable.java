@@ -84,8 +84,17 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 						if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 							return CallResult.NONE;
 						}
+						// progress conditions
+						if (!checkAndTakeProgressConditions(quest)) {
+							return CallResult.NONE;
+						}
+						// set watcher data
 						watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 						QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+					} else {
+						if (!checkAndTakeProgressConditions(quest)) {
+							return CallResult.NONE;
+						}
 					}
 					// progress
 					progress.alterCurrent(1D);
@@ -94,7 +103,9 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 				// fail
 				else {
 					Goto failGoto = getGotoIfNotValid(leader);
-					if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
+					if (failGoto != null
+							&& !failGoto.getType().equals(Goto.Type.NONE)
+							&& checkAndTakeProgressConditions(quest)) {
 						activeBranch.getActiveObject().setCustomGoto(failGoto);
 						progress.setCurrent(progress.getGoal());
 						return CallResult.COMPLETE;

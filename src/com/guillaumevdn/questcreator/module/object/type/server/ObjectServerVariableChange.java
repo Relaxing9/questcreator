@@ -66,6 +66,11 @@ public class ObjectServerVariableChange extends TimerObject {
 
 	@Override
 	public CallResult checkProgress(final Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+		// progress conditions
+		if (!checkAndTakeProgressConditions(quest)) {
+			return CallResult.NONE;
+		}
+		// progress
 		// set
 		Player leader = quest.getLeader().toPlayer();
 		final String variable = getVariable(leader);

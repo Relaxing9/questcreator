@@ -18,6 +18,7 @@ import org.spigotmc.event.entity.EntityDismountEvent;
 import org.spigotmc.event.entity.EntityMountEvent;
 
 import com.guillaumevdn.gcore.data.UserInfo;
+import com.guillaumevdn.gcore.lib.event.PlayerTradedVillagerEvent;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -112,6 +113,11 @@ public class EntityEvents implements Listener {
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(HorseJumpEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
+	}
+
+	@EventHandler(priority = EventPriority.HIGHEST)
+	public void event(PlayerTradedVillagerEvent event) {
+		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
 }

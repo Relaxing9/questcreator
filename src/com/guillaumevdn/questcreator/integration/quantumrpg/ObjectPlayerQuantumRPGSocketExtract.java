@@ -70,11 +70,14 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 		String itemName = getItemName(leader);
 		if ((socket != null ? socket.equals(event.getSocketType()) : true)) {
 			if (itemName != null) {
-				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)) {
+				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)
+						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(event.getItem().getAmount());
 				}
 			} else {
-				progress.alterCurrent(event.getItem().getAmount());
+				if (checkAndTakeProgressConditions(quest)) {
+					progress.alterCurrent(event.getItem().getAmount());
+				}
 			}
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}

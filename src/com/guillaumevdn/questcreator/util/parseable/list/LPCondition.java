@@ -50,7 +50,7 @@ public class LPCondition extends Parseable {
 				if (condition != null) {
 					map.put(id, condition);
 				} else if (getLastData() != null) {
-					getLastData().log("invalid setting (unknow condition with id '" + id + "')");
+					getLastData().log("invalid setting (unknown condition with id '" + id + "')");
 				}
 			}
 		} else {

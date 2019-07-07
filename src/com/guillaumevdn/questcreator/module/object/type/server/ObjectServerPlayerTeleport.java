@@ -30,7 +30,7 @@ public class ObjectServerPlayerTeleport extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// teleport
-		if (getLocation().canGetRandom()) {
+		if (getLocation().canGetRandom() && checkAndTakeProgressConditions(quest)) {
 			Player leader = quest.getLeader().toPlayer();
 			for (Player pl : affected) {
 				pl.teleport(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers(QuestUserRole.PLAYER)), leader));

@@ -90,7 +90,7 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 				&& isBlockType(Mat.from(block), leader)
 				&& (getIgnoreSilkTouch(leader) ? !(player.getItemInHand() != null && player.getItemInHand().getEnchantments().containsKey(Enchantment.SILK_TOUCH)) : true)
 				&& Utils.isFullyGrown(block, true)) {
-			// watcher
+			// watcher and progress conditions
 			Integer delay = getSameBlockDelay(leader);
 			if (delay != null && delay > 0) {
 				ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
@@ -99,8 +99,17 @@ public class ObjectPlayerBlockBreak extends EventObject<BlockBreakEvent> {
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 					return CallResult.NONE;
 				}
+				// progress conditions
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
+				// set watcher data
 				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+			} else {
+				if (!checkAndTakeProgressConditions(quest)) {
+					return CallResult.NONE;
+				}
 			}
 			// progress
 			progress.alterCurrent(1D);

@@ -5,15 +5,9 @@ import java.io.File;
 import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.ClickType;
-import org.bukkit.event.inventory.CraftItemEvent;
-import org.bukkit.event.inventory.InventoryAction;
-import org.bukkit.event.inventory.InventoryType.SlotType;
-import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -21,8 +15,6 @@ import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.Param;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
-import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
-import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Messenger;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
@@ -113,18 +105,6 @@ public class ArgSystem extends CommandArgument {
 						currentAwaiting.leave(player);
 					}
 					awaiting.join(player);
-					return;
-				}
-			}
-			// fake craft action
-			else if (action.equalsIgnoreCase("fakecraft")) {
-				if (paramFakecraft.has(call)) {
-					String raw = paramFakecraft.getString(call);
-					Mat mat = raw.contains(",") ? Mat.from(raw.split(",")[0], Integer.parseInt(raw.split(",")[1])) : Mat.from(raw, 0);
-					Map<Integer, ItemStack> crafted = Utils.asMap(34, mat.getNewCurrentStack());
-					PlayerCraftedItemEvent event = new PlayerCraftedItemEvent(new CraftItemEvent(null, call.getSenderAsPlayer().getOpenInventory(), SlotType.CONTAINER, 34, ClickType.LEFT, InventoryAction.PICKUP_ONE), crafted);
-					call.getSender().sendMessage("§cEvent called");
-					Bukkit.getPluginManager().callEvent(event);
 					return;
 				}
 			}

@@ -219,7 +219,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	private List<UserInfo> worthwhileQuestsUsers = null;
 	public void pullAsync(List<UserInfo> forUsers, final Callback callback) {
 		worthwhileQuestsUsers = forUsers;
-		QuestCreator.inst().advancedDebug("Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
+		QuestCreator.inst().pluginLog(null, null, null, null, null, "Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
 		pullAsync(callback);
 	}
 
@@ -240,8 +240,14 @@ public class QuestBoard extends DataBoard<Quest> {
 			// iterate through files
 			for (File questFile : root.listFiles()) {
 				if (questFile.getName().endsWith(".json")) {
-					// decode quest
-					UUID uuid = UUID.fromString(questFile.getName().substring(0, questFile.getName().length() - 5));
+					// decode quest UUID
+					UUID uuid;
+					try {
+						uuid = UUID.fromString(questFile.getName().substring(0, questFile.getName().length() - 5));
+					} catch (Throwable ignored) {
+						continue;
+					}
+					// pull quest
 					Quest quest = new Quest(uuid);
 					quest.jsonPull();
 					// remove if model is invalid
@@ -252,7 +258,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					// set as active
 					else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
 						activeQuests.put(uuid, quest);
-						QuestCreator.inst().advancedDebug("Pulled quest " + quest.getUniqueId().toString() + ", users " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
+						QuestCreator.inst().pluginLog(null, null, null, null, null, "Pulled quest " + quest.getUniqueId().toString() + ", users " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
 					}
 				}
 			}

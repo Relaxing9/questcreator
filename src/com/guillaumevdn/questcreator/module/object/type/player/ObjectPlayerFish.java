@@ -78,7 +78,9 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 		if (caughtTolerance == null) return CallResult.NONE;
 		// caught an entity
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && caughtTolerance.getAllowEntity()) {
-			if (mob.isValid(event.getCaught(), leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+			if (mob.isValid(event.getCaught(), leader)
+					&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
+					&& checkAndTakeProgressConditions(quest)) {
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
@@ -88,7 +90,9 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 			// make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
 			if (BITE.contains(player)) {
 				ItemStack stack = ((Item) event.getCaught()).getItemStack();
-				if (item.isValid(stack, false, leader) && getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+				if (item.isValid(stack, false, leader)
+						&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
+						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(stack.getAmount());
 					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 				}

@@ -420,7 +420,7 @@ public class Quest extends DataElement {
 					BranchProgression activeBranch = new BranchProgression(this, branch);
 					activeBranch.initializeActiveObject(branch.getStartsAt(leader));
 					currentBranches.put(branch.getId(), activeBranch);
-					QuestCreator.inst().advancedDebug("Started branch " + activeBranch.getBranchId() + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
+					QuestCreator.inst().pluginLog(this, null, activeBranch.getBranchId(), null, null, "AUTO STARTED BRANCH");
 				}
 			}
 			// scoreboard
@@ -443,60 +443,57 @@ public class Quest extends DataElement {
 		// check branch
 		BranchCallResult branchResult = new BranchCallResult();
 		branchResult.result = activeBranch.check(event, player, playerChecks);
-		// progress
-		if (branchResult.result.isAtLeast(CallResult.PROGRESS)) {
+		// branch has completed current objects
+		if (branchResult.result.equals(CallResult.COMPLETE)) {
 			UserInfo individual = activeBranch.getIndividual();
 			String forIndividual = individual == null ? "" : " (for individual " + individual.toStringName() + ")";
 			// log
-			QuestCreator.inst().advancedDebug("Checking " + (event == null ? "timer" : "event " + event.getClass().getSimpleName()) + " for branch " + activeBranch.getBranchId() + " (objects " + activeBranch.getActiveObject().getObjectId() + ")"  + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : " + branchResult.result.toString());
-			// branch has completed current objects
-			if (branchResult.result.equals(CallResult.COMPLETE)) {
-				// post message and sound
-				QObject object = getValidBranchObject(activeBranch.getBranchId(), activeBranch.getActiveObject().getObjectId());
-				object.postMessageSound(this);
-				// apply goto
-				Goto objectGoto = activeBranch.getActiveObject().getCustomGoto() != null ? activeBranch.getActiveObject().getCustomGoto() : object.getGoto(parser);
-				ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ?
-						ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
-				// quest end
-				if (gotoResult.equals(ApplyGotoResult.END)) {
+			QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), null, null, "{objects " + activeBranch.getActiveObject().getObjectsIds() + "} Checked branch, result is " + branchResult.result.toString());
+			// post message and sound
+			QObject object = getValidBranchObject(activeBranch.getBranchId(), activeBranch.getActiveObject().getObjectId());
+			object.postMessageSound(this);
+			// apply goto
+			Goto objectGoto = activeBranch.getActiveObject().getCustomGoto() != null ? activeBranch.getActiveObject().getCustomGoto() : object.getGoto(parser);
+			ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ?
+					ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
+			// quest end
+			if (gotoResult.equals(ApplyGotoResult.END)) {
+				branchResult.questEnd = true;
+			}
+			// branch end
+			else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
+				activeBranch.end();
+			}
+			// object : keep going if it's a timer call
+			else if (gotoResult.equals(ApplyGotoResult.OBJECT) && event == null && player == null) {
+				BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser, playerChecks);
+				if (subBranchResult.questEnd) {
 					branchResult.questEnd = true;
 				}
-				// branch end
-				else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
-					activeBranch.end();
+			}
+			// has individual goto
+			String gotoIndividualBranch = object.getGotoIndividualBranch(parser);
+			if (gotoIndividualBranch != null && player != null) {
+				// is already in an individual branch
+				if (individual != null) {
+					QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : we're already in an individual branch");
+					branchResult.result = CallResult.NONE;
 				}
-				// object : keep going if it's a timer call
-				else if (gotoResult.equals(ApplyGotoResult.OBJECT) && event == null && player == null) {
-					BranchCallResult subBranchResult = checkBranch(activeBranch, event, player, parser, playerChecks);
-					if (subBranchResult.questEnd) {
-						branchResult.questEnd = true;
-					}
-				}
-				// has individual goto
-				String gotoIndividualBranch = object.getGotoIndividualBranch(parser);
-				if (gotoIndividualBranch != null && player != null) {
-					// is already in an individual branch
-					if (individual != null) {
-						QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : we're already in an individual branch");
+				// general branch
+				else {
+					individual = new UserInfo(player);
+					// not a player object
+					if (!object.getType().getCategory().equals(Category.PLAYER)) {
+						QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : this option can only be used on PLAYER objects");
 						branchResult.result = CallResult.NONE;
 					}
-					// general branch
-					else {
-						individual = new UserInfo(player);
-						// not a player object
-						if (!object.getType().getCategory().equals(Category.PLAYER)) {
-							QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : this option can only be used on PLAYER objects");
-							branchResult.result = CallResult.NONE;
-						}
-						// we can start
-						else if (getCurrentIndividualBranch(individual, gotoIndividualBranch) == null) {
-							QuestCreator.inst().advancedDebug("Starting branch " + gotoIndividualBranch + forIndividual + " in quest " + getModel().getId() + " (leader " + getLeader().toStringName() + ")");
-							Branch newBranch = getValidBranch(gotoIndividualBranch);
-							BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
-							newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
-							setCurrentIndividualBranch(individual, newBranchProgress);
-						}
+					// we can start
+					else if (getCurrentIndividualBranch(individual, gotoIndividualBranch) == null) {
+						Branch newBranch = getValidBranch(gotoIndividualBranch);
+						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
+						setCurrentIndividualBranch(individual, newBranchProgress);
+						QuestCreator.inst().pluginLog(this, forIndividual, gotoIndividualBranch, null, null, "STARTED BRANCH");
 					}
 				}
 			}
@@ -665,11 +662,11 @@ public class Quest extends DataElement {
 				// if unlucky, we skip and apply goto of this object
 				Integer chance = nextObj.getChance(leader);
 				if (chance != null && chance >= 0 && chance <= 100 && Utils.random(0, 100) > chance) {
-					QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ") : no chance, so skip it and apply GOTO instantly");
+					QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT");
 					return applyGoto(activeBranch, nextObj.getGoto(leader));
 				}
 				// initialize next object and continue
-				QuestCreator.inst().advancedDebug("GOTO object " + nextObj.getId() + " of branch " + activeBranch.getBranchId() + forIndividual + " in quest " + modelId + " (leader " + getLeader().toStringName() + ")");
+				QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT");
 				activeBranch.initializeActiveObject(nextObj.getId());
 				return ApplyGotoResult.OBJECT;
 			}
@@ -680,7 +677,7 @@ public class Quest extends DataElement {
 				if (individual != null) {
 					String branchId = objectGoto.getSetting();
 					if (getCurrentIndividualBranch(individual, branchId) == null) {
-						QuestCreator.inst().advancedDebug("Starting branch " + branchId + " in quest " + getModel().getId() + forIndividual + " (leader " + getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTING BRANCH");
 						Branch newBranch = getValidBranch(branchId);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
@@ -691,7 +688,7 @@ public class Quest extends DataElement {
 				else {
 					String branchId = objectGoto.getSetting();
 					if (!getCurrentBranchesIds().contains(branchId)) {
-						QuestCreator.inst().advancedDebug("Starting branch " + branchId + " in quest " + getModel().getId() + forIndividual + " (leader " + getLeader().toStringName() + ")");
+						QuestCreator.inst().pluginLog(this, null, branchId, null, null, "STARTING BRANCH");
 						Branch newBranch = getValidBranch(branchId);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
@@ -831,7 +828,7 @@ public class Quest extends DataElement {
 		}
 
 		// log
-		QuestCreator.inst().advancedDebug("Paused quest " + uuid + " (model " + modelId + ")");
+		QuestCreator.inst().pluginLog(this, null, null, null, null, "PAUSED QUEST ");
 
 		// save
 		QuestSaving saving = getModel().getSaving(getLeader().toPlayer());
@@ -919,7 +916,7 @@ public class Quest extends DataElement {
 		}
 
 		// log
-		QuestCreator.inst().advancedDebug("Resumed quest " + uuid + " (model " + modelId + ")");
+		QuestCreator.inst().pluginLog(this, null, null, null, null, "RESUMED QUEST ");
 		return true;
 	}
 
@@ -1073,8 +1070,7 @@ public class Quest extends DataElement {
 		}
 
 		// log
-		Set<UserInfo> coop = getCoopUsers();
-		QuestCreator.inst().advancedDebug("Stopped quest " + (model == null ? modelId : model.getName(leader)) + " for leader " + getLeader().toStringName() + (coop != null && !coop.isEmpty() ? " and " + coop.size() + " coop players" + Utils.getPlural(coop.size()): "") + " (" + stopCause.toString() + ")");
+		QuestCreator.inst().pluginLog(this, null, null, null, null, "STOPPED QUEST ");
 
 		// event
 		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));

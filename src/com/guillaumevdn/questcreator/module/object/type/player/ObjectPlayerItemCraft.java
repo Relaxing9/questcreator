@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemEvent;
+import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemsEvent;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
@@ -18,14 +18,14 @@ import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 
-public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemEvent> {
+public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemsEvent> {
 
 	// base
 	private CPItem item = addComponent(new CPItem("item", this, false, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerItemCraft(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
-		super(id, QObjectType.PLAYER_ITEM_CRAFT, PlayerCraftedItemEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
+		super(id, QObjectType.PLAYER_ITEM_CRAFT, PlayerCraftedItemsEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
@@ -50,14 +50,17 @@ public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemEvent> {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerCraftedItemEvent event, Player player) {
+	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerCraftedItemsEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			// check for object end
 			int amount = item.getValidAmount(event.getCrafted().values(), player);
 			if (amount > 0) {
-				progress.alterCurrent(amount);
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				// progress conditions
+				if (checkAndTakeProgressConditions(quest)) {
+					progress.alterCurrent(amount);
+					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				}
 			}
 		}
 		return CallResult.NONE;
