@@ -179,11 +179,10 @@ public class QuestManager {
 		if (event == null) throw new IllegalArgumentException("event can't be null");
 		if (player == null || !Utils.instanceOf(player, Player.class)) return false;
 		Player actor = (Player) player;
-
 		// check actor quests
 		UserInfo actorUser = new UserInfo(actor.getUniqueId());
 		boolean progressed = false;
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(actorUser)) {// no need to copy the array here because it's a generated one
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(actorUser)) {// no need to clone the array here because it's a generated one
 			if (quest.isUser(actorUser)) {
 				// player world isn't allowed so don't update
 				Player leader = quest.getLeader().toPlayer();

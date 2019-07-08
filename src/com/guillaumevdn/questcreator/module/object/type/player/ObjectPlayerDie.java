@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
 
@@ -21,11 +22,11 @@ public class ObjectPlayerDie extends EventObject<PlayerDeathEvent> {
 
 	// base
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	
+
 	public ObjectPlayerDie(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_DIE, PlayerDeathEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
-	
+
 	// get
 	public PPInteger getAmount() {
 		return amount;
@@ -43,6 +44,7 @@ public class ObjectPlayerDie extends EventObject<PlayerDeathEvent> {
 
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerDeathEvent event, Player player) {
+		Bukkit.getLogger().info("triggered object ???????????????? " + event.getClass() + ", player " + player);
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)
 				&& checkAndTakeProgressConditions(quest)) {

@@ -115,7 +115,12 @@ public class ArgSystem extends CommandArgument {
 					List<String> lines = null;
 					// object list
 					if (wikiType.equals("objectlist")) {
-						lines = Utils.asList("## Object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
+						lines = Utils.asList("## All object types\n\n");
+						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
+							lines.add(type.getId() + "\n");
+						}
+						lines.add("\n");
+						lines = Utils.asList("## Detailed object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
 								ConfigData data = new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object");
@@ -144,7 +149,12 @@ public class ArgSystem extends CommandArgument {
 					}
 					// condition list
 					else if (wikiType.equals("conditionlist")) {
-						lines = Utils.asList("## Condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
+						lines = Utils.asList("## All condition types\n\n");
+						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
+							lines.add(type.getId() + "\n");
+						}
+						lines.add("\n");
+						lines = Utils.asList("## Detailed condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
 						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
 							try {
 								Condition inst = type.createNew("condition", null, new ConfigData(QuestCreator.inst(), "fake condition " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeconditionconfig.yml"), null, true, false), "condition"), false, false, -1, null, null);

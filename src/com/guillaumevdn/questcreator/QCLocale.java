@@ -1948,6 +1948,12 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&7任务是否应该可见")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_GUI_ACTIVATORCUSTOMGUILORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GUI_ACTIVATORCUSTOMGUILORE", file,
+			"en_US", Utils.asList("&7What custom GUI should be linked to this activator"),
+			"fr_FR", Utils.asList("&7Quel GUI personnalisé doit être lié à cet activateur")
+			);
+
 	// editor : condition
 	public static final Text GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE = new Text(
 			"GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE", file,
