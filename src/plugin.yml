@@ -36,6 +36,8 @@ permissions:
     default: true
   questcreator.gui.start:
     default: true
+  questcreator.gui.stop:
+    default: true
   questcreator.command.*:
     default: op
   questcreator.command.edit:

@@ -1263,16 +1263,6 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&7点击这里来&c{action}")
 			);
 
-	public static final Text GUI_QUESTCREATOR_CONFIRMITEMCANCEL = new Text(
-			"GUI_QUESTCREATOR_CONFIRMITEMCANCEL", file,
-			"en_US", "&7Cancel",
-			"fr_FR", "&7Annuler",
-			"zh_CN", Utils.asList("&7取消"),
-			"it_IT", Utils.asList("&7Cancella"),
-			"pt_BR", Utils.asList("&7Cancelar"),
-			"zh_CN", Utils.asList("&7取消")
-			);
-
 	// editor : control items
 	public static final Text GUI_QUESTCREATOR_EDITORQUESTS = new Text(
 			"GUI_QUESTCREATOR_EDITORQUESTS", file,
