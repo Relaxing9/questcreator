@@ -14,6 +14,7 @@ import org.bukkit.event.entity.EntityPortalExitEvent;
 import org.bukkit.event.entity.EntityTameEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.entity.HorseJumpEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.spigotmc.event.entity.EntityDismountEvent;
 import org.spigotmc.event.entity.EntityMountEvent;
 
@@ -28,6 +29,7 @@ public class EntityEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDeathEvent event) {
+		if (event instanceof PlayerDeathEvent) return;
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getKiller());
 	}
 

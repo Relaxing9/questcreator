@@ -16,6 +16,7 @@ data:
 #    name: mydatabase
 #    user: username
 #    pass: pwd
+#    args: '&useSSL=false' # This line is optional, you can add custom arguments if you want it
 
 # Detailed debug informations in a log file located in /plugins/QuestCreator/
 # Default : true
@@ -35,6 +36,7 @@ max_active_quests_player: 10
 
 # Quest journal hotbar slot
 # Default : 8
+# Disable it with -1
 quest_journal_hotbar_slot: 8
 
 # Progress name line length limit (GUI display only)
@@ -57,6 +59,9 @@ disallowed_server_commands_perform:
   - 'op'
   - 'stop'
 
+# Generate example quests
+generate_example_quests: true
+
 # GUI config
 gui:
   
@@ -77,3 +82,16 @@ gui:
   
   # Main GUI id (the first one to show up when using /quests)
   main_gui: 'main_gui'
+  
+  # Confirm GUI look
+  confirm_gui:
+    size: 9
+    name: 'Confirm action'
+    items: []
+    item_confirm:
+      type: DIAMOND
+      slot: 2
+    item_cancel:
+      type: COAL
+      slot: 4
+      name: '&cCancel'

@@ -29,6 +29,19 @@ public class JournalUtils {
 		this.itemLore = QCLocale.MISC_QUESTCREATOR_JOURNALITEMLORE.getLines();
 		this.questJournalHotbarSlot = QuestCreator.inst().getConfiguration().getInt("quest_journal_hotbar_slot", 8);
 	}
+	
+	// get
+	public List<String> getItemLore() {
+		return itemLore;
+	}
+	
+	public String getItemName() {
+		return itemName;
+	}
+	
+	public int getQuestJournalHotbarSlot() {
+		return questJournalHotbarSlot;
+	}
 
 	// methods
 	public boolean isJournal(ItemStack item) {
@@ -37,7 +50,7 @@ public class JournalUtils {
 
 	public boolean has(Player player) {
 		// not enabled
-		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+		if (questJournalHotbarSlot < 0 || questJournalHotbarSlot > 8) {
 			return false;
 		}
 		// check
@@ -46,7 +59,7 @@ public class JournalUtils {
 
 	public void remove(Player player) {
 		// not enabled
-		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+		if (questJournalHotbarSlot < 0 || questJournalHotbarSlot > 8) {
 			return;
 		}
 		// remove
@@ -59,7 +72,7 @@ public class JournalUtils {
 
 	public void give(Player player) {
 		// not enabled
-		if (questJournalHotbarSlot < 0 && questJournalHotbarSlot > 8) {
+		if (questJournalHotbarSlot < 0 || questJournalHotbarSlot > 8) {
 			return;
 		}
 		// build item

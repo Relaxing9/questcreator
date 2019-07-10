@@ -65,21 +65,21 @@ public class ObjectServerMoneyChange extends TimerObject {
 		Integer value = getValue(leader);
 		for (Player pl : affected) {
 			if (operation.equals(Operation.ADD)) {
-				if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().add(pl, value);
+				GCore.inst().getEconomyHandler().give(pl, value);
 			} else if (operation.equals(Operation.SET)) {
-				double current = GCore.inst().getVaultIntegration() == null ? 0D : GCore.inst().getVaultIntegration().get(pl);
+				double current = GCore.inst().getEconomyHandler() == null ? 0D : GCore.inst().getEconomyHandler().get(pl);
 				if (current < value) {
-					if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().add(pl, value - current);
+					GCore.inst().getEconomyHandler().give(pl, value - current);
 				} else if (current > value) {
-					if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().take(pl, current - value);
+					GCore.inst().getEconomyHandler().take(pl, current - value);
 				}
 			} else if (operation.equals(Operation.TAKE)) {
-				double balance = GCore.inst().getVaultIntegration().get(pl);
+				double balance = GCore.inst().getEconomyHandler().get(pl);
 				if (balance < value) {
-					if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().take(pl, balance);
+					GCore.inst().getEconomyHandler().take(pl, balance);
 					QuestCreator.inst().warning("Player " + pl.getName() + " hasn't enough money so only took " + Utils.round(balance) + " for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 				} else {
-					if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().take(pl, value);
+					GCore.inst().getEconomyHandler().take(pl, value);
 				}
 			}
 		}

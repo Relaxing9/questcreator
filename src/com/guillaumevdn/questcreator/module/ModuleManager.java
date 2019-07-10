@@ -9,6 +9,7 @@ import java.util.Map;
 
 import org.bukkit.entity.Player;
 
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
@@ -427,6 +428,7 @@ public class ModuleManager {
 						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
 							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
 						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
+							GLocale.MSG_GENERIC_NOPERMISSION.send(player, "{plugin}", QuestCreator.inst().getName());
 						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel

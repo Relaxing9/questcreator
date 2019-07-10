@@ -21,7 +21,7 @@ public class JobsRebornIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// condition types
-		CONDITION_JOBSREBORN_JOB_LEVEL = ConditionType.registerType("CONDITION_JOBSREBORN_JOB_LEVEL", ConditionJobsRebornJobLevel.class, false, "Heroes");
+		CONDITION_JOBSREBORN_JOB_LEVEL = ConditionType.registerType("JOBSREBORN_JOB_LEVEL", ConditionJobsRebornJobLevel.class, false, "Heroes");
 		// object types
 		OBJECT_SERVER_JOBSREBORN_XP_CHANGE = QObjectType.registerType("SERVER_JOBSREBORN_XP_CHANGE", ObjectServerJobsRebornXpChange.class, Category.SERVER, CPLocation.Need.USELESS, "Heroes");
 		// register

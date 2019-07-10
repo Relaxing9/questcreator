@@ -64,8 +64,6 @@ public abstract class TimeFrame extends ContainerParseable {
 		return clone;
 	}
 
-
-
 	// save
 	@Override
 	public void save(ConfigData data) {

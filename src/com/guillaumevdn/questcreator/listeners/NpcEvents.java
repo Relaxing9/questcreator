@@ -76,28 +76,39 @@ public class NpcEvents implements Listener {
 			}
 			// not cancelling
 			else {
-				// build GUI
-				ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
-				ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
-				ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
-				boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
-				boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
-				boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
-				boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
-				boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
-				QGui.buildStatus(player, status, StartCause.NPC_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable, new PostFillCallback() {
-					@Override
-					public boolean postFill(FilledGUI gui) {
-						if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {// enough quests, confirm open
-							return true;
-						} else if (!status.getAvailable().isEmpty()) {// start first available
-							QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
+				// custom GUI
+				QGui customGUI = QuestCreator.inst().getModuleManager().getGui(activator.getCustomGUI(player));
+				if (customGUI != null) {
+					customGUI.build(player, StartCause.NPC_INTERACT).open(player);
+				}
+				// no custom GUI, build one
+				else {
+					ClickType clickTypeInfo = activator.getGuiClickTypeInfo(player);
+					ClickType clickTypeStart = activator.getGuiClickTypeStart(player);
+					ClickType clickTypeStop = activator.getGuiClickTypeStop(player);
+					boolean showQuestAvailable = activator.getGuiShowQuestAvailable(player);
+					boolean showQuestProgress = activator.getGuiShowQuestProgress(player);
+					boolean showQuestCooldown = activator.getGuiShowQuestCooldown(player);
+					boolean showQuestCompleted = activator.getGuiShowQuestCompleted(player);
+					boolean showQuestUnavailable = activator.getGuiShowQuestUnavailable(player);
+					QGui.buildStatus(player, status, StartCause.NPC_INTERACT, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable, new PostFillCallback() {
+						@Override
+						public boolean postFill(FilledGUI gui) {
+							// enough quests, confirm open
+							if (gui.getRegularItems().size() >= activator.getMinQuestsForGui(player)) {
+								return true;
+							}
+							// start first available
+							if (!status.getAvailable().isEmpty()) {
+								QuestCreator.inst().getQuestManager().startOrAwaitPlayers(status.getAvailable().get(0), StartCause.NPC_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
+							}
+							// don't open
+							return false;
 						}
-						return false;
-					}
-				})
-				// try to open it, call the above method
-				.open(player);
+					})
+					// try to open it, call the above method
+					.open(player);
+				}
 			}
 			// done
 			return;

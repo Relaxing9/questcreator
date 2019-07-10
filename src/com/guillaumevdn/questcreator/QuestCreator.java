@@ -455,16 +455,6 @@ public class QuestCreator extends GPlugin {
 			return;
 		}
 		try {
-			// create file
-			if (logFile == null) {
-				logFile = new File(getDataFolder() + "/plugin_log.log");
-			}
-			if (!logFile.getParentFile().exists()) {
-				logFile.getParentFile().mkdirs();
-			}
-			if (!logFile.exists()) {
-				logFile.createNewFile();
-			}
 			// build line
 			String line = "[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] ";
 			if (quest != null) {
@@ -489,7 +479,7 @@ public class QuestCreator extends GPlugin {
 		try {
 			// create file
 			if (logFile == null) {
-				logFile = new File(getDataFolder() + "/advanced_log.log");
+				logFile = new File(getDataFolder() + "/plugin_log.log");
 			}
 			if (!logFile.getParentFile().exists()) {
 				logFile.getParentFile().mkdirs();
@@ -657,16 +647,33 @@ public class QuestCreator extends GPlugin {
 
 	@Override
 	protected boolean enable() {
+		// configuration
+		this.configuration = new YMLConfiguration(this, new File(getDataFolder() + "/config.yml"), "config.yml", false, true);
+		success("Loaded config.yml");
+
 		// write default files
 		File questsFolder = new File(getDataFolder() + "/quests/");
 		if (!questsFolder.exists()) questsFolder.mkdirs();
 		ResourceExtractor extractor = new ResourceExtractor(QuestCreator.inst(), questsFolder, "quests", null);
 		try {
-			extractor.extract(false, true);
+			extractor.extract(false, false);
 		} catch (IOException exception) {
 			exception.printStackTrace();
 			error("Could not extract the default quest files");
 		}
+
+		File questsModelsFolder = new File(getDataFolder() + "/quests/models/");
+		if (!questsModelsFolder.exists()) questsModelsFolder.mkdirs();
+		if (getConfiguration().getBoolean("generate_example_quests", true)) {
+			extractor = new ResourceExtractor(QuestCreator.inst(), questsModelsFolder, "quests/models", null);
+			try {
+				extractor.extract(false, true);
+			} catch (IOException exception) {
+				exception.printStackTrace();
+				error("Could not extract the default quest models files");
+			}
+		}
+
 		File guisFolder = new File(getDataFolder() + "/guis/");
 		if (!guisFolder.exists()) guisFolder.mkdirs();
 		extractor = new ResourceExtractor(QuestCreator.inst(), guisFolder, "guis", null);
@@ -680,10 +687,6 @@ public class QuestCreator extends GPlugin {
 		// managers that don't change on reload
 		modelManager = new ModuleManager();
 		questManager = new QuestManager();
-
-		// configuration
-		this.configuration = new YMLConfiguration(this, new File(getDataFolder() + "/config.yml"), "config.yml", false, true);
-		success("Loaded config.yml");
 
 		// activate
 		if (getConfiguration().getBoolean("delay_quest_load", false)) {

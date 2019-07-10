@@ -17,6 +17,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -41,14 +42,15 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
 	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 11, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
 	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 12, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
-	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
-	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
-	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
-	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 19, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
-	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
+	private PPString customGUI = addComponent(new PPString("custom_gui", this, null, false, 13, EditorGUI.ICON_GUI, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_ACTIVATORCUSTOMGUILORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 16, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
+	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
+	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
+	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 19, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
+	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
+	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
 	public ActivatorNPC(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ActivatorType.NPC, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -149,6 +151,14 @@ public class ActivatorNPC extends Activator implements ParticleAssignable {
 
 	public ParticleManager.Type getParticleUnavailable(Player parser) {
 		return particleUnavailable.getParsedValue(parser);
+	}
+	
+	public PPString getCustomGUI() {
+		return customGUI;
+	}
+	
+	public String getCustomGUI(Player parser) {
+		return customGUI.getParsedValue(parser);
 	}
 
 	public PPEnum<ClickType> getGuiClickTypeInfo() {

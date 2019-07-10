@@ -16,7 +16,7 @@ content:
   
   # opens a category menu
   1:
-    type: GUI_GROUP group_example_farm_gui # linked to the GUI of GROUP 'example_farm'
+    type: GUI gui_group_example_farm # linked to the GUI gui_group_example_farm
     item:
       slot: 1
       type: DIAMOND_PICKAXE

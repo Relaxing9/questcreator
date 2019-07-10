@@ -4,7 +4,7 @@ description: 'The post powerful questing plugin ever seen for Spigot !'
 author: GuillaumeVDN
 website: www.guillaumevdn.be
 # Techy
-version: 5.6.0
+version: 5.7.0
 api-version: 1.13
 main: com.guillaumevdn.questcreator.QuestCreator
 depend: [GCore]
@@ -35,6 +35,8 @@ permissions:
   questcreator.gui.see.unavailable:
     default: true
   questcreator.gui.start:
+    default: true
+  questcreator.gui.stop:
     default: true
   questcreator.command.*:
     default: op

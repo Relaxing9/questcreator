@@ -10,6 +10,7 @@ import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.pool.timeframe.time.TimeFrameDaily;
+import com.guillaumevdn.questcreator.module.pool.timeframe.time.TimeFrameDayOfWeek;
 import com.guillaumevdn.questcreator.module.pool.timeframe.time.TimeFrameFixed;
 import com.guillaumevdn.questcreator.module.pool.timeframe.time.TimeFrameMonthly;
 import com.guillaumevdn.questcreator.module.pool.timeframe.time.TimeFrameWeekly;
@@ -18,6 +19,7 @@ public final class TimeFrameType implements Comparable<TimeFrameType> {
 
 	// special
 	public static final TimeFrameType DAILY = registerType("DAILY", TimeFrameDaily.class);
+	public static final TimeFrameType DAY_OF_WEEK = registerType("DAY_OF_WEEK", TimeFrameDayOfWeek.class);
 	public static final TimeFrameType FIXED = registerType("FIXED", TimeFrameFixed.class);
 	public static final TimeFrameType MONTHLY = registerType("MONTHLY", TimeFrameMonthly.class);
 	public static final TimeFrameType WEEKLY = registerType("WEEKLY", TimeFrameWeekly.class);
