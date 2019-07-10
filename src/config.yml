@@ -16,6 +16,7 @@ data:
 #    name: mydatabase
 #    user: username
 #    pass: pwd
+#    args: '&useSSL=false' # This line is optional, you can add custom arguments if you want it
 
 # Detailed debug informations in a log file located in /plugins/QuestCreator/
 # Default : true
@@ -35,6 +36,7 @@ max_active_quests_player: 10
 
 # Quest journal hotbar slot
 # Default : 8
+# Disable it with -1
 quest_journal_hotbar_slot: 8
 
 # Progress name line length limit (GUI display only)
@@ -56,6 +58,9 @@ dynmap_quest_marker_icon: 'exclamation'
 disallowed_server_commands_perform:
   - 'op'
   - 'stop'
+
+# Generate example quests
+generate_example_quests: true
 
 # GUI config
 gui:

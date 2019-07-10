@@ -24,6 +24,10 @@ public class ArgJournal extends CommandArgument {
 
 	@Override
 	public void perform(CommandCall call) {
+		// journal is disabled
+		if (QuestCreator.inst().getJournalUtils() == null || QuestCreator.inst().getJournalUtils().getQuestJournalHotbarSlot() < 0 || QuestCreator.inst().getJournalUtils().getQuestJournalHotbarSlot() > 8) {
+			return;
+		}
 		// get target
 		CommandSender sender = call.getSender();
 		final Player target = paramPlayer.getPlayer(call, true);

@@ -120,7 +120,7 @@ public class ArgSystem extends CommandArgument {
 							lines.add(type.getId() + "\n");
 						}
 						lines.add("\n");
-						lines = Utils.asList("## Detailed object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
+						lines.addAll(Utils.asList("## Detailed object types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n"));
 						for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 							try {
 								ConfigData data = new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeobjectconfig.yml"), null, true, false), "object");
@@ -154,7 +154,7 @@ public class ArgSystem extends CommandArgument {
 							lines.add(type.getId() + "\n");
 						}
 						lines.add("\n");
-						lines = Utils.asList("## Detailed condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n");
+						lines.addAll(Utils.asList("## Detailed condition types\n\n*This list was generated automatically from the in-game editor. If you find any incoherence, please report it on discord.*\n"));
 						for (ConditionType type : Utils.asSortedList(ConditionType.values())) {
 							try {
 								Condition inst = type.createNew("condition", null, new ConfigData(QuestCreator.inst(), "fake condition " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/fakeconditionconfig.yml"), null, true, false), "condition"), false, false, -1, null, null);

@@ -44,8 +44,18 @@ public class ConditionDayOfWeek extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
+		// get days
 		WeekDay now = WeekDay.getCurrent();
-		return now.ordinal() >= getStartDay(parser).ordinal() && now.ordinal() <= getEndDay(parser).ordinal();
+		WeekDay start = getStartDay(parser);
+		WeekDay end = getEndDay(parser);
+		// start is before end
+		if (start.ordinal() <= end.ordinal()) {
+			return now.ordinal() >= start.ordinal() && now.ordinal() <= end.ordinal();
+		}
+		// end is before start
+		else {
+			return now.ordinal() >= start.ordinal() || now.ordinal() <= end.ordinal();
+		}
 	}
 
 	@Override

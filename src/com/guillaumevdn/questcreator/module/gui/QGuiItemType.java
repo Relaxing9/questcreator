@@ -43,7 +43,7 @@ public class QGuiItemType {
 		QUEST(true),
 		QUEST_GROUP(true),
 		GUI(true),
-		GUI_GROUP(true),
+		//GUI_GROUP(true),
 		GUI_ACTIVE_QUESTS(false),
 		NONE(false);
 

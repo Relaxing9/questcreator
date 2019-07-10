@@ -36,6 +36,10 @@ public class TimeFrameFixed extends TimeFrame {
 	// methods
 	@Override
 	public Period getPeriod(int delta, Player parser) {
+		// has delta
+		if (delta != 0) {
+			return null;
+		}
 		// get dates
 		Date start = startDate.toDate(parser);
 		Date end = endDate.toDate(parser);

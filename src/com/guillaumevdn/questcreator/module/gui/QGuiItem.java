@@ -97,7 +97,7 @@ public class QGuiItem extends ContainerParseable {
 				};
 			}
 		}
-		// gui group
+		/*// gui group
 		else if (type.getType().equals(Type.GUI_GROUP)) {
 			if (item != null) {
 				return new QClickeableItem(parser, null, QClickeableItem.Type.GUI, item) {
@@ -114,7 +114,7 @@ public class QGuiItem extends ContainerParseable {
 					}
 				};
 			}
-		}
+		}*/
 		// gui active quests
 		else if (type.getType().equals(Type.GUI_ACTIVE_QUESTS)) {
 			if (item != null) {

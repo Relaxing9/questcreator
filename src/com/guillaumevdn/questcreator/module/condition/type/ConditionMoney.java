@@ -36,15 +36,15 @@ public class ConditionMoney extends Condition {
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
 		Double amount = getAmount(parser);
-		if (amount == null || GCore.inst().getVaultIntegration() == null) return false;
-		return GCore.inst().getVaultIntegration().get(player) >= amount;
+		return amount != null ? GCore.inst().getEconomyHandler().get(player) >= amount : false;
 	}
 
 	@Override
 	public void take(Player player, Player parser, Quest quest) {
 		Double amount = getAmount(parser);
-		if (amount == null || GCore.inst().getVaultIntegration() == null) return;
-		GCore.inst().getVaultIntegration().take(player, amount);
+		if (amount != null) {
+			GCore.inst().getEconomyHandler().take(player, amount);
+		}
 	}
 
 }
