@@ -21,7 +21,7 @@ public abstract class ConfirmGUI extends GUI {
 
 		// item confirm
 		ItemData itemConfirm = QuestCreator.inst().getConfiguration().getItem("gui.confirm_gui.item_confirm");
-		if (itemConfirm.getType().isAir()) itemConfirm.setType(Mat.DIAMOND);
+		if (itemConfirm.getType() == null || itemConfirm.getType().isAir()) itemConfirm.setType(Mat.DIAMOND);
 		if (itemConfirm.getAmount() <= 0) itemConfirm.setAmount(1);
 		itemConfirm.setName(actionItemName);
 		itemConfirm.setLore(actionItemLore);
@@ -35,8 +35,8 @@ public abstract class ConfirmGUI extends GUI {
 		});
 
 		// cancel
-		ItemData itemCancel = QuestCreator.inst().getConfiguration().getItem("gui.confirm_gui.item_confirm");
-		if (itemCancel.getType().isAir()) itemCancel.setType(Mat.COAL);
+		ItemData itemCancel = QuestCreator.inst().getConfiguration().getItem("gui.confirm_gui.item_cancel");
+		if (itemCancel.getType() == null || itemCancel.getType().isAir()) itemCancel.setType(Mat.COAL);
 		if (itemCancel.getAmount() <= 0) itemCancel.setAmount(1);
 		setRegularItem(new ClickeableItem(itemCancel) {
 			@Override
