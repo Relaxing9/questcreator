@@ -80,7 +80,7 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &cVous ne pouvez pas démarrer cette quête de la sorte.",
 			"pt_BR", Utils.asList("&6Missões >> &cVocê não pode começar essa busca dessa maneira."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c你不能这样开始这个任务。"),
-			"es_ES", Utils.asList("&6QuestCreator >> &cNo puedes comensar la misión de esta manera.")
+			"es_ES", Utils.asList("&6QuestCreator >> &cNo puedes comenzar la misión de esta manera.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOACTIVEQUEST = new Text(
