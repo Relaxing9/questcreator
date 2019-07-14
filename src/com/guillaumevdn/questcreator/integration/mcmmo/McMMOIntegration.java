@@ -32,8 +32,8 @@ public class McMMOIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// condition types
-		CONDITION_MCMMO_LEVEL = ConditionType.registerType("MCMMO_LEVEL", ConditionMCMMOLevel.class, false, "mcMMO");
-		CONDITION_MCMMO_XP = ConditionType.registerType("MCMMO_XP", ConditionMCMMOXp.class, false, "mcMMO");
+		CONDITION_MCMMO_LEVEL = ConditionType.registerType("MCMMO_LEVEL", ConditionMCMMOLevel.class, "mcMMO");
+		CONDITION_MCMMO_XP = ConditionType.registerType("MCMMO_XP", ConditionMCMMOXp.class, "mcMMO");
 		// object types
 		OBJECT_PLAYER_MCMMO_LEVEL_GAIN = QObjectType.registerType("PLAYER_MCMMO_LEVEL_GAIN", ObjectPlayerMcMMOLevelGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "mcMMO");
 		OBJECT_PLAYER_MCMMO_XP_GAIN = QObjectType.registerType("PLAYER_MCMMO_XP_GAIN", ObjectPlayerMcMMOXpGain.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "mcMMO");

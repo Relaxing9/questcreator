@@ -35,7 +35,7 @@ public class ConditionPermission extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
-		Perm permission = getPermission(player);
+		Perm permission = getPermission(parser);
 		return permission == null ? false : permission.has(player);
 	}
 

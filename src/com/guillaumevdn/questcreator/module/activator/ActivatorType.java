@@ -56,7 +56,6 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 	// base
 	private String id;
 	private Class<? extends Activator> activatorClass;
-	private boolean canTakeAfterCompletion;
 	private List<String> requiredPlugins;
 
 	private ActivatorType(String id, Class<? extends Activator> activatorClass, String... requiredPlugins) {
@@ -88,10 +87,6 @@ public final class ActivatorType implements Comparable<ActivatorType> {
 
 	public Class<? extends Activator> getActivatorClass() {
 		return activatorClass;
-	}
-
-	public boolean canTakeAfterCompletion() {
-		return canTakeAfterCompletion;
 	}
 
 	public List<String> getRequiredPlugins() {

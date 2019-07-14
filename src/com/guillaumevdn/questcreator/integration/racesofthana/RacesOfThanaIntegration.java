@@ -17,7 +17,7 @@ public class RacesOfThanaIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// condition types
-		this.CONDITION_RACESOFTHANA_RACE = ConditionType.registerType("RACESOFTHANA_RACE", ConditionRacesOfThanaRace.class, false, "RacesOfThana");
+		this.CONDITION_RACESOFTHANA_RACE = ConditionType.registerType("RACESOFTHANA_RACE", ConditionRacesOfThanaRace.class, "RacesOfThana");
 		// register
 		QuestCreator.inst().setIntegrationRacesOfThana(this);
 	}

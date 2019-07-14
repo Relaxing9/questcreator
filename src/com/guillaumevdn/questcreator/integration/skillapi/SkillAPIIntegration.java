@@ -37,11 +37,11 @@ public class SkillAPIIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// condition types
-		this.CONDITION_SKILLAPI_CLASS = ConditionType.registerType("SKILLAPI_CLASS", ConditionSkillAPIClass.class, false, "SkillAPI");
-		this.CONDITION_SKILLAPI_GROUP = ConditionType.registerType("SKILLAPI_GROUP", ConditionSkillAPIGroup.class, false, "SkillAPI");
-		this.CONDITION_SKILLAPI_LEVEL = ConditionType.registerType("SKILLAPI_LEVEL", ConditionSkillAPILevel.class, false, "SkillAPI");
-		this.CONDITION_SKILLAPI_POINTS = ConditionType.registerType("SKILLAPI_POINTS", ConditionSkillAPIPoints.class, false, "SkillAPI");
-		this.CONDITION_SKILLAPI_TOTALXP= ConditionType.registerType("SKILLAPI_TOTALXP", ConditionSkillAPITotalXp.class, false, "SkillAPI");
+		this.CONDITION_SKILLAPI_CLASS = ConditionType.registerType("SKILLAPI_CLASS", ConditionSkillAPIClass.class, "SkillAPI");
+		this.CONDITION_SKILLAPI_GROUP = ConditionType.registerType("SKILLAPI_GROUP", ConditionSkillAPIGroup.class, "SkillAPI");
+		this.CONDITION_SKILLAPI_LEVEL = ConditionType.registerType("SKILLAPI_LEVEL", ConditionSkillAPILevel.class, "SkillAPI");
+		this.CONDITION_SKILLAPI_POINTS = ConditionType.registerType("SKILLAPI_POINTS", ConditionSkillAPIPoints.class, "SkillAPI");
+		this.CONDITION_SKILLAPI_TOTALXP= ConditionType.registerType("SKILLAPI_TOTALXP", ConditionSkillAPITotalXp.class, "SkillAPI");
 		// object types
 		this.OBJECT_PLAYER_SKILLAPI_CAST = QObjectType.registerType("PLAYER_SKILLAPI_CAST", ObjectPlayerSkillAPICast.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "SkillAPI");
 		this.OBJECT_PLAYER_SKILLAPI_UPGRADE = QObjectType.registerType("PLAYER_SKILLAPI_UPGRADE", ObjectPlayerSkillAPIUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "SkillAPI");

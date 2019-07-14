@@ -26,28 +26,28 @@ import com.guillaumevdn.questcreator.module.condition.type.ConditionXpLevel;
 public final class ConditionType implements Comparable<ConditionType> {
 
 	// special
-	public static final ConditionType DAY_OF_WEEK = registerType("DAY_OF_WEEK", ConditionDayOfWeek.class, false);
-	public static final ConditionType GAME_TIME = registerType("GAME_TIME", ConditionGameTime.class, false);
-	public static final ConditionType ITEMS = registerType("ITEMS", ConditionItems.class, true);
-	public static final ConditionType LOCATION = registerType("LOCATION", ConditionLocation.class, false);
-	public static final ConditionType MONEY = registerType("MONEY", ConditionMoney.class, true);
-	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class, false);
-	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class, true);
-	public static final ConditionType QUEST_COMPLETED_TIME = registerType("QUEST_COMPLETED_TIME", ConditionQuestCompletedTime.class, true);
-	public static final ConditionType QUEST_PLAYERS = registerType("QUEST_PLAYERS", ConditionQuestPlayers.class, false);
-	public static final ConditionType QUEST_WENTTHROUGH_OBJECT = registerType("QUEST_WENTTHROUGH_OBJECT", ConditionQuestWentthroughObject.class, false);
-	public static final ConditionType TIME_OF_DAY = registerType("TIME_OF_DAY", ConditionTimeOfDay.class, false);
-	public static final ConditionType VARIABLE = registerType("VARIABLE", ConditionVariable.class, false);
-	public static final ConditionType XP_LEVEL = registerType("XP_LEVEL", ConditionXpLevel.class, true);
+	public static final ConditionType DAY_OF_WEEK = registerType("DAY_OF_WEEK", ConditionDayOfWeek.class);
+	public static final ConditionType GAME_TIME = registerType("GAME_TIME", ConditionGameTime.class);
+	public static final ConditionType ITEMS = registerType("ITEMS", ConditionItems.class);
+	public static final ConditionType LOCATION = registerType("LOCATION", ConditionLocation.class);
+	public static final ConditionType MONEY = registerType("MONEY", ConditionMoney.class);
+	public static final ConditionType PERMISSION = registerType("PERMISSION", ConditionPermission.class);
+	public static final ConditionType QUEST_COMPLETED = registerType("QUEST_COMPLETED", ConditionQuestCompleted.class);
+	public static final ConditionType QUEST_COMPLETED_TIME = registerType("QUEST_COMPLETED_TIME", ConditionQuestCompletedTime.class);
+	public static final ConditionType QUEST_PLAYERS = registerType("QUEST_PLAYERS", ConditionQuestPlayers.class);
+	public static final ConditionType QUEST_WENTTHROUGH_OBJECT = registerType("QUEST_WENTTHROUGH_OBJECT", ConditionQuestWentthroughObject.class);
+	public static final ConditionType TIME_OF_DAY = registerType("TIME_OF_DAY", ConditionTimeOfDay.class);
+	public static final ConditionType VARIABLE = registerType("VARIABLE", ConditionVariable.class);
+	public static final ConditionType XP_LEVEL = registerType("XP_LEVEL", ConditionXpLevel.class);
 
 	// registration
-	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
-		return registerType(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
+	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, String... requiredPlugins) {
+		return registerType(id, conditionClass, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
-	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
+	public static ConditionType registerType(String id, Class<? extends Condition> conditionClass, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
 		id = id.toUpperCase();
-		ConditionType type = new ConditionType(id, conditionClass, canTakeAfterCompletion, minVersion, maxVersion, requiredPlugins);
+		ConditionType type = new ConditionType(id, conditionClass, minVersion, maxVersion, requiredPlugins);
 		QuestCreator.inst().getModuleManager().getConditionTypes().put(id, type);
 		return type;
 	}
@@ -63,18 +63,16 @@ public final class ConditionType implements Comparable<ConditionType> {
 	// base
 	private String id;
 	private Class<? extends Condition> conditionClass;
-	private boolean canTakeAfterCompletion;
 	private ServerVersion minVersion, maxVersion;
 	private List<String> requiredPlugins;
 
-	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, String... requiredPlugins) {
-		this(id, conditionClass, canTakeAfterCompletion, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
+	private ConditionType(String id, Class<? extends Condition> conditionClass, String... requiredPlugins) {
+		this(id, conditionClass, ServerVersion.UNSUPPORTED, ServerVersion.HIGHEST, requiredPlugins);
 	}
 
-	private ConditionType(String id, Class<? extends Condition> conditionClass, boolean canTakeAfterCompletion, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
+	private ConditionType(String id, Class<? extends Condition> conditionClass, ServerVersion minVersion, ServerVersion maxVersion, String... requiredPlugins) {
 		this.id = id;
 		this.conditionClass = conditionClass;
-		this.canTakeAfterCompletion = canTakeAfterCompletion;
 		this.minVersion = minVersion;
 		this.maxVersion = maxVersion;
 		this.requiredPlugins = requiredPlugins == null ? Utils.emptyList() : Utils.asList(requiredPlugins);
@@ -87,10 +85,6 @@ public final class ConditionType implements Comparable<ConditionType> {
 
 	public Class<? extends Condition> getConditionClass() {
 		return conditionClass;
-	}
-
-	public boolean canTakeAfterCompletion() {
-		return canTakeAfterCompletion;
 	}
 
 	public ServerVersion getMinVersion() {

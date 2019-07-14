@@ -32,8 +32,8 @@ public class McRPGIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// condition types
-		CONDITION_MCRPG_ABILITY_POINTS = ConditionType.registerType("MCRPG_ABILITY_POINTS", ConditionMcRPGAbilityPoints.class, true, "McRPG");
-		CONDITION_MCRPG_ABILITY_LOADOUT = ConditionType.registerType("MCRPG_ABILITY_LOADOUT", ConditionMcRPGAbilityLoadout.class, false, "McRPG");
+		CONDITION_MCRPG_ABILITY_POINTS = ConditionType.registerType("MCRPG_ABILITY_POINTS", ConditionMcRPGAbilityPoints.class, "McRPG");
+		CONDITION_MCRPG_ABILITY_LOADOUT = ConditionType.registerType("MCRPG_ABILITY_LOADOUT", ConditionMcRPGAbilityLoadout.class, "McRPG");
 		// object types
 		OBJECT_PLAYER_MCRPG_ABILITY_ACTIVATE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_ACTIVATE", ObjectPlayerMcRPGAbilityActivate.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
 		OBJECT_PLAYER_MCRPG_ABILITY_UPGRADE = QObjectType.registerType("PLAYER_MCRPG_ABILITY_UPGRADE", ObjectPlayerMcRPGAbilityUpgrade.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "McRPG");
