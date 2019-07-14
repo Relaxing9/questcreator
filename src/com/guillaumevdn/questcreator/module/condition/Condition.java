@@ -12,8 +12,8 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.ContainerParseable;
-import com.guillaumevdn.gcore.lib.parseable.ListParseable;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.ParseableContainment;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
@@ -141,7 +141,7 @@ public abstract class Condition extends ContainerParseable {
 	@Override
 	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
-		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
+		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// create sub GUI
@@ -176,10 +176,8 @@ public abstract class Condition extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														if (Utils.instanceOf(Condition.this.getParent(), ContainerParseable.class)) {
-															((ContainerParseable) Condition.this.getParent()).addComponent(result);
-														} else if (Utils.instanceOf(Condition.this.getParent(), ListParseable.class)) {
-															((ListParseable<Condition>) Condition.this.getParent()).addElement(result);
+														if (Utils.instanceOf(curr.getParent(), ParseableContainment.class)) {
+															((ParseableContainment<Condition>) curr.getParent()).replaceContaining(result);
 														}
 														onModif.callback(subThis, player);
 														// create result GUI
@@ -188,6 +186,14 @@ public abstract class Condition extends ContainerParseable {
 															private EditorGUI compThis = this;
 															@Override
 															protected void fill() {
+																// back item
+																compThis.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+																	@Override
+																	protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																		gui.open(player);
+																	}
+																});
+																// fill
 																result.fillEditor(compThis, player, onModif);
 															}
 														};

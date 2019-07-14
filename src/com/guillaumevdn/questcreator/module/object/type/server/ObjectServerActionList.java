@@ -216,23 +216,19 @@ public class ObjectServerActionList extends TimerObject {
 				// individual branch
 				UserInfo individual = activeBranch.getIndividual();
 				if (individual != null) {
-					if (!quest.getCurrentIndividualBranchesIds(individual).contains(branchId)) {
-						Branch newBranch = quest.getValidBranch(branchId);
-						BranchProgression newBranchProgress = new BranchProgression(quest, newBranch, individual);
-						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-						quest.setCurrentIndividualBranch(individual, newBranchProgress);
-						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
-					}
+					Branch newBranch = quest.getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch, individual);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					quest.setCurrentIndividualBranch(individual, newBranchProgress);
+					QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
 				// general branch
 				else {
-					if (!quest.getCurrentBranchesIds().contains(branchId)) {
-						Branch newBranch = quest.getValidBranch(branchId);
-						BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
-						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-						quest.setCurrentBranch(newBranchProgress);
-						QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
-					}
+					Branch newBranch = quest.getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					quest.setCurrentBranch(newBranchProgress);
+					QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
 				return checkProgress(quest, activeBranch, progress, affectedUsers, affected).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}

@@ -488,7 +488,7 @@ public class Quest extends DataElement {
 						branchResult.result = CallResult.NONE;
 					}
 					// we can start
-					else if (getCurrentIndividualBranch(individual, gotoIndividualBranch) == null) {
+					else {
 						Branch newBranch = getValidBranch(gotoIndividualBranch);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
@@ -676,24 +676,20 @@ public class Quest extends DataElement {
 				UserInfo individual = activeBranch.getIndividual();
 				if (individual != null) {
 					String branchId = objectGoto.getSetting();
-					if (getCurrentIndividualBranch(individual, branchId) == null) {
-						QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTING BRANCH");
-						Branch newBranch = getValidBranch(branchId);
-						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
-						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-						setCurrentIndividualBranch(individual, newBranchProgress);
-					}
+					QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTING BRANCH");
+					Branch newBranch = getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					setCurrentIndividualBranch(individual, newBranchProgress);
 				}
 				// general
 				else {
 					String branchId = objectGoto.getSetting();
-					if (!getCurrentBranchesIds().contains(branchId)) {
-						QuestCreator.inst().pluginLog(this, null, branchId, null, null, "STARTING BRANCH");
-						Branch newBranch = getValidBranch(branchId);
-						BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
-						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-						setCurrentBranch(newBranchProgress);
-					}
+					QuestCreator.inst().pluginLog(this, null, branchId, null, null, "STARTING BRANCH");
+					Branch newBranch = getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					setCurrentBranch(newBranchProgress);
 				}
 				return ApplyGotoResult.BRANCH;
 			}

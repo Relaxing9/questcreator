@@ -126,7 +126,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					}
 					@Override
 					protected void createElement(String id) {
-						Activator element = new ActivatorEnabled(id, null, false, -1, null, null);
+						Activator element = new ActivatorEnabled(id, null, false, -1, EditorGUI.ICON_TECHNICAL, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "activator " + element.getId(), config, "activators." + element.getId()));
 						config.save();
@@ -176,7 +176,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 					}
 					@Override
 					protected void createElement(String id) {
-						Group element = new Group(id, null, false, -1, null, null);
+						Group element = new Group(id, null, false, -1, EditorGUI.ICON_GROUP, null);
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 						element.save(new ConfigData(QuestCreator.inst(), "group " + element.getId(), config, "groups." + element.getId()));
 						config.save();

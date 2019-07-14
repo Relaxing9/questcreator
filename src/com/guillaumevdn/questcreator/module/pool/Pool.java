@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator.module.pool;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -121,6 +122,8 @@ public class Pool extends ContainerParseable {
 				user.removeQuestHistory(poolQuest.getId(), false);// will be pushed below, don't push here
 			}
 		}
+		//Bukkit.getLogger().info("Checking pool " + getId());
+		//Bukkit.getLogger().info("-Active amount " + activeAmount);
 		// find quests in progress
 		List<String> remaining = Utils.asList(quests.getElements().keySet());
 		QuestCreator.inst().getModuleManager().sortByRegistrationOrder(remaining);
@@ -131,26 +134,37 @@ public class Pool extends ContainerParseable {
 				active.add(modelId);
 			}
 		}
+		//Bukkit.getLogger().info("-In progress : " + active);
 		// select quests
+		//Bukkit.getLogger().info("-Starting loop");
 		while (!remaining.isEmpty() && active.size() < activeAmount) {
+			//Bukkit.getLogger().info("--Remaining " + remaining);
+			//Bukkit.getLogger().info("--Active " + active);
+			//Bukkit.getLogger().info("--Active size " + active.size() + " < " + activeAmount);
 			// select quest
 			String questId = startType.equals(StartType.IN_ORDER) ? remaining.remove(0) : remaining.remove(Utils.random(remaining.size()));
 			PoolQuest quest = quests.getElements().get(questId);
+			//Bukkit.getLogger().info("--Quest " + questId + " was selected");
 			if (quest == null) continue;
+			//Bukkit.getLogger().info("--Quest exists");
 			// stop
 			if (quest.getStop(player)) {
 				Quest q = QuestCreator.inst().getData().getQuests().getElement(info, questId);
 				if (q != null) {
+					Bukkit.getLogger().info("--Already active, stopping it");
 					q.stop(StopCause.POOL_CANCEL, false, false, true);
 				}
 			}
 			// reset
 			if (quest.getReset(player)) {
+				//Bukkit.getLogger().info("--Resetting it");
 				user.removeQuestHistory(questId, false);// will be pushed below, don't push here
 			}
 			// set tokens
 			Integer tokens = quest.getTokens(player);
+			//Bukkit.getLogger().info("--Add tokens");
 			if (tokens != null) {
+				active.add(questId);
 				poolDataFrame.setTokens(questId, tokens);
 			}
 		}

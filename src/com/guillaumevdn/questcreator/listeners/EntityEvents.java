@@ -114,7 +114,15 @@ public class EntityEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(HorseJumpEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
+		try {
+			Object horse = event.getClass().getMethod("getEntity").invoke(event);
+			Object passenger = horse != null ? horse.getClass().getMethod("getPassenger").invoke(horse) : null;
+			if (Utils.instanceOf(passenger, Entity.class)) {
+				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, (Entity) passenger);
+			}
+		} catch (Throwable exception) {
+			exception.printStackTrace();
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST)

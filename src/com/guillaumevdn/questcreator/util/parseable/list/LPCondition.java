@@ -18,6 +18,7 @@ import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.ParseableContainment;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
@@ -29,7 +30,7 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
 
-public class LPCondition extends Parseable {
+public class LPCondition extends Parseable implements ParseableContainment<Condition> {
 
 	// base
 	private List<String> referencedIds = new ArrayList<String>();// LOWER-CASE
@@ -61,6 +62,15 @@ public class LPCondition extends Parseable {
 
 	public boolean isByReference() {
 		return byReference;
+	}
+
+	@Override
+	public void replaceContaining(Condition parseable) {
+		if (byReference) {
+			throw new UnsupportedOperationException("can't replace a containing object in a 'by reference' condition list");
+		} else {
+			localElements.put(parseable.getId(), parseable);
+		}
 	}
 
 	// load and save
@@ -320,7 +330,7 @@ public class LPCondition extends Parseable {
 								} else {
 									// create
 									ConfigData elementData = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? value : getLastData().getPath() + "." + value);
-									Condition element = ConditionType.MONEY.createNew(value, getParent(), elementData, false, false, -1, getEditorIcon(), null);
+									Condition element = ConditionType.MONEY.createNew(value, LPCondition.this, elementData, false, false, -1, getEditorIcon(), null);
 									// load, add and callback
 									element.load(elementData);
 									localElements.put(value, element);

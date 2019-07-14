@@ -59,8 +59,15 @@ public class ObjectServerCheckpointRestart extends TimerObject {
 			progress.setCurrent(1D);
 			return CallResult.COMPLETE;
 		}
+		// invalid object
+		String objectId = branch.getLatestCheckpointId();
+		QObject obj = branch.getBranch().getObject(objectId);
+		if (obj == null) {
+			QuestCreator.inst().error("Couldn't resume quest to checkpoint for branch " + branchId + " at object " + objectId + " (object doesn't exist) in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+			progress.setCurrent(1D);
+			return CallResult.COMPLETE;
+		}
 		// invalid checkpoint
-		QObject obj = quest.getValidBranchObject(branch.getBranchId(), branch.getLatestCheckpointId());
 		if (!obj.getType().equals(QObjectType.SERVER_CHECKPOINT_CREATE)) {
 			QuestCreator.inst().error("Couldn't resume quest to checkpoint " + branch.getLatestCheckpointId() + " (not a checkpoint object) for branch " + branch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			progress.setCurrent(1D);

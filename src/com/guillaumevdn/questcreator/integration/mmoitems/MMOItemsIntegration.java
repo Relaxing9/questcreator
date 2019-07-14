@@ -27,7 +27,7 @@ public class MMOItemsIntegration extends PluginIntegration {
 		OBJECT_PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT", ObjectPlayerMMOItemsCitizensNpcInteract.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems", "Citizens");
 		OBJECT_PLAYER_MMOITEMS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_NPC_INTERACT", ObjectPlayerMMOItemsNpcInteract.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems", "ProtocolLib");
 		// condition types
-		CONDITION_MMOITEMS_ITEM = ConditionType.registerType("MMOITEMS_ITEM", ConditionMMOItemsItem.class, true, "MMOItems");
+		CONDITION_MMOITEMS_ITEM = ConditionType.registerType("MMOITEMS_ITEM", ConditionMMOItemsItem.class, "MMOItems");
 		// register
 		QuestCreator.inst().setIntegrationMMOItems(this);
 	}

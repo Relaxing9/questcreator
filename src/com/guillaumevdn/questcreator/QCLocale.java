@@ -80,7 +80,7 @@ public class QCLocale {
 			"fr_FR", "&6QuestCreator >> &cVous ne pouvez pas démarrer cette quête de la sorte.",
 			"pt_BR", Utils.asList("&6Missões >> &cVocê não pode começar essa busca dessa maneira."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c你不能这样开始这个任务。"),
-			"es_ES", Utils.asList("&6QuestCreator >> &cNo puedes comensar la misión de esta manera.")
+			"es_ES", Utils.asList("&6QuestCreator >> &cNo puedes comenzar la misión de esta manera.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOACTIVEQUEST = new Text(
@@ -1558,12 +1558,12 @@ public class QCLocale {
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE", file,
-			"en_US", Utils.asList("&7Amount of times the action", "&7 has to be repeated"),
-			"fr_FR", Utils.asList("&7Nombre de fois que l'action", "7 doit être répétée"),
-			"it_IT", Utils.asList("&7Quantità di volte che l'azione", "&7 deve essere ripetuta"),
-			"pt_BR", Utils.asList("&7Quantas vezes a ação", "&7tem que ser repetida"),
+			"en_US", Utils.asList("&7Amount / amount of times the action", "&7 has to be repeated"),
+			"fr_FR", Utils.asList("&7Montant / nombre de fois que l'action", "7 doit être répétée"),
+			"it_IT", Utils.asList("&7Quantità / quantità di volte che l'azione", "&7 deve essere ripetuta"),
+			"pt_BR", Utils.asList("&7Quantas / quantas vezes a ação", "&7tem que ser repetida"),
 			"zh_CN", Utils.asList("&7需重复", "&7的行为的次数"),
-			"es_ES", Utils.asList("&7Número de veces que la acción", "&7Debe ser repetida")
+			"es_ES", Utils.asList("&7Número / número de veces que la acción", "&7Debe ser repetida")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMAMOUNTLORE = new Text(

@@ -39,7 +39,7 @@ public class QuantumRPGIntegration extends PluginIntegration {
 		OBJECT_PLAYER_QUANTUMRPG_SOCKET_EXTRACT = QObjectType.registerType("PLAYER_QUANTUMRPG_SOCKET_EXTRACT", ObjectPlayerQuantumRPGSocketExtract.class, Category.PLAYER, CPLocation.Need.OPTIONAL, "QuantumRPG");
 		OBJECT_SERVER_QUANTUMRPG_ITEM_GIVE = QObjectType.registerType("SERVER_QUANTUMRPG_ITEM_GIVE", ObjectServerQuantumRPGItemGive.class, Category.SERVER, CPLocation.Need.USELESS, "QuantumRPG");
 		// condition types
-		CONDITION_QUANTUMRPG_ITEM = ConditionType.registerType("QUANTUMRPG_ITEM", ConditionQuantumRPGItem.class, true, "QuantumRPG");
+		CONDITION_QUANTUMRPG_ITEM = ConditionType.registerType("QUANTUMRPG_ITEM", ConditionQuantumRPGItem.class, "QuantumRPG");
 		// events
 		Bukkit.getPluginManager().registerEvents(listeners = new QuantumRPGEvents(), QuestCreator.inst());
 		// register
