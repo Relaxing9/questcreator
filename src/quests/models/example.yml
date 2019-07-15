@@ -156,7 +156,7 @@ start_conditions:
   # You could also set it like this :
   #conditions:
   #  - registered_condition
-  # ... and register the condition in conditions.yml ; this one is really specific to this quest though so it's not really needed
+  # ... and register the condition in conditions.yml ; this condition above is really specific to this quest though so it's not really needed
 
 # --------------------------------------------------
 # Quest branches

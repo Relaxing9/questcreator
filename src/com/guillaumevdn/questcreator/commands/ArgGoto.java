@@ -107,7 +107,7 @@ public class ArgGoto extends CommandArgument {
 						return;
 					}
 					// open GUI
-					new ActiveQuestSelectorGUI(target, QCLocale.GUI_QUESTCREATOR_SKIPSELECTNAME.getLine("{player}", target.getName())) {
+					new ActiveQuestSelectorGUI(target, QCLocale.GUI_QUESTCREATOR_SKIPSELECTNAME.getLine("{player}", target.getName()), QuestCreator.inst().getData().getQuests().getElements(new UserInfo(target))) {
 						@Override
 						public void onSelect(Quest quest) {
 							// get branch
