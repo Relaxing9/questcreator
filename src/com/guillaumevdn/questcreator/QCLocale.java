@@ -1575,6 +1575,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("Cantidad del Item")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE", file,
+			"en_US", Utils.asList("&7Amount of different items required (in the &6items &7list)"),
+			"fr_FR", Utils.asList("&7Nombre d'items différents requis (dans la liste &6items&7)")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE", file,
 			"en_US", Utils.asList("&7Value modifier"),
@@ -2599,6 +2605,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("&7Si no se encuentra vacio, la misión no podra ser comenzada/avanzada", "&7en estos mundos")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE", file,
+			"en_US", Utils.asList("&7If not empty, these commands won't be available during the quest"),
+			"fr_FR", Utils.asList("&7Si non vide, ces commandes ne seront pas disponibles durant la quête")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE", file,
 			"en_US", Utils.asList("&7Permission required to start this quest"),
@@ -3276,6 +3288,13 @@ public class QCLocale {
 			"en_US", Utils.asList("&7Should this block be ignored if the action", "&7 is repeated on it under that delay"),
 			"fr_FR", Utils.asList("&7Est-ce que ce bloc doit être ignoré si l'action", "&7 est répétée dessus sous ce delay"),
 			"es_ES", Utils.asList("&7Debería ignorarse el bloque si la acción", " es repetida debajo del retraso")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE", file,
+			"en_US", Utils.asList("&7Should this player be ignored if the action", "&7 is repeated on it under that delay"),
+			"fr_FR", Utils.asList("&7Est-ce que ce joueur doit être ignoré si l'action", "&7 est répétée dessus sous ce delay"),
+			"es_ES", Utils.asList("&7Debería ignorarse el jugador si la acción", " es repetida debajo del retraso")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE = new Text(

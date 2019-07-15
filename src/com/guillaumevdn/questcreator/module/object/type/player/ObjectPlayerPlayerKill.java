@@ -1,19 +1,26 @@
 package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.event.PlayerKillEvent;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
@@ -25,6 +32,10 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 	// base
 	private PPString playerName = addComponent(new PPString("player_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PLAYERNAMELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPInteger samePlayerDelay = addComponent(new PPInteger("ignore_same_player_delay", this, null, -1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, false, 21, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
+	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 23, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerPlayerKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_PLAYER_KILL, PlayerKillEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -46,6 +57,34 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 	public Integer getAmount(Player parser) {
 		return amount.getParsedValue(parser);
 	}
+	
+	public PPInteger getSameBlockDelay() {
+		return samePlayerDelay;
+	}
+	
+	public Integer getSamePlayerDelay(Player parser) {
+		return samePlayerDelay.getParsedValue(parser);
+	}
+
+	public LPItem getItems() {
+		return items;
+	}
+
+	public PPInteger getItemsNeeded() {
+		return itemsNeeded;
+	}
+
+	public Integer getItemsNeeded(Player parser) {
+		return itemsNeeded.getParsedValue(parser);
+	}
+
+	public PPText getItemErrorMessage() {
+		return itemErrorMessage;
+	}
+
+	public Text getItemErrorMessage(Player parser) {
+		return itemErrorMessage.getParsedValue(parser);
+	}
 
 	// methods
 	@Override
@@ -58,9 +97,36 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 		Player leader = quest.getLeader().toPlayer();
 		String playerName = getPlayerName(leader);
 		if (getLocation().isValid(player, leader)
-				&& (playerName != null ? event.getKilled().getName().equals(playerName) : true)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& (playerName != null ? event.getKilled().getName().equals(playerName) : true)) {
+			// watcher
+			Integer delay = getSamePlayerDelay(leader);
+			ObjectActionWatcher<UUID> watcher = null;
+			if (delay != null && delay > 0) {
+				watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), UUID.class);
+				if (watcher == null) watcher = new ObjectActionWatcher<UUID>();
+				if (!watcher.isOldEnough(getType().getId(), event.getKilled().getUniqueId(), Utils.getSecondsInMillis(delay))) {
+					return CallResult.NONE;
+				}
+			}
+			// hasn't the items
+			int itemsNeeded = getItemsNeeded(leader);
+			if (!items.contains(player, leader, itemsNeeded)) {
+				Text message = getItemErrorMessage(leader);
+				if (message != null) message.send(player);
+				return CallResult.NONE;
+			}
+			// progress conditions
+			if (!checkAndTakeProgressConditions(quest)) {
+				return CallResult.NONE;
+			}
+			// set watcher data
+			if (watcher != null) {
+				watcher.setLast(getType().getId(), event.getKilled().getUniqueId(), System.currentTimeMillis());
+				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), UUID.class, watcher);
+			}
+			// take items and progress
 			progress.alterCurrent(1D);
+			items.take(player, leader, false, itemsNeeded);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
 		return CallResult.NONE;

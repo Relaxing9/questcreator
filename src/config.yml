@@ -48,6 +48,14 @@ progress_name_line_length_limit: 50
 # Default : true
 allow_concurrent_quests_progression: true
 
+# Should the camera mode lock player's view as well ? (can look kind of weird)
+# Default : false
+camera_mode_lock_view: false
+
+# How often should the camera mode be refreshed ? (players teleported)
+# Default : 5
+camera_mode_refresh_ticks: 5
+
 # Dynmap quest marker icon
 # Default icons list : https://github.com/webbukkit/dynmap/wiki/Using-markers
 # Default : exclamation

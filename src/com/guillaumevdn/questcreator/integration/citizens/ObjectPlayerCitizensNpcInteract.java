@@ -27,9 +27,10 @@ public class ObjectPlayerCitizensNpcInteract extends EventObject<NPCClickEvent> 
 
 	// base
 	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CITIZENSNPCIDLORE.getLines()));
-	private LPItem items = addComponent(new LPItem("items", this, false, 19, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 21, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, false, 20, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSLORE.getLines()));
+	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 22, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerCitizensNpcInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationCitizens().OBJECT_PLAYER_CITIZENS_NPC_INTERACT, NPCClickEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -44,16 +45,24 @@ public class ObjectPlayerCitizensNpcInteract extends EventObject<NPCClickEvent> 
 		return npc.getParsedValue(parser);
 	}
 
-	public LPItem getItems() {
-		return items;
-	}
-
 	public PPInteger getAmount() {
 		return amount;
 	}
 
 	public Integer getAmount(Player parser) {
 		return amount.getParsedValue(parser);
+	}
+
+	public LPItem getItems() {
+		return items;
+	}
+
+	public PPInteger getItemsNeeded() {
+		return itemsNeeded;
+	}
+
+	public Integer getItemsNeeded(Player parser) {
+		return itemsNeeded.getParsedValue(parser);
 	}
 
 	public PPText getItemErrorMessage() {
@@ -74,22 +83,23 @@ public class ObjectPlayerCitizensNpcInteract extends EventObject<NPCClickEvent> 
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NPCClickEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		NPC clicked = event.getNPC();
-		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
-			// has items
-			if (items.contains(player, leader)) {
-				// progress conditions
-				if (checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(1D);
-					items.take(player, leader, false);
-					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
-				}
-			}
+		if (clicked.getId() == getNpc(leader)
+				&& getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
 			// hasn't the items
-			else {
+			int itemsNeeded = getItemsNeeded(leader);
+			if (!items.contains(player, leader, itemsNeeded)) {
 				Text message = getItemErrorMessage(leader);
 				if (message != null) message.send(player);
-				return CallResult.PROGRESS;// return PROGRESS so it doesn't open the menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
+				return CallResult.PROGRESS;// return PROGRESS so it doesn't open the activator menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
 			}
+			// progress conditions
+			if (!checkAndTakeProgressConditions(quest)) {
+				return CallResult.NONE;
+			}
+			// take items and progress
+			items.take(player, leader, false, itemsNeeded);
+			progress.alterCurrent(1D);
+			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
 		return CallResult.NONE;
 	}

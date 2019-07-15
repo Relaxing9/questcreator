@@ -405,7 +405,9 @@ public class QuestCreator extends GPlugin {
 	// misc
 	private boolean pluginLog = false;
 	private boolean concurrentQuestsProgression = true;
-	private List<BukkitTask> tasks = null;
+	private long cameraModeRefreshTicks = 5L;
+	private boolean cameraModeLockView = false;
+	private List<BukkitTask> tasks = new ArrayList<BukkitTask>();
 	private int maxConcurrentQuestsPerPlayer = 1;
 
 	// get
@@ -435,6 +437,13 @@ public class QuestCreator extends GPlugin {
 	 */
 	public boolean getConcurrentQuestsProgression() {
 		return concurrentQuestsProgression;
+	}
+
+	/**
+	 * @return if the camera mode should lock the player's view as well
+	 */
+	public boolean getCameraModeLockView() {
+		return cameraModeLockView;
 	}
 
 	/**
@@ -598,6 +607,8 @@ public class QuestCreator extends GPlugin {
 		pluginLog = getConfiguration().getBoolean("detailed_debug_informations", false);
 		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
+		cameraModeLockView = getConfiguration().getBoolean("camera_mode_lock_view", false);
+		cameraModeRefreshTicks = getConfiguration().getLong("camera_mode_refresh_ticks", 5L);
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
@@ -626,6 +637,14 @@ public class QuestCreator extends GPlugin {
 
 		// journal utils
 		journalUtils = new JournalUtils();
+
+		// camera mode task
+		for (BukkitTask task : tasks) {
+			if (task instanceof CameraModeTask) {
+				task.cancel();
+			}
+		}
+		tasks.add(new CameraModeTask().runTaskTimer(this, 100L, cameraModeRefreshTicks));
 
 		// data manager
 		if (dataManager == null) {
@@ -744,9 +763,8 @@ public class QuestCreator extends GPlugin {
 
 		// tasks
 		debug("Starting tasks soon");
-		tasks = Utils.asList(
+		tasks.addAll(Utils.asList(
 				new ActionbarUpdateTask().runTaskTimer(this, 100L, 40L),// update actionbar every 2 seconds
-				new CameraModeTask().runTaskTimer(this, 100L, 10L),// update camera mode locations every half second
 				new CitizensGoalsCleanupTask().runTaskTimer(this, 100L, 20L),// cleanup npc goals every second
 				(ServerVersion.IS_1_14 ? new ParticlesUpdateTask114().runTaskTimer(this, 100L, 20L)
 						: new ParticlesUpdateTask().runTaskTimerAsynchronously(this, 100L, 20L)),// update particles every second
@@ -761,7 +779,7 @@ public class QuestCreator extends GPlugin {
 						savePluginLog();
 					}
 				}.runTaskTimer(this, 20L, 20L)
-				);
+				));
 
 		// events
 		Bukkit.getPluginManager().registerEvents(new BlockEvents(), this);

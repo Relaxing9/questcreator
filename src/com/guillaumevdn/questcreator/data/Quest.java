@@ -323,7 +323,7 @@ public class Quest extends DataElement {
 					QuestCreator.inst().getQuestManager().getCameraModeLocations().put(pl.getUniqueId(), pl.getLocation());
 				}
 				// otherwise teleport them to the latest camera mode location
-				else if (distance > 0.2D) {
+				else if (QuestCreator.inst().getCameraModeLockView() ? true : distance > 0.2D) {
 					pl.teleport(loc, TeleportCause.PLUGIN);
 				}
 			}

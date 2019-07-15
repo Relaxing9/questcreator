@@ -147,6 +147,15 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final PlayerCommandPreprocessEvent event) {
+		// disallowed command
+		String command = event.getMessage();
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(event.getPlayer()))) {
+			if (!quest.getModel().isCommandAllowed(command, quest.getLeader().toPlayer())) {
+				event.setCancelled(true);
+				return;
+			}
+		}
+		// check quests
 		new BukkitRunnable() {
 			@Override
 			public void run() {

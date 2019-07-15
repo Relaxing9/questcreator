@@ -7,8 +7,8 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.lib.event.PlayerSpawnedMobEvent;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.list.LPMob;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -21,7 +21,7 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerMobSpawnEgg extends EventObject<PlayerSpawnedMobEvent> {
 
 	// base
-	private CPMob mob = addComponent(new CPMob("mob", this, false, 18, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MOBLORE.getLines()));
+	private LPMob mob = addComponent(new LPMob("mob", this, false, 18, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MOBLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerMobSpawnEgg(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
@@ -29,7 +29,7 @@ public class ObjectPlayerMobSpawnEgg extends EventObject<PlayerSpawnedMobEvent> 
 	}
 
 	// get
-	public CPMob getMob() {
+	public LPMob getMob() {
 		return mob;
 	}
 
