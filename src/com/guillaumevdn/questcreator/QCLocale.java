@@ -1013,6 +1013,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("&2&l")
 			);
 
+	public static final Text MISC_QUESTCREATOR_STOPQUESTGUINAME = new Text(
+			"MISC_QUESTCREATOR_STOPQUESTGUINAME", file,
+			"en_US", "Stop quest",
+			"fr_FR", "Arrêter quête"
+			);
+
 	// regular
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECT = new Text(
 			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECT", file,

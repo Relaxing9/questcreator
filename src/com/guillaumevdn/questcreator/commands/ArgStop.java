@@ -106,7 +106,7 @@ public class ArgStop extends CommandArgument {
 					// select model
 					if (model == null) {
 						if (call.ensureSenderIsPlayer()) {
-							new ActiveQuestSelectorGUI(target, null, quests) {
+							new ActiveQuestSelectorGUI(target, QCLocale.MISC_QUESTCREATOR_STOPQUESTGUINAME.getLine(), quests) {
 								@Override
 								public void onSelect(Quest quest) {
 									stopQuest(call, sender, target, quests, quest, silent);
