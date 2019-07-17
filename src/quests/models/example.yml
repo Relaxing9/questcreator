@@ -184,10 +184,10 @@ branches:
         # settings
         type: SERVER_ACTION_LIST
         actions:
-          - 'SOUND VILLAGER_IDLE'
+          - 'SOUND ENTITY_VILLAGER_AMBIENT'
           - 'MESSAGE &2[ExampleQuest] &7Hi there &a{player}&7, this is a very simple quest example with multiple paths !'
           - 'WAIT 2'
-          - 'SOUND VILLAGER_IDLE'
+          - 'SOUND ENTITY_VILLAGER_AMBIENT'
           - 'MESSAGE &2[ExampleQuest] &7''kay, first of all, I''ll need you to tell me what your &anickname &7is. I wouldn''t want to call you something you don''t want !'
         # ended : when this object is completed, we go to the next object
         goto: OBJECT 2_NICKNAME
@@ -197,7 +197,7 @@ branches:
         # start
         wait: 3
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         message: '&2[ExampleQuest] &7Please, &bwrite your nickname in the chat &7:'
         # name
         name: 'Tell me your nickname'
@@ -228,7 +228,7 @@ branches:
       4_COBBLESTONE:
         # start
         sound:
-          type:VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         message: '&2[ExampleQuest] &7Okay, good. &a{variable:example_nickname}&7, huh ? I''ll remember it ! Okay, I''m gonna need you to &bplace 10 cobblestone blocks&7. Also, &bremember where you''re located&7, I might ask you to go back there at the end.'
         # name
         name: 'show off your building skills'
@@ -240,7 +240,7 @@ branches:
         # end
         post_message: '&2[ExampleQuest] &7Congrats &a{variable:example_nickname} &7! That was placed carefully. Or maybe not ? I don''t know, I can''t see. I trust you !'
         post_sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         goto: OBJECT 5_CHOICE
         
       # '5_CHOICE' : give a choice to the player
@@ -249,7 +249,7 @@ branches:
         wait: 3
         message: '&2[ExampleQuest] &7So hey, you can choose what you want to do now.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'choose an option'
         progress_name: 'choose an option'
@@ -302,7 +302,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &7Okay. Violence, I see. Welll, go ahead, &bput 5 of those cobblestones in fire&7.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'burn those rocks'
         progress_name: 'fire cobblestone'
@@ -318,7 +318,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &7Well done. By the way, remember when I told you to remember your location ? Yeah ? Well, &bgo back there&7.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'Go back to where you were'
         progress_name: 'Find your original location'
@@ -336,7 +336,7 @@ branches:
         type: SERVER_ACTION_LIST
         actions:
           - 'STARTBRANCH 2_1_fire_hint'
-          - 'SOUND VILLAGER_IDLE'
+          - 'SOUND ENTITY_VILLAGER_AMBIENT'
           - 'MESSAGE &2[ExampleQuest] &7Looks like it''s time to &bdrop the mic&7, doesn''t it ?'
         # end - then start the actual object
         goto: OBJECT 5_DROPMIC
@@ -355,7 +355,7 @@ branches:
         # end
         post_message: '&2[ExampleQuest] &7You choose violence, &c{variable:example_nickname}&7. For that, you won''t have any rewards. That''s how it works here. Later !'
         post_sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         goto: QUEST_SUCCESS
   
   # this branch will give tips to the player if needed
@@ -403,7 +403,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &7Okay, that''s a good choice, &a{variable:example_nickname}&7. What about building a nice little house, with log corners, some air windows and a roof made of slabs ? I mean, I won''t be able to detect if you did well and you could literally drop that on the floor, but come on, be nice ! :)'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'do another building excercise'
         # settings
@@ -447,7 +447,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &7Well done. By the way, remember when I told you to remember your location ? Yeah ? Well, &bgo back there&7.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'Go back to where you were'
         progress_name: 'Find your original location'
@@ -465,7 +465,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &7That''s a wonderful house. Keep building ! I mean, I can''t really see it because I''m just a voice in the wild, but I''m sure it''s great. You know what ? Take those dollars backs, you deserve that for choosing creation !'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # settings
         type: SERVER_MONEY_CHANGE
         operation: ADD
@@ -489,7 +489,7 @@ branches:
         wait: 15
         message: '&2[ExampleQuest] &7By the way, I''m just letting you know that you can also do something more... just find an acacia forest.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'find out what''s going on in the acacia forest'
         # settings
@@ -504,7 +504,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &aYou completed the secret log objective, congrats ! Now that you discovered it, you can go further and craft a workbench.'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         # name
         name: 'craft a workbench'
         progress_name: 'craft workbench'
@@ -516,7 +516,7 @@ branches:
         # post
         post_message: '&2[ExampleQuest] &aThat''s it ! That was amazing. Unfortunately I decided to give you absolutely nothing for doing that. Gotcha !'
         post_sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
 
   # --------------------------------------------------
   # This is an alternate branch, in caves
@@ -541,7 +541,7 @@ branches:
         # pre
         message: '&2[ExampleQuest] &aI''m going to give you some money for mining those 10 iron ores.'
         sound:
-          type: ORB_PICKUP
+          type: ENTITY_EXPERIENCE_ORB_PICKUP
         # settings
         type: SERVER_MONEY_CHANGE
         operation: ADD

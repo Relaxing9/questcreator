@@ -162,7 +162,7 @@ branches:
         # settings
         message: '&2[ExampleFarmQuestI] &aHi there {player}, this is a very simple farm quest example. Please, farm some stone !'
         sound:
-          type: VILLAGER_IDLE
+          type: ENTITY_VILLAGER_AMBIENT
         name: 'Farm {math:{gvariable:quest_example_farm_baseamount}} stones'
         progress_name: 'Mine stone'
         # objective
