@@ -1214,13 +1214,6 @@ public class QCLocale {
 	// GUI texts
 	// ----------------------------------------------------------------------
 
-	public static final Text GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME = new Text(
-			"GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME", file,
-			"en_US", "&cStop quest {quest}",
-			"fr_FR", "&cAnnuler la quête {quest}",
-			"es_ES", Utils.asList("&cParar misión {quest}")
-			);
-
 	public static final Text GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME = new Text(
 			"GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME", file,
 			"en_US", "&aStart quest {quest}",
@@ -3663,6 +3656,12 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Em qual branch devemos recomeçar", "&7para o último checkpoint"),
 			"zh_CN", Utils.asList("&7选择在哪个分支内", "&7使玩家在最后的任务记录点重新开始任务"),
 			"es_ES", Utils.asList("&7En que rama se debe reiniciar al", "&7 último punto de control")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT", file,
+			"en_US", Utils.asList("&7If specified, this object will place random blocks in the", "&7 specified &6location &7until it reaches that amount"),
+			"fr_FR", Utils.asList("&7Si spécifié, cet objet placera des blocs aléatoires dans la", "&7 &6location &7spécifiée jusqu'à ce qu'il atteigne ce montant")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE = new Text(
