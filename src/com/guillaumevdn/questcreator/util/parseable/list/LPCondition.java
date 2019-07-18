@@ -269,13 +269,19 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 			final Wrapper<Boolean> delete = new Wrapper<Boolean>(false);
 			// add elements items
 			for (final Condition element : Utils.asSortedList(localElements.values())) {
-				List<String> lore = new ArrayList<String>(), desc = element.getEditorDescription();
-				if (desc != null) {
-					for (String line : desc) {
-						lore.add(line);
+				// build lore
+				List<String> lore = new ArrayList<String>();
+				if (element.getEditorDescription() != null) {
+					for (String line : element.getEditorDescription()) {
 						if (lore.size() >= EditorGUI.MAX_DESCRIPTION_LINES) break;
+						lore.add(line);
 					}
 				}
+				for (String line : element.describe(1)) {
+					if (lore.size() >= EditorGUI.MAX_DESCRIPTION_LINES) break;
+					lore.add(line);
+				}
+				// set item
 				gui.setRegularItem(new EditorItem(element.getId(), element.getEditorSlot(), element.getEditorIcon(), "§6" + element.getId(), lore) {
 					@Override
 					public void onClick(final Player player, final ClickType clickType, final int pageIndex) {
