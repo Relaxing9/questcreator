@@ -96,10 +96,19 @@ gui:
     size: 9
     name: 'Confirm action'
     items: []
-    item_confirm:
-      type: DIAMOND
-      slot: 2
     item_cancel:
-      type: COAL
-      slot: 4
+      slot: 5
+      type: RED_WOOL
       name: '&cCancel'
+    item_confirm_startquest:
+      slot: 3
+      type: GREEN_WOOL
+      name: '&aConfirm'
+      lore:
+        - '&7Start quest {quest}'
+    item_confirm_cancelquest:
+      slot: 3
+      type: GREEN_WOOL
+      name: '&aConfirm'
+      lore:
+        - '&7Cancel quest {quest}'

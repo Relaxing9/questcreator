@@ -57,7 +57,7 @@ public class NpcEvents implements Listener {
 			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
 				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
 				final Quest toStop = active.get(0);
-				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
+				new ConfirmGUI("item_confirm_cancelquest", "{quest}", toStop.getModel().getName(player)) {
 					@Override
 					protected void onConfirm() {
 						// can't stop

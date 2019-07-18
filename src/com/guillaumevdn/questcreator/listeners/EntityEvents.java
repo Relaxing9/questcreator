@@ -71,7 +71,7 @@ public class EntityEvents implements Listener {
 		if (event.getDamager() instanceof Player) {
 			Player player = (Player) event.getDamager();
 			Entity mob = event.getEntity();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+			for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
 				if (quest.isMobLinked(mob)) {
 					if (quest.isUser(new UserInfo(player))) {
 						return;
@@ -85,7 +85,7 @@ public class EntityEvents implements Listener {
 		} else if (event.getEntity() instanceof Player) {
 			Player player = (Player) event.getEntity();
 			Entity mob = event.getDamager();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+			for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
 				if (quest.isMobLinked(mob)) {
 					if (quest.isUser(new UserInfo(player))) {
 						return;
@@ -103,7 +103,7 @@ public class EntityEvents implements Listener {
 		if (event.getTarget() instanceof Player) {
 			Player player = (Player) event.getTarget();
 			Entity mob = event.getEntity();
-			for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {
+			for (Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
 				if (quest.isMobLinked(mob)) {
 					event.setCancelled(!quest.isUser(new UserInfo(player)));
 					return;
