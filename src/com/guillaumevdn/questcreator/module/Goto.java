@@ -44,6 +44,7 @@ public class Goto {
 		BRANCH(true),
 		QUEST_SUCCESS(false),
 		QUEST_FAIL(false),
+		QUEST_CANCEL(false),
 		NONE(false);
 
 		private boolean setting;

@@ -700,6 +700,9 @@ public class Quest extends DataElement {
 			} else if (objectGoto.getType().equals(Goto.Type.QUEST_FAIL)) {
 				stop(StopCause.END_FAIL, false, true, false);
 				return ApplyGotoResult.END;
+			} else if (objectGoto.getType().equals(Goto.Type.QUEST_CANCEL)) {
+				stop(StopCause.GOTO_CANCEL, false, false, true);
+				return ApplyGotoResult.END;
 			}
 		}
 		// none
