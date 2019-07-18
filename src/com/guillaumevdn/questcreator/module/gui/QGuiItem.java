@@ -3,6 +3,7 @@ package com.guillaumevdn.questcreator.module.gui;
 import java.util.Collection;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -130,7 +131,20 @@ public class QGuiItem extends ContainerParseable {
 		// none
 		else if (type.getType().equals(Type.NONE)) {
 			if (item != null) {
-				return new QClickeableItem(parser, null, QClickeableItem.Type.NONE, item);
+				return new QClickeableItem(parser, null, QClickeableItem.Type.NONE, item) {
+					@Override
+					public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+						// perform commands
+						List<String> commands = getCommands(player);
+						if (commands != null) {
+							for (String command : commands) {
+								Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
+							}
+						}
+						// cancel click event
+						return true;
+					}
+				};
 			}
 		}
 		// unknown error
