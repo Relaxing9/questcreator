@@ -1104,6 +1104,12 @@ public class QCLocale {
 	// Misc texts
 	// ----------------------------------------------------------------------
 
+	public static final Text MISC_QUESTCREATOR_JOINCLICKCHAT = new Text(
+			"MISC_QUESTCREATOR_JOINCLICKCHAT", file,
+			"en_US", "&b&l [join]",
+			"fr_FR", "&b&l [rejoindre]"
+			);
+
 	public static final Text MISC_QUESTCREATOR_JOURNALITEM = new Text(
 			"MISC_QUESTCREATOR_JOURNALITEM", file,
 			"en_US", "&6&lQuest Journal",
