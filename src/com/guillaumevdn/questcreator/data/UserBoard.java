@@ -151,7 +151,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 					}
 				});
 			}
-		}.runTaskLater(QuestCreator.inst(), 5L);
+		}.runTaskLater(QuestCreator.inst(), 20L);
 	}
 
 	/**
