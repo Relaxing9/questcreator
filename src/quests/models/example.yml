@@ -41,7 +41,7 @@ allow_stop: true
 time_limit: 0
 
 # Time the player will have to wait between completions (will be effective if max_completions is greater than 1)
-# Available options : 'DISABLED', 'ENABLED [minutes amount]', 'ENABLED_SUCCESS [minutes amount]' (so the cooldown will only apply if the player succeeds the quest)
+# Available options : 'DISABLED', 'ENABLED [minutes amount]', 'ENABLED_SUCCESS [minutes amount]' (will only apply on quest success), 'ENABLED_FAIL [minutes amount]' (will only apply on quest fail)
 # Default : DISABLED
 cooldown: DISABLED
 

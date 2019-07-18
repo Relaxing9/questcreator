@@ -1007,7 +1007,7 @@ public class Quest extends DataElement {
 			QuestUserRole cooldownRole = model.getCooldownOnlyForRole(leader);
 			long cooldownMillis = -1L;
 			if (cooldown != null) {
-				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
+				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed) || (cooldown.getType().equals(Cooldown.Type.ENABLED_FAIL) && !succeed)) {
 					cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
 				}
 			}

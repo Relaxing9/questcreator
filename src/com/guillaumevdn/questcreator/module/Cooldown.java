@@ -37,7 +37,8 @@ public class Cooldown {
 
 		DISABLED(false),
 		ENABLED(true),
-		ENABLED_SUCCESS(true);
+		ENABLED_SUCCESS(true),
+		ENABLED_FAIL(true);
 
 		private boolean setting;
 
