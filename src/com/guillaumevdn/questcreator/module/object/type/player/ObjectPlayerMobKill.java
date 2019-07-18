@@ -2,7 +2,6 @@ package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDeathEvent;
 
@@ -79,8 +78,6 @@ public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		Bukkit.getLogger().info("loc " + getLocation().isValid(event.getEntity().getLocation(), player, leader)
-				+ " mob " +  mob.isValid(event.getEntity(), leader));
 		if (getLocation().isValid(event.getEntity().getLocation(), player, leader)
 				&& mob.isValid(event.getEntity(), leader)) {
 			// hasn't the items

@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.integration.worldedit;
 import java.io.File;
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -62,7 +61,6 @@ public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 			Location loc = getLocation().getBase(leader);
 			QuestCreator.inst().getIntegrationWorldEdit().getUtils().pasteSchematic(loc, schematicFile);
 		} catch (Throwable exception) {
-			Bukkit.getLogger().info("5");
 			exception.printStackTrace();
 			logError("could not load schematic from file " + schematicFile.getPath() + " (see above)");
 			return CallResult.NONE;
