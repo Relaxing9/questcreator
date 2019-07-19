@@ -110,10 +110,10 @@ public class ObjectPlayerMMOItemsCitizensNpcInteract extends EventObject<NPCClic
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
 			// build item
 			String rawItemType = getItemType(leader);
-			Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
+			Type itemType = rawItemType != null ? Type.get(rawItemType) : null;
 			String itemId = getItemId(leader);
 			try {
-				ItemStack item = MMOItems.getItems().getItem(itemType, itemId);
+				ItemStack item = MMOItems.plugin.getItems().getItem(itemType, itemId);
 				item.setAmount(getItemAmount(leader));
 				// must have in hand
 				if (getMustHaveInHand(leader)) {

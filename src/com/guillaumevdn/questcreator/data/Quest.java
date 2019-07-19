@@ -323,7 +323,7 @@ public class Quest extends DataElement {
 					QuestCreator.inst().getQuestManager().getCameraModeLocations().put(pl.getUniqueId(), pl.getLocation());
 				}
 				// otherwise teleport them to the latest camera mode location
-				else if (distance > 0.2D) {
+				else if (QuestCreator.inst().getCameraModeLockView() ? true : distance > 0.2D) {
 					pl.teleport(loc, TeleportCause.PLUGIN);
 				}
 			}
@@ -700,6 +700,9 @@ public class Quest extends DataElement {
 			} else if (objectGoto.getType().equals(Goto.Type.QUEST_FAIL)) {
 				stop(StopCause.END_FAIL, false, true, false);
 				return ApplyGotoResult.END;
+			} else if (objectGoto.getType().equals(Goto.Type.QUEST_CANCEL)) {
+				stop(StopCause.GOTO_CANCEL, false, false, true);
+				return ApplyGotoResult.END;
 			}
 		}
 		// none
@@ -1007,7 +1010,7 @@ public class Quest extends DataElement {
 			QuestUserRole cooldownRole = model.getCooldownOnlyForRole(leader);
 			long cooldownMillis = -1L;
 			if (cooldown != null) {
-				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed)) {
+				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed) || (cooldown.getType().equals(Cooldown.Type.ENABLED_FAIL) && !succeed)) {
 					cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
 				}
 			}

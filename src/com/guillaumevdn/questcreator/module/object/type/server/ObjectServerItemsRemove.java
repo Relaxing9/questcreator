@@ -57,7 +57,7 @@ public class ObjectServerItemsRemove extends TimerObject {
 		Integer amount = getAmount(leader);
 		for (Player player : affected) {
 			for (int i = 0; i < amount; ++i) {
-				items.take(player, leader, true);
+				items.take(player, leader, true, items.getElements().size());
 			}
 		}
 		progress.setCurrent(1D);

@@ -1013,6 +1013,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("&2&l")
 			);
 
+	public static final Text MISC_QUESTCREATOR_STOPQUESTGUINAME = new Text(
+			"MISC_QUESTCREATOR_STOPQUESTGUINAME", file,
+			"en_US", "Stop quest",
+			"fr_FR", "Arrêter quête"
+			);
+
 	// regular
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECT = new Text(
 			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECT", file,
@@ -1097,6 +1103,12 @@ public class QCLocale {
 	// ----------------------------------------------------------------------
 	// Misc texts
 	// ----------------------------------------------------------------------
+
+	public static final Text MISC_QUESTCREATOR_JOINCLICKCHAT = new Text(
+			"MISC_QUESTCREATOR_JOINCLICKCHAT", file,
+			"en_US", "&b&l [join]",
+			"fr_FR", "&b&l [rejoindre]"
+			);
 
 	public static final Text MISC_QUESTCREATOR_JOURNALITEM = new Text(
 			"MISC_QUESTCREATOR_JOURNALITEM", file,
@@ -1207,13 +1219,6 @@ public class QCLocale {
 	// ----------------------------------------------------------------------
 	// GUI texts
 	// ----------------------------------------------------------------------
-
-	public static final Text GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME = new Text(
-			"GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME", file,
-			"en_US", "&cStop quest {quest}",
-			"fr_FR", "&cAnnuler la quête {quest}",
-			"es_ES", Utils.asList("&cParar misión {quest}")
-			);
 
 	public static final Text GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME = new Text(
 			"GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME", file,
@@ -1573,6 +1578,12 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Quantidade do item"),
 			"zh_CN", Utils.asList("&7物品数量"),
 			"es_ES", Utils.asList("Cantidad del Item")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE", file,
+			"en_US", Utils.asList("&7Amount of different items required (in the &6items &7list)"),
+			"fr_FR", Utils.asList("&7Nombre d'items différents requis (dans la liste &6items&7)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_VALUELORE = new Text(
@@ -2599,6 +2610,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("&7Si no se encuentra vacio, la misión no podra ser comenzada/avanzada", "&7en estos mundos")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE", file,
+			"en_US", Utils.asList("&7If not empty, these commands won't be available during the quest"),
+			"fr_FR", Utils.asList("&7Si non vide, ces commandes ne seront pas disponibles durant la quête")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE", file,
 			"en_US", Utils.asList("&7Permission required to start this quest"),
@@ -3278,6 +3295,13 @@ public class QCLocale {
 			"es_ES", Utils.asList("&7Debería ignorarse el bloque si la acción", " es repetida debajo del retraso")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE", file,
+			"en_US", Utils.asList("&7Should this player be ignored if the action", "&7 is repeated on it under that delay"),
+			"fr_FR", Utils.asList("&7Est-ce que ce joueur doit être ignoré si l'action", "&7 est répétée dessus sous ce delay"),
+			"es_ES", Utils.asList("&7Debería ignorarse el jugador si la acción", " es repetida debajo del retraso")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE", file,
 			"en_US", Utils.asList("&7What items should be given in the trade", "&7 (set no items for any trade)"),
@@ -3638,6 +3662,12 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Em qual branch devemos recomeçar", "&7para o último checkpoint"),
 			"zh_CN", Utils.asList("&7选择在哪个分支内", "&7使玩家在最后的任务记录点重新开始任务"),
 			"es_ES", Utils.asList("&7En que rama se debe reiniciar al", "&7 último punto de control")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT", file,
+			"en_US", Utils.asList("&7If specified, this object will place random blocks in the", "&7 specified &6location &7until it reaches that amount"),
+			"fr_FR", Utils.asList("&7Si spécifié, cet objet placera des blocs aléatoires dans la", "&7 &6location &7spécifiée jusqu'à ce qu'il atteigne ce montant")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE = new Text(

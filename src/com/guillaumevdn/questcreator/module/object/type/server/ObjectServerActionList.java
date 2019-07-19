@@ -165,9 +165,13 @@ public class ObjectServerActionList extends TimerObject {
 			if (action.equals("SOUND")) {
 				String[] params = parameters.split(" ");
 				Sound sound = Sound.from(params[0]);
-				float volume = params.length > 1 ? Float.parseFloat(params[1]) : 1F;
-				float pitch = params.length > 1 ? Float.parseFloat(params[2]) : 1F;
-				sound.play(affected, volume, pitch);
+				if (sound == null) {
+					QuestCreator.inst().error("Skipping unknown sound " + params[0] + " for action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+				} else {
+					float volume = params.length > 1 ? Float.parseFloat(params[1]) : 1F;
+					float pitch = params.length > 1 ? Float.parseFloat(params[2]) : 1F;
+					sound.play(affected, volume, pitch);
+				}
 				return checkProgress(quest, activeBranch, progress, affectedUsers, affected).equals(CallResult.COMPLETE) ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 			// action 'PARTICLES [type] [amount] [quest players only] [world,x,y,z]'

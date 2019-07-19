@@ -84,6 +84,7 @@ public class Model extends ContainerParseable {
 	private PPPerm permission = addComponent(new PPPerm("permission", this, null, false, 31, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE.getLines()));
 	private PPStringList worldWhitelist = addComponent(new PPStringList("world_whitelist", this, Utils.emptyList(), false, 32, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE.getLines()));
 	private PPStringList worldBlacklist = addComponent(new PPStringList("world_blacklist", this, Utils.emptyList(), false, 33, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_WORLDBLACKLISTLORE.getLines()));
+	private PPStringList disabledCommands = addComponent(new PPStringList("disabled_commands", this, Utils.emptyList(), false, 34, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE.getLines()));
 
 	private CPConditions startConditions = addComponent(new CPConditions("start_conditions", this, false, false, 36, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_STARTCONDITIONSLORE.getLines()));
 	private LPBranch branches = addComponent(new LPBranch("branches", this, false, 37, EditorGUI.ICON_BRANCH, QCLocale.GUI_QUESTCREATOR_EDITOR_MODEL_BRANCHESLORE.getLines()));
@@ -321,6 +322,24 @@ public class Model extends ContainerParseable {
 			return Utils.containsIgnoreCase(white, world);
 		}
 		// no whitelist
+		return true;
+	}
+
+	public PPStringList getDisabledCommands() {
+		return disabledCommands;
+	}
+
+	public List<String> getDisabledCommands(Player parser) {
+		return disabledCommands.getParsedValue(parser);
+	}
+
+	public boolean isCommandAllowed(String command, Player parser) {
+		command = command.toLowerCase();
+		for (String disabledCommand : getDisabledCommands(parser)) {
+			if (command.startsWith(disabledCommand.toLowerCase())) {
+				return false;
+			}
+		}
 		return true;
 	}
 

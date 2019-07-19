@@ -72,11 +72,11 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 		// progress
 		Player leader = quest.getLeader().toPlayer();
 		String rawItemType = getItemType(leader);
-		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
+		Type itemType = rawItemType != null ? Type.get(rawItemType) : null;
 		String itemId = getItemId(leader);
 		Integer amount = getAmount(leader);
 		try {
-			ItemStack item = MMOItems.getItems().getItem(itemType, itemId);
+			ItemStack item = MMOItems.plugin.getItems().getItem(itemType, itemId);
 			if (item.getAmount() != amount) {
 				item.setAmount(amount);
 			}

@@ -6,6 +6,8 @@ import java.util.Comparator;
 import java.util.List;
 
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
@@ -190,9 +192,15 @@ public class QGui extends ContainerParseable {
 	public FilledGUI build(final Player parser, final StartCause startCause) {
 		String name = getName(parser);
 		int size = Utils.getInventorySize(getSize(parser));
+
 		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
+
+			// fill
 			@Override
 			protected void fill() {
+				// cancel tasks
+				cancelCooldownUpdateTasks();
+				// parse things
 				QCUser user = QCUser.get(parser);
 				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 				ClickType clickTypeInfo = getClickTypeInfo(parser);
@@ -208,6 +216,11 @@ public class QGui extends ContainerParseable {
 				for (QGuiItem item : getContent().getElements().values()) {
 					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
 					if (add != null) {
+						// add task
+						if (add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							addCooldownUpdateTaskQItem(item, add, user, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						}
+						// add item
 						if (add.getItemData().getSlot() >= 0) {
 							setRegularItem(add);
 						} else {
@@ -219,6 +232,11 @@ public class QGui extends ContainerParseable {
 				for (Model model : getAllQuests(parser)) {
 					QClickeableItem add = QuestCreator.inst().getModuleManager().getGUIQuestItem(parser, user, userQuests, startCause, model, -1, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
 					if (add != null) {
+						// add task
+						if (add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							addCooldownUpdateTaskModel(model, add, user, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						}
+						// add item
 						if (add.getItemData().getSlot() >= 0) {
 							setRegularItem(add);
 						} else {
@@ -231,39 +249,71 @@ public class QGui extends ContainerParseable {
 					setRegularItem(item);
 				}
 			}
+
 			@Override
 			protected boolean postFill() {
 				return true;
 			}
-		};
-	}
 
-	public static FilledGUI buildActiveQuests(final Player parser, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
-		// get content
-		final List<QGuiItem> content = new ArrayList<QGuiItem>();
-		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(parser))) {
-			addQuest(quest.getModel(), content);
-		}
-		// create GUI
-		String name = QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
-		int size = Utils.getInventorySize(content.size());
-		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
-			@Override
-			protected void fill() {
-				QCUser user = QCUser.get(parser);
-				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
-				// content
-				for (QGuiItem item : content) {
-					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
-					if (add != null) {
+			// cooldown update tasks
+			private List<BukkitTask> cooldownUpdateTasks = new ArrayList<BukkitTask>();
+
+			private void addCooldownUpdateTaskQItem(final QGuiItem guiItem, final QClickeableItem item, final QCUser user, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+				cooldownUpdateTasks.add(new BukkitRunnable() {
+					private QClickeableItem previous = item;
+					@Override
+					public void run() {
+						// get new item
+						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+						QClickeableItem add = guiItem.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						add.getItemData().setSlot(previous.getItemData().getSlot());
+						add.setSlot(previous.getSlot());
+						// replace item
+						removeRegularItem(previous);
 						setRegularItem(add);
+						previous = add;
+						// eventually cancel task
+						if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							cancel();
+						}
 					}
+				}.runTaskTimer(QuestCreator.inst(), 20L, 20L));
+			}
+
+			private void addCooldownUpdateTaskModel(final Model model, final QClickeableItem item, final QCUser user, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+				cooldownUpdateTasks.add(new BukkitRunnable() {
+					private QClickeableItem previous = item;
+					@Override
+					public void run() {
+						// get new item
+						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+						QClickeableItem add = QuestCreator.inst().getModuleManager().getGUIQuestItem(parser, user, userQuests, startCause, model, previous.getSlot(), clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						add.getItemData().setSlot(previous.getItemData().getSlot());
+						add.setSlot(previous.getSlot());
+						// replace item
+						removeRegularItem(previous);
+						setRegularItem(add);
+						previous = add;
+						// eventually cancel task
+						if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							cancel();
+						}
+					}
+				}.runTaskTimer(QuestCreator.inst(), 20L, 20L));
+			}
+
+			private void cancelCooldownUpdateTasks() {
+				for (BukkitTask task : cooldownUpdateTasks) {
+					task.cancel();
 				}
 			}
+
 			@Override
-			protected boolean postFill() {
-				return true;
+			protected boolean onClose(List<Player> players, int pageIndex) {
+				cancelCooldownUpdateTasks();
+				return false;
 			}
+
 		};
 	}
 
@@ -297,6 +347,85 @@ public class QGui extends ContainerParseable {
 			protected boolean postFill() {
 				return postFill.postFill(this);
 			}
+		};
+	}
+
+	public static FilledGUI buildActiveQuests(final Player parser, final StartCause startCause, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+		// get content
+		final List<QGuiItem> content = new ArrayList<QGuiItem>();
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(parser))) {
+			addQuest(quest.getModel(), content);
+		}
+		// create GUI
+		String name = QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
+		int size = Utils.getInventorySize(content.size());
+
+		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
+
+			// fill
+			@Override
+			protected void fill() {
+				// cancel tasks
+				cancelCooldownUpdateTasks();
+				// fill
+				QCUser user = QCUser.get(parser);
+				List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+				// content
+				for (QGuiItem item : content) {
+					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+					if (add != null) {
+						// add task
+						if (add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							addCooldownUpdateTaskQItem(item, add, user, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						}
+						// add item
+						setRegularItem(add);
+					}
+				}
+			}
+
+			@Override
+			protected boolean postFill() {
+				return true;
+			}
+
+			// cooldown update tasks
+			private List<BukkitTask> cooldownUpdateTasks = new ArrayList<BukkitTask>();
+
+			private void addCooldownUpdateTaskQItem(final QGuiItem guiItem, final QClickeableItem item, final QCUser user, final ClickType clickTypeInfo, final ClickType clickTypeStart, final ClickType clickTypeStop, final boolean showQuestAvailable, final boolean showQuestProgress, final boolean showQuestCooldown, final boolean showQuestCompleted, final boolean showQuestUnavailable) {
+				cooldownUpdateTasks.add(new BukkitRunnable() {
+					private QClickeableItem previous = item;
+					@Override
+					public void run() {
+						// get new item
+						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+						QClickeableItem add = guiItem.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+						add.getItemData().setSlot(previous.getItemData().getSlot());
+						add.setSlot(previous.getSlot());
+						// replace item
+						removeRegularItem(previous);
+						setRegularItem(add);
+						previous = add;
+						// eventually cancel task
+						if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+							cancel();
+						}
+					}
+				}.runTaskTimer(QuestCreator.inst(), 20L, 20L));
+			}
+
+			private void cancelCooldownUpdateTasks() {
+				for (BukkitTask task : cooldownUpdateTasks) {
+					task.cancel();
+				}
+			}
+
+			@Override
+			protected boolean onClose(List<Player> players, int pageIndex) {
+				cancelCooldownUpdateTasks();
+				return false;
+			}
+
 		};
 	}
 

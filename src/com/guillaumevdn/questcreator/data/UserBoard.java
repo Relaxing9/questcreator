@@ -116,12 +116,6 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		new BukkitRunnable() {
 			@Override
 			public void run() {
-				// spawn npcs
-				if (GCore.inst().getNpcManager() != null) {
-					for (Integer id : GCore.inst().getNpcManager().getNpcsData().keySet()) {
-						GCore.inst().getNpcManager().spawnNpc(player, id, null);
-					}
-				}
 				// pull quests
 				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
 					@Override
@@ -151,7 +145,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 					}
 				});
 			}
-		}.runTaskLater(QuestCreator.inst(), 5L);
+		}.runTaskLater(QuestCreator.inst(), 20L);
 	}
 
 	/**

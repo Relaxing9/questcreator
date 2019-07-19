@@ -8,10 +8,13 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.event.PlayerFireBlockEvent;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -30,6 +33,9 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, false, 21, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
+	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 23, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerBlockFire(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_FIRE, PlayerFireBlockEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -65,6 +71,26 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 		return sameBlockDelay.getParsedValue(parser);
 	}
 
+	public LPItem getItems() {
+		return items;
+	}
+	
+	public PPInteger getItemsNeeded() {
+		return itemsNeeded;
+	}
+	
+	public Integer getItemsNeeded(Player parser) {
+		return itemsNeeded.getParsedValue(parser);
+	}
+
+	public PPText getItemErrorMessage() {
+		return itemErrorMessage;
+	}
+
+	public Text getItemErrorMessage(Player parser) {
+		return itemErrorMessage.getParsedValue(parser);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
@@ -76,29 +102,36 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(block.getLocation(), player, leader) && isBlockType(Mat.from(block), leader)) {
-			// watcher and progress conditions
+			// watcher
 			Integer delay = getSameBlockDelay(leader);
+			ObjectActionWatcher<BlockCoords> watcher = null;
+			BlockCoords coords = new BlockCoords(block);
 			if (delay != null && delay > 0) {
-				ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
+				watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
 				if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
-				BlockCoords coords = new BlockCoords(block);
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 					return CallResult.NONE;
 				}
-				// progress conditions
-				if (!checkAndTakeProgressConditions(quest)) {
-					return CallResult.NONE;
-				}
-				// set watcher data
+			}
+			// hasn't the items
+			int itemsNeeded = getItemsNeeded(leader);
+			if (!items.contains(player, leader, itemsNeeded)) {
+				Text message = getItemErrorMessage(leader);
+				if (message != null) message.send(player);
+				return CallResult.NONE;
+			}
+			// progress conditions
+			if (!checkAndTakeProgressConditions(quest)) {
+				return CallResult.NONE;
+			}
+			// set watcher data
+			if (watcher != null) {
 				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
-			} else {
-				if (!checkAndTakeProgressConditions(quest)) {
-					return CallResult.NONE;
-				}
 			}
-			// progress
+			// take items and progress
 			progress.alterCurrent(1D);
+			items.take(player, leader, false, itemsNeeded);
 			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 		}
 		return CallResult.NONE;

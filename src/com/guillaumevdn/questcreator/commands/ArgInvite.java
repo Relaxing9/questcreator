@@ -43,7 +43,7 @@ public class ArgInvite extends CommandArgument {
 			MessageSpecial special = new MessageSpecial();
 			List<String> lines = QCLocale.MSG_QUESTCREATOR_COOPREQUEST.getLines("{player}", player.getDisplayName(), "{quest}", awaiting.getModel().getName(target));
 			special.newJComp(lines.get(0)).build(special);
-			special.newJComp("§b§l [join]").addHoverText(lines.get(1)).addCommandExecutor("/questcreator system -a:coopAccept -p:" + target.getName() + " -l:" + player.getName()).build(special);
+			special.newJComp(QCLocale.MISC_QUESTCREATOR_JOINCLICKCHAT.getLine()).addHoverText(lines.get(1)).addCommandExecutor("/questcreator system -a:coopAccept -p:" + target.getName() + " -l:" + player.getName()).build(special);
 			special.send(target);
 			QCLocale.MSG_QUESTCREATOR_COOPREQUESTSELF.send(player, "{quest}", awaiting.getModel().getName(target));
 		}

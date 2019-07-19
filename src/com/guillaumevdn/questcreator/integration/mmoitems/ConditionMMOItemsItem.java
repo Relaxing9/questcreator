@@ -71,7 +71,7 @@ public class ConditionMMOItemsItem extends Condition {
 	public boolean isValid(Player player, Player parser, Quest quest) {
 		Operation operation = getOperation(parser);
 		String rawItemType = getItemType(parser);
-		Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
+		Type itemType = rawItemType != null ? Type.get(rawItemType) : null;
 		String itemId = getItemId(parser);
 		Integer amount = getAmount(parser);
 		// count in inventory
@@ -94,10 +94,10 @@ public class ConditionMMOItemsItem extends Condition {
 			Operation operation = getOperation(parser);
 			if (operation.equals(Operation.HAS)) {
 				String rawItemType = getItemType(parser);
-				Type itemType = rawItemType != null ? Type.safeValueOf(rawItemType) : null;
+				Type itemType = rawItemType != null ? Type.get(rawItemType) : null;
 				String itemId = getItemId(parser);
 				Integer amount = getAmount(parser);
-				ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.getItems().getItem(itemType, itemId)) : null;
+				ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.plugin.getItems().getItem(itemType, itemId)) : null;
 				if (lookItem == null || lookItem.getItemStack() == null) {
 					return;
 				}

@@ -21,7 +21,7 @@ public class DiskBoard extends DataSingletonDisk {
 
 	// fields
 	private Map<UUID, List<String>> respawnGive = new HashMap<UUID, List<String>>();
-	private Map<UUID, Map<String, ObjectActionWatcher<?>>> objectActionWatchers = new HashMap<UUID, Map<String, ObjectActionWatcher<?>>>();
+	private Map<UUID, Map<String, ObjectActionWatcher<?>>> objectActionWatchers = new HashMap<UUID, Map<String, ObjectActionWatcher<?>>>();// TODO : save this on disk ?
 
 	// methods
 	public Map<UUID, List<String>> getRespawnGive() {

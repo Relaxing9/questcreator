@@ -17,6 +17,7 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
+import com.guillaumevdn.questcreator.module.gui.ActiveQuestSelectorGUI;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.util.QCUtils;
 import com.guillaumevdn.questcreator.util.QuestOperator;
@@ -43,69 +44,104 @@ public class ArgStop extends CommandArgument {
 		final OfflinePlayer target = paramPlayer.getOfflinePlayer(call, true);
 		if (target != null) {
 			final CommandSender sender = call.getSender();
-			final boolean self = sender.getName().equalsIgnoreCase(target.getName());
-			final boolean admin = paramPlayer.has(call);
-			final boolean silent = paramSilent.has(call);
-			// get quests
-			final UserInfo info = new UserInfo(target);
-			new QuestOperator(info) {
-				@Override
-				protected void process(QCUser user, List<Quest> quests) {
-					// stop all
-					if (paramAll.has(call)) {
-						if (!paramAll.ensureAuthorization(call)) {
-							return;
-						}
-						// no quests
-						if (quests.isEmpty()) {
-							QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(sender, "{player}", target.getName());
-							return;
-						}
-						// stop all
-						else {
-							for (Quest quest : quests) {
-								// can't stop
-								if (!admin && !quest.getModel().getAllowStop(target.getPlayer()) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
-									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target.getPlayer()));
-									continue;
-								}
-								// stop
-								quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
-								QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", quest.getModel().getName(target.getPlayer()));
-								if (!self && !silent) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", quest.getModel().getName(target.getPlayer()));
-							}
-						}
+			// stop all
+			if (paramAll.has(call)) {
+				// ensure permission
+				if (!paramAll.ensureAuthorization(call)) {
+					return;
+				}
+				// stop
+				stop(call, sender, target, true, null);
+			}
+			// stop a specific quest
+			else {
+				// has specified argument
+				if (paramQuest.has(call)) {
+					Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
+					if (model != null) {
+						stop(call, sender, target, false, model);
 					}
-					// stop
+				}
+				// pick param
+				else {
+					stop(call, sender, target, false, null);
+				}
+			}
+		}
+	}
+
+	private void stop(final CommandCall call, final CommandSender sender, final OfflinePlayer target, final boolean all, final Model model) {
+		// get quests
+		final UserInfo info = new UserInfo(target);
+		final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+		final boolean admin = paramPlayer.has(call);
+		final boolean silent = paramSilent.has(call);
+		new QuestOperator(info) {
+			@Override
+			protected void process(QCUser user, final List<Quest> quests) {
+				// stop all
+				if (all) {
+					// no quests
+					if (quests.isEmpty()) {
+						QCLocale.MSG_QUESTCREATOR_NOACTIVEQUEST.send(sender, "{player}", target.getName());
+						return;
+					}
+					// stop all
 					else {
-						final Player target = paramPlayer.getPlayer(call, true);
-						if (target != null) {
-							final boolean self = sender.getName().equalsIgnoreCase(target.getName());
-							final boolean admin = paramPlayer.has(call);
-							// specified model
-							Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
-							if (model != null) {
-								// not active quest
-								Quest quest = QCUtils.getActiveQuest(quests, model.getId());
-								if (quest == null) {
-									QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
-									return;
-								}
-								// can't stop
-								if (!admin && !quest.getModel().getAllowStop(target) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
-									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target));
-									return;
-								}
-								// cancel
-								quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
-								QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", model.getName(target));
-								if (!self && !silent) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target));
+						for (Quest quest : quests) {
+							// can't stop
+							if (!admin && (target instanceof Player ? !quest.getModel().getAllowStop((Player) sender) : true) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
+								QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", quest.getModel().getName(target.getPlayer()));
+								continue;
 							}
+							// stop
+							quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
+							QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", quest.getModel().getName(target.getPlayer()));
+							if (!self && !silent) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", quest.getModel().getName(target.getPlayer()));
 						}
 					}
 				}
-			}.operate();
+				// stop
+				else {
+					// select model
+					if (model == null) {
+						if (call.ensureSenderIsPlayer()) {
+							new ActiveQuestSelectorGUI(target, QCLocale.MISC_QUESTCREATOR_STOPQUESTGUINAME.getLine(), quests) {
+								@Override
+								public void onSelect(Quest quest) {
+									stopQuest(call, sender, target, quests, quest, silent);
+								}
+							}.open(call.getSenderAsPlayer());
+						}
+					}
+					// has model
+					else {
+						// not active quest
+						Quest quest = QCUtils.getActiveQuest(quests, model.getId());
+						if (quest == null) {
+							QCLocale.MSG_QUESTCREATOR_NOTACTIVEQUEST.send(sender, "{player}", target.getName(), "{quest}", target instanceof Player ? model.getName((Player) target) : model.getId());
+							return;
+						}
+						// stop quest
+						stopQuest(call, sender, target, quests, quest, silent);
+					}
+				}
+			}
+		}.operate();
+	}
+
+	private void stopQuest(CommandCall call, CommandSender sender, OfflinePlayer target, List<Quest> quests, Quest quest, boolean silent) {
+		final boolean self = sender.getName().equalsIgnoreCase(target.getName());
+		final boolean admin = paramPlayer.has(call);
+		// can't stop
+		if (!admin && (target instanceof Player ? !quest.getModel().getAllowStop((Player) sender) : true) && !QCPerm.QUESTCREATOR_ADMIN.has(sender)) {
+			QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(sender, "{quest}", target instanceof Player ? quest.getModel().getName((Player) target) : quest.getModelId());
+			return;
 		}
+		// cancel
+		quest.stop(admin ? StopCause.COMMAND : StopCause.COMMAND_ADMIN, false, false, true);
+		QCLocale.MSG_QUESTCREATOR_STOPQUEST.send(sender, "{player}", target.getName(), "{quest}", target instanceof Player ? quest.getModel().getName((Player) target) : quest.getModel().getId());
+		if (!self && !silent) QCLocale.MSG_QUESTCREATOR_STOPQUESTBY.send(target, "{player}", sender.getName(), "{quest}", target instanceof Player ? quest.getModel().getName((Player) target) : quest.getModel().getId());
 	}
 
 }

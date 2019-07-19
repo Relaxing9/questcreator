@@ -147,6 +147,15 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final PlayerCommandPreprocessEvent event) {
+		// disallowed command
+		String command = event.getMessage();
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(event.getPlayer()))) {
+			if (!quest.getModel().isCommandAllowed(command, quest.getLeader().toPlayer())) {
+				event.setCancelled(true);
+				return;
+			}
+		}
+		// check quests
 		new BukkitRunnable() {
 			@Override
 			public void run() {
@@ -182,7 +191,7 @@ public class PlayerEvents implements Listener {
 			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
 				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
 				final Quest toStop = active.get(0);
-				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
+				new ConfirmGUI("item_confirm_cancelquest", "{quest}", toStop.getModel().getName(player)) {
 					@Override
 					protected void onConfirm() {
 						// can't stop
@@ -247,7 +256,7 @@ public class PlayerEvents implements Listener {
 			if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
 				List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
 				final Quest toStop = active.get(0);
-				new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
+				new ConfirmGUI("item_confirm_cancelquest", "{quest}", toStop.getModel().getName(player)) {
 					@Override
 					protected void onConfirm() {
 						// can't stop
@@ -340,7 +349,7 @@ public class PlayerEvents implements Listener {
 				if (player.isSneaking() && activator.getSneakClickCancel(player) && !status.getProgress().isEmpty()) {
 					List<Quest> active = Utils.asSortedList(status.getProgress(), QuestCreator.QUEST_START_DATE_SORTER);
 					final Quest toStop = active.get(0);
-					new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", toStop.getModel().getName(player)), null) {
+					new ConfirmGUI("item_confirm_cancelquest", "{quest}", toStop.getModel().getName(player)) {
 						@Override
 						protected void onConfirm() {
 							// can't stop

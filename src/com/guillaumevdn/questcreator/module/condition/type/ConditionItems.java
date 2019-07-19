@@ -42,12 +42,12 @@ public class ConditionItems extends Condition {
 	public boolean isValid(Player player, Player parser, Quest quest) {
 		Operation operation = getOperation(parser);
 		if (operation == null) return false;
-		return Utils.equals(operation, items.contains(player, parser) ? Operation.HAS : Operation.HAS_NOT);
+		return Utils.equals(operation, items.contains(player, parser, items.getElements().size()) ? Operation.HAS : Operation.HAS_NOT);
 	}
 
 	@Override
 	public void take(Player player, Player parser, Quest quest) {
-		items.take(player, parser, true);
+		items.take(player, parser, true, items.getElements().size());
 	}
 
 	// operation

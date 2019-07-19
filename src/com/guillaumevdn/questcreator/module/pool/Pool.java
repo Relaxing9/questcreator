@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.module.pool;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -151,7 +150,7 @@ public class Pool extends ContainerParseable {
 			if (quest.getStop(player)) {
 				Quest q = QuestCreator.inst().getData().getQuests().getElement(info, questId);
 				if (q != null) {
-					Bukkit.getLogger().info("--Already active, stopping it");
+					//Bukkit.getLogger().info("--Already active, stopping it");
 					q.stop(StopCause.POOL_CANCEL, false, false, true);
 				}
 			}

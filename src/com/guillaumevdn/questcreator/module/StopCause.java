@@ -21,6 +21,7 @@ public enum StopCause {
 	BLOCK_CANCEL,
 	GUI_CANCEL,
 	POOL_CANCEL,
+	GOTO_CANCEL,
 	// invalid
 	INVALID_NO_BRANCHES,
 	INVALID_MODEL,

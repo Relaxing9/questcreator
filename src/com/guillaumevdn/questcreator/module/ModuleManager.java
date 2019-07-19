@@ -432,11 +432,11 @@ public class ModuleManager {
 						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
 							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
 						} else {// cancel
-							new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMCANCELQUESTNAME.getLine("{quest}", quest.getModel().getName(player)), null) {
+							new ConfirmGUI("item_confirm_cancelquest", "{quest}", quest.getModel().getName(player)) {
 								@Override
 								protected void onConfirm() {
 									quest.stop(StopCause.GUI_CANCEL, false, false, true);
-									player.closeInventory();
+									gui.open(player);
 								}
 								@Override
 								protected void onCancel() {
@@ -514,11 +514,11 @@ public class ModuleManager {
 									QuestCreator.inst().error("Couldn't start quest " + model.getId() + " for " + player.getName() + " because it's already active");
 								} else if (!QCPerm.QUESTCREATOR_GUI_START.has(parser)) {// no permission
 								} else {// start attempt
-									new ConfirmGUI(QCLocale.GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME.getLine("{quest}", model.getName(player)), null) {
+									new ConfirmGUI("item_confirm_startquest", "{quest}", model.getName(player)) {
 										@Override
 										protected void onConfirm() {
 											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
-												player.closeInventory();
+												gui.open(player);
 											}
 										}
 										@Override

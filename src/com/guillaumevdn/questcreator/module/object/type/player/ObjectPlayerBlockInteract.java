@@ -34,9 +34,10 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 	private LPItem items = addComponent(new LPItem("items", this, false, 20, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
-	private PPEnum<ClickType> clickType = addComponent(new PPEnum<ClickType>("click_type", this, null, ClickType.class, "click type", false, 21, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CLICKTYPELORE.getLines()));
-	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
-	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 23, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
+	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
+	private PPEnum<ClickType> clickType = addComponent(new PPEnum<ClickType>("click_type", this, null, ClickType.class, "click type", false, 22, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CLICKTYPELORE.getLines()));
+	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, null, -1, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, 24, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerBlockInteract(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_INTERACT, PlayerInteractEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -66,6 +67,14 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 
 	public LPItem getItems() {
 		return items;
+	}
+	
+	public PPInteger getItemsNeeded() {
+		return itemsNeeded;
+	}
+	
+	public Integer getItemsNeeded(Player parser) {
+		return itemsNeeded.getParsedValue(parser);
 	}
 
 	public PPEnum<ClickType> getClickType() {
@@ -119,10 +128,11 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 					}
 				}
 				// hasn't the items
-				if (!items.contains(player, leader)) {
+				int itemsNeeded = getItemsNeeded(leader);
+				if (!items.contains(player, leader, itemsNeeded)) {
 					Text message = getItemErrorMessage(leader);
 					if (message != null) message.send(player);
-					return CallResult.PROGRESS;// return PROGRESS so it doesn't open the menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
+					return CallResult.NONE;
 				}
 				// progress conditions
 				if (!checkAndTakeProgressConditions(quest)) {
@@ -135,7 +145,7 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 				}
 				// take items and progress
 				progress.alterCurrent(1D);
-				items.take(player, leader, false);
+				items.take(player, leader, false, itemsNeeded);
 				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
 			}
 		}

@@ -48,6 +48,14 @@ progress_name_line_length_limit: 50
 # Default : true
 allow_concurrent_quests_progression: true
 
+# Should the camera mode lock player's view as well ? (can look kind of weird)
+# Default : false
+camera_mode_lock_view: false
+
+# How often should the camera mode be refreshed ? (players teleported)
+# Default : 5
+camera_mode_refresh_ticks: 5
+
 # Dynmap quest marker icon
 # Default icons list : https://github.com/webbukkit/dynmap/wiki/Using-markers
 # Default : exclamation
@@ -88,10 +96,19 @@ gui:
     size: 9
     name: 'Confirm action'
     items: []
-    item_confirm:
-      type: DIAMOND
-      slot: 2
     item_cancel:
-      type: COAL
-      slot: 4
+      slot: 5
+      type: RED_WOOL
       name: '&cCancel'
+    item_confirm_startquest:
+      slot: 3
+      type: GREEN_WOOL
+      name: '&aConfirm'
+      lore:
+        - '&7Start quest {quest}'
+    item_confirm_cancelquest:
+      slot: 3
+      type: GREEN_WOOL
+      name: '&aConfirm'
+      lore:
+        - '&7Cancel quest {quest}'
