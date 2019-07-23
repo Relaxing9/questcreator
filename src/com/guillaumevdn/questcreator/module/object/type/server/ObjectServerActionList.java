@@ -94,10 +94,10 @@ public class ObjectServerActionList extends TimerObject {
 		}
 		// next action
 		String rawAction = rawActions.get(index);
-		String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
-		String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
-		progress.alterCurrent(1D);// increment index
 		try {
+			String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
+			String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
+			progress.alterCurrent(1D);// increment index
 			// action 'WAIT [seconds]'
 			if (action.equals("WAIT")) {
 				int waitingSeconds = Integer.parseInt(parameters);

@@ -79,6 +79,7 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 				if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
 				BlockCoords coords = new BlockCoords(event.getBlockClicked());
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+					QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
 					return CallResult.NONE;
 				}
 				// progress conditions

@@ -82,6 +82,7 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 						if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
 						BlockCoords coords = new BlockCoords(block);
 						if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+							QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
 							return CallResult.NONE;
 						}
 						// progress conditions

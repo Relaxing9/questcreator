@@ -115,6 +115,7 @@ public class ObjectPlayerLogStrip extends EventObject<PlayerInteractEvent> {
 					watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
 					if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
 					if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+						QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
 						return CallResult.NONE;
 					}
 				}

@@ -882,11 +882,11 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_CHATERRORSHORT = new Text(
 			"MSG_QUESTCREATOR_CHATERRORSHORT", file,
 			"en_US", Utils.asList("&6QuestCreator >> &7This value is too short (minimum &c{min} &7character{plural})."),
-			"fr_FR", Utils.asList("&6QuestCreator >> &7Cette valeur est trop courte (minimum &c{min} &7caractères{plural})."),
+			"fr_FR", Utils.asList("&6QuestCreator >> &7Cette valeur est trop courte (minimum &c{min} &7caractère{plural})."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Questo valore è troppo corto (minimo &c{min} &7caratteri{plural})."),
 			"pt_BR", Utils.asList("&6Missões >> &7Este valor é muito curto (minimum &c{min} &7character{plural})."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值太短了 (最少为 &c{min} &7字符{plural})。"),
-			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado corto (&c{min} &7character{plural}).")
+			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado corto (min &c{min} &7character{plural}).")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CHATERRORLONG = new Text(
@@ -907,6 +907,18 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Missões >> &7Mundo &c{word} &7não é tolerado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7禁止使用 &c{word} &7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7La palabra &c{word} &7no es tolerada.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR = new Text(
+			"MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR", file,
+			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this block too recently."),
+			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce bloc trop récemment.")
+			);
+
+	public static final Text MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR = new Text(
+			"MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR", file,
+			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this player too recently."),
+			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce joueur trop récemment.")
 			);
 
 	// ----------------------------------------------------------------------

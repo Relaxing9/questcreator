@@ -105,6 +105,7 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 				watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), UUID.class);
 				if (watcher == null) watcher = new ObjectActionWatcher<UUID>();
 				if (!watcher.isOldEnough(getType().getId(), event.getKilled().getUniqueId(), Utils.getSecondsInMillis(delay))) {
+					QCLocale.MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR.send(player);
 					return CallResult.NONE;
 				}
 			}
