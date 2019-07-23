@@ -52,10 +52,8 @@ public class ItemEvents implements Listener {
 				return;
 			}
 		}
-	}
 
-	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	public void eventMonitor(PlayerDropItemEvent event) {
+		// progress quests
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 
@@ -66,6 +64,20 @@ public class ItemEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EnchantItemEvent event) {
+		// linked quest item
+		// TODO : add an option that allows the item to be dropped if there's a certain quest object active ?
+		Player player = event.getEnchanter();
+		ItemStack item = event.getItem();
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+			if (quest.isItemLinked(item)) {
+				event.setCancelled(true);
+				player.updateInventory();
+				QCLocale.MSG_QUESTCREATOR_CANTMODIFYITEM.send(player);
+				return;
+			}
+		}
+
+		// progress quests
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEnchanter());
 	}
 
@@ -76,6 +88,20 @@ public class ItemEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(PlayerItemConsumeEvent event) {
+		// linked quest item
+		// TODO : add an option that allows the item to be dropped if there's a certain quest object active ?
+		Player player = event.getPlayer();
+		ItemStack item = event.getItem();
+		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+			if (quest.isItemLinked(item)) {
+				event.setCancelled(true);
+				player.updateInventory();
+				QCLocale.MSG_QUESTCREATOR_CANTMODIFYITEM.send(player);
+				return;
+			}
+		}
+
+		// progress quests
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
 

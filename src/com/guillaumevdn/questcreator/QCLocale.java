@@ -205,11 +205,17 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_CANTABANDONITEM = new Text(
 			"MSG_QUESTCREATOR_CANTABANDONITEM", file,
 			"en_US", "&6QuestCreator >> &7You can't abandon this quest item.",
-			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas faire abandonner cet item de quête.",
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas abandonner cet item de quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi abbandonare questi item delle quest."),
 			"pt_BR", Utils.asList("&6Missões >> &7Você não pode abandonar este item da missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能丢弃这个任务物品。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes abandonar este item de missión")
+			);
+
+	public static final Text MSG_QUESTCREATOR_CANTMODIFYITEM = new Text(
+			"MSG_QUESTCREATOR_CANTMODIFYITEM", file,
+			"en_US", "&6QuestCreator >> &7You can't modify this quest item.",
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas modifier cet item de quête."
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPOOLTOKEN = new Text(
