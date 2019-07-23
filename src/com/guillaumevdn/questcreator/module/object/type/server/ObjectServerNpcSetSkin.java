@@ -21,13 +21,14 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
 public class ObjectServerNpcSetSkin extends TimerObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
 	private PPString skinData = addComponent(new PPString("skin_data", this, null, false, 1, EditorGUI.ICON_TECHNICAL, GLocale.GUI_GENERIC_EDITOR_NPC_SKINDATALORE.getLines()));
 	private PPString skinSignature = addComponent(new PPString("skin_signature", this, null, false, 2, EditorGUI.ICON_TECHNICAL, GLocale.GUI_GENERIC_EDITOR_NPC_SKINSIGNATURELORE.getLines()));
 

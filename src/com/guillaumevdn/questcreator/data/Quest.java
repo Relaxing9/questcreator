@@ -454,8 +454,7 @@ public class Quest extends DataElement {
 			object.postMessageSound(this);
 			// apply goto
 			Goto objectGoto = activeBranch.getActiveObject().getCustomGoto() != null ? activeBranch.getActiveObject().getCustomGoto() : object.getGoto(parser);
-			ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ?
-					ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
+			ApplyGotoResult gotoResult = objectGoto == null || objectGoto.getType() == null || objectGoto.getType().equals(Goto.Type.NONE) ? ApplyGotoResult.NONE : applyGoto(activeBranch, objectGoto);
 			// quest end
 			if (gotoResult.equals(ApplyGotoResult.END)) {
 				branchResult.questEnd = true;
@@ -471,30 +470,47 @@ public class Quest extends DataElement {
 					branchResult.questEnd = true;
 				}
 			}
-			// has individual goto
-			String gotoIndividualBranch = object.getGotoIndividualBranch(parser);
-			if (gotoIndividualBranch != null && player != null) {
-				// is already in an individual branch
+			// goto start branches
+			Player leader = getLeader().toPlayer();
+			for (String branchId : object.getGotoStartBranches(parser)) {
+				// invidivual
 				if (individual != null) {
-					QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : we're already in an individual branch");
+					QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTING BRANCH");
+					Branch newBranch = getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					setCurrentIndividualBranch(individual, newBranchProgress);
+				}
+				// general
+				else {
+					QuestCreator.inst().pluginLog(this, null, branchId, null, null, "STARTING BRANCH");
+					Branch newBranch = getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					setCurrentBranch(newBranchProgress);
+				}
+			}
+			// goto start individual branches
+			for (String branchId : object.getGotoStartIndividualBranches(parser)) {
+				// not a player object
+				if (player == null) {
+					QuestCreator.inst().error("Couldn't start branch " + branchId + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : this option can only be used on player-activated objects");
 					branchResult.result = CallResult.NONE;
 				}
-				// general branch
+				// is already in an individual branch
+				else if (individual != null) {
+					QuestCreator.inst().error("Couldn't start branch " + branchId + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : we're already in an individual branch");
+					branchResult.result = CallResult.NONE;
+				}
+				// we're in a general branch, we can start
 				else {
 					individual = new UserInfo(player);
-					// not a player object
-					if (!object.getType().getCategory().equals(Category.PLAYER)) {
-						QuestCreator.inst().error("Couldn't start branch " + gotoIndividualBranch + forIndividual + " in quest " + getModelId() + " (leader " + getLeader().toOfflinePlayer().getName() + ") : this option can only be used on PLAYER objects");
-						branchResult.result = CallResult.NONE;
-					}
-					// we can start
-					else {
-						Branch newBranch = getValidBranch(gotoIndividualBranch);
-						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
-						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
-						setCurrentIndividualBranch(individual, newBranchProgress);
-						QuestCreator.inst().pluginLog(this, forIndividual, gotoIndividualBranch, null, null, "STARTED BRANCH");
-					}
+					forIndividual = " (for individual " + individual.toStringName() + ")";
+					Branch newBranch = getValidBranch(branchId);
+					BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
+					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
+					setCurrentIndividualBranch(individual, newBranchProgress);
+					QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTED BRANCH");
 				}
 			}
 		}
@@ -674,8 +690,8 @@ public class Quest extends DataElement {
 			if (objectGoto.getType().equals(Goto.Type.BRANCH)) {
 				// invidivual
 				UserInfo individual = activeBranch.getIndividual();
+				String branchId = objectGoto.getSetting();
 				if (individual != null) {
-					String branchId = objectGoto.getSetting();
 					QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTING BRANCH");
 					Branch newBranch = getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
@@ -684,7 +700,6 @@ public class Quest extends DataElement {
 				}
 				// general
 				else {
-					String branchId = objectGoto.getSetting();
 					QuestCreator.inst().pluginLog(this, null, branchId, null, null, "STARTING BRANCH");
 					Branch newBranch = getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);

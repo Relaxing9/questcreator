@@ -15,13 +15,14 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
 public class ObjectServerCameraModeToggle extends TimerObject {
 
 	// base
-	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
+	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
 
 	public ObjectServerCameraModeToggle(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_CAMERA_MODE_TOGGLE, parent, mandatory, editorSlot, editorIcon, editorDescription);

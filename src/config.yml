@@ -93,6 +93,8 @@ gui:
   
   # Confirm GUI look
   confirm_gui:
+    enabled_for_quest_start: true
+    enabled_for_quest_cancel: true
     size: 9
     name: 'Confirm action'
     items: []

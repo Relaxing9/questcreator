@@ -44,6 +44,18 @@ public abstract class ConfirmGUI extends GUI {
 
 	}
 
+	// proceed
+	public void openOrConfirm(Player player, String booleanConfigPath) {
+		// open GUI to confirm
+		if (QuestCreator.inst().getConfiguration().getBoolean("gui.confirm_gui." + booleanConfigPath, true)) {
+			open(player);
+		}
+		// directly confirm
+		else {
+			onConfirm();
+		}
+	}
+
 	// abstract methods
 	protected abstract void onConfirm();
 	protected abstract void onCancel();

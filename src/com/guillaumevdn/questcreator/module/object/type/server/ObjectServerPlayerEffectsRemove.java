@@ -15,13 +15,14 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
 public class ObjectServerPlayerEffectsRemove extends TimerObject {
 
 	// base
-	private LPPotionEffect effects = addComponent(new LPPotionEffect("effects", this, true, 18, EditorGUI.ICON_POTION, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
+	private LPPotionEffect effects = addComponent(new LPPotionEffect("effects", this, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_POTION, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
 
 	public ObjectServerPlayerEffectsRemove(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_PLAYER_EFFECTS_REMOVE, parent, mandatory, editorSlot, editorIcon, editorDescription);

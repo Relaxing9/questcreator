@@ -23,7 +23,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerCheckpointRestart extends TimerObject {
 
 	// base
-	private PPString branchId = addComponent(new PPString("branch_id", this, null, true, 18, EditorGUI.ICON_BRANCH, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHECKPOINTBRANCHLORE.getLines()));
+	private PPString branchId = addComponent(new PPString("branch_id", this, null, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_BRANCH, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHECKPOINTBRANCHLORE.getLines()));
 
 	public ObjectServerCheckpointRestart(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_CHECKPOINT_RESTART, parent, mandatory, editorSlot, editorIcon, editorDescription);

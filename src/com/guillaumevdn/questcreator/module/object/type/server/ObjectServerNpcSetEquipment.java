@@ -22,19 +22,20 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
 public class ObjectServerNpcSetEquipment extends TimerObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private CPItem heldItem = addComponent(new CPItem("held_item", this, false, 19, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
-	private CPItem heldItemOff = addComponent(new CPItem("held_item_off", this, false, 20, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
-	private CPItem boots = addComponent(new CPItem("boots", this, false, 21, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
-	private CPItem leggings = addComponent(new CPItem("leggings", this, false, 22, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
-	private CPItem chestplate = addComponent(new CPItem("chestplate", this, false, 23, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
-	private CPItem helmet = addComponent(new CPItem("helmet", this, false, 24, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private CPItem heldItem = addComponent(new CPItem("held_item", this, false, QObject.SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem heldItemOff = addComponent(new CPItem("held_item_off", this, false, QObject.SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem boots = addComponent(new CPItem("boots", this, false, QObject.SETTINGS_SLOT_START_36 + 3, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem leggings = addComponent(new CPItem("leggings", this, false, QObject.SETTINGS_SLOT_START_36 + 4, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem chestplate = addComponent(new CPItem("chestplate", this, false, QObject.SETTINGS_SLOT_START_36 + 5, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
+	private CPItem helmet = addComponent(new CPItem("helmet", this, false, QObject.SETTINGS_SLOT_START_36 + 6, EditorGUI.ICON_ITEM, GLocale.GUI_GENERIC_EDITOR_NPC_STUFFLORE.getLines()));
 
 	public ObjectServerNpcSetEquipment(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_NPC_SET_EQUIPMENT, parent, mandatory, editorSlot, editorIcon, editorDescription);

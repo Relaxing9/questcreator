@@ -2884,6 +2884,18 @@ public class QCLocale {
 			"es_ES", Utils.asList("&7Cuando el objeto es terminado, donde", "&7 deberíamos ir, que deberíamos hacer")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE", file,
+			"en_US", Utils.asList("&7When this object is over, what branches should", "&7 be started in addition to the regular goto"),
+			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées en plus du goto normal")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTINDIVIDUALBRANCHESLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTINDIVIDUALBRANCHESLORE", file,
+			"en_US", Utils.asList("&7When this object is over, what branches should", "&7 be started for this player individually (for the last", "&7 player who completed the object)"),
+			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées pour le joueur individuellement", "&7 (pour le dernier joueur qui a complété l'objet)")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE", file,
 			"en_US", Utils.asList("&7Message sent when this object starts"),

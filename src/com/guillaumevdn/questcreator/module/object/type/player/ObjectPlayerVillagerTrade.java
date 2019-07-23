@@ -21,14 +21,15 @@ import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerEvent> {
 
 	// base
-	private LPItem givenItems = addComponent(new LPItem("given_items", this, false, 18, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE.getLines()));
-	private LPItem receivedItems = addComponent(new LPItem("received_items", this, false, 19, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private LPItem givenItems = addComponent(new LPItem("given_items", this, false, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERGIVENITEMSLORE.getLines()));
+	private LPItem receivedItems = addComponent(new LPItem("received_items", this, false, QObject.SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VILLAGERRECEIVEDITEMSLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerVillagerTrade(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_VILLAGER_TRADE, PlayerTradedVillagerEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

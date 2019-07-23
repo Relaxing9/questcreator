@@ -442,7 +442,7 @@ public class ModuleManager {
 								protected void onCancel() {
 									gui.open(player);
 								}
-							}.open(player);
+							}.openOrConfirm(player, "enabled_for_quest_cancel");
 						}
 					}
 					return true;
@@ -525,7 +525,7 @@ public class ModuleManager {
 										protected void onCancel() {
 											gui.open(player);
 										}
-									}.open(player);
+									}.openOrConfirm(player, "enabled_for_quest_start");
 								}
 							}
 							return true;
