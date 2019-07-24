@@ -1181,6 +1181,17 @@ public class Quest extends DataElement {
 		return r != null && r.equals(role);
 	}
 
+	/**
+	 * Remove a coop user
+	 * @param user the coop user to remove
+	 */
+	public void removeCoopUser(UserInfo user) {
+		if (hasRole(user, QuestUserRole.PLAYER)) {
+			QCLocale.MSG_QUESTCREATOR_COOPQUIT.send(UserInfo.getOnlinePlayers(getUsers()), "{quest}", getModel().getName(getLeader().toPlayer()), "{player}", user.toOfflinePlayer().getName());
+			users.remove(user);
+		}
+	}
+
 	// ----------------------------------------------------------------------
 	// Text
 	// ----------------------------------------------------------------------

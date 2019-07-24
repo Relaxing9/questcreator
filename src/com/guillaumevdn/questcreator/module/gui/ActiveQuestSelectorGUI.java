@@ -19,7 +19,6 @@ public abstract class ActiveQuestSelectorGUI extends GUI {
 	// base
 	public ActiveQuestSelectorGUI(OfflinePlayer target, String name, List<Quest> quests) {
 		super(QuestCreator.inst(), name, 54, GUI.SLOTS_0_TO_53, true, ClickTolerance.ONLY_TOP);
-
 		// add items
 		for (final Quest quest : quests) {
 			setRegularItem(new ClickeableItem(new ItemData("quest_" + quest.getUniqueId(), -1, Mat.PAPER, 1, "§a" + (target instanceof Player ? quest.getModel().getName((Player) target) : quest.getModelId()), null)) {

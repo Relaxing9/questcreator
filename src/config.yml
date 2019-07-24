@@ -98,6 +98,7 @@ gui:
   confirm_gui:
     enabled_for_quest_start: true
     enabled_for_quest_cancel: true
+    enabled_for_quest_quitcoop: true
     size: 9
     name: 'Confirm action'
     items: []
@@ -117,3 +118,8 @@ gui:
       name: '&aConfirm'
       lore:
         - '&7Cancel quest {quest}'
+    item_confirm_quitcoopquest:
+      slot: 3
+      name: '&aConfirm'
+      lore:
+        - '&7Quit coop quest {quest}'

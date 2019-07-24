@@ -18,7 +18,6 @@ public abstract class CompletedQuestSelectorGUI extends GUI {
 	// base
 	public CompletedQuestSelectorGUI(Player target, String name) {
 		super(QuestCreator.inst(), name, 54, GUI.SLOTS_0_TO_53, true, ClickTolerance.ONLY_TOP);
-
 		// add items
 		QCUser questCreatorUser =QCUser.get(target);
 		for (final String modelId : questCreatorUser.getQuestHistoryModelsIds()) {

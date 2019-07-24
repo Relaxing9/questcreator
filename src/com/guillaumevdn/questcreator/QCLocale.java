@@ -393,6 +393,12 @@ public class QCLocale {
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes interrumpir la misión &c{quest}&7.")
 			);
 
+	public static final Text MSG_QUESTCREATOR_CANTLEAVECOOPQUEST = new Text(
+			"MSG_QUESTCREATOR_CANTLEAVECOOPQUEST", file,
+			"en_US", "&6QuestCreator >> &7You can't leave coop quest &c{quest}&7, otherwise it wouldn't have enough players. Ask the quest leader to stop it.",
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas quitter la quête en coopération &c{quest}&7, sinon elle n'aurait pas assez de joueurs. Demandez au leader de la quête de l'arrêter."
+			);
+
 	public static final Text MSG_QUESTCREATOR_STOPQUEST = new Text(
 			"MSG_QUESTCREATOR_STOPQUEST", file,
 			"en_US", "&6QuestCreator >> &7You stopped quest &c{quest} &7for &c{player}&7.",
@@ -1121,6 +1127,12 @@ public class QCLocale {
 	// ----------------------------------------------------------------------
 	// Misc texts
 	// ----------------------------------------------------------------------
+
+	public static final Text MISC_QUESTCREATOR_COOPQUESTDESC = new Text(
+			"MISC_QUESTCREATOR_COOPQUESTDESC", file,
+			"en_US", Utils.asList("", "&6Coop quest (leader : &e{leader}&6)"),
+			"fr_FR", Utils.asList("", "&6Quête en coopération (leader : &e{leader}&6)")
+			);
 
 	public static final Text MISC_QUESTCREATOR_JOINCLICKCHAT = new Text(
 			"MISC_QUESTCREATOR_JOINCLICKCHAT", file,
@@ -2129,6 +2141,12 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Uma mensagem de erro exibida quando", "&7a condição não está concluída"),
 			"zh_CN", Utils.asList("&7未符合条件时", "&7发送的错误消息"),
 			"es_ES", Utils.asList("&7Un mensaje de error mostrado cuando", "&7 la condición no está completa.")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE", file,
+			"en_US", Utils.asList("&7Should the error message be a list of messages sent, or ", "&7 should a random message of the list be sent"),
+			"fr_FR", Utils.asList("&7Est-ce que le message d'erreur doit être une liste de", "&7 messages envoyés, ou bien est-ce qu'un message aléatoire", "&7 de la liste doit être envoyé")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE = new Text(
@@ -3307,6 +3325,12 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Lista de palavras que o jogador não pode escrever"),
 			"zh_CN", Utils.asList("&7玩家无法说的话"),
 			"es_ES", Utils.asList("&7Lista de palabras que el jugador no puede escribir")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VOTESITELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_VOTESITELORE", file,
+			"en_US", Utils.asList("&7List of sites that are allowed"),
+			"fr_FR", Utils.asList("&7Liste de sites qui sont autorisés")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_BUCKETTYPELORE = new Text(

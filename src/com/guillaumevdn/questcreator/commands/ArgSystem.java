@@ -77,7 +77,7 @@ public class ArgSystem extends CommandArgument {
 							ObjectProgression progress = quest.getCurrentBranch(branchId).getActiveObject().getObjectProgression().get(objectId);
 							// choose
 							LPDivergence divergences = objectChoice.getChoices();
-							Divergence divergence = divergences.getElements().get(divergenceId);
+							Divergence divergence = divergences.getElement(divergenceId);
 							if (divergence != null && progress != null && !progress.isComplete()) {
 								Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
 								return;
