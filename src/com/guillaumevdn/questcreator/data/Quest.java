@@ -21,6 +21,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.material.MaterialData;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.GCore;
@@ -32,6 +33,7 @@ import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
 import com.guillaumevdn.gcore.lib.util.Pair;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.Compat;
 import com.guillaumevdn.gcore.lib.versioncompat.bossbar.BossBarCompat;
@@ -241,36 +243,30 @@ public class Quest extends DataElement {
 		Pair<String, String> last = getLastPlayerObject();
 		if (last.getA() != null && last.getB() != null) {
 			BranchProgression branch = getCurrentBranch(last.getA());
-			if (!branch.isEnded()) {
-				QObject object = getValidBranchObject(branch.getBranchId(), last.getB());
-				ObjectProgression progress = branch.getActiveObject().getObjectProgression().get(object.getId());
-				if (progress != null && !progress.isComplete()) {
-					return new Pair<BranchProgression, QObject>(branch, object);
-				}
+			QObject object = getValidBranchObject(branch.getBranchId(), last.getB());
+			ObjectProgression progress = branch.getActiveObject().getObjectProgression().get(object.getId());
+			if (progress != null && !progress.isComplete()) {
+				return new Pair<BranchProgression, QObject>(branch, object);
 			}
 		}
 		// new
 		for (BranchProgression branch : currentBranches.values()) {
-			if (!branch.isEnded()) {
-				for (String objectId : branch.getActiveObject().getObjectsIds()) {
-					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
-						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getProgressName(leader) != null && object.getType().showActionbar()) {
-							return new Pair<BranchProgression, QObject>(branch, object);
-						}
+			for (String objectId : branch.getActiveObject().getObjectsIds()) {
+				if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
+					QObject object = getValidBranchObject(branch.getBranchId(), objectId);
+					if (object.getProgressName(leader) != null && object.getType().showActionbar()) {
+						return new Pair<BranchProgression, QObject>(branch, object);
 					}
 				}
 			}
 		}
 		// new, but secret
 		for (BranchProgression branch : currentBranches.values()) {
-			if (!branch.isEnded()) {
-				for (String objectId : branch.getActiveObject().getObjectsIds()) {
-					if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
-						QObject object = getValidBranchObject(branch.getBranchId(), objectId);
-						if (object.getType().showActionbar()) {
-							return new Pair<BranchProgression, QObject>(branch, object);
-						}
+			for (String objectId : branch.getActiveObject().getObjectsIds()) {
+				if (!branch.getActiveObject().getObjectProgression().get(objectId).isComplete()) {
+					QObject object = getValidBranchObject(branch.getBranchId(), objectId);
+					if (object.getType().showActionbar()) {
+						return new Pair<BranchProgression, QObject>(branch, object);
 					}
 				}
 			}
@@ -337,10 +333,19 @@ public class Quest extends DataElement {
 	 */
 	public ItemStack linkItem(ItemStack item) {
 		try {
+			// save dura and data
+			short dura = item.getDurability();
+			byte data = ServerVersion.IS_1_13 ? (byte) -1 : item.getData().getData();
+			// set nbt
 			NBTItem nbt = new NBTItem(item);
 			if (!nbt.hasKey(QCUtils.NBT_TAG_QUEST)) {
 				nbt.setString(QCUtils.NBT_TAG_QUEST, uuid.toString());
-				return nbt.getItem();
+				item = nbt.getItem();
+			}
+			// reapply dura and data because it bugs in legacy versions
+			item.setDurability(dura);
+			if (data > (byte) -1) {
+				item.setData(new MaterialData(item.getType(), data));
 			}
 		} catch (Throwable ignored) {
 			ignored.printStackTrace();
@@ -419,6 +424,7 @@ public class Quest extends DataElement {
 				if (branch.getStartsDirectly(leader)) {
 					BranchProgression activeBranch = new BranchProgression(this, branch);
 					activeBranch.initializeActiveObject(branch.getStartsAt(leader));
+					activeBranch.setEnded(false);
 					currentBranches.put(branch.getId(), activeBranch);
 					QuestCreator.inst().pluginLog(this, null, activeBranch.getBranchId(), null, null, "AUTO STARTED BRANCH");
 				}
@@ -461,7 +467,7 @@ public class Quest extends DataElement {
 			}
 			// branch end
 			else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
-				activeBranch.end();
+				activeBranch.setEnded(true);
 			}
 			// object : keep going if it's a timer call
 			else if (gotoResult.equals(ApplyGotoResult.OBJECT) && event == null && player == null) {
@@ -481,6 +487,7 @@ public class Quest extends DataElement {
 						Branch newBranch = getValidBranch(branchId);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+						newBranchProgress.setEnded(false);
 						setCurrentIndividualBranch(individual, newBranchProgress);
 					}
 					// general
@@ -489,6 +496,7 @@ public class Quest extends DataElement {
 						Branch newBranch = getValidBranch(branchId);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+						newBranchProgress.setEnded(false);
 						setCurrentBranch(newBranchProgress);
 					}
 				}
@@ -514,6 +522,7 @@ public class Quest extends DataElement {
 						Branch newBranch = getValidBranch(branchId);
 						BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
 						newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
+						newBranchProgress.setEnded(false);
 						setCurrentIndividualBranch(individual, newBranchProgress);
 						QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTED BRANCH");
 					}
@@ -562,22 +571,20 @@ public class Quest extends DataElement {
 		// check branches
 		int progressedBranches = 0;
 		for (BranchProgression activeBranch : Utils.asList(currentBranches.values())) {
-			if (!activeBranch.isEnded()) {
-				// check branch
-				BranchCallResult result = checkBranch(activeBranch, event, player, leader, playerChecks);
-				// quest end
-				if (result.questEnd) {
-					return CheckResult.STOPPED;
-				}
-				// at least progressed, so increment
-				if (result.result.isAtLeast(CallResult.PROGRESS)) {
-					progressedBranches++;
-				}
-				// end branch if no running objects
-				if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
-					QuestCreator.inst().error("Branch " + activeBranch.getBranchId() + " of quest " + modelId + " has no active objects, ending it (INVALID)");
-					activeBranch.end();
-				}
+			// check branch
+			BranchCallResult result = checkBranch(activeBranch, event, player, leader, playerChecks);
+			// quest end
+			if (result.questEnd) {
+				return CheckResult.STOPPED;
+			}
+			// at least progressed, so increment
+			if (result.result.isAtLeast(CallResult.PROGRESS)) {
+				progressedBranches++;
+			}
+			// end branch if no running objects
+			if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
+				QuestCreator.inst().error("Branch " + activeBranch.getBranchId() + " of quest " + modelId + " has no active objects, ending it (INVALID)");
+				activeBranch.setEnded(true);
 			}
 		}
 
@@ -595,6 +602,7 @@ public class Quest extends DataElement {
 			if (mandatory != null && mandatory) {
 				mandatoryBranches++;
 				if (branch.isEnded()) mandatoryBranchesEnded++;
+				branch.setEnded(true);
 			}
 		}
 		if (mandatoryBranches > 0 && mandatoryBranchesEnded >= mandatoryBranches) {
@@ -619,7 +627,7 @@ public class Quest extends DataElement {
 					// end branch if no running objects
 					if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
 						QuestCreator.inst().error("Individual branch " + activeBranch.getBranchId() + " of quest " + modelId + " for individual " + individual.toStringName() + " has no active objects, ending it (INVALID)");
-						activeBranch.end();
+						activeBranch.setEnded(true);
 					}
 				}
 			}
@@ -690,6 +698,7 @@ public class Quest extends DataElement {
 				// initialize next object and continue
 				QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT");
 				activeBranch.initializeActiveObject(nextObj.getId());
+				activeBranch.setEnded(false);
 				return ApplyGotoResult.OBJECT;
 			}
 			// goes to branch
@@ -702,6 +711,7 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(this, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					setCurrentIndividualBranch(individual, newBranchProgress);
 				}
 				// general
@@ -710,6 +720,7 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(this, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					setCurrentBranch(newBranchProgress);
 				}
 				return ApplyGotoResult.BRANCH;
@@ -930,7 +941,7 @@ public class Quest extends DataElement {
 				if (gotoResult.equals(ApplyGotoResult.END)) {
 					return true;
 				} else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
-					activeBranch.end();
+					activeBranch.setEnded(true);
 				}
 			}
 		}

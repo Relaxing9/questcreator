@@ -74,7 +74,7 @@ public class ArgGoto extends CommandArgument {
 								}
 								BranchProgression activeBranch = quest.getCurrentBranch(id);
 								if (activeBranch != null) {
-									activeBranch.end();
+									activeBranch.setEnded(true);
 								}
 							}
 							// start branch
@@ -85,6 +85,7 @@ public class ArgGoto extends CommandArgument {
 							}
 							// initialize object
 							activeBranch.initializeActiveObject(object.getId());
+							activeBranch.setEnded(false);
 							// notify
 							QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 							if (!self && !silent) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
@@ -137,7 +138,7 @@ public class ArgGoto extends CommandArgument {
 										}
 										BranchProgression activeBranch = quest.getCurrentBranch(id);
 										if (activeBranch != null) {
-											activeBranch.end();
+											activeBranch.setEnded(true);
 										}
 									}
 									// start branch
@@ -146,7 +147,7 @@ public class ArgGoto extends CommandArgument {
 										activeBranch = new BranchProgression(quest, branch);
 										quest.setCurrentBranch(activeBranch);
 									}
-									activeBranch.initializeActiveObject(object.getId());
+									activeBranch.setEnded(false);
 									// notify
 									QCLocale.MSG_QUESTCREATOR_GOTO.send(sender, "{player}", target.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));
 									if (!self && !silent) QCLocale.MSG_QUESTCREATOR_GOTOBY.send(target, "{player}", sender.getName(), "{quest}", model.getName(target), "{branch}", branch.getName(target), "{object}", object.getName(target) == null ? objectId : object.getName(target));

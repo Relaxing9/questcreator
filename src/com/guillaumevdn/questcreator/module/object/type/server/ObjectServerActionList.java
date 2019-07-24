@@ -223,6 +223,7 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					quest.setCurrentIndividualBranch(individual, newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -231,6 +232,7 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					quest.setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -244,7 +246,7 @@ public class ObjectServerActionList extends TimerObject {
 				if (individual != null) {
 					if (quest.getCurrentIndividualBranchesIds(individual).contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentIndividualBranch(individual, branchId);
-						branchProgression.end();
+						branchProgression.setEnded(true);
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "STOPPED BRANCH");
 					} else {
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");
@@ -254,7 +256,7 @@ public class ObjectServerActionList extends TimerObject {
 				else {
 					if (quest.getCurrentBranchesIds().contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentBranch(branchId);
-						branchProgression.end();
+						branchProgression.setEnded(true);
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "STOPPED BRANCH");
 					} else {
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");

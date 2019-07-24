@@ -18,7 +18,6 @@ import com.guillaumevdn.gcore.lib.versioncompat.Compat;
 import com.guillaumevdn.gcore.lib.versioncompat.bossbar.BossBarCompat;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.api.QuestBranchCompleteEvent;
 import com.guillaumevdn.questcreator.api.QuestDivergePhysicalEvent;
 import com.guillaumevdn.questcreator.api.QuestObjectCompleteEvent;
 import com.guillaumevdn.questcreator.data.ActiveBranchObject.Type;
@@ -47,9 +46,9 @@ public class BranchProgression {
 	private String branchId;
 	private ActiveBranchObject activeObject = null;
 	private String latestCheckpointId = null;
-	private boolean ended = false;
 	private UserInfo individual;
 	private String forIndividual;
+	private boolean ended = false;
 
 	public BranchProgression(Quest quest, Branch branch) {
 		this(quest.getUniqueId(), branch.getId(), null);
@@ -111,11 +110,6 @@ public class BranchProgression {
 		return individual;
 	}
 
-	/*** @return true if the branch is ended */
-	public boolean isEnded() {
-		return ended;
-	}
-
 	/*** @return the latest object checkpoint id, or null if there's none */
 	public String getLatestCheckpointId() {
 		return latestCheckpointId;
@@ -139,13 +133,12 @@ public class BranchProgression {
 		return individual != null ? Utils.asSet(individual) : quest.getUsers(object.getOnlyForRole(parser));
 	}
 
-	/*** End the branch */
-	public void end() {
-		if (!ended) {
-			this.ended = true;
-			Bukkit.getPluginManager().callEvent(new QuestBranchCompleteEvent(getQuest(), getBranch()));
-			QuestCreator.inst().pluginLog(getQuest(), forIndividual, branchId, null, null, "ENDED BRANCH");
-		}
+	public boolean isEnded() {
+		return ended;
+	}
+
+	public void setEnded(boolean ended) {
+		this.ended = ended;
 	}
 
 	// ------------------------------------------------------------
@@ -158,11 +151,6 @@ public class BranchProgression {
 	 * @return a result, depending on the branch progress and actions performed
 	 */
 	public CallResult check(Event event, Player player, boolean playerChecks) {
-		// ended
-		if (ended) {
-			return CallResult.COMPLETE;
-		}
-
 		// waiting time
 		Quest quest = getQuest();
 		int wait = activeObject.getWaitingTime();
