@@ -22,15 +22,14 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectPlayerBlockPlace extends EventObject<BlockPlaceEvent> {
 
 	// base
-	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
+	private PPMatList blockType = addComponent(new PPMatList("block_type", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPInteger sameBlockDelay = addComponent(new PPInteger("ignore_same_block_delay", this, "60", -1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBLOCKDELAYLORE.getLines()));
 
 	public ObjectPlayerBlockPlace(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_PLACE, BlockPlaceEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

@@ -18,16 +18,15 @@ import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObject;
 
 import io.lumine.xikage.mythicmobs.api.bukkit.events.MythicMobDeathEvent;
 
 public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent> {
 
 	// base
-	private PPString mobId = addComponent(new PPString("mob_id", this, null, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDLORE.getLines()));
-	private PPEnum<IdentificationMethod> mobIdMethod = addComponent(new PPEnum<IdentificationMethod>("mob_id_method", this, null, IdentificationMethod.class, "mob identification method", true, QObject.SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDMETHODLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPString mobId = addComponent(new PPString("mob_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_MOB, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDLORE.getLines()));
+	private PPEnum<IdentificationMethod> mobIdMethod = addComponent(new PPEnum<IdentificationMethod>("mob_id_method", this, null, IdentificationMethod.class, "mob identification method", true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDMETHODLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerMythicMobsKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationMythicMobs().OBJECT_PLAYER_MYTHICMOBS_KILL, MythicMobDeathEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

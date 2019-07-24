@@ -19,16 +19,15 @@ import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> {
 
 	// base
-	private PPString variable = addComponent(new PPString("variable", this, null, true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATVARIABLELORE.getLines()));
-	private PPInteger minLength = addComponent(new PPInteger("min_length", this, "3", 1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATMINLENGTHLORE.getLines()));
-	private PPInteger maxLength = addComponent(new PPInteger("max_length", this, "25", 1, Integer.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATMAXLENGTHLORE.getLines()));
-	private PPStringList disallowedWords = addComponent(new PPStringList("disallowed_words", this, Utils.asList("umbrella", "wesh"), false, QObject.SETTINGS_SLOT_START_36 + 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATDISALLOWEDWORDSLORE.getLines()));
+	private PPString variable = addComponent(new PPString("variable", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATVARIABLELORE.getLines()));
+	private PPInteger minLength = addComponent(new PPInteger("min_length", this, "3", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATMINLENGTHLORE.getLines()));
+	private PPInteger maxLength = addComponent(new PPInteger("max_length", this, "25", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATMAXLENGTHLORE.getLines()));
+	private PPStringList disallowedWords = addComponent(new PPStringList("disallowed_words", this, Utils.asList("umbrella", "wesh"), false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHATDISALLOWEDWORDSLORE.getLines()));
 
 	public ObjectPlayerChatVariable(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_CHAT_VARIABLE, AsyncPlayerChatEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

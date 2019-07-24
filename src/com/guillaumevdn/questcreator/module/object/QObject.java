@@ -45,38 +45,41 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
  */
 public abstract class QObject extends ContainerParseable {
 
-	// static base
-	public static final int SETTINGS_SLOT_START_36 = 36;
-
 	// base
 	private QObjectType type;
-	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
-	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 2, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
-	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 3, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
-	private PPInteger progressChance = addComponent(new PPInteger("progress_chance", this, "100", 0, 100, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE.getLines()));// TODO : make this a double
-	private CPConditions progressConditions = addComponent(new CPConditions("progress_conditions", this, true, false, 5, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCONDITIONSLORE.getLines()));
+	private CPLocation location;
+	public int SETTINGS_SLOT_START = 1;
 
-	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
-	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE.getLines()));
-	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 11, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
+	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ONLYFORROLELORE.getLines()));
+	private PPEnumList<ForbiddenActionType> forbidden = addComponent(new PPEnumList<ForbiddenActionType>("forbidden", this, Utils.emptyList(), ForbiddenActionType.class, "forbidden action", false, 10, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE.getLines()));
+	private CPConditions progressConditions = addComponent(new CPConditions("progress_conditions", this, true, false, 11, EditorGUI.ICON_CONDITION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCONDITIONSLORE.getLines()));
 
-	private PPString name = addComponent(new PPString("name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NAMELORE.getLines()));
-	private PPString progressName = addComponent(new PPString("progress_name", this, null, false, 19, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSNAMELORE.getLines()));
-	private PPText message = addComponent(new PPText("message", this, null, false, 20, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE.getLines()));
-	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 21, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
-	private CPSound sound = addComponent(new CPSound("sound", this, false, 22, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
-	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 23, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
+	private PPInteger wait = addComponent(new PPInteger("wait", this, "0", 0, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE.getLines()));
+	private PPInteger timeLimit = addComponent(new PPInteger("time_limit", this, "0", -1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITLORE.getLines()));
+	private PPString timeLimitReminderActionbar = addComponent(new PPString("time_limit_reminder_actionbar", this, null, false, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITACTIONBARLORE.getLines()));
+	private PPString timeLimitReminderBossbar = addComponent(new PPString("time_limit_reminder_bossbar", this, null, false, 21, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITBOSSBARLORE.getLines()));
+	private PPString timeLimitReminderTitle = addComponent(new PPString("time_limit_reminder_title", this, null, false, 22, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITTITLELORE.getLines()));
+	private PPString timeLimitReminderChat = addComponent(new PPString("time_limit_reminder_chat", this, null, false, 23, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITCHATLORE.getLines()));
+	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
+	private PPInteger progressChance = addComponent(new PPInteger("progress_chance", this, "100", 0, 100, false, 25, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE.getLines()));// TODO : make this a double
 
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 27, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
 	private PPStringList gotoStartBranches = addComponent(new PPStringList("goto_start_branches", this, null, false, 28, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE.getLines()));
 	private PPStringList gotoStartIndividualBranches = addComponent(new PPStringList("goto_start_individual_branches", this, null, false, 29, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTINDIVIDUALBRANCHESLORE.getLines()));
-	private CPLocation location;
+	private PPGoto timeLimitFailGoto = addComponent(new PPGoto("time_limit_fail_goto", this, null, false, 30, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITFAILGOTOLORE.getLines()));
+
+	private PPString name = addComponent(new PPString("name", this, null, false, 36, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NAMELORE.getLines()));
+	private PPString progressName = addComponent(new PPString("progress_name", this, null, false, 37, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSNAMELORE.getLines()));
+	private PPText message = addComponent(new PPText("message", this, null, false, 38, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE.getLines()));
+	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 39, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
+	private CPSound sound = addComponent(new CPSound("sound", this, false, 40, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
+	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 41, EditorGUI.ICON_SOUND, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
 
 	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
 		// slot
-		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), SETTINGS_SLOT_START_36 - 1, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
+		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 17, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
 
 	// get
@@ -113,7 +116,7 @@ public abstract class QObject extends ContainerParseable {
 	}
 
 	public List<String> getGotoStartBranches(Player parser) {
-		return gotoStartBranches == null ? Utils.emptyList() : gotoStartBranches.getParsedValue(parser);
+		return gotoStartBranches == null ? null : gotoStartBranches.getParsedValue(parser);
 	}
 
 	public PPStringList getGotoStartIndividualBranches() {
@@ -121,7 +124,7 @@ public abstract class QObject extends ContainerParseable {
 	}
 
 	public List<String> getGotoStartIndividualBranches(Player parser) {
-		return gotoStartIndividualBranches == null ? Utils.emptyList() : gotoStartIndividualBranches.getParsedValue(parser);
+		return gotoStartIndividualBranches == null ? null : gotoStartIndividualBranches.getParsedValue(parser);
 	}
 
 	public PPText getMessage() {
@@ -210,6 +213,38 @@ public abstract class QObject extends ContainerParseable {
 
 	public Goto getTimeLimitFailGoto(Player parser) {
 		return timeLimitFailGoto.getParsedValue(parser);
+	}
+
+	public PPString getTimeLimitReminderActionbar() {
+		return timeLimitReminderActionbar;
+	}
+
+	public String getTimeLimitReminderActionbar(Player parser) {
+		return timeLimitReminderActionbar.getParsedValue(parser);
+	}
+
+	public PPString getTimeLimitReminderBossbar() {
+		return timeLimitReminderBossbar;
+	}
+
+	public String getTimeLimitReminderBossbar(Player parser) {
+		return timeLimitReminderBossbar.getParsedValue(parser);
+	}
+
+	public PPString getTimeLimitReminderTitle() {
+		return timeLimitReminderTitle;
+	}
+
+	public String getTimeLimitReminderTitle(Player parser) {
+		return timeLimitReminderTitle.getParsedValue(parser);
+	}
+
+	public PPString getTimeLimitReminderChat() {
+		return timeLimitReminderChat;
+	}
+
+	public String getTimeLimitReminderChat(Player parser) {
+		return timeLimitReminderChat.getParsedValue(parser);
 	}
 
 	// clone
@@ -318,7 +353,7 @@ public abstract class QObject extends ContainerParseable {
 	@Override
 	protected void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
-		gui.setRegularItem(new EditorItem("object_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
+		gui.setRegularItem(new EditorItem("object_type", 0, EditorGUI.ICON_OBJECT, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// create sub GUI

@@ -15,13 +15,12 @@ import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
-import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 
 public class ObjectPlayerHealthGain extends EventObject<EntityRegainHealthEvent> {
 
 	// base
-	private PPDouble endHealth = addComponent(new PPDouble("end_health", this, "20", 0d, Double.MAX_VALUE, false, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE.getLines()));
+	private PPDouble endHealth = addComponent(new PPDouble("end_health", this, "20", 0d, Double.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENDHEALTHLORE.getLines()));
 
 	public ObjectPlayerHealthGain(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_HEALTH_GAIN, EntityRegainHealthEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

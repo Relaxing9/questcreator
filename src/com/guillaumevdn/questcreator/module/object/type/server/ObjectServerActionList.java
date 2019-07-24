@@ -37,7 +37,7 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerComma
 public class ObjectServerActionList extends TimerObject {
 
 	// base
-	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, QObject.SETTINGS_SLOT_START_36, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
 
 	public ObjectServerActionList(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ACTION_LIST, parent, mandatory, editorSlot, editorIcon, editorDescription);

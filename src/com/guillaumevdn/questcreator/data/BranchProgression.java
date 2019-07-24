@@ -14,6 +14,8 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.lib.versioncompat.Compat;
+import com.guillaumevdn.gcore.lib.versioncompat.bossbar.BossBarCompat;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestBranchCompleteEvent;
@@ -196,6 +198,70 @@ public class BranchProgression {
 					// no custom goto, error
 					else {
 						QuestCreator.inst().error("Couldn't apply time limit fail goto for object " + activeObject.getObjectId() + " of branch " + branchId + forIndividual + " in quest " + quest.getModel().getId() + " (leader " + leader.getName() + ")");
+					}
+				}
+				// notify of time limit
+				else if (QuestCreator.inst().getTimeLimitReminderTimes().contains(limit)) {
+					// actionbar
+					QObject object = quest.getValidBranchObject(branchId, activeObject.getObjectId());
+					String actionbar = object.getTimeLimitReminderActionbar(leader);
+					if (actionbar != null && !actionbar.isEmpty()) {
+						actionbar = Utils.format(actionbar.replace("{time}", Utils.formatDurationSeconds(limit)));
+						if (individual != null) {
+							Player pl = individual.toPlayer();
+							if (pl != null) {
+								Compat.INSTANCE.sendActionBar(pl, actionbar);
+							}
+						} else {
+							for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+								Compat.INSTANCE.sendActionBar(pl, actionbar);
+							}
+						}
+					}
+					// bossbar
+					String bossbar = object.getTimeLimitReminderBossbar(leader);
+					if (actionbar != null && !actionbar.isEmpty()) {
+						bossbar = Utils.format(bossbar.replace("{time}", Utils.formatDurationSeconds(limit)));
+						if (individual != null) {
+							Player pl = individual.toPlayer();
+							if (pl != null) {
+								BossBarCompat.sendBossbar(Utils.asList(pl), bossbar, 5, 100);
+							}
+						} else {
+							BossBarCompat.sendBossbar(UserInfo.getOnlinePlayers(quest.getUsers()), bossbar, 5, 100);
+						}
+					}
+					// title
+					String rawTitleSubtitle = object.getTimeLimitReminderTitle(leader);
+					if (rawTitleSubtitle != null && !rawTitleSubtitle.isEmpty()) {
+						String[] split = rawTitleSubtitle.split(",,");
+						String title = Utils.format(split[0].replace("{time}", Utils.formatDurationSeconds(limit)));
+						String subtitle = split.length > 1 ? Utils.format(split[1].replace("{time}", Utils.formatDurationSeconds(limit))) : "";
+						if (individual != null) {
+							Player pl = individual.toPlayer();
+							if (pl != null) {
+								Compat.INSTANCE.sendTitle(pl, title, subtitle, 20, 100, 20);
+							}
+						} else {
+							for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+								Compat.INSTANCE.sendTitle(pl, title, subtitle, 20, 100, 20);
+							}
+						}
+					}
+					// chat
+					String chat = object.getTimeLimitReminderChat(leader);
+					if (chat != null && !chat.isEmpty()) {
+						chat = Utils.format(chat.replace("{time}", Utils.formatDurationSeconds(limit)));
+						if (individual != null) {
+							Player pl = individual.toPlayer();
+							if (pl != null) {
+								pl.sendMessage(chat);
+							}
+						} else {
+							for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+								pl.sendMessage(chat);
+							}
+						}
 					}
 				}
 			}

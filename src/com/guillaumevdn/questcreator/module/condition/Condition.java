@@ -82,14 +82,14 @@ public abstract class Condition extends ContainerParseable {
 	/**
 	 * @param player the player to check
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @return true if the player has the condition
 	 */
 	public abstract boolean isValid(Player player, Player parser, Quest quest);
 
 	/**
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @param the players to check
 	 * @return true if all the players have the condition
 	 */
@@ -106,14 +106,14 @@ public abstract class Condition extends ContainerParseable {
 	 * Take the condition if applicable
 	 * @param player the player
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 */
 	public abstract void take(Player player, Player parser, Quest quest);
 
 	/**
 	 * Take the condition if applicable
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @param player the players
 	 */
 	public void take(Collection<? extends Player> players, Player parser, Quest quest) {

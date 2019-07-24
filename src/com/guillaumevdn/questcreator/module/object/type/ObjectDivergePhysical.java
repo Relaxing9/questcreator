@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.util.parseable.list.LPDivergencePhysical;
 public class ObjectDivergePhysical extends QObject {
 
 	// base
-	private LPDivergencePhysical choices = addComponent(new LPDivergencePhysical("choices", this, true, SETTINGS_SLOT_START_36, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE.getLines()));
+	private LPDivergencePhysical choices = addComponent(new LPDivergencePhysical("choices", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE.getLines()));
 
 	public ObjectDivergePhysical(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.DIVERGE_PHYSICAL, parent, mandatory, editorSlot, editorIcon, editorDescription);

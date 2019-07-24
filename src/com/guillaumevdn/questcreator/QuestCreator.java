@@ -8,8 +8,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -409,6 +411,7 @@ public class QuestCreator extends GPlugin {
 	private boolean cameraModeLockView = false;
 	private List<BukkitTask> tasks = new ArrayList<BukkitTask>();
 	private int maxConcurrentQuestsPerPlayer = 1;
+	private Set<Integer> timeLimitReminderTimes = new HashSet<Integer>();
 
 	// get
 	/**
@@ -451,6 +454,13 @@ public class QuestCreator extends GPlugin {
 	 */
 	public int getMaxConcurrentQuestsPerPlayer() {
 		return maxConcurrentQuestsPerPlayer;
+	}
+
+	/**
+	 * @return the times (in seconds) where we should eventually remind the player of the time limits
+	 */
+	public Set<Integer> getTimeLimitReminderTimes() {
+		return timeLimitReminderTimes;
 	}
 
 	// methods
@@ -609,6 +619,13 @@ public class QuestCreator extends GPlugin {
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 		cameraModeLockView = getConfiguration().getBoolean("camera_mode_lock_view", false);
 		cameraModeRefreshTicks = getConfiguration().getLong("camera_mode_refresh_ticks", 5L);
+		timeLimitReminderTimes.clear();
+		for (String raw : getConfiguration().getList("time_limit_reminder", Utils.split(",", "1,2,3,4,5,10,15,30,60,180,300,600,900,1800,3000,6000", false))) {
+			Integer parsed = Utils.integerOrNull(raw);
+			if (parsed != null) {
+				timeLimitReminderTimes.add(parsed);
+			}
+		}
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);

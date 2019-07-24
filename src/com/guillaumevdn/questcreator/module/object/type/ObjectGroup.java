@@ -23,9 +23,9 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectGroup extends QObject {
 
 	// base
-	private PPInteger objectsRequired = addComponent(new PPInteger("objects_required", this, "9999", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START_36, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE.getLines()));
-	private PPStringList groupObjects = addComponent(new PPStringList("group_objects", this, Utils.emptyList(), true, SETTINGS_SLOT_START_36 + 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
-	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "false", false, SETTINGS_SLOT_START_36 + 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
+	private PPInteger objectsRequired = addComponent(new PPInteger("objects_required", this, "9999", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE.getLines()));
+	private PPStringList groupObjects = addComponent(new PPStringList("group_objects", this, Utils.emptyList(), true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
+	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "false", false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
 
 	public ObjectGroup(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.GROUP, parent, mandatory, editorSlot, editorIcon, editorDescription);

@@ -61,6 +61,9 @@ camera_mode_refresh_ticks: 5
 # Default : exclamation
 dynmap_quest_marker_icon: 'exclamation'
 
+# Times (in seconds) when we should remind the player of an object time limit (if the message/actionbar/title is configured)
+time_limit_reminder: [1,2,3,4,5,10,15,30,60,180,300,600,900,1800,3000,6000]
+
 # Disallowed commands for object SERVER_COMMANDS_PERFORM
 # Can be useful if you have a quest creation team
 disallowed_server_commands_perform:
