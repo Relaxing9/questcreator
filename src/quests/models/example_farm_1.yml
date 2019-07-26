@@ -29,6 +29,7 @@ max_concurrent_instances_queue: false
 # Default : minimum 1, maximum 1
 min_players: 1
 max_players: 1
+allow_coop_leave_until_remaining_coop: 1
 
 # Maximum times the player can complete the quest
 # Default : 1

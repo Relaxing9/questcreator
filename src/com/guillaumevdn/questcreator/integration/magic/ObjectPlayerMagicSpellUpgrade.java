@@ -21,9 +21,9 @@ import com.guillaumevdn.questcreator.module.object.EventObject;
 public class ObjectPlayerMagicSpellUpgrade extends EventObject<SpellUpgradeEvent> {
 
 	// base
-	private PPString spellId = addComponent(new PPString("spell_id", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MAGICSPELLIDLORE.getLines()));
-	private PPString wandId = addComponent(new PPString("wand_id", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MAGICWANDIDLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPString spellId = addComponent(new PPString("spell_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MAGICSPELLIDLORE.getLines()));
+	private PPString wandId = addComponent(new PPString("wand_id", this, null, true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MAGICWANDIDLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerMagicSpellUpgrade(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationMagic().OBJECT_PLAYER_MAGIC_SPELL_UPGRADE, SpellUpgradeEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

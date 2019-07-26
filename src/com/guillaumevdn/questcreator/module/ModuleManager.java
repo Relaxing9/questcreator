@@ -419,6 +419,11 @@ public class ModuleManager {
 			if (!showQuestProgress) return null;
 			ItemData item = model.getItemProgress().getParsedValue(parser);
 			ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_progress_" + quest.getModel().getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{detailed_progression}", quest.getDetailedProgression(false, false))), QCPerm.QUESTCREATOR_GUI_SEE_PROGRESS);
+			if (it != null && !quest.getLeader().equals(user.getInfo())) {
+				List<String> lore = it.getLore() == null ? Utils.emptyList() : it.getLore();
+				lore.addAll(QCLocale.MISC_QUESTCREATOR_COOPQUESTDESC.getLines("{leader}", quest.getLeader().toOfflinePlayer().getName()));
+				it.setLore(lore);
+			}
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
 				public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
@@ -426,23 +431,51 @@ public class ModuleManager {
 						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 					} else if (clickTypeStop != null && ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						if (!quest.getState().equals(QuestState.RUNNING)) {// not running
-							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " because it's not active");
-						} else if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
-							GLocale.MSG_GENERIC_NOPERMISSION.send(player, "{plugin}", QuestCreator.inst().getName());
-						} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
-							QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
-						} else {// cancel
-							new ConfirmGUI("item_confirm_cancelquest", "{quest}", quest.getModel().getName(player)) {
-								@Override
-								protected void onConfirm() {
-									quest.stop(StopCause.GUI_CANCEL, false, false, true);
-									gui.open(player);
+							QuestCreator.inst().error("Couldn't stop quest " + model.getId() + " for " + player.getName() + " (leader " + quest.getLeader().toStringName() + ") because it's not active");
+						} else {
+							// leader of the quest
+							if (quest.getLeader().equals(user.getInfo())) {
+								if (!QCPerm.QUESTCREATOR_GUI_STOP.has(player)) {// no permission
+									GLocale.MSG_GENERIC_NOPERMISSION.send(player, "{plugin}", QuestCreator.inst().getName());
+								} else if (QCPerm.QUESTCREATOR_ADMIN.has(player) ? false : (!quest.isUser(new UserInfo(player)) ? true : !quest.getModel().getAllowStop(parser))) {// can't stop
+									QCLocale.MSG_QUESTCREATOR_CANTSTOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
+								} else {// cancel
+									new ConfirmGUI("item_confirm_cancelquest", "{quest}", quest.getModel().getName(player)) {
+										@Override
+										protected void onConfirm() {
+											quest.stop(StopCause.GUI_CANCEL, false, false, true);
+											gui.open(player);
+										}
+										@Override
+										protected void onCancel() {
+											gui.open(player);
+										}
+									}.openOrConfirm(player, "enabled_for_quest_cancel");
 								}
-								@Override
-								protected void onCancel() {
-									gui.open(player);
+							}
+							// coop quest
+							else {
+								if (!QCPerm.QUESTCREATOR_GUI_QUITCOOP.has(player)) {// no permission
+									GLocale.MSG_GENERIC_NOPERMISSION.send(player, "{plugin}", QuestCreator.inst().getName());
+								} else {
+									int allowUntilCoop = quest.getModel().getAllowCoopLeaveUntilRemainingCoop(quest.getLeader().toPlayer());
+									if (quest.getCoopUsers().size() - 1 < allowUntilCoop) {
+										QCLocale.MSG_QUESTCREATOR_CANTLEAVECOOPQUEST.send(player, "{quest}", quest.getModel().getName(parser));
+									} else {// quit
+										new ConfirmGUI("item_confirm_quitcoopquest", "{quest}", quest.getModel().getName(player)) {
+											@Override
+											protected void onConfirm() {
+												quest.removeCoopUser(user.getInfo());
+												gui.open(player);
+											}
+											@Override
+											protected void onCancel() {
+												gui.open(player);
+											}
+										}.openOrConfirm(player, "enabled_for_quest_quitcoop");
+									}
 								}
-							}.open(player);
+							}
 						}
 					}
 					return true;
@@ -525,7 +558,7 @@ public class ModuleManager {
 										protected void onCancel() {
 											gui.open(player);
 										}
-									}.open(player);
+									}.openOrConfirm(player, "enabled_for_quest_start");
 								}
 							}
 							return true;

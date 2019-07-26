@@ -8,8 +8,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -40,6 +42,7 @@ import com.guillaumevdn.questcreator.commands.ArgMenu;
 import com.guillaumevdn.questcreator.commands.ArgProgress;
 import com.guillaumevdn.questcreator.commands.ArgReset;
 import com.guillaumevdn.questcreator.commands.ArgResetPool;
+import com.guillaumevdn.questcreator.commands.ArgResetnpcs;
 import com.guillaumevdn.questcreator.commands.ArgRoot;
 import com.guillaumevdn.questcreator.commands.ArgScoreboard;
 import com.guillaumevdn.questcreator.commands.ArgSetcompleted;
@@ -66,11 +69,13 @@ import com.guillaumevdn.questcreator.integration.mcmmo.McMMOIntegration;
 import com.guillaumevdn.questcreator.integration.mcrpg.McRPGIntegration;
 import com.guillaumevdn.questcreator.integration.mmoitems.MMOItemsIntegration;
 import com.guillaumevdn.questcreator.integration.mythicmobs.MythicMobsIntegration;
+import com.guillaumevdn.questcreator.integration.nuvotifier.NuVotifierIntegration;
 import com.guillaumevdn.questcreator.integration.phatloots.PhatLootsIntegration;
 import com.guillaumevdn.questcreator.integration.placeholderapi.PlaceholderAPIIntegration;
 import com.guillaumevdn.questcreator.integration.quantumrpg.QuantumRPGIntegration;
 import com.guillaumevdn.questcreator.integration.racesofthana.RacesOfThanaIntegration;
 import com.guillaumevdn.questcreator.integration.skillapi.SkillAPIIntegration;
+import com.guillaumevdn.questcreator.integration.votingplugin.VotingPluginIntegration;
 import com.guillaumevdn.questcreator.integration.worldedit.WorldEditIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration;
 import com.guillaumevdn.questcreator.integration.worldguard.WorldGuardIntegration113;
@@ -149,11 +154,13 @@ public class QuestCreator extends GPlugin {
 	private McRPGIntegration integrationMcRPG = null;
 	private MMOItemsIntegration integrationMMOItems = null;
 	private MythicMobsIntegration integrationMythicMobs = null;
+	private NuVotifierIntegration integrationNuVotifier = null;
 	private PhatLootsIntegration integrationPhatLoots = null;
 	private PlaceholderAPIIntegration integrationPlaceholderAPI = null;
 	private QuantumRPGIntegration integrationQuantumRPG = null;
 	private RacesOfThanaIntegration integrationRacesOfThana = null;
 	private SkillAPIIntegration integrationSkillAPI = null;
+	private VotingPluginIntegration integrationVotingPlugin = null;
 	private WorldEditIntegration integrationWorldEdit = null;
 	private WorldGuardIntegration integrationWorldGuard = null;
 
@@ -265,6 +272,14 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationMythicMobs(MythicMobsIntegration integrationMythicMobs) {
 		this.integrationMythicMobs = integrationMythicMobs;
 	}
+	
+	public NuVotifierIntegration getIntegrationNuVotifier() {
+		return integrationNuVotifier;
+	}
+	
+	public void setIntegrationNuVotifier(NuVotifierIntegration integrationNuVotifier) {
+		this.integrationNuVotifier = integrationNuVotifier;
+	}
 
 	public PhatLootsIntegration getIntegrationPhatLoots() {
 		return integrationPhatLoots;
@@ -305,6 +320,14 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationSkillAPI(SkillAPIIntegration integrationSkillAPI) {
 		this.integrationSkillAPI = integrationSkillAPI;
 	}
+	
+	public VotingPluginIntegration getIntegrationVotingPlugin() {
+		return integrationVotingPlugin;
+	}
+	
+	public void setIntegrationVotingPlugin(VotingPluginIntegration integrationVotingPlugin) {
+		this.integrationVotingPlugin = integrationVotingPlugin;
+	}
 
 	public WorldEditIntegration getIntegrationWorldEdit() {
 		return integrationWorldEdit;
@@ -337,11 +360,13 @@ public class QuestCreator extends GPlugin {
 		registerPluginIntegration("McRPG", McRPGIntegration.class);
 		registerPluginIntegration("MMOItems", MMOItemsIntegration.class);
 		registerPluginIntegration("MythicMobs", MythicMobsIntegration.class);
+		registerPluginIntegration("NuVotifier", NuVotifierIntegration.class);
 		registerPluginIntegration("PhatLoots", PhatLootsIntegration.class);
 		registerPluginIntegration("PlaceholderAPI", PlaceholderAPIIntegration.class);
 		registerPluginIntegration("QuantumRPG", QuantumRPGIntegration.class);
 		registerPluginIntegration("RacesOfThana", RacesOfThanaIntegration.class);
 		registerPluginIntegration("SkillAPI", SkillAPIIntegration.class);
+		registerPluginIntegration("VotingPlugin", VotingPluginIntegration.class);
 		registerPluginIntegration("WorldEdit", WorldEditIntegration.class);
 		registerPluginIntegration("WorldGuard", ServerVersion.IS_1_13 ? WorldGuardIntegration113.class : WorldGuardIntegrationLegacy.class);
 	}
@@ -409,6 +434,7 @@ public class QuestCreator extends GPlugin {
 	private boolean cameraModeLockView = false;
 	private List<BukkitTask> tasks = new ArrayList<BukkitTask>();
 	private int maxConcurrentQuestsPerPlayer = 1;
+	private Set<Integer> timeLimitReminderTimes = new HashSet<Integer>();
 
 	// get
 	/**
@@ -451,6 +477,13 @@ public class QuestCreator extends GPlugin {
 	 */
 	public int getMaxConcurrentQuestsPerPlayer() {
 		return maxConcurrentQuestsPerPlayer;
+	}
+
+	/**
+	 * @return the times (in seconds) where we should eventually remind the player of the time limits
+	 */
+	public Set<Integer> getTimeLimitReminderTimes() {
+		return timeLimitReminderTimes;
 	}
 
 	// methods
@@ -609,6 +642,13 @@ public class QuestCreator extends GPlugin {
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 		cameraModeLockView = getConfiguration().getBoolean("camera_mode_lock_view", false);
 		cameraModeRefreshTicks = getConfiguration().getLong("camera_mode_refresh_ticks", 5L);
+		timeLimitReminderTimes.clear();
+		for (String raw : getConfiguration().getList("time_limit_reminder", Utils.split(",", "1,2,3,4,5,10,15,30,60,180,300,600,900,1800,3000,6000", false))) {
+			Integer parsed = Utils.integerOrNull(raw);
+			if (parsed != null) {
+				timeLimitReminderTimes.add(parsed);
+			}
+		}
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
@@ -807,6 +847,7 @@ public class QuestCreator extends GPlugin {
 		root.addChild(new ArgVariable());
 		root.addChild(new ArgSetcompleted());
 		root.addChild(new ArgReset());
+		root.addChild(new ArgResetnpcs());
 		root.addChild(new ArgResetPool());
 		root.addChild(new ArgGoto());
 		root.addChild(new ArgList());

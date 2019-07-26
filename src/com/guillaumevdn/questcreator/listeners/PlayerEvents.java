@@ -206,7 +206,7 @@ public class PlayerEvents implements Listener {
 					@Override
 					protected void onCancel() {
 					}
-				}.open(player);
+				}.openOrConfirm(player, "enabled_for_quest_cancel");
 			}
 			// not cancelling
 			else {
@@ -271,7 +271,7 @@ public class PlayerEvents implements Listener {
 					@Override
 					protected void onCancel() {
 					}
-				}.open(player);
+				}.openOrConfirm(player, "enabled_for_quest_cancel");
 			}
 			// not cancelling
 			else {
@@ -364,7 +364,7 @@ public class PlayerEvents implements Listener {
 						@Override
 						protected void onCancel() {
 						}
-					}.open(player);
+					}.openOrConfirm(player, "enabled_for_quest_cancel");
 				}
 				// not cancelling
 				else {

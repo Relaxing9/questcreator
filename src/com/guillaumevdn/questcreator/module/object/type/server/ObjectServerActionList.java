@@ -37,7 +37,7 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerComma
 public class ObjectServerActionList extends TimerObject {
 
 	// base
-	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
 
 	public ObjectServerActionList(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ACTION_LIST, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -94,10 +94,10 @@ public class ObjectServerActionList extends TimerObject {
 		}
 		// next action
 		String rawAction = rawActions.get(index);
-		String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
-		String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
-		progress.alterCurrent(1D);// increment index
 		try {
+			String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
+			String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
+			progress.alterCurrent(1D);// increment index
 			// action 'WAIT [seconds]'
 			if (action.equals("WAIT")) {
 				int waitingSeconds = Integer.parseInt(parameters);
@@ -223,6 +223,7 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					quest.setCurrentIndividualBranch(individual, newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -231,6 +232,7 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					BranchProgression newBranchProgress = new BranchProgression(quest, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
+					newBranchProgress.setEnded(false);
 					quest.setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -244,7 +246,7 @@ public class ObjectServerActionList extends TimerObject {
 				if (individual != null) {
 					if (quest.getCurrentIndividualBranchesIds(individual).contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentIndividualBranch(individual, branchId);
-						branchProgression.end();
+						branchProgression.setEnded(true);
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "STOPPED BRANCH");
 					} else {
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");
@@ -254,7 +256,7 @@ public class ObjectServerActionList extends TimerObject {
 				else {
 					if (quest.getCurrentBranchesIds().contains(branchId)) {
 						BranchProgression branchProgression = quest.getCurrentBranch(branchId);
-						branchProgression.end();
+						branchProgression.setEnded(true);
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "STOPPED BRANCH");
 					} else {
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");

@@ -21,8 +21,8 @@ import com.sucy.skill.api.event.PlayerSkillUpgradeEvent;
 public class ObjectPlayerSkillAPIUpgrade extends EventObject<PlayerSkillUpgradeEvent> {
 
 	// base
-	private PPString skillName = addComponent(new PPString("skill_name", this, null, false, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPString skillName = addComponent(new PPString("skill_name", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerSkillAPIUpgrade(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationSkillAPI().OBJECT_PLAYER_SKILLAPI_UPGRADE, PlayerSkillUpgradeEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

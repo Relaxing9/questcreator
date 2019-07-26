@@ -18,25 +18,27 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.NpcObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
 // TODO : lots of objects in 'server_actions_list' (rename to 'SERVER_OBJECTS_LIST'), npc actions and also blocks
-public class ObjectServerNpcShow extends TimerObject {
+public class ObjectServerNpcShow extends TimerObject implements NpcObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
 
 	public ObjectServerNpcShow(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_NPC_SHOW, parent, mandatory, editorSlot, editorIcon, editorDescription);
 	}
 
 	// get
-	public PPInteger getNpc() {
+	public PPInteger getNpcId() {
 		return npc;
 	}
 
-	public Integer getNpc(Player parser) {
+	@Override
+	public Integer getNpcId(Player parser) {
 		return npc.getParsedValue(parser);
 	}
 
@@ -48,10 +50,10 @@ public class ObjectServerNpcShow extends TimerObject {
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
-		final Integer npcId = getNpc(leader);
+		final Integer npcId = getNpcId(leader);
 		// unknown npc
 		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
-			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+			logError("NPC with id " + getNpcId().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return CallResult.COMPLETE;
 		}
 		// progress conditions
@@ -59,7 +61,7 @@ public class ObjectServerNpcShow extends TimerObject {
 			return CallResult.NONE;
 		}
 		// progress
-	// for all users
+		// for all users
 		for (final UserInfo info : affectedUsers) {
 			new GUserOperator(info) {
 				@Override

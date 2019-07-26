@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerTitleSend extends TimerObject {
 
 	// base
-	private CPTitle title = addComponent(new CPTitle("title", this, true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
+	private CPTitle title = addComponent(new CPTitle("title", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
 
 	public ObjectServerTitleSend(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_TITLE_SEND, parent, mandatory, editorSlot, editorIcon, editorDescription);

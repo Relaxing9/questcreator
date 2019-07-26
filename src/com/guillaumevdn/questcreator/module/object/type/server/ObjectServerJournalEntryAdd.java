@@ -24,9 +24,9 @@ import com.guillaumevdn.questcreator.util.JournalEntry;
 public class ObjectServerJournalEntryAdd extends TimerObject {
 
 	// base
-	private PPString entryId = addComponent(new PPString("entry_id", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYIDLORE.getLines()));
-	private PPString entryTitle = addComponent(new PPString("entry_title", this, null, true, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYTITLELORE.getLines()));
-	private PPString entryDetail = addComponent(new PPString("entry_detail", this, null, false, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYDETAILLORE.getLines()));
+	private PPString entryId = addComponent(new PPString("entry_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYIDLORE.getLines()));
+	private PPString entryTitle = addComponent(new PPString("entry_title", this, null, true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYTITLELORE.getLines()));
+	private PPString entryDetail = addComponent(new PPString("entry_detail", this, null, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ENTRYDETAILLORE.getLines()));
 
 	public ObjectServerJournalEntryAdd(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_JOURNAL_ENTRY_ADD, parent, mandatory, editorSlot, editorIcon, editorDescription);

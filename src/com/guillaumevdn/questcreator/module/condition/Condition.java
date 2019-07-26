@@ -32,6 +32,7 @@ public abstract class Condition extends ContainerParseable {
 	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 1, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE.getLines()));
 	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
 	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
+	private PPEnum<ConditionErrorMessageType> errorMessageType = addComponent(new PPEnum<ConditionErrorMessageType>("error_message_type", this, ConditionErrorMessageType.LIST.name(), ConditionErrorMessageType.class, "error message type", false, 4, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE.getLines()));
 
 	public Condition(String id, ConditionType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "condition", mandatory, editorSlot, editorIcon, editorDescription);
@@ -67,6 +68,14 @@ public abstract class Condition extends ContainerParseable {
 		return errorMessage.getParsedValue(parser);
 	}
 
+	public PPEnum<ConditionErrorMessageType> getErrorMessageType() {
+		return errorMessageType;
+	}
+
+	public ConditionErrorMessageType getErrorMessageType(Player parser) {
+		return errorMessageType.getParsedValue(parser);
+	}
+
 	// clone
 	protected Condition() {
 		super();
@@ -82,14 +91,14 @@ public abstract class Condition extends ContainerParseable {
 	/**
 	 * @param player the player to check
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @return true if the player has the condition
 	 */
 	public abstract boolean isValid(Player player, Player parser, Quest quest);
 
 	/**
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @param the players to check
 	 * @return true if all the players have the condition
 	 */
@@ -106,14 +115,14 @@ public abstract class Condition extends ContainerParseable {
 	 * Take the condition if applicable
 	 * @param player the player
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 */
 	public abstract void take(Player player, Player parser, Quest quest);
 
 	/**
 	 * Take the condition if applicable
 	 * @param parser the parsing player
-	 * @param quest TODO
+	 * @param quest the quest
 	 * @param player the players
 	 */
 	public void take(Collection<? extends Player> players, Player parser, Quest quest) {

@@ -22,7 +22,7 @@ public class LPTimeFrame extends ListParseable<TimeFrame> {
 		// create data
 		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
 		// create
-		TimeFrame element = TimeFrameType.DAILY.createNew(elementId, getParent(), data, false, false, -1, getEditorIcon(), null);
+		TimeFrame element = TimeFrameType.DAILY.createNew(elementId, this, data, false, false, -1, getEditorIcon(), null);
 		// load, add and return
 		element.load(data);
 		addElement(element);

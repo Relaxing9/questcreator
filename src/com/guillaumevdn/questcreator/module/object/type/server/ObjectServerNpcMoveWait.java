@@ -25,19 +25,20 @@ import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.object.NpcObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
 
-public class ObjectServerNpcMoveWait extends TimerObject {
+public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private PPInteger pathfindingStep = addComponent(new PPInteger("pathfinder_step", this, "1", 1, 8, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSTEPLORE.getLines()));
-	private PPInteger pathfindingSpeed = addComponent(new PPInteger("pathfinder_speed", this, "50", 1, Integer.MAX_VALUE, false, 20, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSPEEDLORE.getLines()));
-	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, 21, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
-	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, 22, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
-	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
-	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger pathfindingStep = addComponent(new PPInteger("pathfinder_step", this, "1", 1, 8, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSTEPLORE.getLines()));
+	private PPInteger pathfindingSpeed = addComponent(new PPInteger("pathfinder_speed", this, "50", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSPEEDLORE.getLines()));
+	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
+	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
+	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
+	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 6, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
 	private transient Map<Quest, GroupNavigator> navigators = null;
 
 	public ObjectServerNpcMoveWait(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
@@ -45,11 +46,12 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 	}
 
 	// get
-	public PPInteger getNpc() {
+	public PPInteger getNpcId() {
 		return npc;
 	}
 
-	public Integer getNpc(Player parser) {
+	@Override
+	public Integer getNpcId(Player parser) {
 		return npc.getParsedValue(parser);
 	}
 
@@ -125,10 +127,10 @@ public class ObjectServerNpcMoveWait extends TimerObject {
 			// progress
 			Player leader = quest.getLeader().toPlayer();
 			List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
-			Integer npcId = getNpc(leader);
+			Integer npcId = getNpcId(leader);
 			// unknown npc
 			if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
-				logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
+				logError("NPC with id " + getNpcId().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 				return CallResult.COMPLETE;
 			}
 			// invalid data

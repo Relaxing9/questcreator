@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerPlayerDamage extends TimerObject {
 
 	// base
-	private PPDouble amount = addComponent(new PPDouble("amount", this, "1", 1d, Double.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPDouble amount = addComponent(new PPDouble("amount", this, "1", 1d, Double.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectServerPlayerDamage(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_PLAYER_DAMAGE, parent, mandatory, editorSlot, editorIcon, editorDescription);

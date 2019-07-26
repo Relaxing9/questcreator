@@ -26,8 +26,8 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 public class ObjectRandom extends TimerObject {
 
 	// base
-	private PPStringList random = addComponent(new PPStringList("random", this, null, true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMOBJECTSLORE.getLines()));
-	private PPGoto allDoneGoto = addComponent(new PPGoto("all_done_goto", this, null, false, 19, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMALLDONEGOTOLORE.getLines()));
+	private PPStringList random = addComponent(new PPStringList("random", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMOBJECTSLORE.getLines()));
+	private PPGoto allDoneGoto = addComponent(new PPGoto("all_done_goto", this, null, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMALLDONEGOTOLORE.getLines()));
 
 	public ObjectRandom(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.RANDOM, parent, mandatory, editorSlot, editorIcon, editorDescription);

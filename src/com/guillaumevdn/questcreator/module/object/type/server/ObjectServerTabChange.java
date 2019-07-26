@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerTabChange extends TimerObject {
 
 	// base
-	private CPTab tab = addComponent(new CPTab("tab", this, true, 18, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
+	private CPTab tab = addComponent(new CPTab("tab", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TITLELORE.getLines()));
 
 	public ObjectServerTabChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_TAB_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);

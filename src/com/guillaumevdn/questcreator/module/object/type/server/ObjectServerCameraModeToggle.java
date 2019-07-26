@@ -21,7 +21,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerCameraModeToggle extends TimerObject {
 
 	// base
-	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
+	private PPBoolean toggle = addComponent(new PPBoolean("toggle", this, "false", true, SETTINGS_SLOT_START, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CAMERATOGGLELORE.getLines()));
 
 	public ObjectServerCameraModeToggle(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_CAMERA_MODE_TOGGLE, parent, mandatory, editorSlot, editorIcon, editorDescription);

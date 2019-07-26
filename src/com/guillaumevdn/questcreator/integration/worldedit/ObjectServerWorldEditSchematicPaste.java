@@ -22,7 +22,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 
 	// base
-	private PPString schematicFile = addComponent(new PPString("schematic_file", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
+	private PPString schematicFile = addComponent(new PPString("schematic_file", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
 
 	public ObjectServerWorldEditSchematicPaste(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationWorldEdit().OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE, parent, mandatory, editorSlot, editorIcon, editorDescription);

@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectPlayerWait extends TimerObject {
 
 	// base
-	private PPInteger time = addComponent(new PPInteger("time", this, "1", 1, Integer.MAX_VALUE, false, 18, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELORE.getLines()));
+	private PPInteger time = addComponent(new PPInteger("time", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELORE.getLines()));
 
 	public ObjectPlayerWait(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_WAIT, parent, mandatory, editorSlot, editorIcon, editorDescription);

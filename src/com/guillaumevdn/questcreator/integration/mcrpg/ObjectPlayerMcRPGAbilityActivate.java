@@ -22,8 +22,8 @@ import us.eunoians.mcrpg.api.events.mcrpg.AbilityActivateEvent;
 public class ObjectPlayerMcRPGAbilityActivate extends EventObject<AbilityActivateEvent> {
 
 	// base
-	private PPString skillName = addComponent(new PPString("skill_name", this, null, true, 18, EditorGUI.ICON_SKILL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPString skillName = addComponent(new PPString("skill_name", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_SKILL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerMcRPGAbilityActivate(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationMcRPG().OBJECT_PLAYER_MCRPG_ABILITY_ACTIVATE, AbilityActivateEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

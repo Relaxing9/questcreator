@@ -20,6 +20,7 @@ import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.module.condition.ConditionErrorMessageType;
 import com.guillaumevdn.questcreator.util.parseable.list.LPCondition;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
@@ -116,7 +117,17 @@ public class CPConditions extends ContainerParseable {
 					for (Condition condition : conditions.getElements().values()) {
 						Text message = condition.getErrorMessage(leader);
 						if (message != null) {
-							message.send(allPlayers);
+							if (ConditionErrorMessageType.RANDOM.equals(condition.getErrorMessageType(leader))) {
+								List<String> lines = message.getLines();
+								if (!lines.isEmpty()) {
+									String line = Utils.random(lines);
+									for (Player pl : allPlayers) {
+										pl.sendMessage(line);
+									}
+								}
+							} else {
+								message.send(allPlayers);
+							}
 						}
 					}
 				}

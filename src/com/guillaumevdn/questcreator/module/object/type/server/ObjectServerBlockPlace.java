@@ -27,8 +27,8 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerBlockPlace extends TimerObject {
 
 	// base
-	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, 18, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
-	private PPInteger randomMaxAmount = addComponent(new PPInteger("random_max_amount", this, "-1", -1, Integer.MAX_VALUE, false, 19, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT.getLines()));
+	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
+	private PPInteger randomMaxAmount = addComponent(new PPInteger("random_max_amount", this, "-1", -1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT.getLines()));
 
 	public ObjectServerBlockPlace(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_BLOCK_PLACE, parent, mandatory, editorSlot, editorIcon, editorDescription);

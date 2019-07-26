@@ -45,13 +45,13 @@ public class ObjectServerFireworkSpawn extends TimerObject {
 	}
 
 	// base
-	private PPEnum<FireworkEffect.Type> fireworkType = addComponent(new PPEnum<FireworkEffect.Type>("firework.type", this, FireworkEffect.Type.CREEPER.name(), FireworkEffect.Type.class, "firework effect", false, 18, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
-	private PPString fireworkColor = addComponent(new PPString("firework.color", this, "AQUA", false, 19, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COLORLORE.getLines()));
-	private PPString fireworkFadeColor = addComponent(new PPString("firework.fade_color", this, "BLUE", false, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FADECOLORLORE.getLines()));
-	private PPBoolean fireworkFlicker = addComponent(new PPBoolean("firework.flicker", this, "true", false, 21, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FLICKERLORE.getLines()));
-	private PPBoolean fireworkTrail = addComponent(new PPBoolean("firework.trail", this, "true", false, 22, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TRAILLORE.getLines()));
-	private PPInteger fireworkPower = addComponent(new PPInteger("firework.power", this, "1", 0, Integer.MAX_VALUE, false, 23, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, 24, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<FireworkEffect.Type> fireworkType = addComponent(new PPEnum<FireworkEffect.Type>("firework.type", this, FireworkEffect.Type.CREEPER.name(), FireworkEffect.Type.class, "firework effect", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
+	private PPString fireworkColor = addComponent(new PPString("firework.color", this, "AQUA", false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COLORLORE.getLines()));
+	private PPString fireworkFadeColor = addComponent(new PPString("firework.fade_color", this, "BLUE", false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FADECOLORLORE.getLines()));
+	private PPBoolean fireworkFlicker = addComponent(new PPBoolean("firework.flicker", this, "true", false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FLICKERLORE.getLines()));
+	private PPBoolean fireworkTrail = addComponent(new PPBoolean("firework.trail", this, "true", false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TRAILLORE.getLines()));
+	private PPInteger fireworkPower = addComponent(new PPInteger("firework.power", this, "1", 0, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_FIREWORKPOWERLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 6, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectServerFireworkSpawn(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_FIREWORK_SPAWN, parent, mandatory, editorSlot, editorIcon, editorDescription);

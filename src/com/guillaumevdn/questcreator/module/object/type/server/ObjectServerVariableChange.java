@@ -26,9 +26,9 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerVariableChange extends TimerObject {
 
 	// base
-	private PPString variable = addComponent(new PPString("variable", this, null, true, 18, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE.getLines()));
-	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-	private PPString value = addComponent(new PPString("value", this, null, true, 20, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VALUELORE.getLines()));
+	private PPString variable = addComponent(new PPString("variable", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "ADD", Operation.class, "operation", false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPString value = addComponent(new PPString("value", this, null, true, SETTINGS_SLOT_START + 2, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_VALUELORE.getLines()));
 
 	public ObjectServerVariableChange(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_VARIABLE_CHANGE, parent, mandatory, editorSlot, editorIcon, editorDescription);
