@@ -439,6 +439,18 @@ public class QCLocale {
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7Ha reiniciado su historial de la misión para")
 			);
 
+	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCS = new Text(
+			"MSG_QUESTCREATOR_RESETQUESTNPCS", file,
+			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs &c{quest} &7for &c{player}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé les NPCs de la quête &c{quest} &7pour &c{player}&7."
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCSBY = new Text(
+			"MSG_QUESTCREATOR_RESETQUESTNPCSBY", file,
+			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest NPCs for &c{quest}&7.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre NPCs pour la quête &c{quest}&7."
+			);
+
 	public static final Text MSG_QUESTCREATOR_RESETPOOL = new Text(
 			"MSG_QUESTCREATOR_RESETPOOL", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest pool history &c{pool} &7for &c{player}&7.",
@@ -493,6 +505,18 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Missões >> &c{player} &7reinicializou seu histórico de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu historial de misión")
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETALLNPCS = new Text(
+			"MSG_QUESTCREATOR_RESETALLNPCS", file,
+			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs for &c{player}&7.",
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé les NPCs de quêtes &7pour &c{player}&7."
+			);
+
+	public static final Text MSG_QUESTCREATOR_RESETALLNPCSBY = new Text(
+			"MSG_QUESTCREATOR_RESETALLNPCSBY", file,
+			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest history.",
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de quêtes."
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOLALL = new Text(
@@ -636,7 +660,7 @@ public class QCLocale {
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已显示你的任务计分版。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Tu lista de puntajes de misiones ahora está activado")
 			);
-	
+
 	public static final Text MSG_QUESTCREATOR_STATS = new Text(
 			"MSG_QUESTCREATOR_STATS", file,
 			"en_US", Utils.asList("&2QuestCreator >> Statistics ({player}) :", "&aActive quests : &7{active_quests}", "&aCompleted quests : &7{completed_quests}"),
@@ -2103,7 +2127,7 @@ public class QCLocale {
 			"fr_FR", Utils.asList("&7Mode actuel : &elocal (la configuration des conditions", "&e se trouve dans ce fichier", "", "&c&lCette action est irréversible", "&cClic pour passer aux IDs référencés (les conditions seront enregistrées", "&c dans conditions.yml et seulement référencées ici)", "&cLes conditions locales ici seront copié/collées dans", "&c conditions.yml et référencées ici"),
 			"es_ES", Utils.asList("&7Modo actual: &elocal (las condiciones son registradas en este archivo)", "", "&c&lEsta acción es irreversible!", "&cClick para cambiar las Ids referenciadas (las condiciones serán registradas", "&c en conditions.yml, y referenciadas aquí))", "&c Cualquier condición local será copiada y pegada en conditions.yml", "&c y referenciada aquí.")
 			);
-	
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE", file,
 			"en_US", Utils.asList("&7Type of condition"),

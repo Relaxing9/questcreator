@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 
 import com.guillaumevdn.questcreator.data.Quest;
 
-public interface DistanceQObject {
+public interface DistanceObject {
 
 	public double getDistance(Quest quest, List<Player> affected);
 

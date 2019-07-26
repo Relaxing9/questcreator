@@ -2,7 +2,9 @@ package com.guillaumevdn.questcreator.module.model;
 
 import java.io.File;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -34,6 +36,8 @@ import com.guillaumevdn.questcreator.module.QuestSaving;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionErrorMessageType;
+import com.guillaumevdn.questcreator.module.object.NpcObject;
+import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
@@ -375,6 +379,50 @@ public class Model extends ContainerParseable {
 
 	public LPQObject getCancelObjects() {
 		return cancelObjects;
+	}
+
+	public Set<Integer> getAllReferencedNpcs(Player parser) {
+		// branches
+		Set<Integer> ids = new HashSet<Integer>();
+		for (Branch branch : branches.getElements().values()) {
+			for (QObject object : branch.getObjects().getElements().values()) {
+				if (object instanceof NpcObject) {
+					Integer id = ((NpcObject) object).getNpcId(parser);
+					if (id != null) {
+						ids.add(id);
+					}
+				}
+			}
+		}
+		// success objects
+		for (QObject object : successObjects.getElements().values()) {
+			if (object instanceof NpcObject) {
+				Integer id = ((NpcObject) object).getNpcId(parser);
+				if (id != null) {
+					ids.add(id);
+				}
+			}
+		}
+		// fail objects
+		for (QObject object : failObjects.getElements().values()) {
+			if (object instanceof NpcObject) {
+				Integer id = ((NpcObject) object).getNpcId(parser);
+				if (id != null) {
+					ids.add(id);
+				}
+			}
+		}
+		// cancel objects
+		for (QObject object : cancelObjects.getElements().values()) {
+			if (object instanceof NpcObject) {
+				Integer id = ((NpcObject) object).getNpcId(parser);
+				if (id != null) {
+					ids.add(id);
+				}
+			}
+		}
+		// done
+		return ids;
 	}
 
 	/**

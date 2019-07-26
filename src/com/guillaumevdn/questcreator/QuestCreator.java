@@ -42,6 +42,7 @@ import com.guillaumevdn.questcreator.commands.ArgMenu;
 import com.guillaumevdn.questcreator.commands.ArgProgress;
 import com.guillaumevdn.questcreator.commands.ArgReset;
 import com.guillaumevdn.questcreator.commands.ArgResetPool;
+import com.guillaumevdn.questcreator.commands.ArgResetnpcs;
 import com.guillaumevdn.questcreator.commands.ArgRoot;
 import com.guillaumevdn.questcreator.commands.ArgScoreboard;
 import com.guillaumevdn.questcreator.commands.ArgSetcompleted;
@@ -846,6 +847,7 @@ public class QuestCreator extends GPlugin {
 		root.addChild(new ArgVariable());
 		root.addChild(new ArgSetcompleted());
 		root.addChild(new ArgReset());
+		root.addChild(new ArgResetnpcs());
 		root.addChild(new ArgResetPool());
 		root.addChild(new ArgGoto());
 		root.addChild(new ArgList());

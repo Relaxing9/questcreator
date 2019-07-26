@@ -52,7 +52,7 @@ import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.StopCause;
 import com.guillaumevdn.questcreator.module.model.Branch;
 import com.guillaumevdn.questcreator.module.model.Model;
-import com.guillaumevdn.questcreator.module.object.DistanceQObject;
+import com.guillaumevdn.questcreator.module.object.DistanceObject;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.QObjectType.Category;
@@ -1243,8 +1243,8 @@ public class Quest extends DataElement {
 				if (currentObjectiveName != null) {
 					ObjectProgression objectProgress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (objectProgress != null) {// has progression
-						if (active.getB() instanceof DistanceQObject) {// distance object
-							DistanceQObject distanceObject = (DistanceQObject) active.getB();
+						if (active.getB() instanceof DistanceObject) {// distance object
+							DistanceObject distanceObject = (DistanceObject) active.getB();
 							currentObjectiveProgress = Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)));
 							currentObjectiveGoal = "-";
 						} else {// regular object
@@ -1310,8 +1310,8 @@ public class Quest extends DataElement {
 				if (progressNameSetting == null && !admin) {
 					detailedProgression.addAll(QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSECRET.getLines());
 				} else {
-					if (object instanceof DistanceQObject) {
-						DistanceQObject distanceObject = (DistanceQObject) object;
+					if (object instanceof DistanceObject) {
+						DistanceObject distanceObject = (DistanceObject) object;
 						Text msg = scoreboard ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCESCOREBOARD : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCE;
 						List<String> progressName = Utils.separateSentence(progressNameSetting == null ? object.getType().getId() : progressNameSetting, QuestCreator.inst().getConfiguration().getInt("progress_name_line_length_limit", 50), msg.getLine().substring(0, msg.getLine().indexOf('{')));
 						detailedProgression.addAll(msg.getLines(
@@ -1359,8 +1359,8 @@ public class Quest extends DataElement {
 				else {
 					ObjectProgression objectProgress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (objectProgress != null) {// has progression
-						if (active.getB() instanceof DistanceQObject) {// distance object
-							DistanceQObject distanceObject = (DistanceQObject) active.getB();
+						if (active.getB() instanceof DistanceObject) {// distance object
+							DistanceObject distanceObject = (DistanceObject) active.getB();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
 									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)))).get(0);
@@ -1414,8 +1414,8 @@ public class Quest extends DataElement {
 				else {
 					ObjectProgression objectProgress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (objectProgress != null) {// has progression
-						if (active.getB() instanceof DistanceQObject) {// distance object
-							DistanceQObject distanceObject = (DistanceQObject) active.getB();
+						if (active.getB() instanceof DistanceObject) {// distance object
+							DistanceObject distanceObject = (DistanceObject) active.getB();
 							detailedProgression = QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR.getLines(
 									"{objective_detail_name}", progressNameSetting,
 									"{objective_detail_progress}", Utils.round(distanceObject.getDistance(this, active.getA().getAllowedOnlinePlayers(this, active.getB(), leader)))).get(0);
