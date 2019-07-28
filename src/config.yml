@@ -99,6 +99,7 @@ gui:
     enabled_for_quest_start: true
     enabled_for_quest_cancel: true
     enabled_for_quest_quitcoop: true
+    close_gui_after_quest_start: false
     size: 9
     name: 'Confirm action'
     items: []

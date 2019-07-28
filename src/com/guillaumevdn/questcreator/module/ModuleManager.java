@@ -551,7 +551,11 @@ public class ModuleManager {
 										@Override
 										protected void onConfirm() {
 											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
-												gui.open(player);
+												if (QuestCreator.inst().getConfiguration().getBoolean("gui.confirm_gui.close_gui_after_quest_start", false)) {
+													player.closeInventory();
+												} else {
+													gui.open(player);
+												}
 											}
 										}
 										@Override
