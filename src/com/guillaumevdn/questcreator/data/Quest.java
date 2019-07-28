@@ -232,6 +232,9 @@ public class Quest extends DataElement {
 		if (lastPlayerObject == null) {
 			lastPlayerObject = new Pair<String, String>(null, null);
 			mustSave();
+		} else if (!currentBranches.containsKey(lastPlayerObject.getA())) {
+			lastPlayerObject = new Pair<String, String>(null, null);
+			mustSave();
 		}
 		return lastPlayerObject;
 	}
@@ -713,6 +716,11 @@ public class Quest extends DataElement {
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
 					newBranchProgress.setEnded(false);
 					setCurrentIndividualBranch(individual, newBranchProgress);
+					// set current branch
+					Map<String, BranchProgression> map = currentIndividualBranches.get(individual);
+					if (map != null) {
+						map.remove(activeBranch.getBranchId());
+					}
 				}
 				// general
 				else {
@@ -722,6 +730,8 @@ public class Quest extends DataElement {
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
 					newBranchProgress.setEnded(false);
 					setCurrentBranch(newBranchProgress);
+					// set current branch
+					currentBranches.remove(activeBranch.getBranchId());
 				}
 				return ApplyGotoResult.BRANCH;
 			}
