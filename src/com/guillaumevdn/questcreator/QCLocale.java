@@ -215,7 +215,8 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_CANTMODIFYITEM = new Text(
 			"MSG_QUESTCREATOR_CANTMODIFYITEM", file,
 			"en_US", "&6QuestCreator >> &7You can't modify this quest item.",
-			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas modifier cet item de quête."
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas modifier cet item de quête.",
+			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes modificar este item de la misión.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPOOLTOKEN = new Text(
@@ -396,7 +397,8 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_CANTLEAVECOOPQUEST = new Text(
 			"MSG_QUESTCREATOR_CANTLEAVECOOPQUEST", file,
 			"en_US", "&6QuestCreator >> &7You can't leave coop quest &c{quest}&7, otherwise it wouldn't have enough players. Ask the quest leader to stop it.",
-			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas quitter la quête en coopération &c{quest}&7, sinon elle n'aurait pas assez de joueurs. Demandez au leader de la quête de l'arrêter."
+			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas quitter la quête en coopération &c{quest}&7, sinon elle n'aurait pas assez de joueurs. Demandez au leader de la quête de l'arrêter.",
+			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes salir de la misión &c{quest}&7, de lo contrario")
 			);
 
 	public static final Text MSG_QUESTCREATOR_STOPQUEST = new Text(
@@ -442,13 +444,15 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCS = new Text(
 			"MSG_QUESTCREATOR_RESETQUESTNPCS", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs &c{quest} &7for &c{player}&7.",
-			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé les NPCs de la quête &c{quest} &7pour &c{player}&7."
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé les NPCs de la quête &c{quest} &7pour &c{player}&7.",
+			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado la misión por NPCs &c{quest} &7para &c{player}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCSBY = new Text(
 			"MSG_QUESTCREATOR_RESETQUESTNPCSBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest NPCs for &c{quest}&7.",
-			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre NPCs pour la quête &c{quest}&7."
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre NPCs pour la quête &c{quest}&7.",
+			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha re inicializado tu misión por NPCs &c{quest}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOL = new Text(
@@ -510,13 +514,15 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_RESETALLNPCS = new Text(
 			"MSG_QUESTCREATOR_RESETALLNPCS", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs for &c{player}&7.",
-			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé les NPCs de quêtes &7pour &c{player}&7."
+			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé les NPCs de quêtes &7pour &c{player}&7.",
+			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado las misiones por NPCs para &c{player}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETALLNPCSBY = new Text(
 			"MSG_QUESTCREATOR_RESETALLNPCSBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest history.",
-			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de quêtes."
+			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de quêtes.",
+			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7reinicío tu historial de misiones.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOLALL = new Text(
@@ -604,7 +610,7 @@ public class QCLocale {
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato il tuo giornale delle quest."),
 			"pt_BR", Utils.asList("&6Missões >> &c{player} &7 redefiniu seu diário de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务日志。"),
-			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reiniciado tu diario de misiones.")
+			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reiniciado tu diario de misiones")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEON = new Text(
@@ -942,13 +948,15 @@ public class QCLocale {
 	public static final Text MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR = new Text(
 			"MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR", file,
 			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this block too recently."),
-			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce bloc trop récemment.")
+			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce bloc trop récemment."),
+			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha en este bloque recientemente.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR = new Text(
 			"MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR", file,
 			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this player too recently."),
-			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce joueur trop récemment.")
+			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce joueur trop récemment."),
+			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha sobre este jugador recientemente.")
 			);
 
 	// ----------------------------------------------------------------------
@@ -1064,7 +1072,8 @@ public class QCLocale {
 	public static final Text MISC_QUESTCREATOR_STOPQUESTGUINAME = new Text(
 			"MISC_QUESTCREATOR_STOPQUESTGUINAME", file,
 			"en_US", "Stop quest",
-			"fr_FR", "Arrêter quête"
+			"fr_FR", "Arrêter quête",
+			"es_ES", Utils.asList("Parar misión   ")
 			);
 
 	// regular
@@ -1155,7 +1164,8 @@ public class QCLocale {
 	public static final Text MISC_QUESTCREATOR_COOPQUESTDESC = new Text(
 			"MISC_QUESTCREATOR_COOPQUESTDESC", file,
 			"en_US", Utils.asList("", "&6Coop quest (leader : &e{leader}&6)"),
-			"fr_FR", Utils.asList("", "&6Quête en coopération (leader : &e{leader}&6)")
+			"fr_FR", Utils.asList("", "&6Quête en coopération (leader : &e{leader}&6)"),
+			"es_ES", Utils.asList("", "&6Misión cooperativa (líder : &e{leader}&6)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_JOINCLICKCHAT = new Text(
@@ -1247,7 +1257,8 @@ public class QCLocale {
 
 	public static final Text MISC_QUESTCREATOR_DYNMAPMARKERQUESTNAME = new Text(
 			"MISC_QUESTCREATOR_DYNMAPMARKERQUESTNAME", file,
-			"en_US", "<span style=\"font-weight: 650;color: #FF8C00;\">Quest : {name}</span>"
+			"en_US", "<span style=\"font-weight: 650;color: #FF8C00;\">Quest : {name}</span>",
+			"es_ES", Utils.asList("<span style=\"font-weight: 650;color: #FF8C00;\">Misión : {name}</span>")
 			);
 
 	public static final Text MISC_QUESTCREATOR_SCOREBOARDNAME = new Text(
@@ -1262,7 +1273,8 @@ public class QCLocale {
 
 	public static final Text MISC_QUESTCREATOR_SCOREBOARDBODY = new Text(
 			"MISC_QUESTCREATOR_SCOREBOARDBODY", file,
-			"en_US", Utils.asList("", "{detailed_progression}")
+			"en_US", Utils.asList("", "{detailed_progression}"),
+			"es_ES", Utils.asList("", "{detailed_progression}")
 			);
 
 	// ----------------------------------------------------------------------
@@ -1273,7 +1285,7 @@ public class QCLocale {
 			"GUI_QUESTCREATOR_CONFIRMSTARTQUESTNAME", file,
 			"en_US", "&aStart quest {quest}",
 			"fr_FR", "&aDémarrer la quête {quest}",
-			"es_ES", Utils.asList("&aComenzar misión {quest}")
+			"es_ES", Utils.asList("&aComenzar misión")
 			);
 
 	public static final Text GUI_QUESTCREATOR_SELECTQUESTNAME = new Text(
@@ -1617,7 +1629,7 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Quantità / quantità di volte che l'azione", "&7 deve essere ripetuta"),
 			"pt_BR", Utils.asList("&7Quantas / quantas vezes a ação", "&7tem que ser repetida"),
 			"zh_CN", Utils.asList("&7需重复", "&7的行为的次数"),
-			"es_ES", Utils.asList("&7Valor")
+			"es_ES", Utils.asList("&7Número de veces que la acción", "&7 debe ser repetida")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMAMOUNTLORE = new Text(
@@ -2170,7 +2182,8 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE", file,
 			"en_US", Utils.asList("&7Should the error message be a list of messages sent, or ", "&7 should a random message of the list be sent"),
-			"fr_FR", Utils.asList("&7Est-ce que le message d'erreur doit être une liste de", "&7 messages envoyés, ou bien est-ce qu'un message aléatoire", "&7 de la liste doit être envoyé")
+			"fr_FR", Utils.asList("&7Est-ce que le message d'erreur doit être une liste de", "&7 messages envoyés, ou bien est-ce qu'un message aléatoire", "&7 de la liste doit être envoyé"),
+			"es_ES", Utils.asList("&7¿Debería el mensaje de error estar en una lista de mensajes enviados, o ", "&7 debería un mensaje de la lista ser enviado de manera aleatoria?")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_ITEMSLORE = new Text(
@@ -2670,7 +2683,8 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_DISABLEDCOMMANDSLORE", file,
 			"en_US", Utils.asList("&7If not empty, these commands won't be available during the quest"),
-			"fr_FR", Utils.asList("&7Si non vide, ces commandes ne seront pas disponibles durant la quête")
+			"fr_FR", Utils.asList("&7Si non vide, ces commandes ne seront pas disponibles durant la quête"),
+			"es_ES", Utils.asList("&7Si no está vació, esos comandos no podrán ser usados durante la misión")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_PERMISSIONLORE = new Text(
@@ -2808,7 +2822,7 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Oggetti eseguiti quando la ricerca", "&7 è riuscita (sono ammessi solo oggetti SERVER)"),
 			"pt_BR", Utils.asList("&7Objetos executados quando a missão", "&7é obtida (somente objetos SERVER permitidos)"),
 			"zh_CN", Utils.asList("&7任务完成时执行的", "&7任务目标(只允许使用服务器任务目标)"),
-			"es_ES", Utils.asList("&7Objetos ejecutados por la misión es exitosa", "&7 de ser exitosa (solo objetos del tipo SERVER están", "&7  permitidos)")
+			"es_ES", Utils.asList("&7Objetos ejecutados por la misión es exitosa", "&7 de ser exitosa (solo objetos del servidor permitidos)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_FAILOBJECTSLORE = new Text(
@@ -2916,25 +2930,29 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITACTIONBARLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITACTIONBARLORE", file,
 			"en_US", Utils.asList("&7If &6time_limit &7is specified and it has reached a value", "&7 contained in the config.yml list, this will be displayed", "&7Use {time} to display the remaining time"),
-			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant")
+			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant"),
+			"es_ES", Utils.asList("&7Si &6time_limit &7esta especificado y ha alcanzado un valor", "&7 contenido en la lista del config.yml, esto se mostrará", "&7Utilice {time} para mostrar el tiempo restante")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITBOSSBARLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITBOSSBARLORE", file,
 			"en_US", Utils.asList("&7If &6time_limit &7is specified and it has reached a value", "&7 contained in the config.yml list, this will be displayed", "&7Use {time} to display the remaining time"),
-			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant")
+			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant"),
+			"es_ES", Utils.asList("&7Si &6time_limit &7esta especificado y ha alcanzado un valor", "&7 contenido en la lista del config.yml, esto se mostrará", "&7Utilice {time} para mostrar el tiempo restante")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITTITLELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITTITLELORE", file,
 			"en_US", Utils.asList("&7If &6time_limit &7is specified and it has reached a value", "&7 contained in the config.yml list, this will be displayed", "&7Use {time} to display the remaining time", "&7Use ,, to separate title and subtitle"),
-			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant", "&7Utilisez ,, pour séparer le titre et le sous-titre")
+			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant", "&7Utilisez ,, pour séparer le titre et le sous-titre"),
+			"es_ES", Utils.asList("&7Si &6time_limit &7esta especificado y ha alcanzado un valor", "&7 contenido en la lista del config.yml, esto se mostrará", "&7Utilice {time} para mostrar el tiempo restante", "&7Utilice ,, para separar el título y el subtítulo")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITCHATLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITCHATLORE", file,
 			"en_US", Utils.asList("&7If &6time_limit &7is specified and it has reached a value", "&7 contained in the config.yml list, this will be displayed", "&7Use {time} to display the remaining time"),
-			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant")
+			"fr_FR", Utils.asList("&7Si &6time_limit &7est spécifié et qu'elle a atteint une valeur", "&7 contenue dans la liste du config.yml, ceci s'affichera", "&7Utilisez {time} pour afficher le temps restant"),
+			"es_ES", Utils.asList("&7Si &6time_limit &7esta especificado y ha alcanzado un valor", "&7 contenido en la lista del config.yml, esto se mostrará", "&7Utilice {time} para mostrar el tiempo restante")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE = new Text(
@@ -2950,13 +2968,15 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE", file,
 			"en_US", Utils.asList("&7When this object is over, what branches should", "&7 be started in addition to the regular goto"),
-			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées en plus du goto normal")
+			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées en plus du goto normal"),
+			"es_ES", Utils.asList("&7Cuándo el objetivo esta terminado, ¿Cuál rama debería", "&7 ser empezada en adición al regular goto?")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTINDIVIDUALBRANCHESLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTINDIVIDUALBRANCHESLORE", file,
 			"en_US", Utils.asList("&7When this object is over, what branches should", "&7 be started for this player individually (for the last", "&7 player who completed the object)"),
-			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées pour le joueur individuellement", "&7 (pour le dernier joueur qui a complété l'objet)")
+			"fr_FR", Utils.asList("&7Lorsque cet objet est terminé, quelles branches", "&7 devrait être démarrées pour le joueur individuellement", "&7 (pour le dernier joueur qui a complété l'objet)"),
+			"es_ES", Utils.asList("&7Cuándo el objetivo esta terminado, ¿Cuál rama debería", "&7 ser empezada para este jugador individial? (para el último", "&7 quien haya completado el objetivo)")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_MESSAGELORE = new Text(
@@ -3354,7 +3374,8 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VOTESITELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_VOTESITELORE", file,
 			"en_US", Utils.asList("&7List of sites that are allowed"),
-			"fr_FR", Utils.asList("&7Liste de sites qui sont autorisés")
+			"fr_FR", Utils.asList("&7Liste de sites qui sont autorisés"),
+			"es_ES", Utils.asList("&7Lista de sitios cuales está permitida")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_BUCKETTYPELORE = new Text(
@@ -3766,7 +3787,8 @@ public class QCLocale {
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT", file,
 			"en_US", Utils.asList("&7If specified, this object will place random blocks in the", "&7 specified &6location &7until it reaches that amount"),
-			"fr_FR", Utils.asList("&7Si spécifié, cet objet placera des blocs aléatoires dans la", "&7 &6location &7spécifiée jusqu'à ce qu'il atteigne ce montant")
+			"fr_FR", Utils.asList("&7Si spécifié, cet objet placera des blocs aléatoires dans la", "&7 &6location &7spécifiée jusqu'à ce qu'il atteigne ce montant"),
+			"es_ES", Utils.asList("&7Si esta especificado, este objetivo colocará bloques aleatorios en el", "&7 la &6location &7especificada hasta que alcance esa cantidad")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE = new Text(
@@ -3786,7 +3808,7 @@ public class QCLocale {
 			"it_IT", Utils.asList("&7Dovrebbe essere abilitata o disabilitata la modalità fotocamera"),
 			"pt_BR", Utils.asList("&7O modo de câmera deve estar ativado ou desativado"),
 			"zh_CN", Utils.asList("&7是否启用电影模式"),
-			"es_ES", Utils.asList("&7Debería activarse el modo camara o no")
+			"es_ES", Utils.asList("&7Debería activarse el modo cámara o no")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_BRANCHACTIONSLORE = new Text(
@@ -4206,22 +4228,28 @@ public class QCLocale {
 			"es_ES", Utils.asList("&7Número máximo de bloques que un NPC puede saltar para abajo ")
 			);
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE", file,
-			"en_US", Utils.asList("&7Distance from target when the path is", "&7 considered as found"),
-			"fr_FR", Utils.asList("&7Distance de la destination à laquelle", "&7 le chemin est considéré comme trouvé"),
-			"pt_BR", Utils.asList("&7Distância do alvo quando o caminho ", "&7é considerado encontrado"),
-			"zh_CN", Utils.asList("&7当路径被视为已发现时离目标的距离"),
-			"es_ES", Utils.asList("&7Distancia hasta el destino donde el camino", "&7Es considerado como encontrado")
-			);
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE = GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE();
+	private static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE() {
+		return new Text(
+				"GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE", file,
+				"en_US", Utils.asList("&7Distance from target when the path is", "&7 considered as found"),
+				"fr_FR", Utils.asList("&7Distance de la destination à laquelle", "&7 le chemin est considéré comme trouvé"),
+				"pt_BR", Utils.asList("&7Distância do alvo quando o caminho ", "&7é considerado encontrado"),
+				"zh_CN", Utils.asList("&7当路径被视为已发现时离目标的距离"),
+				"es_ES", Utils.asList("&7Distancia hasta el destino donde el camino", "&7Es considerado como encontrado")
+				);
+	}
 
-	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE = new Text(
-			"GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE", file,
-			"en_US", Utils.asList("&7Ticks to wait after step block"),
-			"fr_FR", Utils.asList("&7Ticks à attendre après un bloc d'étape"),
-			"pt_BR", Utils.asList("&7Ticks para esperar após o bloco de etapas"),
-			"zh_CN", Utils.asList("&7踩方块后的等待tick数"),
-			"es_ES", Utils.asList("&7Ticks para esperar después del bloque de etapas")
-			);
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE = GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE();
+	private static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE() {
+		return new Text(
+				"GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE", file,
+				"en_US", Utils.asList("&7Ticks to wait after step block"),
+				"fr_FR", Utils.asList("&7Ticks à attendre après un bloc d'étape"),
+				"pt_BR", Utils.asList("&7Ticks para esperar após o bloco de etapas"),
+				"zh_CN", Utils.asList("&7踩方块后的等待tick数"),
+				"es_ES", Utils.asList("&7Ticks para esperar después del bloque de etapas")
+				);
+	}
 
 }
