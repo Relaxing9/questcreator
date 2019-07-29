@@ -19,12 +19,12 @@ import com.guillaumevdn.questcreator.module.CallResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 
 import su.nightexpress.quantumrpg.modules.extractor.events.QuantumPlayerSocketExtractEvent;
-import su.nightexpress.quantumrpg.types.QSlotType;
+import su.nightexpress.quantumrpg.types.SocketType;
 
 public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlayerSocketExtractEvent> {
 
 	// base
-	private PPEnum<QSlotType> socketType = addComponent(new PPEnum<QSlotType>("socket_type", this, null, QSlotType.class, "socket type", true, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGSOCKETLORE.getLines()));
+	private PPEnum<SocketType> socketType = addComponent(new PPEnum<SocketType>("socket_type", this, null, SocketType.class, "socket type", true, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGSOCKETLORE.getLines()));
 	private PPString itemName = addComponent(new PPString("item_name", this, null, true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGITEMLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
@@ -33,11 +33,11 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 	}
 
 	// get
-	public PPEnum<QSlotType> getSocketType() {
+	public PPEnum<SocketType> getSocketType() {
 		return socketType;
 	}
 
-	public QSlotType getSocketType(Player parser) {
+	public SocketType getSocketType(Player parser) {
 		return socketType.getParsedValue(parser);
 	}
 
@@ -66,7 +66,7 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 	@Override
 	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerSocketExtractEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		QSlotType socket = getSocketType(leader);
+		SocketType socket = getSocketType(leader);
 		String itemName = getItemName(leader);
 		if ((socket != null ? socket.equals(event.getSocketType()) : true)) {
 			if (itemName != null) {

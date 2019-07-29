@@ -7,7 +7,6 @@ import org.bukkit.event.Listener;
 import com.guillaumevdn.questcreator.QuestCreator;
 
 import su.nightexpress.quantumrpg.api.events.QuantumEntityItemPickupEvent;
-import su.nightexpress.quantumrpg.modules.customitems.events.QuantumPlayerCustomItemUseEvent;
 
 public class QuantumRPGEvents implements Listener {
 
@@ -16,9 +15,11 @@ public class QuantumRPGEvents implements Listener {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
 	}
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+	/*@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
 	public void event(QuantumPlayerCustomItemUseEvent event) {
 		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 	}
+
+	// FIXME : register all events*/
 
 }
