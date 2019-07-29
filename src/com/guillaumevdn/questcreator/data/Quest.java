@@ -131,7 +131,7 @@ public class Quest extends DataElement {
 		if (model == null) {
 			this.model = QuestCreator.inst().getModuleManager().getModel(modelId);
 		}
-		if (model == null) {
+		if (model == null && !stopping) {
 			stop(StopCause.INVALID_MODEL, false, false, false);
 			throw new QuestError("Could not find model " + modelId + ", stopped quest.");
 		}
@@ -762,7 +762,7 @@ public class Quest extends DataElement {
 	 */
 	public Branch getValidBranch(String branchId) {
 		Branch branch = getModel().getBranch(branchId);
-		if (branch == null) {
+		if (branch == null && !stopping) {
 			stop(StopCause.INVALID_BRANCH, false, false, false);
 			throw new QuestError("Could not find branch with id " + branchId + " for quest with model " + modelId + ", stopped quest");
 		}
@@ -778,7 +778,7 @@ public class Quest extends DataElement {
 	public QObject getValidBranchObject(String branchId, String objectId) {
 		Branch branch = getValidBranch(branchId);
 		QObject object = branch.getObject(objectId);
-		if (object == null) {
+		if (object == null && !stopping) {
 			stop(StopCause.INVALID_OBJECT, false, false, false);
 			throw new QuestError("Could not find object with id " + objectId + " for branch " + branchId + " for quest with model " + modelId + ", stopped quest");
 		}
@@ -1103,6 +1103,8 @@ public class Quest extends DataElement {
 						StatisticsBoard stats = GCore.inst().getData().getStatistics();
 						stats.set(stat, player.getUniqueId(), stats.get(stat, player.getUniqueId()) + 1);
 					}
+					// auto start quests
+					QuestCreator.inst().getQuestManager().autoStartQuests(player);
 					// scoreboard
 					QuestCreator.inst().getQuestManager().updateScoreboard(player);
 				}
@@ -1110,19 +1112,19 @@ public class Quest extends DataElement {
 		}
 
 		// log
-		QuestCreator.inst().pluginLog(this, null, null, null, null, "STOPPED QUEST ");
+		QuestCreator.inst().pluginLog(this, null, null, null, null, "STOPPED QUEST");
 
 		// event
 		Bukkit.getPluginManager().callEvent(new QuestStopEvent(this, succeed));
 
-		// update queues
+		// update queues and auto start quests
 		QuestCreator.inst().getData().getQuestQueue().startQuestQueues();
 	}
 
 	private void runPostObject(QObject object, String errorLog) {
 		try {
 			if (object.getType().getCategory().equals(Category.SERVER)) {
-				object.progress(this, null, new ObjectProgression(this), null, null, false);
+				object.progress(this, new BranchProgression(uuid, null), new ObjectProgression(this), null, null, false);
 			}
 		} catch (Throwable exception) {
 			exception.printStackTrace();

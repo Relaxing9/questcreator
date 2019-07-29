@@ -75,7 +75,6 @@ public class ObjectServerActionList extends TimerObject {
 		if (!checkAndTakeProgressConditions(quest)) {
 			return CallResult.NONE;
 		}
-		// progress
 		// must wait
 		if (waitingEnd.containsKey(quest)) {
 			if (System.currentTimeMillis() < waitingEnd.get(quest)) {
@@ -271,7 +270,7 @@ public class ObjectServerActionList extends TimerObject {
 		// can't decode action
 		catch (Throwable exception) {
 			exception.printStackTrace();
-			QuestCreator.inst().error("Couldn't decode action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+			QuestCreator.inst().error("Couldn't decode action '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModelId() + " (leader " + leader.getName() + ")");
 			return CallResult.NONE;
 		}
 	}
