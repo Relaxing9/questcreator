@@ -1,24 +1,27 @@
 package com.guillaumevdn.questcreator.commands;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GPerm;
 import com.guillaumevdn.gcore.data.GUser;
-import com.guillaumevdn.gcore.data.GUserNpcData;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.Param;
 import com.guillaumevdn.gcore.lib.messenger.Messenger;
 import com.guillaumevdn.gcore.lib.npc.Npc;
-import com.guillaumevdn.gcore.lib.npc.NpcData;
 import com.guillaumevdn.gcore.lib.util.GUserOperator;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.model.Model;
@@ -26,21 +29,27 @@ import com.guillaumevdn.questcreator.module.model.Model;
 public class ArgResetnpcs extends CommandArgument {
 
 	// base
-	private static final Param paramAll = new Param(Utils.asList("all"), null, QCPerm.QUESTCREATOR_COMMAND_RESET_ALL, false, false);
-	private static final Param paramQuest = new Param(Utils.asList("quest", "q"), "id", null, false, false);
+	private static final Param paramQuest = new Param(Utils.asList("quest", "q"), "quest model id", null, false, true);
+	private static final Param paramAllquests = new Param(Utils.asList("allquests"), null, null, false, false);
 	private static final Param paramPlayer = new Param(Utils.asList("owner", "o"), "NPC 'owner' name", null, false, false);
+	private static final Param paramAllplayers = new Param(Utils.asList("allowners", "ao"), null, null, false, false);
 	private static final Param paramSilent = new Param(Utils.asList("silent", "s"), null, QCPerm.QUESTCREATOR_COMMAND_SILENT, false, false);
 
 	static {
-		paramAll.setIncompatibleWith(paramQuest);
-		paramQuest.setIncompatibleWith(paramAll);
+		paramQuest.setIncompatibleWith(paramAllquests);
+		paramAllquests.setIncompatibleWith(paramQuest);
+
+		paramPlayer.setIncompatibleWith(paramAllplayers);
+		paramAllplayers.setIncompatibleWith(paramPlayer);
 	}
 
 	public ArgResetnpcs() {
-		super(GCore.inst(), Utils.asList("resetnpc"), "reset quest NPC data", GPerm.GCORE_NPC_MANIPULATE, false, paramPlayer, paramQuest, paramAll, paramSilent);
+		super(GCore.inst(), Utils.asList("resetnpc"), "reset quest NPC data", GPerm.GCORE_NPC_MANIPULATE, false, paramPlayer, paramAllplayers, paramQuest, paramAllquests, paramSilent);
 	}
 
 	// perform
+	private List<CommandSender> confirm = new ArrayList<CommandSender>();
+
 	@Override
 	public void perform(final CommandCall call) {
 		// disabled command
@@ -48,79 +57,118 @@ public class ArgResetnpcs extends CommandArgument {
 			Messenger.send(call.getSender(), Messenger.Level.SEVERE_ERROR, GCore.inst().getName(), "This command is disabled (no NPC manager found).");
 			return;
 		}
-		// get target
+		// confirm if all players or all NPCs
 		final CommandSender sender = call.getSender();
-		final Player target = paramPlayer.getPlayer(call, true);
-		if (target != null) {
-			final boolean silent = paramSilent.has(call);
-			final boolean self = sender.getName().equalsIgnoreCase(target.getName());
-			// modify user data
-			new GUserOperator(new UserInfo(target)) {
+		if ((paramAllquests.has(call) || paramAllplayers.has(call)) && !confirm.remove(sender)) {
+			confirm.add(sender);
+			Messenger.send(call.getSender(), Messenger.Level.SEVERE_INFO, GCore.inst().getName(), "You're about to reset " + (paramAllquests.has(call) ? "all quest NPCs" : "NPCs for a quest") + " for " + (paramAllplayers.has(call) ? "all players" : "a player") + ". Please perform the command again to confirm this action (it's irreversible and might have unknown side-effects in active quests). This action expires in 15 seconds.");
+			new BukkitRunnable() {
 				@Override
-				protected void process(GUser user) {
-					// reset all
-					if (paramAll.has(call)) {
-						if (!paramAll.ensureAuthorization(call)) {
-							return;
-						}
-						// get npcs
-						int count = 0;
-						for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
-							for (Integer npcId : model.getAllReferencedNpcs(target)) {
-								resetNpc(target, user, npcId);
-								++count;
-							}
-						}
-						if (count != 0) {
-							user.pushAsync();
-						}
-						// clear all
-						QCLocale.MSG_QUESTCREATOR_RESETALLNPCS.send(sender, "{player}", target.getName());
-						if (!self && !silent) QCLocale.MSG_QUESTCREATOR_RESETALLNPCSBY.send(target, "{player}", sender.getName());
-					}
-					// reset
-					else {
-						// specified model
-						Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
-						if (model != null) {
-							// get npcs
-							Set<Integer> npcs = model.getAllReferencedNpcs(target);
-							for (Integer npcId : npcs) {
-								resetNpc(target, user, npcId);
-							}
-							if (!npcs.isEmpty()) {
-								user.pushAsync();
-							}
-							// reset
-							String modelName = model.getName(target.getPlayer());
-							QCLocale.MSG_QUESTCREATOR_RESETQUESTNPCS.send(sender, "{player}", target.getName(), "{quest}", modelName);
-							if (!self && !silent) QCLocale.MSG_QUESTCREATOR_RESETQUESTNPCSBY.send(target, "{player}", sender.getName(), "{quest}", modelName);
-						}
-					}
-
+				public void run() {
+					confirm.remove(sender);
 				}
-			}.operate();
+			}.runTaskLater(GCore.inst(), 20L * 15L);
+			return;
 		}
-	}
-
-	private void resetNpc(Player owner, GUser user, int npcId) {
-		// npc exists
-		final NpcData npcData = GCore.inst().getNpcManager().getNpcData(npcId);
-		if (npcData != null) {
-			// change data
-			GUserNpcData userNpc = user.getUserNpcData(npcId);
-			userNpc.replaceValues(npcData, owner, true);
-			user.updateNpc(npcId, userNpc);
-			GCore.inst().getNpcManager().spawnNpc(owner, npcId, null);
+		// get owners
+		final List<OfflinePlayer> owners = new ArrayList<OfflinePlayer>();
+		if (paramAllplayers.has(call)) {
+			for (UUID uuid : GCore.inst().getData().getDataProfiles().getAll().keySet()) {
+				OfflinePlayer player = Utils.getOfflinePlayer(uuid);
+				if (player != null) owners.add(player);
+			}
+			if (owners.isEmpty()) {
+				Messenger.send(call.getSender(), Messenger.Level.SEVERE_ERROR, GCore.inst().getName(), "No known player was found. Try waiting for a little while for users to initialize their default data profile, then re-use the command.");
+				return;
+			}
+		} else {
+			OfflinePlayer player = paramPlayer.getOfflinePlayer(call, true);
+			if (player == null) return;
+			owners.add(player);
 		}
-		// npc doesn't exist, remove it
-		else {
-			user.removeNpc(npcId, true);
-			Npc npc = GCore.inst().getNpcManager().getNpc(owner, npcId);
-			if (npc != null) {
-				GCore.inst().getNpcManager().removeNpc(owner, npc);
+		// get NPCs
+		final Set<Integer> npcsIds = new HashSet<Integer>();
+		if (paramAllquests.has(call)) {
+			for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
+				npcsIds.addAll(model.getAllReferencedNpcs(null));
+			}
+			if (npcsIds.isEmpty()) {
+				Messenger.send(call.getSender(), Messenger.Level.SEVERE_ERROR, GCore.inst().getName(), "No referenced NPC was found in quests.");
+				return;
+			}
+		} else {
+			Model model = paramQuest.get(call, QuestCreator.MODEL_PARSER);
+			if (model == null) {
+				return;
+			}
+			npcsIds.addAll(model.getAllReferencedNpcs(null));
+			if (npcsIds.isEmpty()) {
+				Messenger.send(call.getSender(), Messenger.Level.SEVERE_ERROR, GCore.inst().getName(), "No referenced NPC was found in quests.");
+				return;
 			}
 		}
+		// operate on users
+		Messenger.send(call.getSender(), Messenger.Level.NORMAL_SUCCESS, GCore.inst().getName(), "Starting to reset " + npcsIds.size() + " NPC" + Utils.getPlural(npcsIds.size()) + " for " + owners.size() + " known user" + Utils.getPlural(owners.size()) + " (processing 100 users per 5 seconds).");
+		new BukkitRunnable() {
+			private List<UUID> processing = new ArrayList<UUID>();
+			private List<GUser> toPush = new ArrayList<GUser>();
+			@Override
+			public void run() {
+				// push current users
+				if (!toPush.isEmpty()) {
+					GCore.inst().getData().getUsers().pushAsync(Utils.asList(toPush));
+					Messenger.send(call.getSender(), Messenger.Level.NORMAL_SUCCESS, GCore.inst().getName(), "... pushed " + toPush.size() + " user" + Utils.getPlural(toPush.size()) + " after resetting " + npcsIds.size() + " NPC" + Utils.getPlural(npcsIds.size()) + ".");
+					for (GUser user : toPush) {
+						processing.remove(user.getInfo().getUniqueId());
+					}
+					toPush.clear();
+				}
+				// no more users to proceed
+				if (owners.isEmpty() && toPush.isEmpty() && processing.isEmpty()) {
+					Messenger.send(call.getSender(), Messenger.Level.NORMAL_SUCCESS, GCore.inst().getName(), "Reset is done.");
+					cancel();
+					return;
+				}
+				// process more users
+				int limit = 100, i = 0;
+				for (OfflinePlayer owner : Utils.asList(owners)) {
+					processing.add(owner.getUniqueId());
+					owners.remove(owner);
+					operate(sender, owner, npcsIds, toPush);
+					if (++i >= limit) {
+						break;
+					}
+				}
+			}
+		}.runTaskTimer(GCore.inst(), 0L, owners.size() < 100 ? 20L : 20L * 5L);
+	}
+
+	private void operate(final CommandSender sender, final OfflinePlayer owner, final Set<Integer> npcsIds, final List<GUser> toPush) {
+		new GUserOperator(new UserInfo(owner)) {
+			@Override
+			protected void process(GUser user) {
+				// process NPCs
+				int changed = 0;
+				Player onlineOwner = owner.getPlayer();
+				for (int npcId : npcsIds) {
+					// remove npc data
+					user.removeNpc(npcId, false);
+					if (onlineOwner != null) {
+						// despawn npc
+						Npc npc = GCore.inst().getNpcManager().getNpc(onlineOwner, npcId);
+						if (npc != null) {
+							GCore.inst().getNpcManager().removeNpc(onlineOwner, npc);
+						}
+						// reinitialize default npc data
+						changed += GCore.inst().getNpcManager().createDefaultNpcData(user, onlineOwner);
+					}
+				}
+				// push user data later
+				if (changed > 0) {
+					toPush.add(user);
+				}
+			}
+		}.operate();
 	}
 
 }
