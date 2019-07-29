@@ -34,6 +34,7 @@ import com.guillaumevdn.gcore.lib.event.PlayerKillEvent;
 import com.guillaumevdn.gcore.lib.event.PlayerSpawnedMobEvent;
 import com.guillaumevdn.gcore.lib.gui.FilledGUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.util.Handler;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
@@ -156,24 +157,24 @@ public class PlayerEvents implements Listener {
 			}
 		}
 		// check quests
-		new BukkitRunnable() {
+		new Handler() {
 			@Override
-			public void run() {
+			public void execute() {
 				if (!QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer())) {
 					QuestCreator.inst().getQuestManager().checkPlayerEvent(new AsyncPlayerChatEvent(event.isAsynchronous(), event.getPlayer(), event.getMessage(), event.getRecipients()), event.getPlayer());
 				}
 			}
-		}.runTask(QuestCreator.inst());
+		}.runSync();
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final AsyncPlayerChatEvent event) {
-		new BukkitRunnable() {
+		new Handler() {
 			@Override
-			public void run() {
+			public void execute() {
 				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
 			}
-		}.runTask(QuestCreator.inst());
+		}.runSync();
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

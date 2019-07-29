@@ -77,9 +77,9 @@ public class ConditionMMOItemsItem extends Condition {
 		// count in inventory
 		int count = 0;
 		for (ItemStack item : player.getInventory()) {
-			if (item != null && Mat.from(item).isAir())  {
+			if (item != null && !Mat.from(item).isAir())  {
 				NBTItem nbtItem = NBTItem.get(item);
-				if (nbtItem.getType().equals(itemType) && itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID"))) {
+				if (nbtItem != null && nbtItem.getType() != null && nbtItem.getType().equals(itemType) && itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID"))) {
 					++count;
 				}
 			}

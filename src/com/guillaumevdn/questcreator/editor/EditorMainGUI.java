@@ -135,7 +135,7 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void deleteElement(Condition element) {
-						QuestCreator.inst().getModuleManager().getRegistration().remove(element.getId().toLowerCase());
+						QuestCreator.inst().getModuleManager().getConditions().remove(element.getId().toLowerCase());
 						YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/conditions.yml"), "quests/conditions.yml", true, true);
 						config.set(element.getId(), null);
 						config.save();

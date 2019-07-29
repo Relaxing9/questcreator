@@ -4,21 +4,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial.JComp;
+import com.guillaumevdn.gcore.lib.messenger.JsonMessage;
+import com.guillaumevdn.gcore.lib.messenger.JsonMessage.JsonStringBuilder;
 import com.guillaumevdn.gcore.lib.messenger.Replacer;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.Handler;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -123,25 +121,19 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 		}
 	}
 
-	private void sendClickable(final Player player, String text, String hover, String command) {
-		final MessageSpecial special = new MessageSpecial();
-		JComp comp = special.newJComp(text);
-		comp.addHoverText(hover);
-		if (command != null) {
-			comp.addCommandExecutor(command);
-		}
-		comp.build(special);
-		// resync if needed
-		if (Bukkit.isPrimaryThread()) {
-			special.send(player);
-		} else {
-			new BukkitRunnable() {
-				@Override
-				public void run() {
-					special.send(player);
+	private void sendClickable(final Player player, final String text, final String hover, final String command) {
+		new Handler() {
+			@Override
+			public void execute() {
+				JsonMessage json = new JsonMessage();
+				JsonStringBuilder comp = json.append(text).setHoverAsTooltip(hover);
+				if (command != null) {
+					comp.setClickAsExecuteCmd(command);
 				}
-			}.runTask(QuestCreator.inst());
-		}
+				comp.save();
+				json.send(player);
+			}
+		}.runSync();
 	}
 
 	private transient Map<Quest, Long> lastSendChoice = new HashMap<Quest, Long>();

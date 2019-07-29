@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.commands;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
@@ -15,7 +16,7 @@ import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.util.UserOperator;
 
-public class ArgResetPool extends CommandArgument {
+public class ArgResetpool extends CommandArgument {
 
 	private static final Param paramAll = new Param(Utils.asList("all"), null, QCPerm.QUESTCREATOR_COMMAND_RESETPOOL_ALL, false, false);
 	private static final Param paramPool = new Param(Utils.asList("pool", "p"), "id", null, false, false);
@@ -27,7 +28,7 @@ public class ArgResetPool extends CommandArgument {
 		paramPool.setIncompatibleWith(paramAll);
 	}
 
-	public ArgResetPool() {
+	public ArgResetpool() {
 		super(QuestCreator.inst(), Utils.asList("resetpool"), "reset the quest pool history", QCPerm.QUESTCREATOR_COMMAND_RESETPOOL, false, paramAll, paramPool, paramPlayer, paramSilent);
 	}
 
@@ -57,6 +58,9 @@ public class ArgResetPool extends CommandArgument {
 						user.clearPoolData();
 						QCLocale.MSG_QUESTCREATOR_RESETPOOLALL.send(sender, "{player}", target.getName());
 						if (!self && !silent) QCLocale.MSG_QUESTCREATOR_RESETPOOLALLBY.send(target, "{player}", sender.getName());
+						// auto start pools
+						Player onlineTarget = target.getPlayer();
+						if (onlineTarget != null) QuestCreator.inst().getQuestManager().autoStartPools(onlineTarget);
 					}
 					// reset
 					else {
@@ -67,6 +71,9 @@ public class ArgResetPool extends CommandArgument {
 							QCUser.get(target).removePoolData(pool.getId(), true);
 							QCLocale.MSG_QUESTCREATOR_RESETPOOL.send(sender, "{player}", target.getName(), "{pool}", pool.getId());
 							if (!self && !silent) QCLocale.MSG_QUESTCREATOR_RESETPOOLBY.send(target, "{player}", sender.getName(), "{pool}", pool.getId());
+							// auto start pools
+							Player onlineTarget = target.getPlayer();
+							if (onlineTarget != null) QuestCreator.inst().getQuestManager().autoStartPools(onlineTarget);
 						}
 					}
 				}

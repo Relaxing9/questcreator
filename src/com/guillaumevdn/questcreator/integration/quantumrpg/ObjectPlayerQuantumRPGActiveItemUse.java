@@ -1,25 +1,6 @@
 package com.guillaumevdn.questcreator.integration.quantumrpg;
 
-import java.util.List;
-
-import org.bukkit.entity.Player;
-
-import com.guillaumevdn.gcore.lib.material.Mat;
-import com.guillaumevdn.gcore.lib.parseable.Parseable;
-import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
-import com.guillaumevdn.questcreator.module.object.EventObject;
-
-import su.nightexpress.quantumrpg.modules.active_items.events.QuantumPlayerActiveItemUseEvent;
-
-public class ObjectPlayerQuantumRPGActiveItemUse extends EventObject<QuantumPlayerActiveItemUseEvent> {
+public class ObjectPlayerQuantumRPGActiveItemUse {}/*extends EventObject<QuantumPlayerActiveItemUseEvent> {
 
 	// base
 	private PPString itemId = addComponent(new PPString("item_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGITEMIDLORE.getLines()));
@@ -64,4 +45,4 @@ public class ObjectPlayerQuantumRPGActiveItemUse extends EventObject<QuantumPlay
 		return CallResult.NONE;
 	}
 
-}
+}*/

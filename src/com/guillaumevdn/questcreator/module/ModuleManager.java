@@ -230,15 +230,15 @@ public class ModuleManager {
 			if (condition != null) {
 				conditions.put(id.toLowerCase(), condition);
 				// log
-				if (!condition.hasErrors()) {
-					QuestCreator.inst().success("Loaded condition " + id);
-				} else {
+				if (condition.hasErrors()) {
 					QuestCreator.inst().warning("Loaded condition " + id + " but some parts failed to load");
 				}
 			}
 		}
+		if (!conditions.isEmpty()) QuestCreator.inst().success("Loaded " + conditions.size() + Utils.getPluralFor(" condition", conditions.size()) + " : " + Utils.asNiceString(conditions.keySet(), true));
 		// load models
 		loadModels(new File(QuestCreator.inst().getDataFolder() + "/quests/models/"));
+		if (!models.isEmpty()) QuestCreator.inst().success("Loaded " + models.size() + Utils.getPluralFor(" model", models.size()) + " : " + Utils.asNiceString(models.keySet(), true));
 		// load activators
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/activators.yml"), "quests/activators.yml", true, true);
 		for (String id : config.getKeysForSection("activators", false)) {
@@ -250,13 +250,12 @@ public class ModuleManager {
 				if (byClass == null) activatorsByClass.put(activator.getClass(), byClass = new HashMap<String, Activator>());
 				byClass.put(id.toLowerCase(), activator);
 				// log
-				if (!activator.hasErrors()) {
-					QuestCreator.inst().success("Loaded quest activator " + id);
-				} else {
+				if (activator.hasErrors()) {
 					QuestCreator.inst().warning("Loaded quest activator " + id + " but some parts failed to load");
 				}
 			}
 		}
+		if (!activators.isEmpty()) QuestCreator.inst().success("Loaded " + activators.size() + Utils.getPluralFor(" activator", activators.size()) + " : " + Utils.asNiceString(activators.keySet(), true));
 		// load groups
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/groups.yml"), "quests/groups.yml", true, true);
 		for (String id : config.getKeysForSection("groups", false)) {
@@ -265,16 +264,16 @@ public class ModuleManager {
 			group.load(data);
 			groups.put(id.toLowerCase(), group);
 			// log
-			if (!group.hasErrors()) {
-				QuestCreator.inst().success("Loaded quest group " + id);
-			} else {
+			if (group.hasErrors()) {
 				QuestCreator.inst().warning("Loaded quest group " + id + " but some parts failed to load");
 			}
 		}
+		if (!groups.isEmpty()) QuestCreator.inst().success("Loaded " + groups.size() + Utils.getPluralFor(" group", groups.size()) + " : " + Utils.asNiceString(groups.keySet(), true));
 		// load registration
 		loadRegistration();
 		// load guis
 		loadGuis(new File(QuestCreator.inst().getDataFolder() + "/guis/"));
+		if (!guis.isEmpty()) QuestCreator.inst().success("Loaded " + guis.size() + Utils.getPluralFor(" GUI", guis.size()) + " : " + Utils.asNiceString(guis.keySet(), true));
 		// load pools
 		config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
 		for (String id : config.getKeysForSection("pools", false)) {
@@ -283,12 +282,11 @@ public class ModuleManager {
 			pool.load(data);
 			pools.put(id.toLowerCase(), pool);
 			// log
-			if (!pool.hasErrors()) {
-				QuestCreator.inst().success("Loaded quest pool " + id);
-			} else {
+			if (pool.hasErrors()) {
 				QuestCreator.inst().warning("Loaded quest pool " + id + " but some parts failed to load");
 			}
 		}
+		if (!pools.isEmpty()) QuestCreator.inst().success("Loaded " + pools.size() + Utils.getPluralFor(" quest pool", pools.size()) + " : " + Utils.asNiceString(pools.keySet(), true));
 	}
 
 	public void loadRegistration() {
@@ -302,12 +300,11 @@ public class ModuleManager {
 			registration.put(id.toLowerCase(), regModel);
 			sortedRegistration.add(regModel);
 			// log
-			if (!regModel.hasErrors()) {
-				QuestCreator.inst().success("Loaded quest model registration " + id);
-			} else {
+			if (regModel.hasErrors()) {
 				QuestCreator.inst().warning("Loaded quest model registration " + id + " but some parts failed to load");
 			}
 		}
+		if (!registration.isEmpty()) QuestCreator.inst().success("Loaded " + registration.size() + Utils.getPluralFor(" model", registration.size()) + " registration : " + Utils.asNiceString(registration.keySet(), true));
 	}
 
 	public void loadModels(File file) {
@@ -331,9 +328,7 @@ public class ModuleManager {
 					model.load(data);
 					models.put(id, model);
 					// log
-					if (!model.hasErrors()) {
-						QuestCreator.inst().success("Loaded quest model " + id);
-					} else {
+					if (model.hasErrors()) {
 						QuestCreator.inst().warning("Loaded quest model " + id + " but some parts failed to load");
 					}
 				} catch (Throwable exception) {
@@ -365,9 +360,7 @@ public class ModuleManager {
 					gui.load(data);
 					guis.put(id, gui);
 					// log
-					if (!gui.hasErrors()) {
-						QuestCreator.inst().success("Loaded gui " + id);
-					} else {
+					if (gui.hasErrors()) {
 						QuestCreator.inst().warning("Loaded gui " + id + " but some parts failed to load");
 					}
 				} catch (Throwable exception) {
@@ -551,7 +544,11 @@ public class ModuleManager {
 										@Override
 										protected void onConfirm() {
 											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
-												gui.open(player);
+												if (QuestCreator.inst().getConfiguration().getBoolean("gui.confirm_gui.close_gui_after_quest_start", false)) {
+													player.closeInventory();
+												} else {
+													gui.open(player);
+												}
 											}
 										}
 										@Override

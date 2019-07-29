@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
+import com.guillaumevdn.gcore.lib.messenger.JsonMessage;
 import com.guillaumevdn.gcore.lib.messenger.Messenger;
 import com.guillaumevdn.gcore.lib.messenger.Messenger.Level;
 import com.guillaumevdn.gcore.lib.util.Utils;
@@ -36,19 +36,18 @@ public class ArgList extends CommandArgument {
 			// has quests
 			else {
 				for (Model model : QuestCreator.inst().getModuleManager().getModels().values()) {
-					MessageSpecial special = new MessageSpecial();
-					special.newJComp("§2  >> §a" + model.getName(player) + " ").build(special);
+					JsonMessage json = new JsonMessage().append("§2  >> §a" + model.getName(player) + " ").save();
 					List<String> description = model.getDescription(player);
 					if (description != null && !description.isEmpty()) {
 						String[] desc = new String[description.size()];
 						for (int i = 0; i < description.size(); i++) {
 							desc[i] = "§7" + description.get(i);
 						}
-						special.newJComp("§7[description]").addHoverText(desc).build(special);
+						json.append("§7[description]").setHoverAsTooltip(desc).save();
 					}
-					special.newJComp(" ").build(special);
-					special.newJComp("§7§l[start]").addCommandExecutor("/questcreator start -quest:" + model.getId()).addHoverText("§aStart the quest").build(special);
-					special.send(player);
+					json.append(" ").save();
+					json.append("§7§l[start]").setClickAsExecuteCmd("/questcreator start -quest:" + model.getId()).setHoverAsTooltip("§aStart the quest").save();
+					json.send(player);
 				}
 			}
 		}

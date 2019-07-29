@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 import com.guillaumevdn.gcore.lib.command.CommandArgument;
 import com.guillaumevdn.gcore.lib.command.CommandCall;
 import com.guillaumevdn.gcore.lib.command.Param;
-import com.guillaumevdn.gcore.lib.messenger.MessageSpecial;
+import com.guillaumevdn.gcore.lib.messenger.JsonMessage;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
@@ -40,11 +40,11 @@ public class ArgInvite extends CommandArgument {
 				return;
 			}
 			// send join message
-			MessageSpecial special = new MessageSpecial();
 			List<String> lines = QCLocale.MSG_QUESTCREATOR_COOPREQUEST.getLines("{player}", player.getDisplayName(), "{quest}", awaiting.getModel().getName(target));
-			special.newJComp(lines.get(0)).build(special);
-			special.newJComp(QCLocale.MISC_QUESTCREATOR_JOINCLICKCHAT.getLine()).addHoverText(lines.get(1)).addCommandExecutor("/questcreator system -a:coopAccept -p:" + target.getName() + " -l:" + player.getName()).build(special);
-			special.send(target);
+			new JsonMessage()
+			.append(lines.get(0)).save()
+			.append(QCLocale.MISC_QUESTCREATOR_JOINCLICKCHAT.getLine()).setHoverAsTooltip(lines.get(1)).setClickAsExecuteCmd("/questcreator system -a:coopAccept -p:" + target.getName() + " -l:" + player.getName()).save()
+			.send(target);
 			QCLocale.MSG_QUESTCREATOR_COOPREQUESTSELF.send(player, "{quest}", awaiting.getModel().getName(target));
 		}
 	}
