@@ -44,7 +44,7 @@ public class PPCooldown extends PrimitiveParseable<Cooldown> {
 	protected void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// current, raw and delete
 		EditorGUI.fillItemCurrent(gui, player, this, 0, onModif);
-		EditorGUI.fillItemRaw(gui, player, this, 4, onModif);
+		EditorGUI.fillItemRaw(gui, player, this, 4, getValue() == null || getValue().isEmpty() ? null : getValue().get(0), onModif);
 		EditorGUI.fillItemDelete(gui, player, this, 6, onModif);
 		// select
 		gui.setRegularItem(new EditorItem("control_item_select", 2, Mat.ENDER_CHEST, GLocale.GUI_GENERIC_EDITORENUMTYPESELECT.getLine(), GLocale.GUI_GENERIC_EDITORENUMSELECTLORE.getLines()) {
