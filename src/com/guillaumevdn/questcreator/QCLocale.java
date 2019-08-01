@@ -22,7 +22,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest model.",
 			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être un modèle de quête existant.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il paramentro &c{parameter} &7dovrebbe essere un modello di quest esistente."),
-			"pt_BR", Utils.asList("&6Missões >> &7Parametro &c{parameter} &7deve ser um modelo de missão existente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um modelo de missão existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7 debería ser un modelo"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas ieškojimo")
@@ -33,7 +33,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest branch.",
 			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être une branche de quête existante.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il paramentro &c{parameter} &7dovrebbe essere un branco di quest esistenti."),
-			"pt_BR", Utils.asList("&6Missões >> &7Parametro &c{parameter} &7deve ser um ramo de missão existente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um ramo de missão existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务分支。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro c{parameter} &7debería ser una rama de"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esanti ieškojimo")
@@ -44,7 +44,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest object.",
 			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être un objet de quête existant.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il paramentro &c{parameter} &7dovrebbe essere un oggetto di quest esistenti."),
-			"pt_BR", Utils.asList("&6Missões >> &7Parametro &c{parameter} &7deve ser um objeto de busca existente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um objeto de busca existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7debería ser un objeto de"),
 			"lt_LT", Utils.asList("&7Parameter &c{parameter} &7turėtų būti esamas ieškojimo objektas.")
@@ -54,7 +54,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_INVALIDPOOLPARAM", file,
 			"en_US", "&6QuestCreator >> &7Parameter &c{parameter} &7should be an existing quest pool.",
 			"fr_FR", "&6QuestCreator >> &7Le paramètre &c{parameter} &7devrait être un pool de quêtes existant.",
-			"pt_BR", Utils.asList("&6Missões >> &7Parametro &c{parameter} &7deve ser um pool de busca existente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um pool de busca existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务池。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7 debería ser un grupo de"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas paieškos")
@@ -64,7 +64,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_INVALIDMODEL", file,
 			"en_US", "&6QuestCreator >> &cUnknown quest model.",
 			"fr_FR", "&6QuestCreator >> &cModèle de quête invalide.",
-			"pt_BR", Utils.asList("&6Missões >> &cModelo de missão desconhecida."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &cModelo de missão desconhecida."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c未知的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &cModelo de misión desconocido."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &cNežinomas misijos modėlis.")
@@ -74,7 +74,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_INVALIDMODELACTIVATOR", file,
 			"en_US", "&6QuestCreator >> &cThis quest model has no activator.",
 			"fr_FR", "&6QuestCreator >> &cCe modèle de quête n'a pas d'activateur.",
-			"pt_BR", Utils.asList("&6Missões >> &cEste modelo de missão não tem ativador."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &cEste modelo de missão não tem ativador."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c这个任务没有激活器(activator)。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &cEste modelo de misión no tiene activador."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &cŠis misijos modelis neturi aktyvatoriaus.")
@@ -84,7 +84,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_DISALLOWEDSTARTCONTEXT", file,
 			"en_US", "&6QuestCreator >> &cYou can't start this quest this way.",
 			"fr_FR", "&6QuestCreator >> &cVous ne pouvez pas démarrer cette quête de la sorte.",
-			"pt_BR", Utils.asList("&6Missões >> &cVocê não pode começar essa busca dessa maneira."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &cVocê não pode começar essa busca dessa maneira."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c你不能这样开始这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &cNo puedes comensar la misión de esta manera."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &cJūs negalite pradėti misijos tokiu būdu.")
@@ -95,7 +95,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7isn't following any quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7ne suis aucune quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7non sta facendo nessuna quest."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7não está seguindo nenhuma missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não está seguindo nenhuma missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7没有进行任何任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no está realizando ninguna misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7šiuo metu neturi jokių pradėtų misijų.")
@@ -106,7 +106,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7isn't following quest &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7ne suit pas la quête &c{quest}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7non sta seguendo la quest &c{quest}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7não está seguindo a missão &c{quest}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não está seguindo a missão &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7未进行任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no está realizando la misión &c{quest}&7"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra pradėjas šios misijos &c{quest}&7.")
@@ -117,7 +117,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7hasn't completed any quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7n'a complété aucune quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7non ha completato nessuna questa."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7não completou nenhuma missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não completou nenhuma missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7还未完成任何任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no ha completado ninguna misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra užbaigęs jokių misijų.")
@@ -127,7 +127,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_NOPOOLHISTORY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7has no quest pool history.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7n'a aucun historique de pool de quête",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7não tem histórico de pool de missões."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não tem histórico de pool de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7没有任务池记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no tiene historial de grupos de misiones."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi misijų [POOL-Baseinų] istorijos.")
@@ -138,7 +138,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You didn't start any coop quest.",
 			"fr_FR", "&6QuestCreator >> &7Vous n'avez commencé aucune quête en coopération.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non hai iniziato nessuna questa in cooperativa."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você não iniciou nenhuma missão de cooperação."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não iniciou nenhuma missão de cooperação."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你没有接受任何组队任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No has comenzado ninguna misión cooperativa"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nepradėjote jokių grupinių misijų.")
@@ -215,7 +215,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You can't damage this quest mob.",
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas faire de dégâts à ce mob de quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi far danno a questo quest mob."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você não pode danificar esta turma de busca."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode danificar esta turma de busca."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能伤害这个任务怪物。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes dañar a este mob de misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite pakenkti šios misijos miniai.")
@@ -226,7 +226,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You can't abandon this quest item.",
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas abandonner cet item de quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Non puoi abbandonare questi item delle quest."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você não pode abandonar este item da missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode abandonar este item da missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能丢弃这个任务物品。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes abandonar este item de misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite išmesti šios misijos daikto.")
@@ -243,7 +243,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_NOPOOLTOKEN", file,
 			"en_US", "&6QuestCreator >> &7You already completed this quest for the current time period.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez déjà complété cette quête pour la période de temps actuelle.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você já concluiu esta missão para o período de tempo atual."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já concluiu esta missão para o período de tempo atual."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经在当前周期内完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya has completado esta misión para este período de tiempo"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau baigėte šią misiją .")
@@ -253,7 +253,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_NOPOOLTOKENCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7already completed this quest for the current time period.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà complété cette quête pour la période de temps actuelle.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7já completou essa busca pelo período de tempo atual."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já completou essa busca pelo período de tempo atual."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经在当前周期内完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya ha completado esta misión para este período"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau baigė šią misiją.")
@@ -264,7 +264,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You're already following this quest.",
 			"fr_FR", "&6QuestCreator >> &7Vous êtes déjà en train de suivre cette quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Stai già seguendo questa quest."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você já está seguindo essa missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já está seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经在进行这个任务了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya estas realizando esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau pradėjote šią misiją.")
@@ -274,7 +274,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTALREADYCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7is already following this quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7est déjà en train de suivre cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7já está seguindo essa missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já está seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经在进行这个任务了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7esta realizando esta misión."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau pradėjo šią misiją.")
@@ -284,7 +284,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTMAX", file,
 			"en_US", "&6QuestCreator >> &7You have too many active quests.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez déjà trop de quêtes actives.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você tem muitas missões ativas."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem muitas missões ativas."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已有过多的进行中任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes empezar más que &c{max} &7misiones{plural}."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite perdaug aktyvių misijų.")
@@ -294,7 +294,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTMAXCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7already has too many actuve quests.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà trop de quêtes active..",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7já tem muitas missões ativas."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já tem muitas missões ativas."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已有过多的进行中任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya posee demasiadas misiones activas"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7turi perdaug aktyvių misijų.")
@@ -304,7 +304,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTMAXGROUP", file,
 			"en_US", "&6QuestCreator >> &7You have too many quests from the same group.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez trop de quêtes du même groupe.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você tem muitas missões do mesmo grupo."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem muitas missões do mesmo grupo."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已在相同任务组内接取了过多的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya estás realizando demasiadas misiones del mismo grupo"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite per daug misijų iš tos pačios grupės.")
@@ -314,7 +314,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTMAXGROUPCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7has too many quests from the same group.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a trop de quêtes du même groupe.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7tem muitas missões do mesmo grupo."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7tem muitas missões do mesmo grupo."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已在相同任务组内接取了过多的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya está realizando demasiadas misiones del"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7turi per daug misijų iš tos pačios grupės.")
@@ -324,7 +324,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTPREVIOUSGROUP", file,
 			"en_US", "&6QuestCreator >> &7You need to complete the previous group quest first.",
 			"fr_FR", "&6QuestCreator >> &7Vous devez d'abord compléter la quête précédente du groupe.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você precisa completar a missão do grupo anterior primeiro."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você precisa completar a missão do grupo anterior primeiro."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你需要先完成前置任务组中的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Debes completar la misión de grupo anterior primero."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Pirmiausia turite atlikti ankstesnę grupės misiją.")
@@ -334,7 +334,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTPREVIOUSGROUPCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7needs to complete the previous group quest first.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7doit d'abord compléter la quête précédente du groupe.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7precisa completar a missão do grupo anterior primeiro."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7precisa completar a missão do grupo anterior primeiro."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7需要先完成前置任务组中的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7debe completar la misión de grupo anterior"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi užbaigęs ankstesnės grupių misijos.")
@@ -344,7 +344,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTALREADYCOMPLETED", file,
 			"en_US", "&6QuestCreator >> &7You already completed this quest.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez déjà complété cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você já completou essa missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já completou essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya has completado esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau užbaigėte šią misiją.")
@@ -354,7 +354,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTALREADYCOMPLETEDCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7already completed this quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a déjà complété cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7já completou essa quest."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já completou essa quest."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya ha completado esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau turi užbaigęs šią misiją.")
@@ -365,7 +365,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Too many players are following this quest.",
 			"fr_FR", "&6QuestCreator >> &7Trop de joueurs suivent cette quête.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Troppi giocatori stanno seguendo questa quest."),
-			"pt_BR", Utils.asList("&6Missões >> &7Muitos jogadores estão seguindo essa missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Muitos jogadores estão seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7接受这个任务的玩家太多了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Demasiados jugadores están realizando esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Perdaug žaidėjų šiuo metu dirba ties šia misija.")
@@ -375,7 +375,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_NOPERMISSIONCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7doesn't has the permission to start this quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7n'a pas la permission de démarrer cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7não tem permissão para começar esta missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não tem permissão para começar esta missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7没有权限开始这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no posee permiso para comenzar esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi leidimo pradėti šios misijos.")
@@ -385,7 +385,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_DISALLOWEDWORLD", file,
 			"en_US", "&6QuestCreator >> &7You're in a disallowed world for this quest.",
 			"fr_FR", "&6QuestCreator >> &7Vous êtes dans un monde interdit pour cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você está em um mundo proibido para essa missão."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você está em um mundo proibido para essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你所在的世界不能进行该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Te encuentras en un mundo no permitido para esta misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs esate neleistame pasaulyje su šia misija.")
@@ -395,7 +395,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_DISALLOWEDWORLDCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7is in a disallowed world for this quest.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7est dans un monde interdit pour cette quête.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7está em um mundo proibido para esta busca."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7está em um mundo proibido para esta busca."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7所在的世界不能进行该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7se encuentra en un mundo no permitido para"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7yra neleistame pasaulyje su šia misija.")
@@ -427,7 +427,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_CANTSTOPQUEST", file,
 			"en_US", "&6QuestCreator >> &7You can't stop quest &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas arrêter la quête &c{quest}&7.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você não pode parar a missao &c{quest}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode parar a missao &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能终止任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes interrumpir la misión &c{quest}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite nutraukti šios misijos &c{quest}&7.")
@@ -445,7 +445,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You stopped quest &c{quest} &7for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez arrêté la quête &c{quest} &7pour &c{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai fermato la quest &c{quest} &7per &c{player}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você parou a missao &c{quest} &7para &c{player}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você parou a missao &c{quest} &7para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你终止了&c{player}的 &c{quest} &7任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has interrumpido la misión &c{quest} &7para &c{player}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs sustabdėte misija pavadinimu &c{quest} &7žaidėjui")
@@ -456,7 +456,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7stopped your quest &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a arrêté votre quête &c{quest}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha fermato la tua quest &c{quest}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7parou sua busca &c{quest}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7parou sua busca &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7终止了你的任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha interrumpido tu misión &c{quest}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo nutraukta jūsų misija &c{quest}&7.")
@@ -467,7 +467,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You reinitialized quest history &c{quest} &7for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé l'historique de la quête &c{quest} &7pour &c{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai resettato le quest &c{quest} &7per &c{player}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você reinicializou o histórico de missões &c{quest} &7para &c{player}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico de missões &c{quest} &7para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务纪录 &c{quest}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado la historia de misión &c{quest} &7de &c{player}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo inicijavote misijos istoriją &c{quest}")
@@ -478,7 +478,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest history for &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique pour la quête &c{quest}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato le tue quest per &c{quest}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7reinicializou seu histórico de missões para &c{quest}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico de missões para &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7Ha reiniciado su historial de la misión para"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7iš naujo inicijuota jūsų misijos &c{quest}")
@@ -502,7 +502,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_RESETPOOL", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest pool history &c{pool} &7for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé l'historique du pool de quêtes &c{pool} &7pour &c{player}&7.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você reinicializou o histórico do pool de missões &c{pool} &7para"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico do pool de missões &c{pool} &7para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了玩家&c{player}&7的 &c{pool}&7 任务池的记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el grupo de historias de misión &c{pool}"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo atstatėte misijos [ POOL-Baseinų ] istoriją")
@@ -512,7 +512,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_RESETPOOLBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest pool history for &c{pool}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique pour le pool de quêtes &c{pool}&7.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7reinicializou seu histórico do pool de missões para"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico do pool de missões para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7玩家&c{player}&7重置了你的 &c{pool}&7 任务池的记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu grupo de historias de misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7Buvo iš naujo nustatyta misijos [ POOL-Baseinų")
@@ -522,7 +522,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_SETCOMPLETEDQUEST", file,
 			"en_US", "&6QuestCreator >> &7You set quest history of quest &a{quest} &7to &a{amount} &7completion{plural} for &a{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez défini l'historique de la quête &a{quest} &7à &a{amount} &7complétion{plural} pour &a{player}&7.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você definiu a história da missão &a{quest} &7para &a{amount}"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você definiu a história da missão &a{quest} &7para &a{amount}"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你将&a {player} &7的 &a{quest} &7 任务记录设置为:&a{amount}&7完成{plural}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has colocado la historia de la misión &a{quest} &7en"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nustatėte misiją &a{quest} &7į &a{amount} &7kaip")
@@ -532,7 +532,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_SETCOMPLETEDQUESTBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7set your history of quest &a{quest} &7to &a{amount} &7completion{plural}.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a défini votre historique de la quête &a{quest} &7à &a{amount} &7complétion{plural}.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7definiu seu histórico de missão &a{quest} &7para"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7definiu seu histórico de missão &a{quest} &7para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7将你的 &a{quest} &7 任务记录设置为:&a{amount}&7完成{plural}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha colocado la historia de la misión &a{quest}"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nustatyta jūsų istorija misijos &a{quest}")
@@ -543,7 +543,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You reinitialized quest history for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé l'historique de quêtes &7pour &c{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai resettato le quest per &c{player}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você reinicializou o histórico de missões para &c{player}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico de missões para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务纪录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el historial de misión para el jugador"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo nustatėte visų misijų istoriją žaidėjui")
@@ -554,7 +554,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest history.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de quêtes.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato le tue quest."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7reinicializou seu histórico de missões."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu historial de misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7atstatytos iš naujo jūsų misijų istorijos.")
@@ -578,7 +578,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_RESETPOOLALL", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest pool history for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé l'historique de pools de quêtes &7pour &c{player}&7.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você reinicializou o histórico do pool de missões para &c{player}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico do pool de missões para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务池记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el historial de grupo de misiones para"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo nustatėte misijų [ POOL-BASEINŲ ] istoriją")
@@ -588,7 +588,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_RESETPOOLALLBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest pool history.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre historique de pools de quêtes.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7reinicializou seu histórico do pool de missões."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico do pool de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player}&7重置了你的任务池记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu historial de grupos de misiones"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo išnaujo nustatyta misijų [ POOL-BASEINŲ")
@@ -599,7 +599,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You skipped active objects of quest &c{quest} &7for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez passé les objects actifs de la quête &c{quest} &7pour &c{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai passato gli obbiettivi attivi della quest &c{quest} &7per"),
-			"pt_BR", Utils.asList("&6Missões >> &7Você pulou objetos ativos de missão &c{quest} &7para"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você pulou objetos ativos de missão &c{quest} &7para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你跳过了玩家&c{player}&7的&c{quest}的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has salteado objetos activos de misión &c{quest} &7para"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs praleidote aktyvius objektus misijoje &c{quest}")
@@ -610,7 +610,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7skipped active objects of your quest &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a passé les objects active de votre quête &c{quest}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha passato gli obbiettivi attivi della tua quest &c{quest}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7o jogador pulou objetos ativos da sua missão &c{quest}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7o jogador pulou objetos ativos da sua missão &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7跳过了你&c{quest}&7任务的目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha salteado objetos activos de tu misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo praleisti katyvūs objektai jūsų misijoje")
@@ -621,7 +621,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You went to to object &a{branch}.{object} &7of quest &a{quest} &7for &a{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7You êtes allé à l'objet &a{branch}.{object} &7de la quête &a{quest} &7pour &a{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Sei andato a concludere l'obbiettivo &a{branch}.{object} &7della quest &a{quest} &7per &a{player}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você foi para se opor &a{branch}.{object} &7da missão"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você foi para se opor &a{branch}.{object} &7da missão"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你到达了目标&a{branch}.&a{quest}任务的{object} ,&7玩家: &a{player}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has cambiado el objeto &a{branch}.{object} &7de la misión"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų eitas objektas prieš tai &a{branch}.{object} &7misijoje")
@@ -632,7 +632,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &a{player} &7went to object &a{branch}.{object} &7of quest &a{quest} &7for you.",
 			"fr_FR", "&6QuestCreator >> &a{player} &7est allé à l'objet &a{branch}.{object} &7de la quête &a{quest} &7pour vous.",
 			"it_IT", Utils.asList("&6QuestCreator >> &a{player} &7è all'obbiettivo &a{branch}.{object} &7della quest &a{quest} &7per voi."),
-			"pt_BR", Utils.asList("&6Missões >> &a{player} &7foi para o objeto &a{branch}.{object} &7da missão"),
+			"pt_BR", Utils.asList("&6QuestCreator >> &a{player} &7foi para o objeto &a{branch}.{object} &7da missão"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &a{player} &7到达了目标&a{branch}.&a{quest}任务的{object}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &a{player} &7te ha cambiado el objeto de misión a &a{branch}.{object}"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &a{player} &7jūs pakeitėte misijos objektą į &a{branch}.{object}")
@@ -654,7 +654,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7You reset quest journal of &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé le journal de quêtes de &c{player}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Hai resettato il giornale delle quest di &c{player}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Você redefine o diário de missões de &c{player}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você redefine o diário de missões de &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了玩家&c{player}&7的任务日志。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reiniciado el diario de misiones para &c{player}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš naujo nustatėte misijų žurnalą žaidėjui &c{player}&7.")
@@ -665,7 +665,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &c{player} &7reset your quest journal.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre journal de quêtes.",
 			"it_IT", Utils.asList("&6QuestCreator >> &c{player} &7ha resettato il tuo giornale delle quest."),
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7 redefiniu seu diário de missões."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7 redefiniu seu diário de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务日志。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reiniciado tu diario de misiones"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nustatė iš naujo jūsų misijų žurnalą.")
@@ -676,7 +676,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Your quest journal is now &ain your inventory&7.",
 			"fr_FR", "&6QuestCreator >> &7Votre journal de quêtes est maintenant &adans votre inventaire&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il tuo giornale delle quest è &anel tuo inventario&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Seu diário de missões está agora &ano seu inventário&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Seu diário de missões está agora &ano seu inventário&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已&a放到你的背包内&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ahora posees el diario de misiones &aen tu inventorio"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Užduočių žurnalas buvo įdėtas &aį jūsų inventorių&7.")
@@ -687,7 +687,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Your quest journal was &cremoved from your inventory&7.",
 			"fr_FR", "&6QuestCreator >> &7Votre journal de quêtes a été &cretiré de votre inventaire&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il giornale delle quest è stato rimosso dal tuo inventario."),
-			"pt_BR", Utils.asList("&6Missões >> &7Seu diário de missões foi removido do seu inventário."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Seu diário de missões foi removido do seu inventário."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已从你的背包内移除。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El diario de misiones ha sido &cremovido de tu inventario&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš jūsų inventoriaus buvo pašalintas užduočių žurnalas.")
@@ -714,7 +714,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Your quest scoreboard is no longer shown.",
 			"fr_FR", "&6QuestCreator >> &7Votre scoreboard de quête n'est désormais plus affiché.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7La scoreboard delle quest non è più attiva."),
-			"pt_BR", Utils.asList("&6Missões >> &7Sua scoreboard de missões não é mais mostrado."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Sua scoreboard de missões não é mais mostrado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已隐藏你的任务计分版。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Tu lista de puntajes de misiones ya no está siendo mostrada"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų misijos rezultatas yra paslėptas.")
@@ -725,7 +725,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Your quest scoreboard is now enabled.",
 			"fr_FR", "&6QuestCreator >> &7Votre scoreboard de quête est maintenant activé.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7La scoreboard delle quest è attiva."),
-			"pt_BR", Utils.asList("&6Missões >> &7Sua scoreboard de missões está ativado."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Sua scoreboard de missões está ativado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已显示你的任务计分版。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Tu lista de puntajes de misiones ahora está activado"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų užduočių rezultatų suvestinė buvo parodyta.")
@@ -769,7 +769,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Created quest model with id &a{id}&7.",
 			"fr_FR", "&6QuestCreator >> &7Le modèle de quête à l'id &a{id} &7a été créé.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il modello della questa ha l'id &a{id}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Modelo de busca criado com id &a{id}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Modelo de busca criado com id &a{id}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}&7的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un modelo de misión con id &a{id}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas misijos modelis kurio ID &a{id}&7.")
@@ -780,7 +780,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Created branch with id &a{id} &7for model &a{model}&7.",
 			"fr_FR", "&6QuestCreator >> &7La branche à l'id &a{id} &7a été créée pour le modèle de quête &a{model}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Il ramo con l'id &a{id} &7per il modello &a{model}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Filial criada com id &a{id} &7para o modelo &a{model}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Filial criada com id &a{id} &7para o modelo &a{model}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}的&a{model}&7任务模型的分支。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado una rama de misión con id&a{id} &7para"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurta šaka kurio ID &a{id} &7modėliui &a{model}&7")
@@ -791,7 +791,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Created object with id &a{id} &7for branch &a{branch}&7.",
 			"fr_FR", "&6QuestCreator >> &7L'objet à l'id &a{id} &7a été créé pour la branche &a{branch}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Creato l'oggetto con l'id &a{id} &7per il ramo &a{branch}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Objeto criado com id &a{id} &7para filial &a{branch}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Objeto criado com id &a{id} &7para filial &a{branch}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7为分支&a{branch}&7创建id为&a{id}的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un objeto con id &a{id} &7para la rama"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7atšakai &a{branch}&7.")
@@ -802,7 +802,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7Created object with id &a{id} &7.",
 			"fr_FR", "&6QuestCreator >> &7L'objet à l'id &a{id} &7a été créé&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Creato l'oggetto con l'id &a{id} &7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Objeto criado com id &a{id} &7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Objeto criado com id &a{id} &7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}的任务目标 &7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un objeto con id &a{id} &7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7.")
@@ -813,7 +813,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7This object type isn't allowed here.",
 			"fr_FR", "&6QuestCreator >> &7Ce type d'objet n'est pas autorisé ici.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Questo tipo di oggetto non è accettato qui."),
-			"pt_BR", Utils.asList("&6Missões >> &7Este tipo de objeto não é permitido aqui."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Este tipo de objeto não é permitido aqui."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能在这里使用这种任务类型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Este objeto no está permitido aquí"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Šis objekto tipas čia neleidžiamas.")
@@ -944,7 +944,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTCOOLDOWN", file,
 			"en_US", "&6QuestCreator >> &7You have to wait &c{time} &7to follow this quest again.",
 			"fr_FR", "&6QuestCreator >> &7Vous devez attendre &c{time} &7pour suivre cette quête à nouveau.",
-			"pt_BR", Utils.asList("&6Missões >> &7Você tem que esperar &c{time} &7para seguir essa missão novamente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem que esperar &c{time} &7para seguir essa missão novamente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你需要等待&c{time} &7才能再次接取这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Debes esperar &c{time} &7para volver a realizar esta"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Jums reikia palaukti &c{time} &7norint pradėti misiją")
@@ -954,7 +954,7 @@ public class QCLocale {
 			"MSG_QUESTCREATOR_QUESTCOOLDOWNCOOP", file,
 			"en_US", "&6QuestCreator >> &c{player} &7has to wait &c{time} &7to follow this quest again.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7doit attendre &c{time} &7pour suivre cette quête à nouveau.",
-			"pt_BR", Utils.asList("&6Missões >> &c{player} &7tem que esperar &c{time} &7para seguir essa missão novamente."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7tem que esperar &c{time} &7para seguir essa missão novamente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7需要等待&c{time} &7才能再次接取这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7debe esperar &c{time} &7antes de volver a"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7žaidėjui reikia palaukti &c{time} &7kol jis")
@@ -965,7 +965,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7&oYour Quest Journal is empty.",
 			"fr_FR", "&6QuestCreator >> &7&oVotre Journal de Quêtes est vide.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7&oIl tuo giornale delle quest è vuoto."),
-			"pt_BR", Utils.asList("&6Missões >> &7&oSeu diário de missões está vazio."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7&oSeu diário de missões está vazio."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7&o你的任务日志是空的。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7&oTu diario de misiones se encuentra vacío."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7&oJūsų misijų žurnalas tusčias.")
@@ -976,7 +976,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7This value should be between &c{min} &7and &c{max}&7.",
 			"fr_FR", "&6QuestCreator >> &7Cette valeur doit être entre &c{min} &7et &c{max}&7.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Questo valore deve essere tra &c{min} &7e &c{max}&7."),
-			"pt_BR", Utils.asList("&6Missões >> &7Este valor deve estar entre &c{min} &7e &c{max}&7."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor deve estar entre &c{min} &7e &c{max}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值应该介于 &c{min} &7和 &c{max}&7之间。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor debe estar entre &c{min} &7y &c{max}&7."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė turėtų būti tarp &c{min} &7ir &c{max}&7.")
@@ -987,7 +987,7 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7All enchantments types are already on this item.",
 			"fr_FR", "&6QuestCreator >> &7Tous les types d'enchantements sont déjà sur cet item.",
 			"it_IT", Utils.asList("&6QuestCreator >> &7Tutti i tipi di incantesimi sono già in questo oggetto."),
-			"pt_BR", Utils.asList("&6Missões >> &7Todos os tipos de encantamentos já estão neste item."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Todos os tipos de encantamentos já estão neste item."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个物品已拥有所有类型的附魔。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Todos los tipos de encantamiento ya se encuentran en"),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Visi užkerėjimų tipai jau yra ant šio daikto.")
@@ -1009,7 +1009,7 @@ public class QCLocale {
 			"en_US", Utils.asList("&6QuestCreator >> &7This value is too short (minimum &c{min} &7character{plural})."),
 			"fr_FR", Utils.asList("&6QuestCreator >> &7Cette valeur est trop courte (minimum &c{min} &7caractère{plural})."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Questo valore è troppo corto (minimo &c{min} &7caratteri{plural})."),
-			"pt_BR", Utils.asList("&6Missões >> &7Este valor é muito curto (minimum &c{min} &7character{plural})."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor é muito curto (minimum &c{min} &7character{plural})."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值太短了 (最少为 &c{min} &7字符{plural})。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado corto (&c{min} &7character{plural})."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per maža (mažiausiai &c{min} &7Veikėjas{plural}).")
@@ -1020,7 +1020,7 @@ public class QCLocale {
 			"en_US", Utils.asList("&6QuestCreator >> &7This value is too long (maximum &c{max} &7character{plural})."),
 			"fr_FR", Utils.asList("&6QuestCreator >> &7Cette valeur est trop longue (maximum &c{max} &7caractères{plural})."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7Questo valore è troppo grande (Massimo &c{max} &7caratteri{plural})."),
-			"pt_BR", Utils.asList("&6Missões >> &7Este valor é muito longo (maximum &c{max} &7character{plural})."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor é muito longo (maximum &c{max} &7character{plural})."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值太长了 (最多为 &c{max} &7字符{plural})。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado largo (máximo &c{max} &7character{plural})."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per didelė (didžiausia &c{max} &7Veikėjas{plural}).")
@@ -1031,7 +1031,7 @@ public class QCLocale {
 			"en_US", Utils.asList("&6QuestCreator >> &7Word &c{word} &7isn't tolerated."),
 			"fr_FR", Utils.asList("&6QuestCreator >> &7Le mot &c{word} &7n'est pas toléré."),
 			"it_IT", Utils.asList("&6QuestCreator >> &7La parola &c{word} &7non è tollerata."),
-			"pt_BR", Utils.asList("&6Missões >> &7Mundo &c{word} &7não é tolerado."),
+			"pt_BR", Utils.asList("&6QuestCreator >> &7Mundo &c{word} &7não é tolerado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7禁止使用 &c{word} &7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7La palabra &c{word} &7no es tolerada."),
 			"lt_LT", Utils.asList("&6QuestCreator >> &7Pasaulis &c{word} &7isn't tolerated.")
