@@ -10,7 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -27,10 +27,10 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPModel;
 public class ConditionQuestWentthroughObject extends Condition {
 
 	// base
-	private PPModel quest = addComponent(new PPModel("quest", this, null, true, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MODELLORE.getLines()));
-	private PPString branch = addComponent(new PPString("branch", this, null, true, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BRANCHLORE.getLines()));
-	private PPString object = addComponent(new PPString("object", this, null, true, 11, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OBJECTLORE.getLines()));
-	private PPBoolean checkLastCompletionOnly = addComponent(new PPBoolean("check_last_completion_only", this, "false", false, 12, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLASTCOMPLETIONONLYLORE.getLines()));
+	private PPModel quest = addComponent(new PPModel("quest", this, null, true, 9, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_MODELLORE.getLines()));
+	private PPString branch = addComponent(new PPString("branch", this, null, true, 10, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_BRANCHLORE.getLines()));
+	private PPString object = addComponent(new PPString("object", this, null, true, 11, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OBJECTLORE.getLines()));
+	private PPBoolean checkLastCompletionOnly = addComponent(new PPBoolean("check_last_completion_only", this, "false", false, 12, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_CHECKLASTCOMPLETIONONLYLORE.getLines()));
 
 	public ConditionQuestWentthroughObject(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ConditionType.QUEST_WENTTHROUGH_OBJECT, parent, mandatory, editorSlot, editorIcon, editorDescription);

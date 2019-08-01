@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -21,10 +21,10 @@ import com.guillaumevdn.questcreator.module.condition.ConditionType;
 public class ConditionVariable extends Condition {
 
 	// base
-	private PPBoolean placeholderAPI = addComponent(new PPBoolean("placeholder_api", this, "false", false, 9, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PLACEHOLDERAPILORE.getLines()));
-	private PPString variable = addComponent(new PPString("variable", this, null, true, 10, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VARIABLELORE.getLines()));
-	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "EQUALS", Operation.class, "operation", false, 11, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
-	private PPString value = addComponent(new PPString("value", this, null, true, 12, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE.getLines()));
+	private PPBoolean placeholderAPI = addComponent(new PPBoolean("placeholder_api", this, "false", false, 9, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PLACEHOLDERAPILORE.getLines()));
+	private PPString variable = addComponent(new PPString("variable", this, null, true, 10, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VARIABLELORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "EQUALS", Operation.class, "operation", false, 11, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPString value = addComponent(new PPString("value", this, null, true, 12, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE.getLines()));
 
 	public ConditionVariable(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ConditionType.VARIABLE, parent, mandatory, editorSlot, editorIcon, editorDescription);

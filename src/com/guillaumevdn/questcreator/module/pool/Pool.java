@@ -14,7 +14,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.PoolData;
 import com.guillaumevdn.questcreator.data.PoolDataFrame;
@@ -29,10 +29,10 @@ import com.guillaumevdn.questcreator.util.parseable.list.LPTimeFrame;
 public class Pool extends ContainerParseable {
 
 	// base
-	private LPTimeFrame timeFrames = addComponent(new LPTimeFrame("time_frames", this, false, 0, EditorGUI.ICON_TIME, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE.getLines()));
-	private PPEnum<StartType> startType = addComponent(new PPEnum<StartType>("start_type", this, StartType.IN_ORDER.name(), StartType.class, "pool start type", false, 1, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE.getLines()));
-	private PPInteger activeAmount = addComponent(new PPInteger("active_amount", this, "1", 1, Integer.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE.getLines()));
-	private LPPoolQuest quests = addComponent(new LPPoolQuest("quests", this, true, 3, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSLORE.getLines()));
+	private LPTimeFrame timeFrames = addComponent(new LPTimeFrame("time_frames", this, false, 0, EditorGUI.ICON_TIME, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_TIMEFRAMESLORE.getLines()));
+	private PPEnum<StartType> startType = addComponent(new PPEnum<StartType>("start_type", this, StartType.IN_ORDER.name(), StartType.class, "pool start type", false, 1, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTTYPELORE.getLines()));
+	private PPInteger activeAmount = addComponent(new PPInteger("active_amount", this, "1", 1, Integer.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ACTIVEAMOUNTLORE.getLines()));
+	private LPPoolQuest quests = addComponent(new LPPoolQuest("quests", this, true, 3, EditorGUI.ICON_QUEST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_QUESTSLORE.getLines()));
 
 	public Pool(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "pool", mandatory, editorSlot, editorIcon, editorDescription);

@@ -12,7 +12,7 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -23,10 +23,10 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerContainerManipulate extends EventObject<InventoryClickEvent> {
 
 	// base
-	private PPEnum<InventoryType> inventoryType = addComponent(new PPEnum<InventoryType>("inventory_type", this, null, InventoryType.class, "inventory type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_INVENTORYTYPELORE.getLines()));
-	private PPEnum<ManipulationType> manipulationType = addComponent(new PPEnum<ManipulationType>("manipulation_type", this, null, ManipulationType.class, "manipulation type", false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MANIPULATIONTYPELORE.getLines()));
-	private CPItem item = addComponent(new CPItem("item", this, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPEnum<InventoryType> inventoryType = addComponent(new PPEnum<InventoryType>("inventory_type", this, null, InventoryType.class, "inventory type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_INVENTORYTYPELORE.getLines()));
+	private PPEnum<ManipulationType> manipulationType = addComponent(new PPEnum<ManipulationType>("manipulation_type", this, null, ManipulationType.class, "manipulation type", false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MANIPULATIONTYPELORE.getLines()));
+	private CPItem item = addComponent(new CPItem("item", this, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_ITEM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerContainerManipulate(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_CONTAINER_MANIPULATE, InventoryClickEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

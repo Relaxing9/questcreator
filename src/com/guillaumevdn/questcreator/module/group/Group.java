@@ -15,7 +15,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -27,9 +27,9 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 public class Group extends ContainerParseable {
 
 	// base
-	private PPInteger maxConcurrent = addComponent(new PPInteger("max_concurrent", this, "1", -1, Integer.MAX_VALUE, false, 0, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE.getLines()));
-	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "true", false, 1, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_EXECUTIONORDERLORE.getLines()));
-	private PPString gui = addComponent(new PPString("gui", this, null, false, 2, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_GUILORE.getLines()));
+	private PPInteger maxConcurrent = addComponent(new PPInteger("max_concurrent", this, "1", -1, Integer.MAX_VALUE, false, 0, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_MAXCONCURRENTLORE.getLines()));
+	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "true", false, 1, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_EXECUTIONORDERLORE.getLines()));
+	private PPString gui = addComponent(new PPString("gui", this, null, false, 2, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTGROUP_GUILORE.getLines()));
 
 	public Group(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest group", mandatory, editorSlot, editorIcon, editorDescription);

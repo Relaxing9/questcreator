@@ -13,7 +13,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -25,8 +25,8 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerCommandsPerform extends TimerObject {
 
 	// base
-	private PPEnum<ExecutionType> executionType = addComponent(new PPEnum<ExecutionType>("execution_type", this, "AS_SERVER", ExecutionType.class, "execution type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONTYPELORE.getLines()));
-	private PPStringList commands = addComponent(new PPStringList("commands", this, Utils.asList("say GuillaumeVDN is handsome"), false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COMMANDSLORE.getLines()));
+	private PPEnum<ExecutionType> executionType = addComponent(new PPEnum<ExecutionType>("execution_type", this, "AS_SERVER", ExecutionType.class, "execution type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONTYPELORE.getLines()));
+	private PPStringList commands = addComponent(new PPStringList("commands", this, Utils.asList("say GuillaumeVDN is handsome"), false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_COMMANDSLORE.getLines()));
 
 	public ObjectServerCommandsPerform(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_COMMANDS_PERFORM, parent, mandatory, editorSlot, editorIcon, editorDescription);

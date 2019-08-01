@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -22,7 +22,7 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 public class ObjectServerCheckpointCreate extends TimerObject {
 
 	// base
-	private PPGoto restartGoto = addComponent(new PPGoto("restart_goto", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_GOTO, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE.getLines()));
+	private PPGoto restartGoto = addComponent(new PPGoto("restart_goto", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_GOTO, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RESTARTGOTOLORE.getLines()));
 
 	public ObjectServerCheckpointCreate(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_CHECKPOINT_CREATE, parent, mandatory, editorSlot, editorIcon, editorDescription);

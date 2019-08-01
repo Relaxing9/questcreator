@@ -12,7 +12,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -26,7 +26,7 @@ public abstract class EventObject<T extends Event> extends QObject {
 
 	// base
 	private Class<T> eventClass;
-	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
+	private PPBoolean cancelEvent = addComponent(new PPBoolean("cancel_event", this, "false", false, 16, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CANCELEVENTLORE.getLines()));
 
 	public EventObject(String id, QObjectType type, Class<T> eventClass, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, type, parent, mandatory, editorSlot, editorIcon, editorDescription);

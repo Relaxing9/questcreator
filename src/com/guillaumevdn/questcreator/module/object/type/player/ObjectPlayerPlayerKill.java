@@ -15,6 +15,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
@@ -30,12 +31,12 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 
 	// base
-	private PPString playerName = addComponent(new PPString("player_name", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PLAYERNAMELORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
-	private PPInteger samePlayerDelay = addComponent(new PPInteger("ignore_same_player_delay", this, null, -1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE.getLines()));
-	private LPItem items = addComponent(new LPItem("items", this, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
-	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
-	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
+	private PPString playerName = addComponent(new PPString("player_name", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PLAYERNAMELORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPInteger samePlayerDelay = addComponent(new PPInteger("ignore_same_player_delay", this, null, -1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_IGNORESAMEBPLAYERDELAYLORE.getLines()));
+	private LPItem items = addComponent(new LPItem("items", this, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_ITEM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
+	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
+	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
 
 	public ObjectPlayerPlayerKill(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_PLAYER_KILL, PlayerKillEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

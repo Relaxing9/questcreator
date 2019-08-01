@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
@@ -19,8 +19,8 @@ import us.eunoians.mcrpg.types.UnlockedAbilities;
 public class ConditionMcRPGAbilityLoadout extends Condition {
 
 	// base
-	private PPEnum<UnlockedAbilities> ability = addComponent(new PPEnum<UnlockedAbilities>("ability", this, null, UnlockedAbilities.class, "ability", true, 18, EditorGUI.ICON_SKILL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCRPGABILITYLORE.getLines()));
-	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
+	private PPEnum<UnlockedAbilities> ability = addComponent(new PPEnum<UnlockedAbilities>("ability", this, null, UnlockedAbilities.class, "ability", true, 18, EditorGUI.ICON_SKILL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MCRPGABILITYLORE.getLines()));
+	private PPEnum<Operation> operation = addComponent(new PPEnum<Operation>("operation", this, "HAS", Operation.class, "operation", false, 19, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_OPERATIONLORE.getLines()));
 
 	public ConditionMcRPGAbilityLoadout(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationMcRPG().CONDITION_MCRPG_ABILITY_LOADOUT, parent, mandatory, editorSlot, editorIcon, editorDescription);

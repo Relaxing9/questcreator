@@ -12,7 +12,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -23,9 +23,9 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 public class ObjectGroup extends QObject {
 
 	// base
-	private PPInteger objectsRequired = addComponent(new PPInteger("objects_required", this, "9999", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE.getLines()));
-	private PPStringList groupObjects = addComponent(new PPStringList("group_objects", this, Utils.emptyList(), true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
-	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "false", false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
+	private PPInteger objectsRequired = addComponent(new PPInteger("objects_required", this, "9999", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPREQUIREDOBJECTSLORE.getLines()));
+	private PPStringList groupObjects = addComponent(new PPStringList("group_objects", this, Utils.emptyList(), true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GROUPOBJECTSLORE.getLines()));
+	private PPBoolean executionOrder = addComponent(new PPBoolean("execution_order", this, "false", false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_EXECUTIONORDERLORE.getLines()));
 
 	public ObjectGroup(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.GROUP, parent, mandatory, editorSlot, editorIcon, editorDescription);

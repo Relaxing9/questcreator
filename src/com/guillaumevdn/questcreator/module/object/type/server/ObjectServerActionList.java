@@ -21,7 +21,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
 import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -37,7 +37,7 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerComma
 public class ObjectServerActionList extends TimerObject {
 
 	// base
-	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
+	private PPStringList actions = addComponent(new PPStringList("actions", this, Utils.emptyList(), true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONSLORE.getLines()));
 
 	public ObjectServerActionList(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ACTION_LIST, parent, mandatory, editorSlot, editorIcon, editorDescription);

@@ -28,6 +28,7 @@ import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
+import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
@@ -74,13 +75,15 @@ public class ArgSystem extends CommandArgument {
 						QObject object = quest.getValidBranchObject(branchId, objectId);
 						if (Utils.instanceOf(object, ObjectDiverge.class)) {
 							ObjectDiverge objectChoice = (ObjectDiverge) object;
-							ObjectProgression progress = quest.getCurrentBranch(branchId).getActiveObject().getObjectProgression().get(objectId);
-							// choose
-							LPDivergence divergences = objectChoice.getChoices();
-							Divergence divergence = divergences.getElement(divergenceId);
-							if (divergence != null && progress != null && !progress.isComplete()) {
-								Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
-								return;
+							BranchProgression branch = quest.getCurrentBranch(branchId);
+							if (branch != null) {
+								ObjectProgression progress = branch.getActiveObject().getObjectProgression().get(objectId);
+								LPDivergence divergences = objectChoice.getChoices();
+								Divergence divergence = divergences.getElement(divergenceId);
+								if (divergence != null && progress != null && !progress.isComplete()) {
+									Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
+									return;
+								}
 							}
 						}
 					}

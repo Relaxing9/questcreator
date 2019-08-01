@@ -11,15 +11,15 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 
 public class CPPlayerRelativeLocation extends ContainerParseable {
 
 	// base
-	private PPDouble horizontalAngle = addComponent(new PPDouble("horizontal_angle", this, "0", 0d, 360d, false, 0, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_HORIZONTALANGLELORE.getLines()));
-	private PPDouble verticalOffset = addComponent(new PPDouble("vertical_offset", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_VERTICALOFFSETLORE.getLines()));
-	private PPDouble distance = addComponent(new PPDouble("distance", this, "0", 0d, Double.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_DISTANCELORE.getLines()));
-	private PPBoolean randomPlayer = addComponent(new PPBoolean("random_player", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_RANDOMPLAYERLORE.getLines()));
+	private PPDouble horizontalAngle = addComponent(new PPDouble("horizontal_angle", this, "0", 0d, 360d, false, 0, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_HORIZONTALANGLELORE.getLines()));
+	private PPDouble verticalOffset = addComponent(new PPDouble("vertical_offset", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_VERTICALOFFSETLORE.getLines()));
+	private PPDouble distance = addComponent(new PPDouble("distance", this, "0", 0d, Double.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_DISTANCELORE.getLines()));
+	private PPBoolean randomPlayer = addComponent(new PPBoolean("random_player", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_PLAYERRELATIVELOCATION_RANDOMPLAYERLORE.getLines()));
 
 	public CPPlayerRelativeLocation(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "location setting", mandatory, editorSlot, editorIcon, editorDescription);

@@ -21,7 +21,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 
@@ -29,10 +29,10 @@ public abstract class Condition extends ContainerParseable {
 
 	// base
 	private ConditionType type;
-	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 1, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE.getLines()));
-	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
-	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
-	private PPEnum<ConditionErrorMessageType> errorMessageType = addComponent(new PPEnum<ConditionErrorMessageType>("error_message_type", this, ConditionErrorMessageType.LIST.name(), ConditionErrorMessageType.class, "error message type", false, 4, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE.getLines()));
+	private PPEnum<QuestUserRole> onlyForRole = addComponent(new PPEnum<QuestUserRole>("only_for_role", this, null, QuestUserRole.class, "quest user role", false, 1, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ONLYFORROLELORE.getLines()));
+	private PPBoolean takeAfterCompletion = addComponent(new PPBoolean("take_after_completion", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TAKEAFTERCOMPLETIONLORE.getLines()));
+	private PPText errorMessage = addComponent(new PPText("error_message", this, Utils.emptyList(), false, 3, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGELORE.getLines()));
+	private PPEnum<ConditionErrorMessageType> errorMessageType = addComponent(new PPEnum<ConditionErrorMessageType>("error_message_type", this, ConditionErrorMessageType.LIST.name(), ConditionErrorMessageType.class, "error message type", false, 4, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ERRORMESSAGETYPELORE.getLines()));
 
 	public Condition(String id, ConditionType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "condition", mandatory, editorSlot, editorIcon, editorDescription);
@@ -150,7 +150,7 @@ public abstract class Condition extends ContainerParseable {
 	@Override
 	public void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
-		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE.getLines()) {
+		gui.setRegularItem(new EditorItem("condition_type", 0, Mat.ENDER_CHEST, "§6type", QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TYPELORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// create sub GUI

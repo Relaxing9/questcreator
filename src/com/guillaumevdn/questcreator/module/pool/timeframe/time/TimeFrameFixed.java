@@ -9,7 +9,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPDate;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
@@ -17,8 +17,8 @@ import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
 public class TimeFrameFixed extends TimeFrame {
 
 	// base
-	private CPDate startDate = addComponent(new CPDate("start_date", this, true, 1, EditorGUI.ICON_TIME, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTDATELORE.getLines()));
-	private CPDate endDate = addComponent(new CPDate("end_date", this, true, 2, EditorGUI.ICON_TIME, QCLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ENDDATELORE.getLines()));
+	private CPDate startDate = addComponent(new CPDate("start_date", this, true, 1, EditorGUI.ICON_TIME, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_STARTDATELORE.getLines()));
+	private CPDate endDate = addComponent(new CPDate("end_date", this, true, 2, EditorGUI.ICON_TIME, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_QUESTPOOL_ENDDATELORE.getLines()));
 
 	public TimeFrameFixed(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, TimeFrameType.FIXED, parent, mandatory, editorSlot, editorIcon, editorDescription);

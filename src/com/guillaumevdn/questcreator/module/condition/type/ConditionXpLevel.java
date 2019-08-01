@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
@@ -16,7 +16,7 @@ import com.guillaumevdn.questcreator.module.condition.ConditionType;
 public class ConditionXpLevel extends Condition {
 
 	// base
-	private PPInteger level = addComponent(new PPInteger("level", this, "1", 0, Integer.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER_LEVEL, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_XPLEVELLORE.getLines()));
+	private PPInteger level = addComponent(new PPInteger("level", this, "1", 0, Integer.MAX_VALUE, false, 9, EditorGUI.ICON_NUMBER_LEVEL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_XPLEVELLORE.getLines()));
 
 	public ConditionXpLevel(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ConditionType.XP_LEVEL, parent, mandatory, editorSlot, editorIcon, editorDescription);

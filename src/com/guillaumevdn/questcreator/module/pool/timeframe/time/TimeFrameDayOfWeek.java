@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.util.WeekDay;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
@@ -19,8 +19,8 @@ import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
 public class TimeFrameDayOfWeek extends TimeFrame {
 
 	// base
-	private PPEnum<WeekDay> startDay = addComponent(new PPEnum<WeekDay>("start_day", this, "MONDAY", WeekDay.class, "week day", false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTDAYLORE.getLines()));
-	private PPEnum<WeekDay> endDay = addComponent(new PPEnum<WeekDay>("end_day", this, "FRIDAY", WeekDay.class, "week day", false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDDAYLORE.getLines()));
+	private PPEnum<WeekDay> startDay = addComponent(new PPEnum<WeekDay>("start_day", this, "MONDAY", WeekDay.class, "week day", false, 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTDAYLORE.getLines()));
+	private PPEnum<WeekDay> endDay = addComponent(new PPEnum<WeekDay>("end_day", this, "FRIDAY", WeekDay.class, "week day", false, 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDDAYLORE.getLines()));
 
 	public TimeFrameDayOfWeek(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, TimeFrameType.DAY_OF_WEEK, parent, mandatory, editorSlot, editorIcon, editorDescription);

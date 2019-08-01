@@ -16,7 +16,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.type.ActivatorEnabled;
@@ -35,7 +35,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 	@Override
 	protected void fill() {
 		// models
-		setRegularItem(new EditorItem("models", 2, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELSLORE.getLines()) {
+		setRegularItem(new EditorItem("models", 2, EditorGUI.ICON_QUEST, QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_MODELSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -95,7 +95,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 			}
 		});
 		// activators
-		setRegularItem(new EditorItem("activators", 4, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORSLORE.getLines()) {
+		setRegularItem(new EditorItem("activators", 4, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_ACTIVATORSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -145,7 +145,7 @@ public class EditorRegistrationGUI extends EditorGUI {
 			}
 		});
 		// groups
-		setRegularItem(new EditorItem("groups", 6, EditorGUI.ICON_GROUP, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPSLORE.getLines()) {
+		setRegularItem(new EditorItem("groups", 6, EditorGUI.ICON_GROUP, QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION_GROUPSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub

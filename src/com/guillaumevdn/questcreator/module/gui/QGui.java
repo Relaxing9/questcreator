@@ -22,6 +22,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
@@ -37,18 +38,18 @@ public class QGui extends ContainerParseable {
 
 	// base
 	private File file = null;
-	private PPString name = addComponent(new PPString("name", this, null, true, 0, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE.getLines()));
-	private PPInteger size = addComponent(new PPInteger("size", this, "9", 9, 54, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SIZELORE.getLines()));
-	private LPQGuiItem content = addComponent(new LPQGuiItem("content", this, false, 2, EditorGUI.ICON_ITEM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENTLORE.getLines()));
-	private PPStringList quests = addComponent(new PPStringList("quests", this, null, false, 3, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE.getLines()));
-	private PPEnum<ClickType> clickTypeInfo = addComponent(new PPEnum<ClickType>("click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 4, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
-	private PPEnum<ClickType> clickTypeStart = addComponent(new PPEnum<ClickType>("click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 5, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
-	private PPEnum<ClickType> clickTypeStop = addComponent(new PPEnum<ClickType>("click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 6, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
-	private PPBoolean showQuestAvailable = addComponent(new PPBoolean("show_quest_available", this, "true", false, 7, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
-	private PPBoolean showQuestProgress = addComponent(new PPBoolean("show_quest_progress", this, "true", false, 8, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
-	private PPBoolean showQuestCooldown = addComponent(new PPBoolean("show_quest_cooldown", this, "true", false, 9, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
-	private PPBoolean showQuestCompleted = addComponent(new PPBoolean("show_quest_completed", this, "true", false, 10, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
-	private PPBoolean showQuestUnavailable = addComponent(new PPBoolean("show_quest_unavailable", this, "true", false, 11, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
+	private PPString name = addComponent(new PPString("name", this, null, true, 0, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_NAMELORE.getLines()));
+	private PPInteger size = addComponent(new PPInteger("size", this, "9", 9, 54, false, 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SIZELORE.getLines()));
+	private LPQGuiItem content = addComponent(new LPQGuiItem("content", this, false, 2, EditorGUI.ICON_ITEM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENTLORE.getLines()));
+	private PPStringList quests = addComponent(new PPStringList("quests", this, null, false, 3, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_QUESTSLORE.getLines()));
+	private PPEnum<ClickType> clickTypeInfo = addComponent(new PPEnum<ClickType>("click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 4, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
+	private PPEnum<ClickType> clickTypeStart = addComponent(new PPEnum<ClickType>("click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 5, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
+	private PPEnum<ClickType> clickTypeStop = addComponent(new PPEnum<ClickType>("click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 6, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
+	private PPBoolean showQuestAvailable = addComponent(new PPBoolean("show_quest_available", this, "true", false, 7, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
+	private PPBoolean showQuestProgress = addComponent(new PPBoolean("show_quest_progress", this, "true", false, 8, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
+	private PPBoolean showQuestCooldown = addComponent(new PPBoolean("show_quest_cooldown", this, "true", false, 9, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
+	private PPBoolean showQuestCompleted = addComponent(new PPBoolean("show_quest_completed", this, "true", false, 10, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
+	private PPBoolean showQuestUnavailable = addComponent(new PPBoolean("show_quest_unavailable", this, "true", false, 11, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
 	public QGui(String id, File file, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "gui", mandatory, editorSlot, editorIcon, editorDescription);
@@ -355,7 +356,7 @@ public class QGui extends ContainerParseable {
 			addQuest(quest.getModel(), content);
 		}
 		// create GUI
-		String name = QCLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
+		String name = QCEditorLocale.GUI_QUESTCREATOR_EDITORACTIVEQUESTSNAME.getLine();
 		int size = Utils.getInventorySize(content.size());
 
 		return new FilledGUI(QuestCreator.inst(), name, size, GUI.getRegularItemSlots(0, size - 1)) {
