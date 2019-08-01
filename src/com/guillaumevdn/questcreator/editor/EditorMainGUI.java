@@ -18,7 +18,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
@@ -37,7 +37,7 @@ public class EditorMainGUI extends EditorGUI {
 	@Override
 	protected void fill() {
 		// quest models
-		setRegularItem(new EditorItem("quest_models", 0, EditorGUI.ICON_QUEST, QCLocale.GUI_QUESTCREATOR_EDITORQUESTS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORQUESTSLORE.getLines()) {
+		setRegularItem(new EditorItem("quest_models", 0, EditorGUI.ICON_QUEST, QCEditorLocale.GUI_QUESTCREATOR_EDITORQUESTS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORQUESTSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -96,7 +96,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// conditions
-		setRegularItem(new EditorItem("conditions", 2, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITORCONDITIONS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORCONDITIONSLORE.getLines()) {
+		setRegularItem(new EditorItem("conditions", 2, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITORCONDITIONS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORCONDITIONSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -146,7 +146,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// global variables
-		setRegularItem(new EditorItem("global_variables", 3, Mat.REDSTONE, QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLES.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLESLORE.getLines()) {
+		setRegularItem(new EditorItem("global_variables", 3, Mat.REDSTONE, QCEditorLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLES.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORGLOBALVARIABLESLORE.getLines()) {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create sub GUI
@@ -202,7 +202,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// registration
-		setRegularItem(new EditorItem("registration", 5, Mat.WRITABLE_BOOK, QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATION.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORREGISTRATIONLORE.getLines()) {
+		setRegularItem(new EditorItem("registration", 5, Mat.WRITABLE_BOOK, QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATION.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORREGISTRATIONLORE.getLines()) {
 			@Override
 			protected void onClick(Player player, ClickType clickType, int pageIndex) {
 				// create and open sub
@@ -210,7 +210,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// quest pools
-		setRegularItem(new EditorItem("quest_pools", 6, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLSLORE.getLines()) {
+		setRegularItem(new EditorItem("quest_pools", 6, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORQUESTPOOLSLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub
@@ -262,7 +262,7 @@ public class EditorMainGUI extends EditorGUI {
 			}
 		});
 		// guis
-		setRegularItem(new EditorItem("guis", 8, Mat.CHEST, QCLocale.GUI_QUESTCREATOR_EDITORGUIS.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORGUISLORE.getLines()) {
+		setRegularItem(new EditorItem("guis", 8, Mat.CHEST, QCEditorLocale.GUI_QUESTCREATOR_EDITORGUIS.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORGUISLORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, ClickType clickType, int pageIndex) {
 				// sub

@@ -9,7 +9,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -21,7 +21,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectPlayerWalk extends TimerObject implements DistanceObject {
 
 	// base
-	private PPEnum<WalkType> walkType = addComponent(new PPEnum<WalkType>("walk_type", this, "WALK_TO", WalkType.class, "walk type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WALKTYPELORE.getLines()));
+	private PPEnum<WalkType> walkType = addComponent(new PPEnum<WalkType>("walk_type", this, "WALK_TO", WalkType.class, "walk type", false, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_WALKTYPELORE.getLines()));
 
 	public ObjectPlayerWalk(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_WALK, parent, mandatory, editorSlot, editorIcon, editorDescription);

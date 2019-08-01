@@ -18,7 +18,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.Cooldown;
 
 public class PPCooldown extends PrimitiveParseable<Cooldown> {
@@ -81,7 +81,7 @@ public class PPCooldown extends PrimitiveParseable<Cooldown> {
 			}
 		});
 		// setting
-		gui.setRegularItem(new EditorItem("control_item_setting", 3, Mat.COMMAND_BLOCK, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_SETTINGLORE.getLine(), GLocale.GUI_GENERIC_EDITORRAWLORE.getLines("{placeholders}", PlaceholderParser.describeAll())) {
+		gui.setRegularItem(new EditorItem("control_item_setting", 3, Mat.COMMAND_BLOCK, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_SETTINGLORE.getLine(), GLocale.GUI_GENERIC_EDITORRAWLORE.getLines("{placeholders}", PlaceholderParser.describeAll())) {
 			@Override
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// chat

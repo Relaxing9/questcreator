@@ -19,7 +19,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -109,7 +109,7 @@ public abstract class Activator extends ContainerParseable {
 	@Override
 	protected void fillEditor(final EditorGUI gui, Player player, final ModifCallback onModif) {
 		// add type selector
-		gui.setRegularItem(new EditorItem("activator_type", 0, Mat.ENDER_CHEST, "§6type", QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
+		gui.setRegularItem(new EditorItem("activator_type", 0, Mat.ENDER_CHEST, "§6type", QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TYPELORE.getLines()) {
 			@Override
 			protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 				// create sub GUI

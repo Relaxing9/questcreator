@@ -9,7 +9,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -22,8 +22,8 @@ import us.eunoians.mcrpg.api.events.mcrpg.McRPGPlayerExpGainEvent;
 public class ObjectPlayerMcRPGExpGainEvent extends EventObject<McRPGPlayerExpGainEvent> {
 
 	// base
-	private PPString skillName = addComponent(new PPString("skill_name", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_SKILL, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
-	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
+	private PPString skillName = addComponent(new PPString("skill_name", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_SKILL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SKILLAPISKILLLORE.getLines()));
+	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
 	public ObjectPlayerMcRPGExpGainEvent(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationMcRPG().OBJECT_PLAYER_MCRPG_XP_GAIN, McRPGPlayerExpGainEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);

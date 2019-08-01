@@ -8,7 +8,7 @@ import org.bukkit.event.Event;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -20,7 +20,7 @@ import com.guillaumevdn.questcreator.util.parseable.list.LPDivergencePhysical;
 public class ObjectDivergePhysical extends QObject {
 
 	// base
-	private LPDivergencePhysical choices = addComponent(new LPDivergencePhysical("choices", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_CHOICE, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE.getLines()));
+	private LPDivergencePhysical choices = addComponent(new LPDivergencePhysical("choices", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_CHOICE, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_DIVERGENCESPHYSICALLORE.getLines()));
 
 	public ObjectDivergePhysical(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.DIVERGE_PHYSICAL, parent, mandatory, editorSlot, editorIcon, editorDescription);

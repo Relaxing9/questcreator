@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
@@ -22,7 +22,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerWorldEditSchematicPaste extends TimerObject {
 
 	// base
-	private PPString schematicFile = addComponent(new PPString("schematic_file", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
+	private PPString schematicFile = addComponent(new PPString("schematic_file", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SCHEMATICFILELORE.getLines()));
 
 	public ObjectServerWorldEditSchematicPaste(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QuestCreator.inst().getIntegrationWorldEdit().OBJECT_SERVER_WORLDEDIT_SCHEMATIC_PASTE, parent, mandatory, editorSlot, editorIcon, editorDescription);

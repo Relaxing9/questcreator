@@ -19,7 +19,7 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.particle.ParticleManager;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.activator.ParticleAssignable;
@@ -29,26 +29,26 @@ import com.guillaumevdn.questcreator.util.ClickType;
 public class ActivatorEntity extends Activator implements ParticleAssignable {
 
 	// base
-	private PPString name = addComponent(new PPString("name", this, null, true, 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ENTITYNAMELORE.getLines()));
-	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quests_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
-	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
-	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "2", Double.MIN_VALUE, Double.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));
-	private PPDouble offx = addComponent(new PPDouble("particle_offx", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFXLORE.getLines()));
-	private PPDouble offz = addComponent(new PPDouble("particle_offz", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 6, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFZLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 7, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleProgress = addComponent(new PPEnum<ParticleManager.Type>("particle_progress", this, null, ParticleManager.Type.class, "particle type", false, 8, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEPROGRESSLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 9, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
-	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 11, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
-	private PPString customGUI = addComponent(new PPString("custom_gui", this, null, false, 12, EditorGUI.ICON_GUI, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_ACTIVATORCUSTOMGUILORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 14, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
-	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 15, EditorGUI.ICON_ENUM, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
-	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
-	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
-	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
-	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 19, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
-	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
+	private PPString name = addComponent(new PPString("name", this, null, true, 1, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_ENTITYNAMELORE.getLines()));
+	private PPInteger minQuestsForGui = addComponent(new PPInteger("min_quests_for_gui", this, "1", 0, Integer.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_MINQUESTSFORGUILORE.getLines()));
+	private PPBoolean sneakClickCancel = addComponent(new PPBoolean("sneak_click_cancel", this, "false", false, 3, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_SNEAKCLICKCANCELLORE.getLines()));
+	private PPDouble offy = addComponent(new PPDouble("particle_offy", this, "2", Double.MIN_VALUE, Double.MAX_VALUE, false, 4, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFYLORE.getLines()));
+	private PPDouble offx = addComponent(new PPDouble("particle_offx", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 5, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFXLORE.getLines()));
+	private PPDouble offz = addComponent(new PPDouble("particle_offz", this, "0", Double.MIN_VALUE, Double.MAX_VALUE, false, 6, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_OFFZLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleAvailable = addComponent(new PPEnum<ParticleManager.Type>("particle_available", this, null, ParticleManager.Type.class, "particle type", false, 7, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEAVAILABLELORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleProgress = addComponent(new PPEnum<ParticleManager.Type>("particle_progress", this, null, ParticleManager.Type.class, "particle type", false, 8, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEPROGRESSLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCooldown = addComponent(new PPEnum<ParticleManager.Type>("particle_cooldown", this, null, ParticleManager.Type.class, "particle type", false, 9, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOOLDOWNLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleCompleted = addComponent(new PPEnum<ParticleManager.Type>("particle_completed", this, null, ParticleManager.Type.class, "particle type", false, 10, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLECOMPLETEDLORE.getLines()));
+	private PPEnum<ParticleManager.Type> particleUnavailable = addComponent(new PPEnum<ParticleManager.Type>("particle_unavailable", this, null, ParticleManager.Type.class, "particle type", false, 11, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_PARTICLEUNAVAILABLELORE.getLines()));
+	private PPString customGUI = addComponent(new PPString("custom_gui", this, null, false, 12, EditorGUI.ICON_GUI, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_ACTIVATORCUSTOMGUILORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeInfo = addComponent(new PPEnum<ClickType>("gui_click_type_info", this, ClickType.LEFT_CLICK.name(), ClickType.class, "click type", false, 13, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPEINFOLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStart = addComponent(new PPEnum<ClickType>("gui_click_type_start", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 14, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTARTLORE.getLines()));
+	private PPEnum<ClickType> guiClickTypeStop = addComponent(new PPEnum<ClickType>("gui_click_type_stop", this, ClickType.RIGHT_CLICK.name(), ClickType.class, "click type", false, 15, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CLICKTYPESTOPLORE.getLines()));
+	private PPBoolean guiShowQuestAvailable = addComponent(new PPBoolean("gui_show_quest_available", this, "true", false, 16, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTAVAILABLELORE.getLines()));
+	private PPBoolean guiShowQuestProgress = addComponent(new PPBoolean("gui_show_quest_progress", this, "true", false, 17, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTPROGRESSLORE.getLines()));
+	private PPBoolean guiShowQuestCooldown = addComponent(new PPBoolean("gui_show_quest_cooldown", this, "true", false, 18, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOOLDOWNLORE.getLines()));
+	private PPBoolean guiShowQuestCompleted = addComponent(new PPBoolean("gui_show_quest_completed", this, "true", false, 19, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTCOMPLETEDLORE.getLines()));
+	private PPBoolean guiShowQuestUnavailable = addComponent(new PPBoolean("gui_show_quest_unavailable", this, "true", false, 20, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_SHOWQUESTUNAVAILABLELORE.getLines()));
 
 	public ActivatorEntity(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ActivatorType.ENTITY, parent, mandatory, editorSlot, editorIcon, editorDescription);

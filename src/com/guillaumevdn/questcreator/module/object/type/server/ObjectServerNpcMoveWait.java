@@ -20,7 +20,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -32,13 +32,13 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 
 	// base
-	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
-	private PPInteger pathfindingStep = addComponent(new PPInteger("pathfinder_step", this, "1", 1, 8, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSTEPLORE.getLines()));
-	private PPInteger pathfindingSpeed = addComponent(new PPInteger("pathfinder_speed", this, "50", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSPEEDLORE.getLines()));
-	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
-	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
-	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
-	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 6, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
+	private PPInteger npc = addComponent(new PPInteger("npc", this, null, 0, Integer.MAX_VALUE, true, SETTINGS_SLOT_START, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE.getLines()));
+	private PPInteger pathfindingStep = addComponent(new PPInteger("pathfinder_step", this, "1", 1, 8, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSTEPLORE.getLines()));
+	private PPInteger pathfindingSpeed = addComponent(new PPInteger("pathfinder_speed", this, "50", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PATHFINDINGSPEEDLORE.getLines()));
+	private PPInteger yToleranceUp = addComponent(new PPInteger("y_tolerance_up", this, "1", 1, 8, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEUPLORE.getLines()));
+	private PPInteger yToleranceDown = addComponent(new PPInteger("y_tolerance_down", this, "1", 1, 8, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_YTOLERANCEDOWNLORE.getLines()));
+	private PPDouble targetDistanceTolerance = addComponent(new PPDouble("target_distance_tolerance", this, "1", 1d, Double.MAX_VALUE, false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETDISTANCETOLERANCELORE.getLines()));
+	private PPInteger tickPerStep = addComponent(new PPInteger("tick_per_step", this, "2", 2, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 6, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TICKPERSTEPLORE.getLines()));
 	private transient Map<Quest, GroupNavigator> navigators = null;
 
 	public ObjectServerNpcMoveWait(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {

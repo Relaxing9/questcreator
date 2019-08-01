@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
@@ -19,10 +19,10 @@ import com.guillaumevdn.questcreator.module.condition.ConditionType;
 public class ConditionTimeOfDay extends Condition {
 
 	// base
-	private PPInteger startHour = addComponent(new PPInteger("start_hour", this, "16", 0, 23, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTHOURLORE.getLines()));
-	private PPInteger startMinute = addComponent(new PPInteger("start_minute", this, "45", 0, 59, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTMINUTELORE.getLines()));
-	private PPInteger endHour = addComponent(new PPInteger("end_hour", this, "17", 0, 23, false, 11, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDHOURLORE.getLines()));
-	private PPInteger endMinute = addComponent(new PPInteger("end_minute", this, "45", 0, 59, false, 12, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDMINUTELORE.getLines()));
+	private PPInteger startHour = addComponent(new PPInteger("start_hour", this, "16", 0, 23, false, 9, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTHOURLORE.getLines()));
+	private PPInteger startMinute = addComponent(new PPInteger("start_minute", this, "45", 0, 59, false, 10, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTMINUTELORE.getLines()));
+	private PPInteger endHour = addComponent(new PPInteger("end_hour", this, "17", 0, 23, false, 11, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDHOURLORE.getLines()));
+	private PPInteger endMinute = addComponent(new PPInteger("end_minute", this, "45", 0, 59, false, 12, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDMINUTELORE.getLines()));
 
 	public ConditionTimeOfDay(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ConditionType.TIME_OF_DAY, parent, mandatory, editorSlot, editorIcon, editorDescription);

@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
@@ -16,8 +16,8 @@ import com.guillaumevdn.questcreator.module.condition.ConditionType;
 public class ConditionGameTime extends Condition {
 
 	// base
-	private PPInteger startTicks = addComponent(new PPInteger("start_ticks", this, "12000", 0, 24000, false, 9, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTTICKSLORE.getLines()));
-	private PPInteger endTicks = addComponent(new PPInteger("end_ticks", this, "14000", 0, 24000, false, 10, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDTICKSLORE.getLines()));
+	private PPInteger startTicks = addComponent(new PPInteger("start_ticks", this, "12000", 0, 24000, false, 9, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMESTARTTICKSLORE.getLines()));
+	private PPInteger endTicks = addComponent(new PPInteger("end_ticks", this, "14000", 0, 24000, false, 10, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_CONDITION_TIMEENDTICKSLORE.getLines()));
 
 	public ConditionGameTime(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, ConditionType.GAME_TIME, parent, mandatory, editorSlot, editorIcon, editorDescription);

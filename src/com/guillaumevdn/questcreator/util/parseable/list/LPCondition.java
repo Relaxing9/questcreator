@@ -25,7 +25,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.Wrapper;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
@@ -188,7 +188,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 			// set line icons
 			for (int i = 0; i < referencedIds.size(); ++i) {
 				final int index = i;
-				gui.setRegularItem(new EditorItem("line_" + index, -1, Mat.PAPER, "§6" + (index + 1), QCLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE.getLines("{current}", referencedIds.get(index))) {
+				gui.setRegularItem(new EditorItem("line_" + index, -1, Mat.PAPER, "§6" + (index + 1), QCEditorLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_NEXTLINELORE.getLines("{current}", referencedIds.get(index))) {
 					@Override
 					protected void onClick(Player player, ClickType clickType, int pageIndex) {
 						// edit
@@ -242,7 +242,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 				}
 			});
 			// toggle to local
-			gui.setPersistentItem(new EditorItem("control_item_toggle_local", 20, Mat.FURNACE, QCLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOLOCALLORE.getLines()) {
+			gui.setPersistentItem(new EditorItem("control_item_toggle_local", 20, Mat.FURNACE, QCEditorLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOLOCALLORE.getLines()) {
 				@Override
 				protected void onClick(Player player, ClickType clickType, int pageIndex) {
 					// toggle to local
@@ -357,7 +357,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 				}
 			});
 			// toggle to reference
-			gui.setPersistentItem(new EditorItem("control_item_toggle_reference", 47, Mat.FURNACE, QCLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE.getLine(), QCLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOREFERENCELORE.getLines()) {
+			gui.setPersistentItem(new EditorItem("control_item_toggle_reference", 47, Mat.FURNACE, QCEditorLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLEMODE.getLine(), QCEditorLocale.GUI_QUESTCREATOR_EDITORT_CONDITION_TOGGLETOREFERENCELORE.getLines()) {
 				@Override
 				protected void onClick(Player player, ClickType clickType, int pageIndex) {
 					// toggle to reference

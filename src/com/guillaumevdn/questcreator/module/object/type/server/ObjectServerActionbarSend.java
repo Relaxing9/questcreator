@@ -12,7 +12,7 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.Compat;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -23,7 +23,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerActionbarSend extends TimerObject {
 
 	// base
-	private PPString actionbar = addComponent(new PPString("actionbar", this, "&a&lEver heard about QuestCreator ? :D", false, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONBARLORE.getLines()));
+	private PPString actionbar = addComponent(new PPString("actionbar", this, "&a&lEver heard about QuestCreator ? :D", false, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ACTIONBARLORE.getLines()));
 
 	public ObjectServerActionbarSend(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_ACTIONBAR_SEND, parent, mandatory, editorSlot, editorIcon, editorDescription);

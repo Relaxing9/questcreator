@@ -18,18 +18,18 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPWorld;
 import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 
 public class CPLocation extends ContainerParseable {
 
 	// base
-	private PPLocation base = addComponent(new PPLocation("base", this, null, false, 0, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_BASELORE.getLines()));
-	private PPDouble near = addComponent(new PPDouble("near", this, "0", 0d, Double.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_NEARLORE.getLines()));
-	private PPDouble away = addComponent(new PPDouble("away", this, "0", 0d, Double.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_AWAYLORE.getLines()));
-	private PPLocation bound = addComponent(new PPLocation("bound", this, null, false, 3, EditorGUI.ICON_LOCATION, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_BOUNDLORE.getLines()));
-	private PPWorld world = addComponent(new PPWorld("world", this, null, false, 4, EditorGUI.ICON_WORLD, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_WORLDLORE.getLines()));
-	private PPString worldguardRegion = addComponent(new PPString("worldguard_region", this, null, false, 6, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_WORLDGUARDREGIONLORE.getLines()));
+	private PPLocation base = addComponent(new PPLocation("base", this, null, false, 0, EditorGUI.ICON_LOCATION, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_BASELORE.getLines()));
+	private PPDouble near = addComponent(new PPDouble("near", this, "0", 0d, Double.MAX_VALUE, false, 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_NEARLORE.getLines()));
+	private PPDouble away = addComponent(new PPDouble("away", this, "0", 0d, Double.MAX_VALUE, false, 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_AWAYLORE.getLines()));
+	private PPLocation bound = addComponent(new PPLocation("bound", this, null, false, 3, EditorGUI.ICON_LOCATION, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_BOUNDLORE.getLines()));
+	private PPWorld world = addComponent(new PPWorld("world", this, null, false, 4, EditorGUI.ICON_WORLD, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_WORLDLORE.getLines()));
+	private PPString worldguardRegion = addComponent(new PPString("worldguard_region", this, null, false, 6, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_LOCATION_WORLDGUARDREGIONLORE.getLines()));
 	private CPPlayerRelativeLocation playerRelativeBase = addComponent(new CPPlayerRelativeLocation("player_relative_base", this, false, 7, EditorGUI.ICON_LOCATION, null));
 
 	public CPLocation(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {

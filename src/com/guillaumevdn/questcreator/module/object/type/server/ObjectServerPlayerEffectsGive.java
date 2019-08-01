@@ -10,7 +10,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPPotionEffect;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPPotionEffect;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.data.BranchProgression;
 import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -21,7 +21,7 @@ import com.guillaumevdn.questcreator.module.object.TimerObject;
 public class ObjectServerPlayerEffectsGive extends TimerObject {
 
 	// base
-	private LPPotionEffect effects = addComponent(new LPPotionEffect("effects", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_POTION, QCLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
+	private LPPotionEffect effects = addComponent(new LPPotionEffect("effects", this, true, SETTINGS_SLOT_START, EditorGUI.ICON_POTION, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_EFFECTLISTLORE.getLines()));
 
 	public ObjectServerPlayerEffectsGive(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_PLAYER_EFFECTS_GIVE, parent, mandatory, editorSlot, editorIcon, editorDescription);

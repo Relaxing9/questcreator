@@ -14,7 +14,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
-import com.guillaumevdn.questcreator.QCLocale;
+import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.data.Quest;
@@ -29,9 +29,9 @@ import com.guillaumevdn.questcreator.util.parseable.primitive.PPQGuiItemType;
 public class QGuiItem extends ContainerParseable {
 
 	// base
-	private PPQGuiItemType type = addComponent(new PPQGuiItemType("type", this, null, false, 0, EditorGUI.ICON_TECHNICAL, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_TYPELORE.getLines()));
-	private CPItem item = addComponent(new CPItem("item", this, false, 1, EditorGUI.ICON_STRING, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_ITEMLORE.getLines()));
-	private PPStringList commands = addComponent(new PPStringList("commands", this, null, false, 2, EditorGUI.ICON_STRING_LIST, QCLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_COMMANDSLORE.getLines()));
+	private PPQGuiItemType type = addComponent(new PPQGuiItemType("type", this, null, false, 0, EditorGUI.ICON_TECHNICAL, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_TYPELORE.getLines()));
+	private CPItem item = addComponent(new CPItem("item", this, false, 1, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_ITEMLORE.getLines()));
+	private PPStringList commands = addComponent(new PPStringList("commands", this, null, false, 2, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GUI_CONTENT_COMMANDSLORE.getLines()));
 
 	public QGuiItem(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "gui content item", mandatory, editorSlot, editorIcon, editorDescription);
