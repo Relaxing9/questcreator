@@ -16,13 +16,13 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 
@@ -62,12 +62,12 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerBucketFillEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerBucketFillEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		BucketType blockBucketType = BucketType.get(event.getBlockClicked());
 		BucketType bucketType = getBucketType(leader);
@@ -81,25 +81,25 @@ public class ObjectPlayerBucketFill extends EventObject<PlayerBucketFillEvent> {
 				BlockCoords coords = new BlockCoords(event.getBlockClicked());
 				if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
 					QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				// progress conditions
 				if (!checkAndTakeProgressConditions(quest)) {
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				// set watcher data
 				watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
 				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
 			} else {
 				if (!checkAndTakeProgressConditions(quest)) {
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 			}
 			// progress
 			progress.alterCurrent(1D);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

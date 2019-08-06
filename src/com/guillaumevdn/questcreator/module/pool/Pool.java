@@ -19,10 +19,10 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.PoolData;
 import com.guillaumevdn.questcreator.data.PoolDataFrame;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.parseable.list.LPPoolQuest;
 import com.guillaumevdn.questcreator.util.parseable.list.LPTimeFrame;
 

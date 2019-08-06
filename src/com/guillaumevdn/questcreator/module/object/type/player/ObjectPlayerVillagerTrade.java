@@ -16,12 +16,12 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerEvent> {
 
@@ -53,16 +53,16 @@ public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerE
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerTradedVillagerEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerTradedVillagerEvent event, Player player) {
 		// location
 		Player leader = quest.getLeader().toPlayer();
 		if (!getLocation().isValid(player, leader)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// check for given items
 		List<ItemData> given = new ArrayList<ItemData>();
@@ -71,7 +71,7 @@ public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerE
 		}
 		if (!given.isEmpty()) {
 			if (!containsAll(event.getGiven().values(), given)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 		}
 		// check for received items
@@ -81,16 +81,16 @@ public class ObjectPlayerVillagerTrade extends EventObject<PlayerTradedVillagerE
 		}
 		if (!received.isEmpty()) {
 			if (!containsAll(event.getReceived().values(), received)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 		}
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		progress.alterCurrent(1);
-		return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 	}
 
 	private boolean containsAll(Collection<ItemStack> list, Collection<ItemData> mustHave) {

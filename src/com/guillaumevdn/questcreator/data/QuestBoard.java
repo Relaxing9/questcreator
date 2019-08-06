@@ -21,6 +21,7 @@ import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class QuestBoard extends DataBoard<Quest> {
 
@@ -219,12 +220,14 @@ public class QuestBoard extends DataBoard<Quest> {
 	private List<UserInfo> worthwhileQuestsUsers = null;
 	public void pullAsync(List<UserInfo> forUsers, final Callback callback) {
 		worthwhileQuestsUsers = forUsers;
-		QuestCreator.inst().pluginLog(null, null, null, null, null, "Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
+		if (GCore.inst().getConfiguration().getBoolean("show_data_debug", true)) {
+			QuestCreator.inst().debug("Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
+		}
 		pullAsync(callback);
 	}
 
 	@Override
-	protected final File getJsonFile(Quest element) {
+	public final File getJsonFile(Quest element) {
 		return new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/" + element.getUniqueId().toString() + ".json");
 	}
 
@@ -280,7 +283,7 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	// MySQL
 	@Override
-	protected final String getMySQLTable() {
+	public final String getMySQLTable() {
 		return "questcreator_quests_v5";
 	}
 

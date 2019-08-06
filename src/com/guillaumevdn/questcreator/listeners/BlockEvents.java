@@ -12,12 +12,14 @@ public class BlockEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(StructureGrowEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		if (event.getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(BlockPlaceEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 }

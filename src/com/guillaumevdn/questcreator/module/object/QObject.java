@@ -28,13 +28,13 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
@@ -308,7 +308,7 @@ public abstract class QObject extends ContainerParseable {
 	 * @param quest the quest
 	 * @param progress a new progression object initialized with current progress set to 0 and goal set to 1.
 	 */
-	public abstract void initialize(Quest quest, BranchProgression branch, ObjectProgression progress);
+	public abstract void initialize(Quest quest, ActiveBranch branch, ObjectProgression progress);
 
 	/**
 	 * Either check if the player has made any progress (if this is a player object) or perform an action (if this is a server object). This should not be called on special objects such as GROUP, NO_ACTION or DIVERGE.
@@ -321,7 +321,7 @@ public abstract class QObject extends ContainerParseable {
 	 * @param playerChecks true if we should check if the player is in the quest, and if he has the correct role
 	 * @return a result depending on the quest object type and actions performed
 	 */
-	public abstract CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks);
+	public abstract BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks);
 
 	// log error
 	private static long nextErrorLog = 0L;

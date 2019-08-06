@@ -12,7 +12,7 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.quest.QuestAwaiting;
+import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 
 public class ArgInvite extends CommandArgument {
 

@@ -8,7 +8,7 @@ import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public abstract class QuestOperator {
 

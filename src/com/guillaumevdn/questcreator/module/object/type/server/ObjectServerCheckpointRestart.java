@@ -11,14 +11,14 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectServerCheckpointRestart extends TimerObject {
 
@@ -40,24 +40,24 @@ public class ObjectServerCheckpointRestart extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		// invalid branch
 		Player leader = quest.getLeader().toPlayer();
 		String branchId = getBranchId(leader);
-		BranchProgression branch = quest.getCurrentBranch(branchId);
+		ActiveBranch branch = quest.getCurrentBranch(branchId);
 		if (branch == null) {
 			QuestCreator.inst().error("Couldn't resume quest to checkpoint for branch " + branchId + " (branch doesn't exist or isn't active) in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// invalid object
 		String objectId = branch.getLatestCheckpointId();
@@ -65,13 +65,13 @@ public class ObjectServerCheckpointRestart extends TimerObject {
 		if (obj == null) {
 			QuestCreator.inst().error("Couldn't resume quest to checkpoint for branch " + branchId + " at object " + objectId + " (object doesn't exist) in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// invalid checkpoint
 		if (!obj.getType().equals(QObjectType.SERVER_CHECKPOINT_CREATE)) {
 			QuestCreator.inst().error("Couldn't resume quest to checkpoint " + branch.getLatestCheckpointId() + " (not a checkpoint object) for branch " + branch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// set restart goto
 		Goto restartGoto = ((ObjectServerCheckpointCreate) obj).getRestartGoto(leader);
@@ -80,7 +80,7 @@ public class ObjectServerCheckpointRestart extends TimerObject {
 		QuestCreator.inst().pluginLog(quest, branch.getIndividual() == null ? null : "for individual " + branch.getIndividual(), branch.getBranchId(), obj.getId(), null, "Restarted to this checkpoint");
 		// return
 		progress.setCurrent(1D);
-		return CallResult.COMPLETE;
+		return BranchProgressAttemptResult.COMPLETE;
 	}
 
 }

@@ -16,11 +16,11 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
@@ -99,12 +99,12 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NpcInteractEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, NpcInteractEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		Npc clicked = event.getNpc();
 		if (clicked.getId() == getNpc(leader) && getLocation().isValid(clicked.getLocation(), player, leader)) {
@@ -121,7 +121,7 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 					if (check != null && check.isSimilar(item) && check.getAmount() > item.getAmount()) {
 						// progress conditions
 						if (!checkAndTakeProgressConditions(quest)) {
-							return CallResult.NONE;
+							return BranchProgressAttemptResult.NONE;
 						}
 						// take
 						if (getRemoveAfterAction(leader)) {
@@ -135,9 +135,9 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 						}
 						// progress
 						progress.alterCurrent(1D);
-						return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+						return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 					}
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				// check inventory
 				else {
@@ -146,7 +146,7 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 						if (cont != null && cont.isSimilar(item) && cont.getAmount() > item.getAmount()) {
 							// progress conditions
 							if (!checkAndTakeProgressConditions(quest)) {
-								return CallResult.NONE;
+								return BranchProgressAttemptResult.NONE;
 							}
 							// take
 							if (getRemoveAfterAction(leader)) {
@@ -160,7 +160,7 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 							}
 							// progress
 							progress.alterCurrent(1D);
-							return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+							return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 						}
 					}
 				}
@@ -168,7 +168,7 @@ public class ObjectPlayerMMOItemsNpcInteract extends EventObject<NpcInteractEven
 				QuestCreator.inst().error("Could not check MMOItems item " + itemId + " (type : " + itemType + ")");
 			}
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	// click type

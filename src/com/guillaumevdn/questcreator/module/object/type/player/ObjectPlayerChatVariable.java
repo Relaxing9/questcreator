@@ -14,13 +14,13 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> {
 
@@ -69,11 +69,11 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			// min length
@@ -81,32 +81,32 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 			String value = event.getMessage();
 			if (value.length() < min) {
 				QCLocale.MSG_QUESTCREATOR_CHATERRORSHORT.send(leader, "{min}", min, "{plural}", Utils.getPlural(min));
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// max length
 			int max = getMaxLength(leader);
 			if (value.length() > max) {
 				QCLocale.MSG_QUESTCREATOR_CHATERRORLONG.send(leader, "{max}", max, "{plural}", Utils.getPlural(max));
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// disallowed word
 			for (String word : getDisallowedWords(leader)) {
 				String lower = value.toLowerCase();
 				if (lower.contains(word.toLowerCase())) {
 					QCLocale.MSG_QUESTCREATOR_CHATDISALLOWEDWORD.send(leader, "{word}", word);
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 			}
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// valid
 			QCUser.get(leader).setVariable(getVariable(leader), value);
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

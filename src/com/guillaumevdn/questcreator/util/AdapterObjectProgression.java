@@ -7,7 +7,7 @@ import com.guillaumevdn.gcore.libs.com.google.gson.TypeAdapter;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonReader;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonToken;
 import com.guillaumevdn.gcore.libs.com.google.gson.stream.JsonWriter;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 
 public class AdapterObjectProgression extends TypeAdapter<ObjectProgression> {
 

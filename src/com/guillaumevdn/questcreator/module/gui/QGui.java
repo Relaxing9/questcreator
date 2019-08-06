@@ -26,11 +26,11 @@ import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.ClickType;
 import com.guillaumevdn.questcreator.util.parseable.list.LPQGuiItem;
 

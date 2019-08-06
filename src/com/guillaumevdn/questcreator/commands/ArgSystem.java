@@ -28,9 +28,6 @@ import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergeEvent;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
@@ -38,7 +35,10 @@ import com.guillaumevdn.questcreator.module.object.Divergence;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
-import com.guillaumevdn.questcreator.quest.QuestAwaiting;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 import com.guillaumevdn.questcreator.util.parseable.list.LPDivergence;
 
@@ -75,7 +75,7 @@ public class ArgSystem extends CommandArgument {
 						QObject object = quest.getValidBranchObject(branchId, objectId);
 						if (Utils.instanceOf(object, ObjectDiverge.class)) {
 							ObjectDiverge objectChoice = (ObjectDiverge) object;
-							BranchProgression branch = quest.getCurrentBranch(branchId);
+							ActiveBranch branch = quest.getCurrentBranch(branchId);
 							if (branch != null) {
 								ObjectProgression progress = branch.getActiveObject().getObjectProgression().get(objectId);
 								LPDivergence divergences = objectChoice.getChoices();

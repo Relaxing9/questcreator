@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.quest;
+package com.guillaumevdn.questcreator.module.quest;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -23,47 +23,64 @@ import com.guillaumevdn.gcore.lib.event.PlayerTradedVillagerEvent;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class EntityEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDeathEvent event) {
 		if (event instanceof PlayerDeathEvent) return;
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getKiller());
+		if (Utils.instanceOf(event.getEntity().getKiller(), Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) event.getEntity().getKiller(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityMountEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
+		Entity passenger = event.getEntity().getPassenger();
+		if (Utils.instanceOf(passenger, Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) passenger, null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityDismountEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity().getPassenger());
+		Entity passenger = event.getEntity().getPassenger();
+		if (Utils.instanceOf(passenger, Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) passenger, null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityTameEvent event) {
 		AnimalTamer owner = event.getOwner();
 		if (Utils.instanceOf(owner, Player.class)) {
-			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, (Player) owner);
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) owner, null);
 		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityBlockFormEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
+		Entity entity = event.getEntity();
+		if (Utils.instanceOf(entity, Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) entity, null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityPortalEnterEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
+		Entity entity = event.getEntity();
+		if (Utils.instanceOf(entity, Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) entity, null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(EntityPortalExitEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
+		Entity entity = event.getEntity();
+		if (Utils.instanceOf(entity, Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) entity, null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -117,8 +134,8 @@ public class EntityEvents implements Listener {
 		try {
 			Object horse = event.getClass().getMethod("getEntity").invoke(event);
 			Object passenger = horse != null ? horse.getClass().getMethod("getPassenger").invoke(horse) : null;
-			if (Utils.instanceOf(passenger, Entity.class)) {
-				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, (Entity) passenger);
+			if (Utils.instanceOf(passenger, Player.class)) {
+				QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) passenger, null);
 			}
 		} catch (Throwable exception) {
 			exception.printStackTrace();
@@ -127,7 +144,7 @@ public class EntityEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST)
 	public void event(PlayerTradedVillagerEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 }

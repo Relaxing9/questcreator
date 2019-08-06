@@ -15,11 +15,11 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectServerJobsRebornXpChange extends TimerObject {
 
@@ -59,14 +59,14 @@ public class ObjectServerJobsRebornXpChange extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		Player leader = quest.getLeader().toPlayer();
@@ -76,7 +76,7 @@ public class ObjectServerJobsRebornXpChange extends TimerObject {
 		Job job = jobName != null ? Jobs.getJob(jobName) : null;
 		if (job == null) {
 			QuestCreator.inst().error("Couldn't decode job " + jobName + " in object " + getId() + " in quest " + quest.getModel().getId() + " for " + leader.getName());
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
 			if (operation.equals(Operation.ADD)) {
@@ -90,7 +90,7 @@ public class ObjectServerJobsRebornXpChange extends TimerObject {
 			}
 		}
 		progress.setCurrent(1D);
-		return CallResult.COMPLETE;
+		return BranchProgressAttemptResult.COMPLETE;
 	}
 
 	// operation

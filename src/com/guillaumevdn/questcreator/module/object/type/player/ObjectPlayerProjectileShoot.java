@@ -15,12 +15,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
 import com.guillaumevdn.gcore.lib.util.ProjectileType;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent> {
 
@@ -60,12 +60,12 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, ProjectileHitEvent event, Player player) {
 		Projectile entity = event.getEntity();
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
@@ -75,9 +75,9 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 				&& (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)
 				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

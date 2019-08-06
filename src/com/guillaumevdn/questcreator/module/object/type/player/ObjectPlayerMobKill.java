@@ -15,12 +15,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 // TODO : add setting must kill by projectile (and check last damage to entities with projectiles)
 public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
@@ -71,12 +71,12 @@ public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEntity().getLocation(), player, leader)
 				&& mob.isValid(event.getEntity(), leader)) {
@@ -85,18 +85,18 @@ public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
 			if (!items.contains(player, leader, itemsNeeded)) {
 				Text message = getItemErrorMessage(leader);
 				if (message != null) message.send(player);
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// take items and progress
 			progress.alterCurrent(1D);
 			items.take(player, leader, false, itemsNeeded);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

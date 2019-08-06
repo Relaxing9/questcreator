@@ -15,13 +15,13 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.NpcObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> implements NpcObject {
 
@@ -76,12 +76,12 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> imple
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, NpcInteractEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, NpcInteractEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		Npc npc = event.getNpc();
 		if (npc.getId() == getNpcId(leader) && getLocation().isValid(npc.getLocation(), player, leader)) {
@@ -90,18 +90,18 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> imple
 			if (!items.contains(player, leader, itemsNeeded)) {
 				Text message = getItemErrorMessage(leader);
 				if (message != null) message.send(player);
-				return CallResult.PROGRESS;// return PROGRESS so it doesn't open the activator menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
+				return BranchProgressAttemptResult.PROGRESS;// return PROGRESS so it doesn't open the activator menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
 			}
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// take items and progress
 			items.take(player, leader, false, itemsNeeded);
 			progress.alterCurrent(1D);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

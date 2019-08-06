@@ -14,11 +14,11 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import su.nightexpress.quantumrpg.api.ItemAPI;
 import su.nightexpress.quantumrpg.modules.EModule;
@@ -79,14 +79,14 @@ public class ObjectServerQuantumRPGItemGive extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		Player leader = quest.getLeader().toPlayer();
@@ -105,7 +105,7 @@ public class ObjectServerQuantumRPGItemGive extends TimerObject {
 			QuestCreator.inst().error("Could not give QuantumRPG item " + itemId + " (module " + (module == null ? "?" : module.name()) + ")");
 		}
 		progress.setCurrent(1D);
-		return CallResult.COMPLETE;
+		return BranchProgressAttemptResult.COMPLETE;
 	}
 
 	private static void give(Player player, ItemStack item) {

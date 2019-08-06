@@ -11,7 +11,7 @@ public class EventsPhatLoots implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PlayerLootEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getLooter());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getLooter(), null);
 	}
 
 }

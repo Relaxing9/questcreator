@@ -17,12 +17,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.gui.QGuiItemType.Type;
 import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.ClickType;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPQGuiItemType;
 
@@ -88,12 +88,11 @@ public class QGuiItem extends ContainerParseable {
 			if (item != null) {
 				return new QClickeableItem(parser, null, QClickeableItem.Type.GUI, item) {
 					@Override
-					public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 						QGui other = QuestCreator.inst().getModuleManager().getGui(type.getSetting());
 						if (other != null) {
 							other.build(parser, startCause).open(player);
 						}
-						return true;
 					}
 				};
 			}
@@ -103,7 +102,7 @@ public class QGuiItem extends ContainerParseable {
 			if (item != null) {
 				return new QClickeableItem(parser, null, QClickeableItem.Type.GUI, item) {
 					@Override
-					public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 						Group group = QuestCreator.inst().getModuleManager().getGroup(type.getSetting());
 						if (group != null) {
 							QGui other = QuestCreator.inst().getModuleManager().getGui(group.getGui(parser));
@@ -121,9 +120,8 @@ public class QGuiItem extends ContainerParseable {
 			if (item != null) {
 				return new QClickeableItem(parser, null, QClickeableItem.Type.GUI, item) {
 					@Override
-					public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 						QGui.buildActiveQuests(parser, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable).open(player);
-						return true;
 					}
 				};
 			}
@@ -133,7 +131,7 @@ public class QGuiItem extends ContainerParseable {
 			if (item != null) {
 				return new QClickeableItem(parser, null, QClickeableItem.Type.NONE, item) {
 					@Override
-					public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 						// perform commands
 						List<String> commands = getCommands(player);
 						if (commands != null) {
@@ -141,8 +139,6 @@ public class QGuiItem extends ContainerParseable {
 								Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
 							}
 						}
-						// cancel click event
-						return true;
 					}
 				};
 			}

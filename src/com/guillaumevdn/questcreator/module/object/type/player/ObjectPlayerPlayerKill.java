@@ -18,13 +18,13 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 // TODO : add setting must kill by projectile (and check last damage to entities with projectiles) -> for this, create
 //  a custom GCore event, EntityDamageEvent : getEntity(), getDamager() (can be null) and getDamagerProjectile() (can be null)
@@ -89,12 +89,12 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerKillEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerKillEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String playerName = getPlayerName(leader);
 		if (getLocation().isValid(player, leader)
@@ -107,7 +107,7 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 				if (watcher == null) watcher = new ObjectActionWatcher<UUID>();
 				if (!watcher.isOldEnough(getType().getId(), event.getKilled().getUniqueId(), Utils.getSecondsInMillis(delay))) {
 					QCLocale.MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR.send(player);
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 			}
 			// hasn't the items
@@ -115,11 +115,11 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 			if (!items.contains(player, leader, itemsNeeded)) {
 				Text message = getItemErrorMessage(leader);
 				if (message != null) message.send(player);
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// set watcher data
 			if (watcher != null) {
@@ -129,9 +129,9 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 			// take items and progress
 			progress.alterCurrent(1D);
 			items.take(player, leader, false, itemsNeeded);
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

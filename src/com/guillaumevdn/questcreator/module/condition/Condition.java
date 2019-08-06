@@ -22,8 +22,8 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public abstract class Condition extends ContainerParseable {
 

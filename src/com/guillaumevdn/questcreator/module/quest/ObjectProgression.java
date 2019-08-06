@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.data;
+package com.guillaumevdn.questcreator.module.quest;
 
 import java.util.UUID;
 

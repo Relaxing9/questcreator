@@ -15,7 +15,7 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.event.PlayerCraftedItemsEvent;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ItemEvents implements Listener {
 
@@ -29,7 +29,7 @@ public class ItemEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void eventMonitor(PlayerPickupItemEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -54,12 +54,12 @@ public class ItemEvents implements Listener {
 		}
 
 		// progress quests
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST)
 	public void event(PlayerCraftedItemsEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -78,12 +78,12 @@ public class ItemEvents implements Listener {
 		}
 
 		// progress quests
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEnchanter());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getEnchanter(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(FurnaceExtractEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -102,7 +102,7 @@ public class ItemEvents implements Listener {
 		}
 
 		// progress quests
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 }

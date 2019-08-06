@@ -51,11 +51,8 @@ import com.guillaumevdn.questcreator.commands.ArgStats;
 import com.guillaumevdn.questcreator.commands.ArgStop;
 import com.guillaumevdn.questcreator.commands.ArgSystem;
 import com.guillaumevdn.questcreator.commands.ArgVariable;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.data.Quest.PauseResult;
 import com.guillaumevdn.questcreator.integration.autosell.AutoSellIntegration;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
@@ -95,7 +92,10 @@ import com.guillaumevdn.questcreator.module.ModuleManager;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
-import com.guillaumevdn.questcreator.quest.QuestManager;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
+import com.guillaumevdn.questcreator.module.quest.QuestManager;
 import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
 import com.guillaumevdn.questcreator.task.CameraModeTask;
 import com.guillaumevdn.questcreator.task.CitizensGoalsCleanupTask;
@@ -272,11 +272,11 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationMythicMobs(MythicMobsIntegration integrationMythicMobs) {
 		this.integrationMythicMobs = integrationMythicMobs;
 	}
-	
+
 	public NuVotifierIntegration getIntegrationNuVotifier() {
 		return integrationNuVotifier;
 	}
-	
+
 	public void setIntegrationNuVotifier(NuVotifierIntegration integrationNuVotifier) {
 		this.integrationNuVotifier = integrationNuVotifier;
 	}
@@ -320,11 +320,11 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationSkillAPI(SkillAPIIntegration integrationSkillAPI) {
 		this.integrationSkillAPI = integrationSkillAPI;
 	}
-	
+
 	public VotingPluginIntegration getIntegrationVotingPlugin() {
 		return integrationVotingPlugin;
 	}
-	
+
 	public void setIntegrationVotingPlugin(VotingPluginIntegration integrationVotingPlugin) {
 		this.integrationVotingPlugin = integrationVotingPlugin;
 	}
@@ -429,6 +429,7 @@ public class QuestCreator extends GPlugin {
 
 	// misc
 	private boolean pluginLog = false;
+	private boolean consolePluginLog = false;
 	private boolean concurrentQuestsProgression = true;
 	private long cameraModeRefreshTicks = 5L;
 	private boolean cameraModeLockView = false;
@@ -498,7 +499,7 @@ public class QuestCreator extends GPlugin {
 		}
 		try {
 			// build line
-			String line = "[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] ";
+			String line = "";
 			if (quest != null) {
 				int coop = quest.getCoopUsers().size();
 				line += "{QUEST " + quest.getModelId() + "} {LEADER " + quest.getLeader().toOfflinePlayer().getName() + "} " + (coop > 0 ? " {COOP " + coop + "} " : "");
@@ -508,8 +509,12 @@ public class QuestCreator extends GPlugin {
 			if (objectId != null) line += "{OBJECT " + objectId + "} ";
 			if (poolId != null) line += "{POOL " + poolId + "} ";
 			line += "-> " + message;
-			// add line
-			toLog.add( line);
+			// add line with timestamp in file
+			toLog.add("[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] " + line);
+			// log in console
+			if (consolePluginLog) {
+				debug(line);
+			}
 		} catch (Exception exception) {
 			exception.printStackTrace();
 			error("Couldn't log '" + message + "'");
@@ -638,6 +643,7 @@ public class QuestCreator extends GPlugin {
 
 		// settings
 		pluginLog = getConfiguration().getBoolean("detailed_debug_informations", false);
+		consolePluginLog = getConfiguration().getBoolean("console_detailed_debug_informations", false);
 		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 		cameraModeLockView = getConfiguration().getBoolean("camera_mode_lock_view", false);

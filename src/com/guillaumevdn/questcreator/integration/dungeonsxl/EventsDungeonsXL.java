@@ -22,7 +22,7 @@ public class EventsDungeonsXL implements Listener {
 		for (OfflinePlayer pl : event.getDGroup().getPlayers().getOfflinePlayers()) {
 			Player player = pl.getPlayer();
 			if (player != null) {
-				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, player);
+				QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 			}
 		}
 	}
@@ -31,7 +31,7 @@ public class EventsDungeonsXL implements Listener {
 	public void event(DMobDeathEvent event) {
 		Entity killer = event.getDMob().getEntity().getKiller();
 		if (Utils.instanceOf(killer, Player.class)) {
-			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, (Player) killer);
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) killer, null);
 		}
 	}
 
@@ -40,7 +40,7 @@ public class EventsDungeonsXL implements Listener {
 		for (OfflinePlayer pl : event.getDGroup().getPlayers().getOfflinePlayers()) {
 			Player player = pl.getPlayer();
 			if (player != null) {
-				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, player);
+				QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 			}
 		}
 	}
@@ -50,7 +50,7 @@ public class EventsDungeonsXL implements Listener {
 		for (OfflinePlayer pl : event.getDGroup().getPlayers().getOfflinePlayers()) {
 			Player player = pl.getPlayer();
 			if (player != null) {
-				QuestCreator.inst().getQuestManager().checkPlayerEvent(event, player);
+				QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 			}
 		}
 	}

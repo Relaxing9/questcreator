@@ -4,9 +4,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.object.Divergence;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 /**
  * Called when the leader of the quest makes a choice for a DIVERGE object - this event is used by the plugin itself to detect choices.

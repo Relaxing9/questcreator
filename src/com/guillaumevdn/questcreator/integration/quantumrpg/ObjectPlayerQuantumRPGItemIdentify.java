@@ -1,6 +1,25 @@
 package com.guillaumevdn.questcreator.integration.quantumrpg;
 
-public class ObjectPlayerQuantumRPGItemIdentify {} /*extends EventObject<QuantumPlayerIdentifyItemEvent> {
+import java.util.List;
+
+import org.bukkit.entity.Player;
+
+import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.parseable.Parseable;
+import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.questcreator.QCEditorLocale;
+import com.guillaumevdn.questcreator.QuestCreator;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
+import com.guillaumevdn.questcreator.module.object.EventObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+
+import su.nightexpress.quantumrpg.modules.identify.events.QuantumPlayerIdentifyItemEvent;
+
+public class ObjectPlayerQuantumRPGItemIdentify extends EventObject<QuantumPlayerIdentifyItemEvent> {
 
 	// base
 	private PPString tomeId = addComponent(new PPString("tome_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGTOMEIDLORE.getLines()));
@@ -38,29 +57,31 @@ public class ObjectPlayerQuantumRPGItemIdentify {} /*extends EventObject<Quantum
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, QuantumPlayerIdentifyItemEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, QuantumPlayerIdentifyItemEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String tomeId = getTomeId(leader);
 		String itemName = getItemName(leader);
-		if ((tomeId != null ? tomeId.equals(event.getTome().getId()) : true)) {
-			if (itemName != null) {
-				if (event.getResult().getItemMeta().getDisplayName().equals(itemName)
-						&& checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(event.getResult().getAmount());
-				}
-			} else {
-				if (checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(event.getResult().getAmount());
-				}
-			}
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+		// check tome id
+		if (tomeId == null ? false : !event.getTome().getId().equals(tomeId)) {
+			return BranchProgressAttemptResult.NONE;
 		}
-		return CallResult.NONE;
+		// check item name
+		if (itemName != null) {
+			if (event.getResult().getItemMeta().getDisplayName().equals(itemName)
+					&& checkAndTakeProgressConditions(quest)) {
+				progress.alterCurrent(event.getResult().getAmount());
+			}
+		} else {
+			if (checkAndTakeProgressConditions(quest)) {
+				progress.alterCurrent(event.getResult().getAmount());
+			}
+		}
+		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 	}
 
-}*/
+}

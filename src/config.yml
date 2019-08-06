@@ -22,6 +22,10 @@ data:
 # Default : true
 detailed_debug_informations: true
 
+# Show detailed debug informations in console as well for faster quest debug
+# Default : false
+console_detailed_debug_informations: false
+
 # Delay quest load (so extensions that hook into QuestCreator will have the time to register types)
 # Default : false
 delay_quest_load: false

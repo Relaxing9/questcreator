@@ -11,12 +11,12 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.gui.ActiveQuestSelectorGUI;
 import com.guillaumevdn.questcreator.module.model.Branch;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ArgGoto extends CommandArgument {
 
@@ -72,15 +72,15 @@ public class ArgGoto extends CommandArgument {
 								if (id == null) {
 									return;
 								}
-								BranchProgression activeBranch = quest.getCurrentBranch(id);
+								ActiveBranch activeBranch = quest.getCurrentBranch(id);
 								if (activeBranch != null) {
 									activeBranch.setEnded(true);
 								}
 							}
 							// start branch
-							BranchProgression activeBranch = quest.getCurrentBranch(branch.getId());
+							ActiveBranch activeBranch = quest.getCurrentBranch(branch.getId());
 							if (activeBranch == null) {
-								activeBranch = new BranchProgression(quest, branch);
+								activeBranch = new ActiveBranch(quest, branch);
 								quest.setCurrentBranch(activeBranch);
 							}
 							// initialize object
@@ -136,15 +136,15 @@ public class ArgGoto extends CommandArgument {
 										if (id == null) {
 											return;
 										}
-										BranchProgression activeBranch = quest.getCurrentBranch(id);
+										ActiveBranch activeBranch = quest.getCurrentBranch(id);
 										if (activeBranch != null) {
 											activeBranch.setEnded(true);
 										}
 									}
 									// start branch
-									BranchProgression activeBranch = quest.getCurrentBranch(branch.getId());
+									ActiveBranch activeBranch = quest.getCurrentBranch(branch.getId());
 									if (activeBranch == null) {
-										activeBranch = new BranchProgression(quest, branch);
+										activeBranch = new ActiveBranch(quest, branch);
 										quest.setCurrentBranch(activeBranch);
 									}
 									activeBranch.setEnded(false);

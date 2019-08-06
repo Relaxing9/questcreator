@@ -22,7 +22,6 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.activator.Activator;
 import com.guillaumevdn.questcreator.module.activator.ActivatorType;
 import com.guillaumevdn.questcreator.module.condition.Condition;
@@ -37,6 +36,9 @@ import com.guillaumevdn.questcreator.module.model.RegModel;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrameType;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestManager.PreconditionsCheckResult;
+import com.guillaumevdn.questcreator.module.quest.QuestManager.StartOrAwaitResult;
 import com.guillaumevdn.questcreator.util.ClickType;
 
 public class ModuleManager {
@@ -419,7 +421,7 @@ public class ModuleManager {
 			}
 			return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_PROGRESS, it) {
 				@Override
-				public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
+				public void onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 					if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 						QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 					} else if (clickTypeStop != null && ((clickTypeStop.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStop.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -471,7 +473,6 @@ public class ModuleManager {
 							}
 						}
 					}
-					return true;
 				}
 			};
 		} else {
@@ -517,7 +518,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				if (!QuestCreator.inst().getQuestManager().preconditionsCheck(model, parser, Utils.asList(parser), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
+				if (QuestCreator.inst().getQuestManager().preconditionsCheck(model, parser, Utils.asList(parser), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.INVALID)) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}
 				// unavailable
@@ -531,7 +532,7 @@ public class ModuleManager {
 					ItemData it = item == null ? null : model.validateItem(parser, new ItemData("quest_available_" + model.getId(), slot, item.getItemStack("{name}", model.getName(parser), "{description}", model.getDescription(parser), "{completions}", "" + completions, "{completed}", "" + completions, "{plural}", (completions > 1 ? "s" : ""))), QCPerm.QUESTCREATOR_GUI_SEE_AVAILABLE);
 					return it == null ? null : new QClickeableItem(parser, model, Type.QUEST_AVAILABLE, it) {
 						@Override
-						public boolean onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
+						public void onClick(final Player player, org.bukkit.event.inventory.ClickType clickType, final GUI gui, int pageIndex) {
 							if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 								QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 							} else if (clickTypeStart != null && ((clickTypeStart.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeStart.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
@@ -543,7 +544,7 @@ public class ModuleManager {
 									new ConfirmGUI("item_confirm_startquest", "{quest}", model.getName(player)) {
 										@Override
 										protected void onConfirm() {
-											if (QuestCreator.inst().getQuestManager().startOrAwaitPlayers(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true)) {
+											if (QuestCreator.inst().getQuestManager().startOrAwait(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(StartOrAwaitResult.STARTED)) {
 												if (QuestCreator.inst().getConfiguration().getBoolean("gui.confirm_gui.close_gui_after_quest_start", false)) {
 													player.closeInventory();
 												} else {
@@ -558,7 +559,6 @@ public class ModuleManager {
 									}.openOrConfirm(player, "enabled_for_quest_start");
 								}
 							}
-							return true;
 						}
 					};
 				}
@@ -571,11 +571,10 @@ public class ModuleManager {
 		if (item == null) return null;
 		return new QClickeableItem(parser, model, type, new ItemData(itemId, slot, item.getItemStack(placeholders))) {
 			@Override
-			public boolean onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
 				if (clickTypeInfo != null && ((clickTypeInfo.equals(ClickType.RIGHT_CLICK) && clickType.isRightClick()) || (clickTypeInfo.equals(ClickType.LEFT_CLICK) && clickType.isLeftClick()))) {
 					QCLocale.MSG_QUESTCREATOR_QUESTINFO.send(player, "{name}", model.getName(parser), "{description}", model.getDescription(parser));
 				}
-				return true;
 			}
 		};
 	}

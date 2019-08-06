@@ -12,7 +12,7 @@ public class Events_pre_1_12 implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PlayerAchievementAwardedEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 }

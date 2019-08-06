@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.module.gui;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import com.guillaumevdn.gcore.lib.gui.ClickTolerance;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
@@ -17,7 +16,7 @@ public abstract class CompletedQuestSelectorGUI extends GUI {
 
 	// base
 	public CompletedQuestSelectorGUI(Player target, String name) {
-		super(QuestCreator.inst(), name, 54, GUI.SLOTS_0_TO_53, true, ClickTolerance.ONLY_TOP);
+		super(QuestCreator.inst(), name, 54, GUI.SLOTS_0_TO_53, true);
 		// add items
 		QCUser questCreatorUser =QCUser.get(target);
 		for (final String modelId : questCreatorUser.getQuestHistoryModelsIds()) {
@@ -30,10 +29,9 @@ public abstract class CompletedQuestSelectorGUI extends GUI {
 			}
 			setRegularItem(new ClickeableItem(item) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					player.closeInventory();
 					onSelect(modelId);
-					return true;
 				}
 			});
 		}

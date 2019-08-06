@@ -49,7 +49,7 @@ public class VotingPluginIntegration extends PluginIntegration implements Listen
 	public void event(PlayerVoteEvent event) {
 		Player player = Utils.getPlayer(event.getPlayer());
 		if (player != null) {
-			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, player);
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 		}
 	}
 

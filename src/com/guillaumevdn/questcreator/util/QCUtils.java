@@ -7,8 +7,8 @@ import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.quest.QuestError;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestError;
 
 public class QCUtils {
 

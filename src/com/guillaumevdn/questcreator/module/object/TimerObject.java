@@ -10,11 +10,11 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 /**
  * Represents a quest object that reacts to a timer call (null event and player)
@@ -28,14 +28,14 @@ public abstract class TimerObject extends QObject {
 
 	// progress
 	@Override
-	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
 		if (rawEvent == null && player == null) {
 			// individual branch
 			List<UserInfo> affectedUsers = new ArrayList<UserInfo>();
 			if (activeBranch != null && activeBranch.getIndividual() != null) {
 				Player individual = activeBranch.getIndividual().toPlayer();
 				if (individual == null) {// not online
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				affectedUsers.add(new UserInfo(individual));
 			}
@@ -48,20 +48,20 @@ public abstract class TimerObject extends QObject {
 			// progress chance
 			Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
 			if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// check progress
-			return checkProgress(quest, activeBranch, progress, affectedUsers, UserInfo.getOnlinePlayers(affectedUsers));
+			return progressAttempt(quest, activeBranch, progress, affectedUsers, UserInfo.getOnlinePlayers(affectedUsers));
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	// abstract
 	/**
 	 * Checks for progress and eventually progress the quest
-	 * <br>This method is usually called after {@link #progress(Quest, BranchProgression, ObjectProgression, Event, Player, boolean)}
+	 * <br>This method is usually called after {@link #progressAttempt(Quest, ActiveBranch, ObjectProgression, Event, Player, boolean)}
 	 */
-	public abstract CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected);
+	public abstract BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected);
 
 	// clone
 	protected TimerObject() {

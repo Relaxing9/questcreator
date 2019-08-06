@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public interface DistanceObject {
 

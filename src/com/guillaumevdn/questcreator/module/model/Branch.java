@@ -22,9 +22,8 @@ public class Branch extends ContainerParseable {
 	// base
 	private PPString name = addComponent(new PPString("name", this, null, false, 0, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_NAMELORE.getLines()));
 	private PPBoolean startsDirectly = addComponent(new PPBoolean("starts_directly", this, "true", false, 1, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_AUTOSTARTLORE.getLines()));
-	private PPBoolean mandatory = addComponent(new PPBoolean("mandatory", this, "false", false, 2, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_MANDATORYLORE.getLines()));
-	private PPString startsAt = addComponent(new PPString("starts_at", this, null, true, 3, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_STARTSATLORE.getLines()));
-	private LPQObject objects = addComponent(new LPQObject("objects", this, true, 4, EditorGUI.ICON_OBJECT, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_OBJECTSLORE.getLines()));
+	private PPString startsAt = addComponent(new PPString("starts_at", this, null, true, 2, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_STARTSATLORE.getLines()));
+	private LPQObject objects = addComponent(new LPQObject("objects", this, true, 3, EditorGUI.ICON_OBJECT, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_BRANCH_OBJECTSLORE.getLines()));
 
 	public Branch(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest branch", mandatory, editorSlot, editorIcon, editorDescription);
@@ -45,14 +44,6 @@ public class Branch extends ContainerParseable {
 
 	public Boolean getStartsDirectly(Player parser) {
 		return startsDirectly.getParsedValue(parser);
-	}
-
-	public PPBoolean getMandatory() {
-		return mandatory;
-	}
-
-	public Boolean getMandatory(Player parser) {
-		return mandatory.getParsedValue(parser);
 	}
 
 	public PPString getStartsAt() {

@@ -27,8 +27,9 @@ import com.guillaumevdn.gcore.lib.event.UserDataProfileChangedEvent;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest.PauseResult;
-import com.guillaumevdn.questcreator.quest.QuestAwaiting;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
+import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
 
 public class UserBoard extends DataBoard<QCUser> implements Listener {
 
@@ -120,28 +121,34 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
 					@Override
 					public void callback() {
-						// resume and auto start quests
-						QuestCreator.inst().getQuestManager().resumeQuests(player);
-						QuestCreator.inst().getQuestManager().autoStartQuests(player);
+						// resync
+						new BukkitRunnable() {
+							@Override
+							public void run() {
+								// resume and auto start quests
+								QuestCreator.inst().getQuestManager().resumeQuests(player);
+								QuestCreator.inst().getQuestManager().autoStartQuests(player);
 
-						// camera mode settings
-						for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
-							if (quest.isCameraMode()) {
-								// update fly settings
-								player.setAllowFlight(true);
-								player.setFlying(true);
-								// show and fly speed
-								Utils.hideFromAll(player);
-								player.setFlySpeed(0.005F);
-								break;
+								// camera mode settings
+								for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+									if (quest.isCameraMode()) {
+										// update fly settings
+										player.setAllowFlight(true);
+										player.setFlying(true);
+										// show and fly speed
+										Utils.hideFromAll(player);
+										player.setFlySpeed(0.005F);
+										break;
+									}
+								}
+
+								// scoreboard
+								QuestCreator.inst().getQuestManager().updateScoreboard(player);
+
+								// final callback
+								if (finalCallback != null) finalCallback.callback();
 							}
-						}
-
-						// scoreboard
-						QuestCreator.inst().getQuestManager().updateScoreboard(player);
-
-						// final callback
-						if (finalCallback != null) finalCallback.callback();
+						}.runTask(QuestCreator.inst());
 					}
 				});
 			}
@@ -218,7 +225,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 				new BukkitRunnable() {
 					@Override
 					public void run() {
-						QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+						QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 					}
 				}.runTask(QuestCreator.inst());
 			}
@@ -239,7 +246,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	@EventHandler(priority = EventPriority.HIGH)
 	public void event(PlayerQuitEvent event) {
 		// progress quests eventually
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 		// unload user
 		unloadUser(new UserInfo(event.getPlayer()));
 	}

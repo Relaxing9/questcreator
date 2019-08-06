@@ -1,25 +1,28 @@
 package com.guillaumevdn.questcreator.integration.quantumrpg;
 
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
+import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 
 import su.nightexpress.quantumrpg.api.events.QuantumEntityItemPickupEvent;
+import su.nightexpress.quantumrpg.modules.QuantumPlayerItemUseEvent;
 
 public class QuantumRPGEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
 	public void event(QuantumEntityItemPickupEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getEntity());
+		if (Utils.instanceOf(event.getEntity(), Player.class)) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) event.getEntity(), null);
+		}
 	}
 
-	/*@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-	public void event(QuantumPlayerCustomItemUseEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+	public void event(QuantumPlayerItemUseEvent event) {
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
-
-	// FIXME : register all events*/
 
 }

@@ -6,12 +6,12 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.util.Pair;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.object.QObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 
 import me.clip.placeholderapi.PlaceholderHook;
@@ -96,7 +96,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.equals("activequest_objectivename")) {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
-				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
+				Pair<ActiveBranch, QObject> active = quest.getActivePlayerObject();
 				if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {
 					String name = active.getB().getName(player);
 					if (name != null) return name;
@@ -108,7 +108,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.equals("activequest_objectiveprogressname")) {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
-				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
+				Pair<ActiveBranch, QObject> active = quest.getActivePlayerObject();
 				if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {
 					String name = active.getB().getProgressName(player);
 					if (name != null) return name;
@@ -120,7 +120,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.equals("activequest_objectiveprogression")) {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
-				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
+				Pair<ActiveBranch, QObject> active = quest.getActivePlayerObject();
 				if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {
 					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) return Utils.round(progress.getCurrent());
@@ -132,7 +132,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.equals("activequest_objectiveprogressionpercentage")) {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
-				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
+				Pair<ActiveBranch, QObject> active = quest.getActivePlayerObject();
 				if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {
 					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) {
@@ -146,7 +146,7 @@ public class QuestPlaceholdersHook extends PlaceholderHook {
 		if (params.equals("activequest_objectivegoal")) {
 			Quest quest = QuestCreator.inst().getQuestManager().getLastProgressedQuest(player);
 			if (quest != null) {
-				Pair<BranchProgression, QObject> active = quest.getActivePlayerObject();
+				Pair<ActiveBranch, QObject> active = quest.getActivePlayerObject();
 				if (active != null && active.getA().getActiveObject().getWaitingTime() <= 0) {
 					ObjectProgression progress = active.getA().getActiveObject().getObjectProgression().get(active.getB().getId());
 					if (progress != null) return Utils.round(progress.getGoal());

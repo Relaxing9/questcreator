@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.guillaumevdn.gcore.lib.util.Utils;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.model.Model;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class PlayerStatus {
 

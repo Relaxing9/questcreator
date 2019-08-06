@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.data;
+package com.guillaumevdn.questcreator.module.quest;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +20,7 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergePhysicalEvent;
 import com.guillaumevdn.questcreator.api.QuestObjectCompleteEvent;
-import com.guillaumevdn.questcreator.data.ActiveBranchObject.Type;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.model.Branch;
@@ -31,12 +30,12 @@ import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDiverge;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDivergePhysical;
 import com.guillaumevdn.questcreator.module.object.type.ObjectGroup;
-import com.guillaumevdn.questcreator.quest.QuestError;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranchObject.Type;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 
 /*** Represents an active quest branch and its progress */
-public class BranchProgression {
+public class ActiveBranch {
 
 	// ------------------------------------------------------------
 	// Fields and constructor
@@ -50,19 +49,19 @@ public class BranchProgression {
 	private String forIndividual;
 	private boolean ended = false;
 
-	public BranchProgression(Quest quest, Branch branch) {
+	public ActiveBranch(Quest quest, Branch branch) {
 		this(quest.getUniqueId(), branch.getId(), null);
 	}
 
-	public BranchProgression(Quest quest, Branch branch, UserInfo individual) {
+	public ActiveBranch(Quest quest, Branch branch, UserInfo individual) {
 		this(quest.getUniqueId(), branch.getId(), individual);
 	}
 
-	public BranchProgression(UUID questUUID, String branchId) {
+	public ActiveBranch(UUID questUUID, String branchId) {
 		this(questUUID, branchId, null);
 	}
 
-	public BranchProgression(UUID questUUID, String branchId, UserInfo individual) {
+	public ActiveBranch(UUID questUUID, String branchId, UserInfo individual) {
 		this.questUUID = questUUID;
 		this.branchId = branchId;
 		this.individual = individual;
@@ -147,20 +146,20 @@ public class BranchProgression {
 
 	/**
 	 * @param event the event to check (or null)
-	 * @param player the player from the event (or null if null event)
+	 * @param player the player from the event (or null if none)
 	 * @return a result, depending on the branch progress and actions performed
 	 */
-	public CallResult check(Event event, Player player, boolean playerChecks) {
+	public BranchProgressAttemptResult progressAttempt(Event event, Player player, boolean playerChecks) {
 		// waiting time
 		Quest quest = getQuest();
 		int wait = activeObject.getWaitingTime();
 		if (wait > 0) {
 			// not a timer call
-			if (event != null) return CallResult.NONE;
+			if (event != null) return BranchProgressAttemptResult.NONE;
 			// still have to wait
 			activeObject.setWaitingTime(--wait);
 			if (wait > 0) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// waiting time is over so start object
 			startActiveObjects();
@@ -181,7 +180,7 @@ public class BranchProgression {
 					Goto failGoto = obj.getTimeLimitFailGoto(leader);
 					if (failGoto != null) {
 						activeObject.setCustomGoto(failGoto);
-						return CallResult.COMPLETE;
+						return BranchProgressAttemptResult.COMPLETE;
 					}
 					// no custom goto, error
 					else {
@@ -271,7 +270,7 @@ public class BranchProgression {
 					else if (event instanceof Cancellable) {
 						((Cancellable) event).setCancelled(true);
 					}
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 			}
 		}
@@ -287,15 +286,15 @@ public class BranchProgression {
 			if (progress.isComplete()) {
 				completed.add(object);
 			} else {
-				CallResult objectResult = object.progress(quest, this, progress, event, player, playerChecks);
-				if (objectResult.equals(CallResult.COMPLETE)) {
+				BranchProgressAttemptResult objectResult = object.progressAttempt(quest, this, progress, event, player, playerChecks);
+				if (objectResult.equals(BranchProgressAttemptResult.COMPLETE)) {
 					completed.add(object);
 					justCompleted.add(object);
 					if (object.getType().isPlayerRunObject()) {
 						quest.getLastPlayerObject().setA(branchId);
 						quest.getLastPlayerObject().setB(objectId);
 					}
-				} else if (objectResult.equals(CallResult.PROGRESS)) {
+				} else if (objectResult.equals(BranchProgressAttemptResult.PROGRESS)) {
 					justProgressed.add(object);
 					if (object.getType().isPlayerRunObject()) {
 						quest.getLastPlayerObject().setA(branchId);
@@ -322,7 +321,7 @@ public class BranchProgression {
 			}
 			// data and event
 			if (!object.getType().equals(QObjectType.DIVERGE)) quest.getFollowedPath().add(new FollowedObjectData(branchId, object.getId(), null));
-			Bukkit.getPluginManager().callEvent(new QuestObjectCompleteEvent(quest, getBranch(), object, player));
+			Bukkit.getPluginManager().callEvent(new QuestObjectCompleteEvent(quest, getBranch(), object, player, !Bukkit.isPrimaryThread()));
 		}
 
 		// physical choice
@@ -338,7 +337,7 @@ public class BranchProgression {
 					activeObject.setCustomGoto(divergence.getGoto(quest.getLeader().toPlayer()));
 					quest.getFollowedPath().add(new FollowedObjectData(branchId, activeObject.getObjectId(), completedObject.getId()));
 					Bukkit.getPluginManager().callEvent(new QuestDivergePhysicalEvent(quest, (ObjectDivergePhysical) currentObject, completedObject, player));
-					return CallResult.COMPLETE;
+					return BranchProgressAttemptResult.COMPLETE;
 				}
 			}
 
@@ -346,16 +345,16 @@ public class BranchProgression {
 			if (!justProgressed.isEmpty() || !justCompleted.isEmpty()) {
 				quest.setLastUpdate(System.currentTimeMillis());
 				quest.mustSave();
-				return CallResult.PROGRESS;
+				return BranchProgressAttemptResult.PROGRESS;
 			}
 
 			// no progression
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 
 		// if everything is completed, return complete
 		if (completed.size() == activeObject.getObjectsIds().size() || completed.size() >= activeObject.getGroupRequiredObjects()) {
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// not everything is done
 		else {
@@ -374,11 +373,11 @@ public class BranchProgression {
 		if (!justProgressed.isEmpty() || !justCompleted.isEmpty()) {
 			quest.setLastUpdate(System.currentTimeMillis());
 			quest.mustSave();
-			return CallResult.PROGRESS;
+			return BranchProgressAttemptResult.PROGRESS;
 		}
 
 		// nothing changed
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	/**

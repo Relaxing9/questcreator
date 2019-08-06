@@ -14,12 +14,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.VehicleType;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 
@@ -50,12 +50,12 @@ public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getDistance(quest.getLeader().toPlayer()));
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerMoveEvent event, Player player) {
 		Entity vehicle = player.getVehicle();
 		if (vehicle != null) {
 			VehicleType vehicleType = getVehicleType(quest.getLeader().toPlayer());
@@ -65,11 +65,11 @@ public class ObjectPlayerVehicleDistance extends EventObject<PlayerMoveEvent> {
 				if (distance > 0D
 						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(distance);
-					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+					return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 				}
 			}
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }
