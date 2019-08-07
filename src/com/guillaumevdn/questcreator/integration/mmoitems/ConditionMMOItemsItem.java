@@ -80,7 +80,7 @@ public class ConditionMMOItemsItem extends Condition {
 			if (item != null && !Mat.from(item).isAir())  {
 				NBTItem nbtItem = NBTItem.get(item);
 				if (nbtItem != null && nbtItem.getType() != null && nbtItem.getType().equals(itemType) && (itemId == null ? true : itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID")))) {
-					++count;
+					count += item.getAmount();
 				}
 			}
 		}

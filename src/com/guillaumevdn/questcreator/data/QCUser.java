@@ -30,6 +30,22 @@ public class QCUser extends DataElement {
 		return QuestCreator.inst().getData().getUsers().getElement(param);
 	}
 
+	public static boolean areQuestsLoaded(Object param) {
+		QCUser user =  get(param);
+		return user != null && user.loadedQuests();
+	}
+
+	// loaded quests
+	private transient boolean loadedQuests = false;
+
+	public boolean loadedQuests() {
+		return loadedQuests;
+	}
+
+	public void setLoadedQuests(boolean loadedQuests) {
+		this.loadedQuests = loadedQuests;
+	}
+
 	// base
 	private UserInfo user;
 	private List<QuestHistoryElement> questHistory = new ArrayList<QuestHistoryElement>();

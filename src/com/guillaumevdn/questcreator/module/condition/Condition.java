@@ -190,7 +190,7 @@ public abstract class Condition extends ContainerParseable {
 														}
 														onModif.callback(subThis, player);
 														// create result GUI
-														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
+														String name = Utils.getNewInventoryName(gui.getParent().getName(), result.getId());
 														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
 															private EditorGUI compThis = this;
 															@Override
@@ -199,20 +199,13 @@ public abstract class Condition extends ContainerParseable {
 																compThis.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
 																	@Override
 																	protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
-																		gui.open(player);
+																		gui.getParent().open(player);
 																	}
 																});
 																// fill
 																result.fillEditor(compThis, player, onModif);
 															}
 														};
-														// back item
-														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
-															@Override
-															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
-																gui.getParent().open(player);
-															}
-														});
 														// open it
 														comp.open(player);
 													}

@@ -25,37 +25,51 @@ public class EventsMagic implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(AddSpellEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(CastEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(CraftWandEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PathUpgradeEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(SpellUpgradeEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(WandActivatedEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(WandDeactivatedEvent event) {
-		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		if (event.getMage().getPlayer() != null) {
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getMage().getPlayer(), null);
+		}
 	}
 
 }

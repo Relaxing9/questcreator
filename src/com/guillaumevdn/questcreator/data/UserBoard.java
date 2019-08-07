@@ -28,8 +28,8 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.quest.Quest;
-import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
+import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 
 public class UserBoard extends DataBoard<QCUser> implements Listener {
 
@@ -108,7 +108,6 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		if (QCPerm.QUESTCREATOR_COMMAND_EDIT.has(player) || QCPerm.QUESTCREATOR_ADMIN.has(player)) {
 			QuestCreator.inst().getModuleManager().notifyLoadingErrors(player);
 		}
-
 		// add journal
 		if (user.isJournalToggle()) {
 			QuestCreator.inst().getJournalUtils().give(player);
@@ -117,16 +116,25 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		new BukkitRunnable() {
 			@Override
 			public void run() {
+				QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : connected, pulling quests...");
 				// pull quests
 				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
 					@Override
 					public void callback() {
+						user.setLoadedQuests(true);
+						QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : pulled quests");
 						// resync
 						new BukkitRunnable() {
 							@Override
 							public void run() {
-								// resume and auto start quests
-								QuestCreator.inst().getQuestManager().resumeQuests(player);
+								// resume quests
+								int resumed = QuestCreator.inst().getQuestManager().resumeQuests(player);
+								QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : resumed " + resumed + " quest" + Utils.getPlural(resumed) + " ; auto starting...");
+
+								// clean duplicates
+								QuestCreator.inst().getData().getQuests().cleanDuplicates();
+
+								// auto start quests
 								QuestCreator.inst().getQuestManager().autoStartQuests(player);
 
 								// camera mode settings
@@ -177,6 +185,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			}
 			QuestCreator.inst().getData().getQuests().pushAsync(toSave);
 			QuestCreator.inst().getData().getQuests().deleteAsync(toDelete);
+			QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-UNLOAD} Player " + info.toOfflinePlayer().getName() + " : saved quests");
 
 			// not online
 			Player player = info.toPlayer();
@@ -211,6 +220,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 			if (QuestCreator.inst().getQuestManager().getScoreboards().containsKey(player)) {
 				QuestCreator.inst().getQuestManager().getScoreboards().remove(player).deactivate();
 			}
+			QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-UNLOAD} Player " + info.toOfflinePlayer().getName() + " : done");
 		}
 	}
 

@@ -222,7 +222,6 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(quest, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					quest.setCurrentIndividualBranch(individual, newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -231,7 +230,6 @@ public class ObjectServerActionList extends TimerObject {
 					Branch newBranch = quest.getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(quest, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					quest.setCurrentBranch(newBranchProgress);
 					QuestCreator.inst().pluginLog(quest, null, newBranchProgress.getBranchId(), null, null, "STARTED BRANCH");
 				}
@@ -243,19 +241,21 @@ public class ObjectServerActionList extends TimerObject {
 				// individual branch
 				UserInfo individual = activeBranch.getIndividual();
 				if (individual != null) {
-					if (quest.getCurrentIndividualBranchesIds(individual).contains(branchId)) {
-						ActiveBranch branchProgression = quest.getCurrentIndividualBranch(individual, branchId);
-						branchProgression.setEnded(true);
+					Map<String, ActiveBranch> userMap = quest.getCurrentIndividualBranches().get(individual);
+					if (userMap != null && userMap.containsKey(branchId)) {
+						userMap.remove(branchId);
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "STOPPED BRANCH");
+						if (userMap.isEmpty()) {
+							quest.getCurrentIndividualBranches().remove(individual);
+						}
 					} else {
 						QuestCreator.inst().pluginLog(quest, "for individual " + individual.toStringName(), branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");
 					}
 				}
 				// general branch
 				else {
-					if (quest.getCurrentBranchesIds().contains(branchId)) {
-						ActiveBranch branchProgression = quest.getCurrentBranch(branchId);
-						branchProgression.setEnded(true);
+					if (quest.getCurrentBranches().containsKey(branchId)) {
+						quest.getCurrentBranches().remove(branchId);
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "STOPPED BRANCH");
 					} else {
 						QuestCreator.inst().pluginLog(quest, null, branchId, null, null, "COULDN'T STOP UNKNOWN BRANCH");

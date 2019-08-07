@@ -552,10 +552,7 @@ public class Quest extends DataElement {
 		// clean current branches if ended or no active object
 		for (String branchId : Utils.asList(currentBranches.keySet())) {
 			ActiveBranch activeBranch = currentBranches.get(branchId);
-			if (activeBranch.isEnded()) {
-				currentBranches.remove(branchId);
-			} else if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
-				activeBranch.setEnded(true);
+			if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
 				currentBranches.remove(branchId);
 				QuestCreator.inst().error("Branch " + branchId + " of quest " + modelId + " has no active objects, ending it");
 			}
@@ -566,10 +563,7 @@ public class Quest extends DataElement {
 			Map<String, ActiveBranch> userMap = currentIndividualBranches.get(user);
 			for (String branchId : Utils.asList(userMap.keySet())) {
 				ActiveBranch activeBranch = userMap.get(branchId);
-				if (activeBranch.isEnded()) {
-					userMap.remove(branchId);
-				} else if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
-					activeBranch.setEnded(true);
+				if (activeBranch.getActiveObject().getObjectsIds().isEmpty()) {
 					userMap.remove(branchId);
 					QuestCreator.inst().error("Branch " + branchId + " of quest " + modelId + " for individual " + user.toStringName() + " has no active objects, ending it");
 				}
@@ -603,7 +597,7 @@ public class Quest extends DataElement {
 				// ensure is valid for everyone
 				for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
 					if (!QuestCreator.inst().getIntegrationGPS().isActive(pl) && !locSetting.isValid(pl, leader)) {
-						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);// TODO per player gps
+						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);// TODO per player GPS
 					}
 				}
 			} else {
@@ -643,7 +637,7 @@ public class Quest extends DataElement {
 		// log
 		UserInfo individual = activeBranch.getIndividual();
 		String forIndividual = individual == null ? "" : " (for individual " + individual.toStringName() + ")";
-		QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), null, null, "{objects " + activeBranch.getActiveObject().getObjectsIds() + "} Checked branch, result is " + branchResult.toString());
+		QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId() + "-" + activeBranch.getActiveObject().getObjectsIds() + "}", null, null, "Checked branch, result is " + branchResult.toString());
 		// not completed
 		if (!branchResult.equals(BranchProgressAttemptResult.COMPLETE)) {
 			return BranchProgressResult.NO_PROGRESS;
@@ -663,7 +657,17 @@ public class Quest extends DataElement {
 		// branch end
 		else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
 			progressed.setValue(progressed.getValue() + 1);
-			activeBranch.setEnded(true);
+			if (individual != null) {
+				Map<String, ActiveBranch> userMap = currentIndividualBranches.get(individual);
+				if (userMap != null) {
+					userMap.remove(activeBranch.getBranchId());
+					if (userMap.isEmpty()) {
+						currentIndividualBranches.remove(individual);
+					}
+				}
+			} else {
+				currentBranches.remove(activeBranch.getBranchId());
+			}
 		}
 		// object : keep going
 		else if (gotoResult.equals(ApplyGotoResult.OBJECT)) {
@@ -680,7 +684,6 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(this, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					setCurrentIndividualBranch(individual, newBranchProgress);
 				}
 				// general
@@ -689,7 +692,6 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(this, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					setCurrentBranch(newBranchProgress);
 				}
 			}
@@ -713,14 +715,22 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(this, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(getLeader().toPlayer()));
-					newBranchProgress.setEnded(false);
 					setCurrentIndividualBranch(individual, newBranchProgress);
 					QuestCreator.inst().pluginLog(this, forIndividual, branchId, null, null, "STARTED BRANCH");
 				}
 			}
 		}
-		// return progress is branch is ended
-		return activeBranch.isEnded() ? BranchProgressResult.BRANCH_STOPPED : BranchProgressResult.NO_PROGRESS;
+		// branch wasn't ended
+		if (individual != null) {
+			Map<String, ActiveBranch> userMap = currentIndividualBranches.get(individual);
+			if (userMap != null && userMap.containsKey(activeBranch.getBranchId())) {
+				return BranchProgressResult.NO_PROGRESS;
+			}
+		} else if (currentBranches.containsKey(activeBranch.getBranchId())) {
+			return BranchProgressResult.NO_PROGRESS;
+		}
+		// branch was ended
+		return BranchProgressResult.BRANCH_STOPPED;
 	}
 
 	private static enum BranchProgressResult {
@@ -741,13 +751,12 @@ public class Quest extends DataElement {
 				// if unlucky, we skip and apply goto of this object
 				Integer chance = nextObj.getChance(leader);
 				if (chance != null && chance >= 0 && chance <= 100 && Utils.random(0, 100) > chance) {
-					QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT");
+					QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT (no chance in previous one)");
 					return applyGoto(activeBranch, nextObj.getGoto(leader));
 				}
 				// initialize next object and continue
 				QuestCreator.inst().pluginLog(this, forIndividual, activeBranch.getBranchId(), nextObj.getId(), null, "GOTO OBJECT");
 				activeBranch.initializeActiveObject(nextObj.getId());
-				activeBranch.setEnded(false);
 				return ApplyGotoResult.OBJECT;
 			}
 			// goes to branch
@@ -760,9 +769,8 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(this, newBranch, individual);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					setCurrentIndividualBranch(individual, newBranchProgress);
-					// set current branch
+					// remove current branch
 					Map<String, ActiveBranch> map = currentIndividualBranches.get(individual);
 					if (map != null) {
 						map.remove(activeBranch.getBranchId());
@@ -774,9 +782,8 @@ public class Quest extends DataElement {
 					Branch newBranch = getValidBranch(branchId);
 					ActiveBranch newBranchProgress = new ActiveBranch(this, newBranch);
 					newBranchProgress.initializeActiveObject(newBranch.getStartsAt(leader));
-					newBranchProgress.setEnded(false);
 					setCurrentBranch(newBranchProgress);
-					// set current branch
+					// remove current branch
 					currentBranches.remove(activeBranch.getBranchId());
 				}
 				return ApplyGotoResult.BRANCH;
@@ -846,6 +853,10 @@ public class Quest extends DataElement {
 		return currentBranches.get(branchId);
 	}
 
+	public Map<String, ActiveBranch> getCurrentBranches() {
+		return currentBranches;
+	}
+
 	/** @return a list containing the ids of the current branches */
 	public List<String> getCurrentBranchesIds() {
 		return Utils.asList(currentBranches.keySet());
@@ -867,6 +878,10 @@ public class Quest extends DataElement {
 	/** @return a list containing the ids of the current branches */
 	public List<String> getCurrentIndividualBranchesIds(UserInfo individual) {
 		return Utils.asList(getCurrentIndividualBranches(individual).keySet());
+	}
+
+	public Map<UserInfo, Map<String, ActiveBranch>> getCurrentIndividualBranches() {
+		return currentIndividualBranches;
 	}
 
 	private Map<String, ActiveBranch> getCurrentIndividualBranches(UserInfo individual) {
@@ -964,10 +979,6 @@ public class Quest extends DataElement {
 		// reinitialize current branches
 		List<ActiveBranch> checkpointBranches = new ArrayList<ActiveBranch>();
 		for (final ActiveBranch activeBranch : currentBranches.values()) {
-			// ended
-			if (activeBranch.isEnded()) {
-				continue;
-			}
 			// has checkpoint ?
 			if (activeBranch.getLatestCheckpointId() != null) {
 				checkpointBranches.add(activeBranch);
@@ -1004,7 +1015,17 @@ public class Quest extends DataElement {
 				if (gotoResult.equals(ApplyGotoResult.END)) {
 					return true;
 				} else if (gotoResult.equals(ApplyGotoResult.BRANCH) || gotoResult.equals(ApplyGotoResult.NONE)) {
-					activeBranch.setEnded(true);
+					if (activeBranch.getIndividual() != null) {
+						Map<String, ActiveBranch> userMap = currentIndividualBranches.get(activeBranch.getIndividual());
+						if (userMap != null) {
+							userMap.remove(activeBranch.getBranchId());
+							if (userMap.isEmpty()) {
+								currentIndividualBranches.remove(activeBranch.getIndividual());
+							}
+						}
+					} else {
+						currentBranches.remove(activeBranch.getBranchId());
+					}
 				}
 			}
 		}
@@ -1240,7 +1261,7 @@ public class Quest extends DataElement {
 	/**
 	 * @return true if one of the specified users is in this quest
 	 */
-	public boolean isAtLeastOneUser(List<UserInfo> usrs) {
+	public boolean isAtLeastOneUser(Collection<UserInfo> usrs) {
 		for (UserInfo user : users.keySet()) {
 			if (usrs.contains(user)) {
 				return true;
@@ -1357,15 +1378,11 @@ public class Quest extends DataElement {
 		Player leader = getLeader().toPlayer();
 		int count = -1;
 		for (ActiveBranch activeBranch : currentBranches.values()) {
-			// ended
-			if (activeBranch.isEnded() && !admin) {
-				continue;
-			}
 			// branch name
 			if (++count > 0) detailedProgression.add("");
 			Branch branch = getValidBranch(activeBranch.getBranchId());
 			String branchNameSetting = branch.getName(leader);
-			List<String> branchName = branchNameSetting == null && !admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAMESECRET.getLines() : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME.getLines("{branch_name}", (branchNameSetting == null ? "Branch '" + branch.getId() + "'" : branchNameSetting) + (activeBranch.isEnded() ? " §c(ENDED)" : ""));
+			List<String> branchName = branchNameSetting == null && !admin ? QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAMESECRET.getLines() : QCLocale.MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME.getLines("{branch_name}", (branchNameSetting == null ? "Branch '" + branch.getId() + "'" : branchNameSetting));
 			if (!Utils.isContentEmpty(branchName)) detailedProgression.addAll(branchName);
 			// objects progress
 			for (String objectId : activeBranch.getActiveObject().getObjectsIds()) {

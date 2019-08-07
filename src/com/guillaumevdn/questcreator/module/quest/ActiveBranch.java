@@ -47,7 +47,6 @@ public class ActiveBranch {
 	private String latestCheckpointId = null;
 	private UserInfo individual;
 	private String forIndividual;
-	private boolean ended = false;
 
 	public ActiveBranch(Quest quest, Branch branch) {
 		this(quest.getUniqueId(), branch.getId(), null);
@@ -130,14 +129,6 @@ public class ActiveBranch {
 	/** @return the affected users for the current object */
 	public Set<UserInfo> getAllowedUsers(Quest quest, QObject object, Player parser) {
 		return individual != null ? Utils.asSet(individual) : quest.getUsers(object.getOnlyForRole(parser));
-	}
-
-	public boolean isEnded() {
-		return ended;
-	}
-
-	public void setEnded(boolean ended) {
-		this.ended = ended;
 	}
 
 	// ------------------------------------------------------------
@@ -448,8 +439,7 @@ public class ActiveBranch {
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
-			activeObject.setWaitingTime(wait + 1);
-			QuestCreator.inst().pluginLog(getQuest(), forIndividual, branchId, activeObject.getObjectId(), null, "Initialized waiting tim of " + wait + "s for object");
+			QuestCreator.inst().pluginLog(getQuest(), forIndividual, branchId, activeObject.getObjectId(), null, "Initialized waiting time of " + wait + "s for object");
 			return;
 		}
 		// start instantly if no waiting time

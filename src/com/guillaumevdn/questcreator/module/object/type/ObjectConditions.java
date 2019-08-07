@@ -46,7 +46,8 @@ public class ObjectConditions extends TimerObject {
 			return BranchProgressAttemptResult.NONE;
 		}
 		// success
-		if (conditions.isValid(quest, false)) {
+		Goto failGoto = conditions.getGotoIfNotValid(leader);
+		if (conditions.isValid(quest, failGoto != null && !failGoto.getType().equals(Goto.Type.NONE))) {
 			// take
 			conditions.take(quest, TakeContext.AFTER_COMPLETION);
 			// complete
@@ -55,7 +56,6 @@ public class ObjectConditions extends TimerObject {
 		}
 		// fail
 		else {
-			Goto failGoto = conditions.getGotoIfNotValid(leader);
 			if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
 				activeBranch.getActiveObject().setCustomGoto(failGoto);
 				progress.setCurrent(1D);

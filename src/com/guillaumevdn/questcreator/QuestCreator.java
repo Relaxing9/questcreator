@@ -504,11 +504,11 @@ public class QuestCreator extends GPlugin {
 				int coop = quest.getCoopUsers().size();
 				line += "{QUEST " + quest.getModelId() + "} {LEADER " + quest.getLeader().toOfflinePlayer().getName() + "} " + (coop > 0 ? " {COOP " + coop + "} " : "");
 			}
-			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "} ";
+			line += message + " ";
 			if (branchId != null) line += "{BRANCH " + branchId + "} ";
+			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "} ";
 			if (objectId != null) line += "{OBJECT " + objectId + "} ";
 			if (poolId != null) line += "{POOL " + poolId + "} ";
-			line += "-> " + message;
 			// add line with timestamp in file
 			toLog.add("[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] " + line);
 			// log in console

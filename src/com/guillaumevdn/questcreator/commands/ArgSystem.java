@@ -40,7 +40,6 @@ import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
-import com.guillaumevdn.questcreator.util.parseable.list.LPDivergence;
 
 public class ArgSystem extends CommandArgument {
 
@@ -65,24 +64,31 @@ public class ArgSystem extends CommandArgument {
 			Player player = paramPlayer.has(call) ? paramPlayer.getPlayer(call, false) : null;
 			// diverge (here "player" is the guy who chooses)
 			if (action.equalsIgnoreCase("diverge")) {
+				// get ids
 				UserInfo user = new UserInfo(player);
 				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user, paramQuest.getString(call));
 				String branchId = paramBranch.getString(call);
 				String objectId = paramObject.getString(call);
 				String divergenceId = paramChoice.getString(call);
 				if (player != null && quest != null && branchId != null && objectId != null && divergenceId != null) {
+					// only the leader can choose
 					if (quest.hasRole(user, QuestUserRole.LEADER)) {
-						QObject object = quest.getValidBranchObject(branchId, objectId);
-						if (Utils.instanceOf(object, ObjectDiverge.class)) {
-							ObjectDiverge objectChoice = (ObjectDiverge) object;
-							ActiveBranch branch = quest.getCurrentBranch(branchId);
-							if (branch != null) {
+						// get active branch
+						ActiveBranch branch = quest.getCurrentBranch(branchId);
+						if (branch != null) {
+							// get valid object
+							QObject object = quest.getValidBranchObject(branchId, objectId);
+							if (Utils.instanceOf(object, ObjectDiverge.class)) {
+								// get valid object
 								ObjectProgression progress = branch.getActiveObject().getObjectProgression().get(objectId);
-								LPDivergence divergences = objectChoice.getChoices();
-								Divergence divergence = divergences.getElement(divergenceId);
-								if (divergence != null && progress != null && !progress.isComplete()) {
-									Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
-									return;
+								if (progress != null && !progress.isComplete()) {
+									// get divergence
+									ObjectDiverge objectChoice = (ObjectDiverge) object;
+									Divergence divergence = objectChoice.getChoices().getElement(divergenceId);
+									if (divergence != null) {
+										Bukkit.getPluginManager().callEvent(new QuestDivergeEvent(quest, objectChoice, divergence, player));
+										return;
+									}
 								}
 							}
 						}

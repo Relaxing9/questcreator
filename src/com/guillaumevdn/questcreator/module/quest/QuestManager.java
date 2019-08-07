@@ -769,6 +769,12 @@ public class QuestManager {
 	}
 
 	public StartOrAwaitResult startOrAwait(Model model, StartCause startCause, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
+		// user is not loaded
+		if (!QCUser.areQuestsLoaded(leader)) {
+			QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + leader.getName() + " : tried to start quest " + model.getId() + " but user data isn't loaded yet");
+			return StartOrAwaitResult.INVALID;
+		}
+
 		// error with min/max players
 		Integer max = model.getMaxPlayers(leader), min = model.getMinPlayers(leader);
 		if (max == null || min == null || max < min) {
@@ -1089,7 +1095,7 @@ public class QuestManager {
 	 * Attempt to resume the paused quests of the specified player
 	 * @param player the player
 	 */
-	public void resumeQuests(Player player) {
+	public int resumeQuests(Player player) {
 		List<Quest> toSave = new ArrayList<Quest>();
 		for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
 			if (quest.resumeQuest()) {
@@ -1097,9 +1103,7 @@ public class QuestManager {
 			}
 		}
 		QuestCreator.inst().getData().getQuests().pushAsync(toSave);
-		if (!toSave.isEmpty()) {
-			QuestCreator.inst().success("Resumed " + toSave.size() + Utils.getPluralFor(" paused quest", toSave.size()));
-		}
+		return toSave.size();
 	}
 
 	/**

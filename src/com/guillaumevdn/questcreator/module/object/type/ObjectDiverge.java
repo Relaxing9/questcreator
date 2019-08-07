@@ -33,7 +33,6 @@ import com.guillaumevdn.questcreator.util.parseable.container.CPConditions;
 import com.guillaumevdn.questcreator.util.parseable.container.CPConditions.TakeContext;
 import com.guillaumevdn.questcreator.util.parseable.list.LPDivergence;
 
-// TODO : conditions from the choice should be taken (store if it was already taken (because there's repeat_delay))
 public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 
 	// base

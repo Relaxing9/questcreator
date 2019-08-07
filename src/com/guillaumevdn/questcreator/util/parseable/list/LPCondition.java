@@ -28,7 +28,7 @@ import com.guillaumevdn.gcore.lib.util.input.ChatInput;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.Condition;
-import com.guillaumevdn.questcreator.module.condition.ConditionType;
+import com.guillaumevdn.questcreator.module.condition.type.ConditionMoney;
 
 public class LPCondition extends Parseable implements ParseableContainment<Condition> {
 
@@ -335,10 +335,8 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 									GLocale.MSG_GENERIC_DUPLICATEELEMENT.send(player, "{id}", value);
 								} else {
 									// create
-									ConfigData elementData = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? value : getLastData().getPath() + "." + value);
-									Condition element = ConditionType.MONEY.createNew(value, LPCondition.this, elementData, false, false, -1, getEditorIcon(), null);
-									// load, add and callback
-									element.load(elementData);
+									Condition element = new ConditionMoney(value, LPCondition.this, false, -1, EditorGUI.ICON_CONDITION, null);
+									// add and callback
 									localElements.put(value, element);
 									onModif.callback(gui, player);
 								}
