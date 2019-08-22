@@ -96,7 +96,6 @@ public class Quest extends DataElement {
 	private List<UUID> mobs = new ArrayList<UUID>();
 
 	// transient
-	private transient Pair<String, String> lastGps = null;
 	private transient Model model = null;
 	private transient boolean mustSave = false;
 
@@ -115,6 +114,32 @@ public class Quest extends DataElement {
 				this.users.put(coop, QuestUserRole.PLAYER);
 			}
 		}
+	}
+
+	// equals
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((uuid == null) ? 0 : uuid.hashCode());
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Quest other = (Quest) obj;
+		if (uuid == null) {
+			if (other.uuid != null)
+				return false;
+		} else if (!uuid.equals(other.uuid))
+			return false;
+		return true;
 	}
 
 	// get
@@ -407,6 +432,23 @@ public class Quest extends DataElement {
 		return mobs.contains(entity.getUniqueId());
 	}
 
+	public boolean mustHideChat(UserInfo user) {
+		for (ActiveBranch branch : currentBranches.values()) {
+			if (branch.getActiveObject().isHideChat()) {
+				return true;
+			}
+		}
+		Map<String, ActiveBranch> individualBranches = currentIndividualBranches.get(user);
+		if (individualBranches != null) {
+			for (ActiveBranch branch : individualBranches.values()) {
+				if (branch.getActiveObject().isHideChat()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	// ------------------------------------------------------------
 	// Start the quest
 	// ------------------------------------------------------------
@@ -582,28 +624,8 @@ public class Quest extends DataElement {
 		}
 
 		// update GPS on timer calls
-		Player leader = getLeader().toPlayer();
-		Boolean gpsEnable = getModel().getGpsEnable(leader);
-		if (lastEventPlayer == null && gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
-			Pair<ActiveBranch, QObject> gpsObj = getActivePlayerObject();
-			CPLocation locSetting = gpsObj != null ? gpsObj.getB().getLocation() : null;
-			if (locSetting != null) {
-				Location center = locSetting.getClosestLocationFor(leader, leader);
-				// create GPS
-				if (center != null && (lastGps == null || (!lastGps.getA().equals(gpsObj.getA().getBranchId()) || !lastGps.getB().equals(gpsObj.getB().getId())))) {
-					QuestCreator.inst().getIntegrationGPS().setTarget(UserInfo.getOnlinePlayers(users.keySet()), center);
-					lastGps = new Pair<String, String>(gpsObj.getA().getBranchId(), gpsObj.getB().getId());
-				}
-				// ensure is valid for everyone
-				for (Player pl : UserInfo.getOnlinePlayers(users.keySet())) {
-					if (!QuestCreator.inst().getIntegrationGPS().isActive(pl) && !locSetting.isValid(pl, leader)) {
-						QuestCreator.inst().getIntegrationGPS().setTarget(pl, center);// TODO per player GPS
-					}
-				}
-			} else {
-				QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
-				lastGps = null;
-			}
+		if (lastEventPlayer == null) {
+			ensureHasGPS();
 		}
 
 		// progressed
@@ -936,6 +958,9 @@ public class Quest extends DataElement {
 			}
 		}
 
+		// stop GPS
+		stopGPS();
+
 		// log
 		QuestCreator.inst().pluginLog(this, null, null, null, null, "PAUSED QUEST ");
 
@@ -1116,10 +1141,7 @@ public class Quest extends DataElement {
 			}
 
 			// stop gps
-			Boolean gpsEnable = model.getGpsEnable(leader);
-			if (gpsEnable != null && gpsEnable && QuestCreator.inst().getIntegrationGPS() != null) {
-				QuestCreator.inst().getIntegrationGPS().stop(UserInfo.getOnlinePlayers(users.keySet()));
-			}
+			stopGPS();
 
 			// parse cooldown
 			Cooldown cooldown = model.getCooldown(leader);
@@ -1524,6 +1546,36 @@ public class Quest extends DataElement {
 		Player leader = getLeader().toPlayer();
 		String bossbar = getModel().getBossbar(leader);
 		return bossbar != null && !Utils.unformat(bossbar.replace(" ", "")).isEmpty() ? bossbar : null;
+	}
+
+	public void stopGPS() {
+		if (QuestCreator.inst().getIntegrationGPS() != null && getModel().getGpsEnable(getLeader().toPlayer())) {
+			QuestCreator.inst().getIntegrationGPS().stopGPS(this);
+		}
+	}
+
+	public void ensureHasGPS() {
+		// no GPS
+		if (QuestCreator.inst().getIntegrationGPS() == null) {
+			return;
+		}
+		// not enabled
+		Player leader = getLeader().toPlayer();
+		Boolean gpsEnable = getModel().getGpsEnable(leader);
+		if (!gpsEnable) {
+			return;
+		}
+		// no active object
+		Pair<ActiveBranch, QObject> activeObject = getActivePlayerObject();
+		CPLocation target = activeObject != null ? activeObject.getB().getLocation() : null;
+		if (target == null || !target.canGetClosest()) {
+			return;
+		}
+		// ensure has GPS target
+		Location targetLocation = target.getClosestLocationFor(leader, leader);
+		if (targetLocation != null) {
+			QuestCreator.inst().getIntegrationGPS().ensureHasGPS(this, targetLocation);
+		}
 	}
 
 	// ----------------------------------------------------------------------

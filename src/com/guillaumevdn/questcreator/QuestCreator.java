@@ -824,7 +824,13 @@ public class QuestCreator extends GPlugin {
 					public void run() {
 						savePluginLog();
 					}
-				}.runTaskTimer(this, 20L, 20L)
+				}.runTaskTimer(this, 20L, 20L),
+				new BukkitRunnable() {
+					@Override
+					public void run() {
+						saveNeededData(true);
+					}
+				}.runTaskTimerAsynchronously(this, 20L * 30L, 20L * 30L)
 				));
 
 		// events
@@ -908,6 +914,21 @@ public class QuestCreator extends GPlugin {
 			}
 			getData().getQuests().push(false, toSave);
 			getData().getQuests().delete(false, toDelete);
+		}
+		// save data
+		saveNeededData(false);
+	}
+
+	// ----------------------------------------------------------------------
+	// data
+	// ----------------------------------------------------------------------
+
+	public void saveNeededData(boolean withQuests) {
+		// save disk board
+		dataManager.getBoard().saveIfNeeded();
+		// save quests
+		if (withQuests) {
+			dataManager.getQuests().pushAsync(Utils.asList(dataManager.getQuests().getAll().values()));// push them all because in the push method of Quest we check if it must be saved
 		}
 	}
 

@@ -173,6 +173,20 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(final AsyncPlayerChatEvent event) {
+		// remove recipients that have quests from the chat message
+		try {
+			Iterator<Player> iterator = event.getRecipients().iterator();
+			while (iterator.hasNext()) {
+				UserInfo user = new UserInfo(iterator.next());
+				for (Quest quest : QuestCreator.inst().getData().getQuests().getAll().values()) {// it's better to just check all the quests here because only one with "hide chat" is needed to remove the recipient
+					if (quest.isUser(user) && quest.mustHideChat(user)) {
+						iterator.remove();
+						break;
+					}
+				}
+			}
+		} catch (UnsupportedOperationException ignored) {}
+		// progress quests
 		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
@@ -448,7 +462,7 @@ public class PlayerEvents implements Listener {
 		// clicked on top
 		else {
 			// taking back a linked item
-			if ((Mat.from(cursor).isAir() && currentLinked)) {
+			if ((Mat.fromItem(cursor).isAir() && currentLinked)) {
 				// disallowed click type
 				if (!((event.getAction().toString().contains("PICKUP") || event.getAction().toString().contains("PLACE") || event.getAction().toString().contains("SWAP"))
 						&& event.getClick().equals(org.bukkit.event.inventory.ClickType.LEFT))) {
@@ -479,7 +493,7 @@ public class PlayerEvents implements Listener {
 	}
 
 	private boolean isLinked(List<Quest> quests, ItemStack item) {
-		if (!Mat.from(item).isAir()) {
+		if (!Mat.fromItem(item).isAir()) {
 			for (Quest quest : quests) {
 				if (quest.isItemLinked(item)) {
 					return true;

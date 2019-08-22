@@ -78,7 +78,8 @@ public class ObjectPlayerMobKill extends EventObject<EntityDeathEvent> {
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, EntityDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(event.getEntity().getLocation(), player, leader)
+		if (!event.getEntity().equals(player)
+				&& getLocation().isValid(event.getEntity().getLocation(), player, leader)
 				&& mob.isValid(event.getEntity(), leader)) {
 			// hasn't the items
 			int itemsNeeded = getItemsNeeded(leader);

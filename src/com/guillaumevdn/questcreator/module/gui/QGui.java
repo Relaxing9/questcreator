@@ -286,17 +286,22 @@ public class QGui extends ContainerParseable {
 					private QClickeableItem previous = item;
 					@Override
 					public void run() {
-						// get new item
-						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
-						QClickeableItem add = QuestCreator.inst().getModuleManager().getGUIQuestItem(parser, user, userQuests, startCause, model, previous.getSlot(), clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
-						add.getItemData().setSlot(previous.getItemData().getSlot());
-						add.setSlot(previous.getSlot());
-						// replace item
-						removeRegularItem(previous);
-						setRegularItem(add);
-						previous = add;
-						// eventually cancel task
-						if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+						// if any exception occurs, just cancel the task
+						try {
+							// get new item
+							List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+							QClickeableItem add = QuestCreator.inst().getModuleManager().getGUIQuestItem(parser, user, userQuests, startCause, model, previous.getSlot(), clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+							add.getItemData().setSlot(previous.getItemData().getSlot());
+							add.setSlot(previous.getSlot());
+							// replace item
+							removeRegularItem(previous);
+							setRegularItem(add);
+							previous = add;
+							// eventually cancel task
+							if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+								cancel();
+							}
+						} catch (Throwable exception) {
 							cancel();
 						}
 					}
@@ -396,17 +401,22 @@ public class QGui extends ContainerParseable {
 					private QClickeableItem previous = item;
 					@Override
 					public void run() {
-						// get new item
-						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
-						QClickeableItem add = guiItem.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
-						add.getItemData().setSlot(previous.getItemData().getSlot());
-						add.setSlot(previous.getSlot());
-						// replace item
-						removeRegularItem(previous);
-						setRegularItem(add);
-						previous = add;
-						// eventually cancel task
-						if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+						// if any exception occurs, just cancel the task
+						try {
+							// get new item
+							List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
+							QClickeableItem add = guiItem.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
+							add.getItemData().setSlot(previous.getItemData().getSlot());
+							add.setSlot(previous.getSlot());
+							// replace item
+							removeRegularItem(previous);
+							setRegularItem(add);
+							previous = add;
+							// eventually cancel task
+							if (!add.getType().equals(QClickeableItem.Type.QUEST_COOLDOWN)) {
+								cancel();
+							}
+						} catch (Throwable exception) {
 							cancel();
 						}
 					}

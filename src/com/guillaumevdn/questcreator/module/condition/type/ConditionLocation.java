@@ -30,7 +30,7 @@ public class ConditionLocation extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
-		return isValid(player, parser, quest);
+		return location.isValid(player, parser);
 	}
 
 	@Override

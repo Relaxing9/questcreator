@@ -2,7 +2,6 @@ package com.guillaumevdn.questcreator.integration.mythicmobs;
 
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -69,12 +68,6 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 		Player leader = quest.getLeader().toPlayer();
 		String mobId = getMobId(leader);
 		IdentificationMethod mobIdMethod = getMobIdMethod(leader);
-		Bukkit.getLogger().info("[QCDBG] Mob id " + mobId + ", method " + mobIdMethod + " ; internal name " + event.getMob().getType().getInternalName() + ", name " + event.getMob().getType().getDisplayName() + ", faction " + event.getMob().getType().getFaction());
-		Bukkit.getLogger().info("[QCDBG] - id " + (mobId == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
-				Utils.equals(event.getMob().getFaction(), mobId)
-				: Utils.equals(event.getMob().getType().getInternalName(), mobId))))));
-		Bukkit.getLogger().info("[QCDBG] - loc " + getLocation().isValid(player, leader));
-		Bukkit.getLogger().info("[QCDBG] - conds " + checkAndTakeProgressConditions(quest));
 		if ((mobId == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
 				Utils.equals(event.getMob().getFaction(), mobId)
 				: Utils.equals(event.getMob().getType().getInternalName(), mobId)))))

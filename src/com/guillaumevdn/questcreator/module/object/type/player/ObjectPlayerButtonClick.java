@@ -16,13 +16,13 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
 import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.util.ActionWatcher;
 
 public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 
@@ -66,10 +66,10 @@ public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 				// watcher and progress conditions
 				Integer delay = getSameBlockDelay(leader);
 				if (delay != null && delay > 0) {
-					ObjectActionWatcher<BlockCoords> watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
-					if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
+					ActionWatcher<BlockCoords> watcher = QuestCreator.inst().getQuestManager().getActionWatcher(player.getUniqueId(), BlockCoords.class);
+					if (watcher == null) watcher = new ActionWatcher<BlockCoords>();
 					BlockCoords coords = new BlockCoords(block);
-					if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+					if (!watcher.isOldEnough(this, coords, Utils.getSecondsInMillis(delay))) {
 						QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
 						return BranchProgressAttemptResult.NONE;
 					}
@@ -78,8 +78,8 @@ public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 						return BranchProgressAttemptResult.NONE;
 					}
 					// set watcher data
-					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
-					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+					watcher.setLast(this, coords, System.currentTimeMillis());
+					QuestCreator.inst().getQuestManager().updateActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
 				} else {
 					if (!checkAndTakeProgressConditions(quest)) {
 						return BranchProgressAttemptResult.NONE;

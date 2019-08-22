@@ -45,7 +45,7 @@ public class JournalUtils {
 
 	// methods
 	public boolean isJournal(ItemStack item) {
-		return item != null && Mat.from(item).equals(Mat.WRITTEN_BOOK) && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().equals(itemName);
+		return item != null && Mat.fromItem(item).equals(Mat.WRITTEN_BOOK) && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().equals(itemName);
 	}
 
 	public boolean has(Player player) {
@@ -86,7 +86,7 @@ public class JournalUtils {
 		journal.setItemMeta(meta);
 		// copy or drop item on slot if not a quest journal
 		ItemStack it = player.getInventory().getItem(questJournalHotbarSlot);
-		if (it != null && !Mat.from(it).isAir() && !isJournal(it)) {
+		if (it != null && !Mat.fromItem(it).isAir() && !isJournal(it)) {
 			if (player.getInventory().firstEmpty() == -1) {
 				player.getWorld().dropItem(player.getEyeLocation(), it);
 			} else {

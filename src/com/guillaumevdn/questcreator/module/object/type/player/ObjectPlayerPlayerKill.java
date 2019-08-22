@@ -18,13 +18,13 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
 import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.util.ActionWatcher;
 
 // TODO : add setting must kill by projectile (and check last damage to entities with projectiles) -> for this, create
 //  a custom GCore event, EntityDamageEvent : getEntity(), getDamager() (can be null) and getDamagerProjectile() (can be null)
@@ -97,15 +97,16 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerKillEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String playerName = getPlayerName(leader);
-		if (getLocation().isValid(player, leader)
+		if (!event.getKilled().equals(player)
+				&& getLocation().isValid(player, leader)
 				&& (playerName != null ? event.getKilled().getName().equals(playerName) : true)) {
 			// watcher
 			Integer delay = getSamePlayerDelay(leader);
-			ObjectActionWatcher<UUID> watcher = null;
+			ActionWatcher<UUID> watcher = null;
 			if (delay != null && delay > 0) {
-				watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), UUID.class);
-				if (watcher == null) watcher = new ObjectActionWatcher<UUID>();
-				if (!watcher.isOldEnough(getType().getId(), event.getKilled().getUniqueId(), Utils.getSecondsInMillis(delay))) {
+				watcher = QuestCreator.inst().getQuestManager().getActionWatcher(player.getUniqueId(), UUID.class);
+				if (watcher == null) watcher = new ActionWatcher<UUID>();
+				if (!watcher.isOldEnough(this, event.getKilled().getUniqueId(), Utils.getSecondsInMillis(delay))) {
 					QCLocale.MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR.send(player);
 					return BranchProgressAttemptResult.NONE;
 				}
@@ -123,8 +124,8 @@ public class ObjectPlayerPlayerKill extends EventObject<PlayerKillEvent> {
 			}
 			// set watcher data
 			if (watcher != null) {
-				watcher.setLast(getType().getId(), event.getKilled().getUniqueId(), System.currentTimeMillis());
-				QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), UUID.class, watcher);
+				watcher.setLast(this, event.getKilled().getUniqueId(), System.currentTimeMillis());
+				QuestCreator.inst().getQuestManager().updateActionWatcher(player.getUniqueId(), UUID.class, watcher);
 			}
 			// take items and progress
 			progress.alterCurrent(1D);

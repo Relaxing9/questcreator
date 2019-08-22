@@ -14,16 +14,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataBoard;
 import com.guillaumevdn.gcore.lib.data.DataManager.Callback;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
-import com.guillaumevdn.gcore.lib.event.UserDataProfileChangedEvent;
+import com.guillaumevdn.gcore.lib.event.GUserPulledEvent;
+import com.guillaumevdn.gcore.lib.event.GUsersPulledOnlineEvent;
+import com.guillaumevdn.gcore.lib.util.Handler;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCPerm;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -32,6 +32,26 @@ import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
 import com.guillaumevdn.questcreator.module.quest.QuestAwaiting;
 
 public class UserBoard extends DataBoard<QCUser> implements Listener {
+
+	// misc
+	private transient boolean initialized = false;
+	private transient boolean mustPullOnlineAfterInitialization = false;
+
+	public boolean isInitialized() {
+		return initialized;
+	}
+
+	public void setInitialized(boolean initialized) {
+		this.initialized = initialized;
+	}
+
+	public boolean isMustPullOnlineAfterInitialization() {
+		return mustPullOnlineAfterInitialization;
+	}
+
+	public void setMustPullOnlineAfterInitialization(boolean mustPullOnlineAfterInitialization) {
+		this.mustPullOnlineAfterInitialization = mustPullOnlineAfterInitialization;
+	}
 
 	// fields
 	private Map<UserInfo, QCUser> cache = new HashMap<UserInfo, QCUser>();
@@ -112,55 +132,52 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		if (user.isJournalToggle()) {
 			QuestCreator.inst().getJournalUtils().give(player);
 		}
-		// spawn npcs later and pull quests later, so we're sure GUser is loaded
-		new BukkitRunnable() {
+		// pull quests
+		QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : connected, pulling quests...");
+		QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
 			@Override
-			public void run() {
-				QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : connected, pulling quests...");
-				// pull quests
-				QuestCreator.inst().getData().getQuests().pullAsync(Utils.asList(user.getInfo()), new Callback() {
+			public void callback() {
+				user.setLoadedQuests(true);
+				QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : pulled quests");
+				// resync
+				new Handler() {
 					@Override
-					public void callback() {
-						user.setLoadedQuests(true);
-						QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : pulled quests");
-						// resync
-						new BukkitRunnable() {
-							@Override
-							public void run() {
-								// resume quests
-								int resumed = QuestCreator.inst().getQuestManager().resumeQuests(player);
-								QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : resumed " + resumed + " quest" + Utils.getPlural(resumed) + " ; auto starting...");
-
-								// clean duplicates
-								QuestCreator.inst().getData().getQuests().cleanDuplicates();
-
-								// auto start quests
-								QuestCreator.inst().getQuestManager().autoStartQuests(player);
-
-								// camera mode settings
-								for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
-									if (quest.isCameraMode()) {
-										// update fly settings
-										player.setAllowFlight(true);
-										player.setFlying(true);
-										// show and fly speed
-										Utils.hideFromAll(player);
-										player.setFlySpeed(0.005F);
-										break;
-									}
-								}
-
-								// scoreboard
-								QuestCreator.inst().getQuestManager().updateScoreboard(player);
-
-								// final callback
-								if (finalCallback != null) finalCallback.callback();
-							}
-						}.runTask(QuestCreator.inst());
+					public void execute() {
+						keepGoing();
 					}
-				});
+				}.runSync();
 			}
-		}.runTaskLater(QuestCreator.inst(), 20L);
+			private void keepGoing() {
+				// resume quests
+				int resumed = QuestCreator.inst().getQuestManager().resumeQuests(player);
+				QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + player.getName() + " : resumed " + resumed + " quest" + Utils.getPlural(resumed) + " ; auto starting...");
+
+				// clean duplicates
+				QuestCreator.inst().getData().getQuests().cleanDuplicates();
+
+				// auto start quests
+				QuestCreator.inst().getQuestManager().autoStartQuests(player);
+
+				// camera mode settings
+				for (Quest quest : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+					if (quest.isCameraMode()) {
+						// update fly settings
+						player.setAllowFlight(true);
+						player.setFlying(true);
+						// show and fly speed
+						Utils.hideFromAll(player);
+						player.setFlySpeed(0.005F);
+						break;
+					}
+				}
+
+				// scoreboard
+				QuestCreator.inst().getQuestManager().updateScoreboard(player);
+
+				// final callback
+				if (finalCallback != null) finalCallback.callback();
+			}
+		});
 	}
 
 	/**
@@ -226,31 +243,29 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 
 	// events
 	@EventHandler(priority = EventPriority.LOW)
-	public void event(final PlayerJoinEvent event) {
+	public void event(final GUserPulledEvent event) {
+		// uninteresting context
+		if (!(event.getContext().equals(GUserPulledEvent.Context.JOIN) || event.getContext().equals(GUserPulledEvent.Context.PROFILE_CHANGE))) {
+			return;
+		}
+		// get player
+		final Player player = event.getUser().getInfo().toPlayer();
+		if (player == null) {
+			return;
+		}
 		// load user
-		loadUser(new UserInfo(event.getPlayer()), new Callback() {
+		loadUser(event.getUser().getInfo(), new Callback() {
 			@Override
 			public void callback() {
 				// progress quests eventually
-				new BukkitRunnable() {
+				new Handler() {
 					@Override
-					public void run() {
-						QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
+					public void execute() {
+						QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 					}
-				}.runTask(QuestCreator.inst());
+				}.runSync();
 			}
 		});
-	}
-
-	@EventHandler(priority = EventPriority.LOW)
-	public void event(UserDataProfileChangedEvent event) {
-		// unload
-		UserInfo user = event.getUser();
-		unloadUser(user);
-		// load if online
-		if (user.toPlayer() != null) {
-			loadUser(user, null);
-		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGH)
@@ -259,6 +274,18 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 		// unload user
 		unloadUser(new UserInfo(event.getPlayer()));
+	}
+
+	@EventHandler(priority = EventPriority.LOW)
+	public void event(GUsersPulledOnlineEvent event) {
+		// wait until board was initialized
+		if (!isInitialized()) {
+			setMustPullOnlineAfterInitialization(true);
+		}
+		// otherwise pull online
+		else {
+			pullOnline();
+		}
 	}
 
 	// data

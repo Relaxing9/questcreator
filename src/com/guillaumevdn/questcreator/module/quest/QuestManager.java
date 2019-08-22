@@ -46,6 +46,7 @@ import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
 import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
 import com.guillaumevdn.questcreator.module.quest.Quest.ProgressCallback;
 import com.guillaumevdn.questcreator.module.quest.Quest.ProgressResult;
+import com.guillaumevdn.questcreator.util.ActionWatcher;
 import com.guillaumevdn.questcreator.util.QCScoreboardHandler;
 import com.guillaumevdn.questcreator.util.QuestAwaitingQueue;
 import com.guillaumevdn.questcreator.util.QuestHistoryElement;
@@ -57,6 +58,7 @@ public class QuestManager {
 	private Map<UUID, Location> cameraModeLocations = new HashMap<UUID, Location>();
 	private Map<Player, Quest> lastProgressedQuests = new HashMap<Player, Quest>();
 	private Map<Player, Scoreboard> scoreboards = new HashMap<Player, Scoreboard>();
+	private Map<UUID, Map<String, ActionWatcher<?>>> actionWatchers = new HashMap<UUID, Map<String, ActionWatcher<?>>>();
 
 	public QuestManager() {
 	}
@@ -163,10 +165,58 @@ public class QuestManager {
 	}
 
 	/**
+	 * @return the last progressed quest that has GPS enabled
+	 */
+	public Quest getGpsQuest(Player player) {
+		Quest quest = lastProgressedQuests.get(player);
+		if (quest != null) {
+			if (quest.getState().isActive() && quest.getModel().getGpsEnable(player)) {
+				return quest;
+			}
+			lastProgressedQuests.remove(player);
+		}
+		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
+			if (q.getState().isActive() && q.getModel().getGpsEnable(player)) {
+				lastProgressedQuests.put(player, q);
+				return q;
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * @return a map containing the active scoreboards
 	 */
 	public Map<Player, Scoreboard> getScoreboards() {
 		return scoreboards;
+	}
+
+	/**
+	 * @return the action watcher of that class, or null if none exists
+	 */
+	public <K> ActionWatcher<K> getActionWatcher(UUID player, Class<K> clazz) {
+		Map<String, ActionWatcher<?>> map = actionWatchers.get(player);
+		return map != null ? (ActionWatcher<K>) map.get(clazz.getSimpleName()) : null;
+	}
+
+	/**
+	 * Updates an action watcher
+	 */
+	public <K> void updateActionWatcher(UUID player, Class<K> clazz, ActionWatcher<K> watcher) {
+		if (watcher == null) {
+			Map<String, ActionWatcher<?>> map = actionWatchers.get(player);
+			if (map != null && map.containsKey(clazz.getSimpleName())) {
+				map.remove(clazz.getSimpleName());
+				if (map.isEmpty()) actionWatchers.remove(player);
+			}
+		} else {
+			Map<String, ActionWatcher<?>> map = actionWatchers.get(player);
+			if (map == null) {
+				map = new HashMap<String, ActionWatcher<?>>();
+			}
+			map.put(clazz.getSimpleName(), watcher);
+			actionWatchers.put(player, map);
+		}
 	}
 
 	/**

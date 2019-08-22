@@ -411,12 +411,17 @@ public class ActiveBranch {
 			// initialize
 			this.activeObject = new ActiveBranchObject(objectId, Type.FAKE_SINGLE, Utils.asList(object.getId()), false, 1);
 		}
-		// initialize progress for objects
+		// initialize progress for objects ; and also find out if we must hide chat
 		for (String objId : activeObject.getObjectsIds()) {
+			// initialize progression
 			QObject obj = quest.getValidBranchObject(branchId, objId);
 			ObjectProgression progression = new ObjectProgression(quest, 0D, 1D);
 			activeObject.getObjectProgression().put(objId, progression);
 			obj.initialize(quest, this, progression);
+			// must hide chat
+			if (obj.getHideChat(leader)) {
+				activeObject.setHideChat(true);
+			}
 		}
 		// initialize forbidden
 		List<ForbiddenActionType> forb = object.getForbidden(leader);

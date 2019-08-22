@@ -15,6 +15,7 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
@@ -88,7 +89,8 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 		// caught a fish
 		else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && caughtTolerance.getAllowFish()) {
 			// make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
-			if (BITE.contains(player)) {
+			// also in 1.8 there's no BITE state so don't check it
+			if (ServerVersion.CURRENT.isOrLess(ServerVersion.MC_1_8) ? true : BITE.contains(player)) {
 				ItemStack stack = ((Item) event.getCaught()).getItemStack();
 				if (item.isValid(stack, false, leader)
 						&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
@@ -99,10 +101,12 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 			}
 		}
 		// update bite state
-		if (state.equals(PlayerFishEvent.State.BITE)) {
-			BITE.add(player);
-		} else {
-			BITE.remove(player);
+		if (ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_9)) {
+			if (state.equals(PlayerFishEvent.State.BITE)) {
+				BITE.add(player);
+			} else {
+				BITE.remove(player);
+			}
 		}
 		return BranchProgressAttemptResult.NONE;
 	}

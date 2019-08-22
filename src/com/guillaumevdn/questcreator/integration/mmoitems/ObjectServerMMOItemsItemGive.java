@@ -94,7 +94,7 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 		int count = item.getAmount();
 		for (int slot = 0; slot < player.getInventory().getSize() && count > 0; slot++) {
 			ItemStack slotItem = player.getInventory().getItem(slot);
-			if (slotItem == null || Mat.from(slotItem).isAir()) {
+			if (slotItem == null || Mat.fromItem(slotItem).isAir()) {
 				int newSlotCount = count;
 				if (newSlotCount > item.getMaxStackSize()) {
 					count = newSlotCount - item.getMaxStackSize();

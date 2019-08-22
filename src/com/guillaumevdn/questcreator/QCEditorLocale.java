@@ -1981,6 +1981,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7當這個任務目標結束時撥放的音效")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_HIDECHATLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_HIDECHATLORE", QCLocale.file,
+			"en_US", Utils.asList("&7Should incoming chat messages from players", "&7 be hidden during this object"),
+			"fr_FR", Utils.asList("&7Est-ce que les messages de chat d'autres", "&7 joueurs doivent être bloqués durant cet object")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_WAITINGTIMELORE", QCLocale.file,
 			"en_US", Utils.asList("&7Time to wait before this object", "&7 starts (in seconds)"),

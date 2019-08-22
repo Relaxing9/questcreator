@@ -13,9 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataBoard;
@@ -30,7 +27,6 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	// fields
 	private Map<UUID, Quest> activeQuests = new HashMap<UUID, Quest>();
-	private BukkitTask saveTask = null;
 
 	// methods
 	/**
@@ -220,27 +216,6 @@ public class QuestBoard extends DataBoard<Quest> {
 	}
 
 	// data
-	public void enable() {
-		this.saveTask = new BukkitRunnable() {
-			@Override
-			public void run() {
-				List<Quest> push = new ArrayList<Quest>();
-				for (Quest quest : activeQuests.values()) {
-					if (!quest.isPaused()) {
-						push.add(quest);
-					}
-				}
-				pushAsync(push);
-			}
-		}.runTaskTimer(getDataManager().getPlugin(), 1200L, 1200L);
-	}
-
-	public void disable() {
-		if (saveTask != null) {
-			saveTask.cancel();
-		}
-	}
-
 	@Override
 	public QCDataManager getDataManager() {
 		return QuestCreator.inst().getData();

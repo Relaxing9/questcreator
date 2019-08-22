@@ -84,6 +84,11 @@ public class Pool extends ContainerParseable {
 	 * @return a result depending on the attempt
 	 */
 	public AttemptResult attemptProcess(Player player) {
+		// user isn't loaded
+		QCUser user = QCUser.get(player);
+		if (user == null) {
+			return AttemptResult.INVALID;
+		}
 		// try to parse everything
 		Integer activeAmount = getActiveAmount(player);
 		StartType startType = getStartType(player);
@@ -96,7 +101,6 @@ public class Pool extends ContainerParseable {
 			return AttemptResult.NO_TIME_FRAME;
 		}
 		// we already tried with this pool successfully before in this period
-		QCUser user = QCUser.get(player);
 		PoolData poolData = user.getPoolData(getId());
 		if (poolData == null) poolData = new PoolData(getId());
 		PoolDataFrame poolDataFrame = poolData.getFrame(currentPeriod.getA().getId());

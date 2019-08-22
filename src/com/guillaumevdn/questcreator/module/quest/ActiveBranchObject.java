@@ -21,6 +21,7 @@ public class ActiveBranchObject {
 	private int timeLimit = -1;
 	private Goto customGoto = null;
 	private boolean conditionsTaken = false;
+	private boolean hideChat = false;
 
 	private List<ForbiddenActionType> forbidden = new ArrayList<ForbiddenActionType>();
 	private Map<String, ObjectProgression> objectProgression = new HashMap<String, ObjectProgression>();
@@ -80,6 +81,10 @@ public class ActiveBranchObject {
 	public Map<String, ObjectProgression> getObjectProgression() {
 		return objectProgression;
 	}
+	
+	public boolean isHideChat() {
+		return hideChat;
+	}
 
 	// set
 	public void setWaitingTime(int waitingTime) {
@@ -98,6 +103,10 @@ public class ActiveBranchObject {
 		this.conditionsTaken = conditionsTaken;
 	}
 
+	public void setHideChat(boolean hideChat) {
+		this.hideChat = hideChat;
+	}
+	
 	// to string, debug
 	@Override
 	public String toString() {

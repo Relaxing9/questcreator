@@ -19,6 +19,7 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPSound;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnumList;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
@@ -74,6 +75,7 @@ public abstract class QObject extends ContainerParseable {
 	private PPText postMessage = addComponent(new PPText("post_message", this, null, false, 39, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTMESSAGELORE.getLines()));
 	private CPSound sound = addComponent(new CPSound("sound", this, false, 40, EditorGUI.ICON_SOUND, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_SOUNDLORE.getLines()));
 	private CPSound postSound = addComponent(new CPSound("post_sound", this, false, 41, EditorGUI.ICON_SOUND, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_POSTSOUNDLORE.getLines()));
+	private PPBoolean hideChat = addComponent(new PPBoolean("hide_chat", this, "false", false, 42, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_HIDECHATLORE.getLines()));
 
 	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
@@ -245,6 +247,14 @@ public abstract class QObject extends ContainerParseable {
 
 	public String getTimeLimitReminderChat(Player parser) {
 		return timeLimitReminderChat.getParsedValue(parser);
+	}
+
+	public PPBoolean getHideChat() {
+		return hideChat;
+	}
+
+	public Boolean getHideChat(Player parser) {
+		return hideChat.getParsedValue(parser);
 	}
 
 	// clone
