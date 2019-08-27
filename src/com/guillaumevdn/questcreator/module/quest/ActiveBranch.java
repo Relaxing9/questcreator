@@ -140,13 +140,13 @@ public class ActiveBranch {
 	 * @param player the player from the event (or null if none)
 	 * @return a result, depending on the branch progress and actions performed
 	 */
-	public BranchProgressAttemptResult progressAttempt(Event event, Player player, boolean playerChecks) {
+	public BranchProgressAttemptResult progressAttempt(Event event, Player player, boolean playerChecks, boolean timerCall) {
 		// waiting time
 		Quest quest = getQuest();
 		int wait = activeObject.getWaitingTime();
 		if (wait > 0) {
 			// not a timer call
-			if (event != null) return BranchProgressAttemptResult.NONE;
+			if (!timerCall) return BranchProgressAttemptResult.NONE;
 			// still have to wait
 			activeObject.setWaitingTime(--wait);
 			if (wait > 0) {
@@ -161,7 +161,7 @@ public class ActiveBranch {
 		Player leader = quest.getLeader().toPlayer();
 		if (limit > 0) {
 			// ensure it's a timer call
-			if (event == null) {
+			if (timerCall) {
 				// limit is passed
 				activeObject.setTimeLimit(--limit);
 				if (limit == 0) {
@@ -444,6 +444,7 @@ public class ActiveBranch {
 		// initialize waiting time
 		Integer wait = object.getWait(leader);
 		if (wait != null && wait > 0) {
+			activeObject.setWaitingTime(wait + 1);
 			QuestCreator.inst().pluginLog(getQuest(), forIndividual, branchId, activeObject.getObjectId(), null, "Initialized waiting time of " + wait + "s for object");
 			return;
 		}

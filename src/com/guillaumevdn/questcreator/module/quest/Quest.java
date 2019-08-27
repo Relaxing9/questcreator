@@ -494,7 +494,7 @@ public class Quest extends DataElement {
 	 * @param doneCallback the callback that'll be called when the check is completed ; it can be executed right after, or after a resync if this method wasn't called from the server primary thread
 	 * @return true if any direct progress was made with the event checked
 	 */
-	public boolean progressAttempt(Event event, final Player player, boolean playerChecks, boolean progressTimerIfNoEventProgress, final ProgressCallback doneCallback) {
+	public boolean progressAttempt(Event event, final Player player, boolean playerChecks, boolean progressTimerIfNoEventProgress, final boolean timerCall, final ProgressCallback doneCallback) {
 		// quest is not active
 		if (!getState().isActive() || stopping) {
 			doneCallback.callback(ProgressResult.NO_PROGRESS);
@@ -521,7 +521,7 @@ public class Quest extends DataElement {
 		int progressedEvent = 0;
 		if (event != null) {
 			for (ActiveBranch activeBranch : currentBranches.values()) {
-				BranchProgressAttemptResult result = activeBranch.progressAttempt(event, player, playerChecks);
+				BranchProgressAttemptResult result = activeBranch.progressAttempt(event, player, playerChecks, timerCall);
 				if (result.isAtLeast(BranchProgressAttemptResult.PROGRESS)) {
 					++progressedEvent;
 				}
@@ -532,7 +532,7 @@ public class Quest extends DataElement {
 		if (event != null) {
 			for (UserInfo individual : currentIndividualBranches.keySet()) {
 				for (ActiveBranch activeBranch : currentIndividualBranches.get(individual).values()) {
-					BranchProgressAttemptResult result = activeBranch.progressAttempt(event, player, playerChecks);
+					BranchProgressAttemptResult result = activeBranch.progressAttempt(event, player, playerChecks, timerCall);
 					if (result.isAtLeast(BranchProgressAttemptResult.PROGRESS)) {
 						++progressedEvent;
 					}
@@ -545,12 +545,12 @@ public class Quest extends DataElement {
 			// eventually resync to keep going (for timer calls or other things that needs to be sync)
 			final Wrapper<Integer> progressed = new Wrapper<Integer>(progressedEvent);
 			if (Bukkit.isPrimaryThread()) {
-				progressAttemptSync(progressed, player, doneCallback);
+				progressAttemptSync(progressed, player, timerCall, doneCallback);
 			} else {
 				new BukkitRunnable() {
 					@Override
 					public void run() {
-						progressAttemptSync(progressed, player, doneCallback);
+						progressAttemptSync(progressed, player, timerCall, doneCallback);
 					}
 				}.runTask(QuestCreator.inst());
 			}
@@ -560,11 +560,11 @@ public class Quest extends DataElement {
 		return progressedEvent > 0;
 	}
 
-	private void progressAttemptSync(Wrapper<Integer> progressed, Player lastEventPlayer, ProgressCallback doneCallback) {
+	private void progressAttemptSync(Wrapper<Integer> progressed, Player lastEventPlayer, boolean timerCall, ProgressCallback doneCallback) {
 		// check branches
 		for (ActiveBranch activeBranch : Utils.asList(currentBranches.values())) {
 			// progress
-			BranchProgressResult result = progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer);
+			BranchProgressResult result = progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer, timerCall);
 			if (result.ordinal() >= BranchProgressResult.BRANCH_PROGRESSED.ordinal()) {
 				progressed.setValue(progressed.getValue() + 1);
 			}
@@ -579,7 +579,7 @@ public class Quest extends DataElement {
 		for (UserInfo individual : Utils.asList(currentIndividualBranches.keySet())) {
 			for (ActiveBranch activeBranch : Utils.asList(currentIndividualBranches.get(individual).values())) {
 				// progress
-				BranchProgressResult result = progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer);
+				BranchProgressResult result = progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer, timerCall);
 				if (result.ordinal() >= BranchProgressResult.BRANCH_PROGRESSED.ordinal()) {
 					progressed.setValue(progressed.getValue() + 1);
 				}
@@ -650,9 +650,9 @@ public class Quest extends DataElement {
 		STOPPED_QUEST
 	}
 
-	private BranchProgressResult progressAttemptBranchSync(Wrapper<Integer> progressed, ActiveBranch activeBranch, Player lastEventPlayer) {
+	private BranchProgressResult progressAttemptBranchSync(Wrapper<Integer> progressed, ActiveBranch activeBranch, Player lastEventPlayer, boolean timerCall) {
 		// no progress
-		BranchProgressAttemptResult branchResult = activeBranch.progressAttempt(null, null, false);
+		BranchProgressAttemptResult branchResult = activeBranch.progressAttempt(null, null, false, timerCall);
 		if (branchResult.equals(BranchProgressAttemptResult.NONE)) {
 			return BranchProgressResult.NO_PROGRESS;
 		}
@@ -694,7 +694,7 @@ public class Quest extends DataElement {
 		// object : keep going
 		else if (gotoResult.equals(ApplyGotoResult.OBJECT)) {
 			progressed.setValue(progressed.getValue() + 1);
-			return progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer);
+			return progressAttemptBranchSync(progressed, activeBranch, lastEventPlayer, timerCall);
 		}
 		// goto start branches
 		List<String> gotoStartBranches = object.getGotoStartBranches(leader);
@@ -1685,7 +1685,7 @@ public class Quest extends DataElement {
 	// MySQL
 	@Override
 	public final void mysqlPull(ResultSet set) throws SQLException {
-		JsonData data = GCore.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
+		JsonData data = QuestCreator.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
 		if (data != null) {
 			readJsonData(data);
 		}
@@ -1700,7 +1700,7 @@ public class Quest extends DataElement {
 	protected final Query getMySQLPushQuery() {
 		if (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave) {
 			mustSave = false;
-			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), GCore.UNPRETTY_GSON.toJson(new JsonData(this)));
+			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), QuestCreator.UNPRETTY_GSON.toJson(new JsonData(this)));
 		} else {
 			return new Query();
 		}
