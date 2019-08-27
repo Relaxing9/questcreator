@@ -16,7 +16,7 @@ import com.guillaumevdn.questcreator.util.QuestHistoryElement;
 
 import me.clip.placeholderapi.PlaceholderHook;
 
-public class QuestPlaceholdersHook extends PlaceholderHook {
+public class QuestCreatorPlaceholdersHook extends PlaceholderHook {
 
 	@Override
 	public String onPlaceholderRequest(Player player, String params) {
