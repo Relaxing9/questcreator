@@ -326,6 +326,8 @@ public class PlayerEvents implements Listener {
 			// done
 			return;
 		}
+		// progress quests
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	private long lastInteractEvent = 0L;
