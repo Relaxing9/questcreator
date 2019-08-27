@@ -241,7 +241,7 @@ public class QuestManager {
 					continue;
 				}
 				// check
-				boolean eventProgress = quest.progressAttempt(event, player, true, false, new ProgressCallback() {
+				boolean eventProgress = quest.progressAttempt(event, player, true, false, false, new ProgressCallback() {
 					@Override
 					public void callback(ProgressResult result) {
 						// if no progress was made, return
@@ -321,7 +321,7 @@ public class QuestManager {
 				}
 			}
 			// check
-			boolean eventProgress = quest.progressAttempt(event, null, false, false, new ProgressCallback() {
+			boolean eventProgress = quest.progressAttempt(event, null, false, false, false, new ProgressCallback() {
 				@Override
 				public void callback(ProgressResult result) {
 					// if no progress was made, return
@@ -391,7 +391,7 @@ public class QuestManager {
 		// check all quests
 		int eventProgressed = 0;
 		for (final Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
-			boolean eventProgress = quest.progressAttempt(null, null, false, true, new ProgressCallback() {
+			boolean eventProgress = quest.progressAttempt(null, null, false, true, true, new ProgressCallback() {
 				@Override
 				public void callback(ProgressResult result) {
 					// if no progress was made, return
@@ -997,8 +997,12 @@ public class QuestManager {
 	public void autoStartQuests(Player player) {
 		UserInfo info = new UserInfo(player);
 		QCUser user = QCUser.get(player);
-		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(info);
+		// not loaded yet
+		if (user == null || !user.loadedQuests()) {
+			return;
+		}
 		// iterate models
+		List<String> activeQuestsIds = QuestCreator.inst().getData().getQuests().getModels(info);
 		for (RegModel reg : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
 			if (reg.getLastData().getLastError() != null) continue;
 			// get model and group
