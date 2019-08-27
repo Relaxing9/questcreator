@@ -112,7 +112,7 @@ import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.JournalUtils;
 
-// TODO : later for NPCs, particles patterns (such as GParticles)
+// TODO : later for NPCs, particles patterns (such as SupremeShops)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)
 // TODO : object 'SERVER_STRUCTURE_PASTE' (command /qc savestructure --id [id] --saveair, to structure files)
@@ -420,6 +420,12 @@ public class QuestCreator extends GPlugin {
 			.registerTypeAdapter(ObjectProgression.class, new AdapterObjectProgression())
 			.registerTypeAdapter(FollowedObjectData.class, new AdapterFollowedObjectData())
 			.setPrettyPrinting()
+			.create();
+
+	public static final Gson UNPRETTY_GSON = Utils.createGsonBuilder()
+			.registerTypeAdapter(QObjectType.class, new AdapterQuestObjectType())
+			.registerTypeAdapter(ObjectProgression.class, new AdapterObjectProgression())
+			.registerTypeAdapter(FollowedObjectData.class, new AdapterFollowedObjectData())
 			.create();
 
 	// managers
@@ -771,7 +777,7 @@ public class QuestCreator extends GPlugin {
 	}
 
 	private void delayedActivation() {
-		// Placeholder parsers
+		// register placeholders parsers
 		PlaceholderParser.register("questcreator_variables", new SimplePlaceholderParser(100, '{', '}', Utils.asList("§7QC variables : §8{variable:VARIABLE}")) {
 			@Override
 			protected String parsePlaceholders(Player player, String placeholderContent) {

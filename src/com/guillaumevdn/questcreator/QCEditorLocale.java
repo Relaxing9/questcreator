@@ -3382,6 +3382,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7Gcore NPC的ID")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ENTITYNAMELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_ENTITYNAMELORE", QCLocale.file,
+			"en_US", Utils.asList("&7Name of entity"),
+			"fr_FR", Utils.asList("&7Nom de l'entité")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETLOCATIONLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_TARGETLOCATIONLORE", QCLocale.file,
 			"en_US", Utils.asList("&7Target location"),
