@@ -236,7 +236,7 @@ public class QuestBoard extends DataBoard<Quest> {
 	@Override
 	protected final void jsonPull() {
 		if (worthwhileQuestsUsers.isEmpty()) {
-			throw new UnsupportedOperationException("can't pull the whole quest board");
+			return;
 		}
 		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/");
 		if (root.exists() && root.isDirectory()) {
