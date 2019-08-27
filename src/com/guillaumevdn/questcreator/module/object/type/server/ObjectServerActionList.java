@@ -92,11 +92,19 @@ public class ObjectServerActionList extends TimerObject {
 			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// next action
+		progress.alterCurrent(1D);// increment index
 		String rawAction = rawActions.get(index);
 		try {
-			String action = rawAction.substring(0, rawAction.indexOf(' ')).toUpperCase();
-			String parameters = rawAction.substring(action.length() + 1);// + 1 for the space separating action and parameters
-			progress.alterCurrent(1D);// increment index
+			// invalid action, skip it
+			int spaceIndex = rawAction.indexOf(' ');
+			if (spaceIndex == -1) {
+				++index;
+				QuestCreator.inst().error("Unknown action type for '" + rawAction + "' for object " + getId() + " of branch " + activeBranch.getBranchId() + " in quest " + quest.getModel().getId() + " (leader " + quest.getLeader().toPlayer().getName() + ")");
+				return BranchProgressAttemptResult.NONE;
+			}
+			// decode
+			String action = rawAction.substring(0, spaceIndex).toUpperCase();
+			String parameters = rawAction.substring(spaceIndex + 1);// + 1 for the space separating action and parameters
 			// action 'WAIT [seconds]'
 			if (action.equals("WAIT")) {
 				int waitingSeconds = Integer.parseInt(parameters);
