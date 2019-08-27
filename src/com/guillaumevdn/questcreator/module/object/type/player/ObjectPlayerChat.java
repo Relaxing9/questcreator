@@ -12,12 +12,12 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerChat extends EventObject<AsyncPlayerChatEvent> {
 
@@ -48,12 +48,12 @@ public class ObjectPlayerChat extends EventObject<AsyncPlayerChatEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()).doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String chatMessage = getChatMessage(leader);
 		if (getLocation().isValid(player, leader)
@@ -61,9 +61,9 @@ public class ObjectPlayerChat extends EventObject<AsyncPlayerChatEvent> {
 				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);
 			// do not return "complete", so the quest will be continued next timer call if ended (because we come from an async thread due to the event, it'd just throw errors everywhere)
-			return CallResult.PROGRESS;
+			return BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

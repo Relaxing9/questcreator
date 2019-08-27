@@ -9,11 +9,10 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
-import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ConditionItems extends Condition {
 
@@ -42,7 +41,8 @@ public class ConditionItems extends Condition {
 	public boolean isValid(Player player, Player parser, Quest quest) {
 		Operation operation = getOperation(parser);
 		if (operation == null) return false;
-		return Utils.equals(operation, items.contains(player, parser, items.getElements().size()) ? Operation.HAS : Operation.HAS_NOT);
+		boolean contains = items.contains(player, parser, items.getElements().size());
+		return operation.equals(Operation.HAS) ? contains : (operation.equals(Operation.HAS_NOT) ? !contains : false);
 	}
 
 	@Override

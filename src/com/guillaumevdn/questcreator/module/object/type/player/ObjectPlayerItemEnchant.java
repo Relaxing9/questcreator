@@ -11,12 +11,12 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerItemEnchant extends EventObject<EnchantItemEvent> {
 
@@ -43,22 +43,22 @@ public class ObjectPlayerItemEnchant extends EventObject<EnchantItemEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, EnchantItemEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, EnchantItemEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(event.getEnchantBlock() == null ? player.getLocation() : event.getEnchantBlock().getLocation(), player, leader)
 				&& item.isValid(event.getItem(), false, leader)
 				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(event.getItem().getAmount());
-			return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

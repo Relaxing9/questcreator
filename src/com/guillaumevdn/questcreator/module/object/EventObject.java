@@ -13,11 +13,11 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPBoolean;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.QuestUserRole;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 /**
  * Represents a quest object that reacts to an event call (non-null event and player, and event of specific type)
@@ -48,21 +48,21 @@ public abstract class EventObject<T extends Event> extends QObject {
 
 	// progress
 	@Override
-	public CallResult progress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, Event rawEvent, Player player, boolean playerChecks) {
 		// event check
 		if (!Utils.instanceOf(rawEvent, eventClass)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// player checks
 		if (playerChecks && player != null) {
 			// not in quest
 			if (!quest.isUser(new UserInfo(player))) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// not the individual player
 			if (activeBranch.getIndividual() != null) {
 				if (!activeBranch.getIndividual().equals(new UserInfo(player))) {
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 			}
 			// restricted role (only if it's a general branch)
@@ -72,11 +72,11 @@ public abstract class EventObject<T extends Event> extends QObject {
 				if (restrictedRole != null) {
 					if (restrictedRole.equals(QuestUserRole.LEADER)) {// leader only
 						if (!player.equals(leader)) {// it's a coop player, can't
-							return CallResult.NONE;
+							return BranchProgressAttemptResult.NONE;
 						}
 					} else if (restrictedRole.equals(QuestUserRole.PLAYER)) {// coop only
 						if (player.equals(leader)) {// it's the leader, can't
-							return CallResult.NONE;
+							return BranchProgressAttemptResult.NONE;
 						}
 					}
 				}
@@ -85,13 +85,13 @@ public abstract class EventObject<T extends Event> extends QObject {
 		// progress chance
 		Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
 		if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		T event = (T) rawEvent;
-		CallResult result = checkProgress(quest, activeBranch, progress, event, player);
+		BranchProgressAttemptResult result = progressAttempt(quest, activeBranch, progress, event, player);
 		// eventually cancel event
-		if (result.isAtLeast(CallResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {
+		if (result.isAtLeast(BranchProgressAttemptResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {
 			((Cancellable) event).setCancelled(true);
 		}
 		return result;
@@ -100,9 +100,9 @@ public abstract class EventObject<T extends Event> extends QObject {
 	// abstract
 	/**
 	 * Checks for progress and eventually progress the quest
-	 * <br>This method is usually called after {@link #progress(Quest, BranchProgression, ObjectProgression, Event, Player, boolean)} - event type check was done, and potentially the player check type
+	 * <br>This method is usually called after {@link #progressAttempt(Quest, ActiveBranch, ObjectProgression, Event, Player, boolean)} - event type check was done, and potentially the player check type
 	 */
-	public abstract CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, T event, Player player);
+	public abstract BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, T event, Player player);
 
 	// clone
 	protected EventObject() {

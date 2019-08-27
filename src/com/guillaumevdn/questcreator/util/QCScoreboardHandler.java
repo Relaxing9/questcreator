@@ -10,7 +10,7 @@ import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.Entry;
 import com.guillaumevdn.gcore.libs.me.tigerhix.lib.scoreboard.type.ScoreboardHandler;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class QCScoreboardHandler implements ScoreboardHandler {
 

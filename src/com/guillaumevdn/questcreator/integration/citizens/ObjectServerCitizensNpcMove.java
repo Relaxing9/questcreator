@@ -16,11 +16,11 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import net.citizensnpcs.api.npc.NPC;
 
@@ -55,11 +55,11 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 	private transient Map<Quest, NpcCustomMoveToGoal> walkToWaitCompletion = new HashMap<Quest, NpcCustomMoveToGoal>();
 
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		NpcData npc = QuestCreator.inst().getIntegrationCitizens().getNpc(getNpc(leader));
 		if (walkToWaitCompletion == null) this.walkToWaitCompletion = new HashMap<Quest, NpcCustomMoveToGoal>();
@@ -67,20 +67,20 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 		// unknown npc
 		if (ent == null) {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// npc has finished walked
 		if (walkToWaitCompletion.containsKey(quest)) {
 			if (walkToWaitCompletion.get(quest).isOver()) {
 				walkToWaitCompletion.remove(quest);
 				progress.setCurrent(1D);
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			}
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// try to spawn it first
 		if (!ent.isSpawned()) {
@@ -89,7 +89,7 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 			if (loc == null) {
 				ent.spawn(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader));
 				progress.setCurrent(1D);
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			} else {
 				ent.spawn(loc);
 			}
@@ -99,7 +99,7 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 		if (operation.equals(Operation.TELEPORT)) {
 			ent.teleport(getLocation().getLocationOrRandom(leader, UserInfo.getOnlinePlayers(quest.getUsers()), leader), TeleportCause.PLUGIN);
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// move
 		else if (operation.equals(Operation.WALK_TO) || operation.equals(Operation.WALK_TO_WAIT_COMPLETION)) {
@@ -113,14 +113,14 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 			// wait for completion
 			if (operation.equals(Operation.WALK_TO_WAIT_COMPLETION)) {
 				walkToWaitCompletion.put(quest, goal);
-				return CallResult.PROGRESS;
+				return BranchProgressAttemptResult.PROGRESS;
 			}
 			// return
 			progress.setCurrent(1D);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// unknown
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	// operation

@@ -34,7 +34,7 @@ public class ProjectileEvents implements Listener {
 	private void projectileChecks(Event event, Projectile projectile) {
 		ProjectileSource source = ((Projectile) projectile).getShooter();
 		if (Utils.instanceOf(source, Player.class)) {
-			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, (Player) source);
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, (Player) source, null);
 		}
 	}
 

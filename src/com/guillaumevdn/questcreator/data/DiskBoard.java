@@ -15,13 +15,12 @@ import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.data.DataSingletonDisk;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
 
 public class DiskBoard extends DataSingletonDisk {
 
 	// fields
 	private Map<UUID, List<String>> respawnGive = new HashMap<UUID, List<String>>();
-	private Map<UUID, Map<String, ObjectActionWatcher<?>>> objectActionWatchers = new HashMap<UUID, Map<String, ObjectActionWatcher<?>>>();// TODO : save this on disk ?
+	private transient boolean mustSave = false;
 
 	// methods
 	public Map<UUID, List<String>> getRespawnGive() {
@@ -35,7 +34,7 @@ public class DiskBoard extends DataSingletonDisk {
 	public void clearRespawnGive(Player player) {
 		if (respawnGive.containsKey(player.getUniqueId())) {
 			respawnGive.remove(player.getUniqueId());
-			pushAsync();
+			mustSave = true;
 		}
 	}
 
@@ -46,37 +45,21 @@ public class DiskBoard extends DataSingletonDisk {
 		respawnGive.get(player.getUniqueId()).add(Utils.serializeItem(item));
 		pushAsync();
 	}
-
-	public <K> ObjectActionWatcher<K> getObjectActionWatcher(UUID player, Class<K> clazz) {
-		Map<String, ObjectActionWatcher<?>> map = objectActionWatchers.get(player);
-		return map != null ? (ObjectActionWatcher<K>) map.get(clazz.getSimpleName()) : null;
-	}
-
-	public <K> void updateObjectActionWatcher(UUID player, Class<K> clazz, ObjectActionWatcher<K> watcher) {
-		if (watcher == null) {
-			Map<String, ObjectActionWatcher<?>> map = objectActionWatchers.get(player);
-			if (map != null && map.containsKey(clazz.getSimpleName())) {
-				map.remove(clazz.getSimpleName());
-				if (map.isEmpty()) objectActionWatchers.remove(player);
-				pushAsync();
-			}
-		} else {
-			Map<String, ObjectActionWatcher<?>> map = objectActionWatchers.get(player);
-			if (map == null) {
-				map = new HashMap<String, ObjectActionWatcher<?>>();
-			}
-			map.put(clazz.getSimpleName(), watcher);
-			objectActionWatchers.put(player, map);
+	
+	// data
+	public void saveIfNeeded() {
+		if (mustSave) {
 			pushAsync();
+			mustSave = false;
 		}
 	}
-
-	// json
+	
 	@Override
 	public QCDataManager getDataManager() {
 		return QuestCreator.inst().getData();
 	}
 
+	// json
 	private static final class JsonData {
 		private final Map<UUID, List<String>> respawnGive;
 		public JsonData(DiskBoard board) {

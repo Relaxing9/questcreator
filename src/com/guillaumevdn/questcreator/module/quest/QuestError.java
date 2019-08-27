@@ -1,4 +1,4 @@
-package com.guillaumevdn.questcreator.quest;
+package com.guillaumevdn.questcreator.module.quest;
 
 /**
  * Thrown when some errors related to a quest appear

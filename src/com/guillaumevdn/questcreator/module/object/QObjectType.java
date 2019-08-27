@@ -31,6 +31,7 @@ import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerConta
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerDie;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerDisconnect;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerElytraLand;
+import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerEntityInteract;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerFallDistance;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerFish;
 import com.guillaumevdn.questcreator.module.object.type.player.ObjectPlayerFrostWalker;
@@ -144,6 +145,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType PLAYER_DIE = registerType("PLAYER_DIE", ObjectPlayerDie.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_DISCONNECT = registerType("PLAYER_DISCONNECT", ObjectPlayerDisconnect.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_ELYTRA_LAND = registerType("PLAYER_ELYTRA_LAND", ObjectPlayerElytraLand.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);
+	public static final QObjectType PLAYER_ENTITY_INTERACT = registerType("PLAYER_ENTITY_INTERACT", ObjectPlayerEntityInteract.class, Category.PLAYER, Need.OPTIONAL);
 	public static final QObjectType PLAYER_FALL_DISTANCE = registerType("PLAYER_FALL_DISTANCE", ObjectPlayerFallDistance.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_FISH = registerType("PLAYER_FISH", ObjectPlayerFish.class, Category.PLAYER, CPLocation.Need.OPTIONAL);
 	public static final QObjectType PLAYER_FROST_WALKER = registerType("PLAYER_FROST_WALKER", ObjectPlayerFrostWalker.class, Category.PLAYER, CPLocation.Need.OPTIONAL, ServerVersion.MC_1_9);

@@ -14,8 +14,8 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
@@ -77,15 +77,15 @@ public class ConditionMMOItemsItem extends Condition {
 		// count in inventory
 		int count = 0;
 		for (ItemStack item : player.getInventory()) {
-			if (item != null && !Mat.from(item).isAir())  {
+			if (item != null && !Mat.fromItem(item).isAir())  {
 				NBTItem nbtItem = NBTItem.get(item);
-				if (nbtItem != null && nbtItem.getType() != null && nbtItem.getType().equals(itemType) && itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID"))) {
-					++count;
+				if (nbtItem != null && nbtItem.getType() != null && nbtItem.getType().equals(itemType) && (itemId == null ? true : itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID")))) {
+					count += item.getAmount();
 				}
 			}
 		}
 		// return result
-		return count > 0 ? (operation.equals(Operation.HAS) && count >= amount) : operation.equals(Operation.HAS_NOT);
+		return operation.equals(Operation.HAS) ? count >= amount : (operation.equals(Operation.HAS_NOT) ? count < amount : false);
 	}
 
 	@Override

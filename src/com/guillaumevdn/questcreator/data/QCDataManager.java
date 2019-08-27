@@ -49,38 +49,50 @@ public class QCDataManager extends DataManager {
 		diskBoard.pullAsync(null);
 		// quest queue
 		questQueue = new QuestQueue();
-		questQueue.initAsync(new Callback() { @Override public void callback() {
-			questQueue.pullAsync();
-		}});
+		questQueue.initAsync(new Callback() {
+			@Override
+			public void callback() {
+				questQueue.pullAsync();
+			}
+		});
 		// users
 		Bukkit.getPluginManager().registerEvents(userBoard = new UserBoard(), getPlugin());
-		userBoard.initAsync(new Callback() { @Override public void callback() {
-			userBoard.pullOnline();
-		}});
+		userBoard.initAsync(new Callback() {
+			@Override
+			public void callback() {
+				userBoard.setInitialized(true);
+				if (userBoard.isMustPullOnlineAfterInitialization()) {
+					userBoard.setMustPullOnlineAfterInitialization(false);
+					userBoard.pullOnline();
+				}
+			}
+		});
 		// quests
 		questBoard = new QuestBoard();
-		questBoard.enable();
-		questBoard.initAsync(new Callback() { @Override public void callback() {
-			List<UserInfo> online = UserInfo.getUsers(Utils.getOnlinePlayers());
-			if (!online.isEmpty()) {
-				questBoard.pullAsync(online, new Callback() {
-					@Override
-					public void callback() {
-						// resume quests
-						QuestCreator.inst().getQuestManager().resumeQuests();
-						// scoreboard
-						new BukkitRunnable() {
-							@Override
-							public void run() {
-								for (Player player : Utils.getOnlinePlayers()) {
-									QuestCreator.inst().getQuestManager().updateScoreboard(player);
+		questBoard.initAsync(new Callback() {
+			@Override
+			public void callback() {
+				List<UserInfo> online = UserInfo.getUsers(Utils.getOnlinePlayers());
+				if (!online.isEmpty()) {
+					questBoard.pullAsync(online, new Callback() {
+						@Override
+						public void callback() {
+							// resume quests
+							QuestCreator.inst().getQuestManager().resumeQuests();
+							// scoreboard
+							new BukkitRunnable() {
+								@Override
+								public void run() {
+									for (Player player : Utils.getOnlinePlayers()) {
+										QuestCreator.inst().getQuestManager().updateScoreboard(player);
+									}
 								}
-							}
-						}.runTask(QuestCreator.inst());
-					}
-				});
+							}.runTask(QuestCreator.inst());
+						}
+					});
+				}
 			}
-		}});
+		});
 	}
 
 	@Override
@@ -109,7 +121,6 @@ public class QCDataManager extends DataManager {
 		HandlerList.unregisterAll(userBoard);
 		userBoard = null;
 		// quest board
-		questBoard.disable();
 		questBoard = null;
 	}
 

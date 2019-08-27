@@ -49,7 +49,7 @@ public class NuVotifierIntegration extends PluginIntegration implements Listener
 	public void event(VotifierEvent event) {
 		Player player = Utils.getPlayer(event.getVote().getUsername());
 		if (player != null) {
-			QuestCreator.inst().getQuestManager().checkPlayerEvent(event, player);
+			QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
 		}
 	}
 

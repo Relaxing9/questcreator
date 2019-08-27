@@ -1,6 +1,6 @@
 package com.guillaumevdn.questcreator.module;
 
-public enum CallResult {
+public enum BranchProgressAttemptResult {
 
 	// values
 	NONE,
@@ -8,7 +8,7 @@ public enum CallResult {
 	COMPLETE;
 
 	// methods
-	public boolean isAtLeast(CallResult other) {
+	public boolean isAtLeast(BranchProgressAttemptResult other) {
 		return ordinal() >= other.ordinal();
 	}
 

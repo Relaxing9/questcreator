@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataElement;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
@@ -28,6 +27,22 @@ public class QCUser extends DataElement {
 	// static get
 	public static QCUser get(Object param) {
 		return QuestCreator.inst().getData().getUsers().getElement(param);
+	}
+
+	public static boolean areQuestsLoaded(Object param) {
+		QCUser user =  get(param);
+		return user != null && user.loadedQuests();
+	}
+
+	// loaded quests
+	private transient boolean loadedQuests = false;
+
+	public boolean loadedQuests() {
+		return loadedQuests;
+	}
+
+	public void setLoadedQuests(boolean loadedQuests) {
+		this.loadedQuests = loadedQuests;
 	}
 
 	// base
@@ -455,7 +470,7 @@ public class QCUser extends DataElement {
 	@Override
 	protected final void mysqlPull(ResultSet set) throws SQLException {
 		// data
-		JsonData data = GCore.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
+		JsonData data = QuestCreator.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
 		if (data != null) {
 			readJsonData(data);
 		}
@@ -468,7 +483,7 @@ public class QCUser extends DataElement {
 
 	@Override
 	protected final Query getMySQLPushQuery() {
-		return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), GCore.UNPRETTY_GSON.toJson(new JsonData(this)));
+		return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), QuestCreator.UNPRETTY_GSON.toJson(new JsonData(this)));
 	}
 
 	@Override

@@ -21,13 +21,13 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.data.watcher.ObjectActionWatcher;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.util.ActionWatcher;
 
 public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> {
 
@@ -104,29 +104,29 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		progress.setGoal(getAmount(quest.getLeader().toPlayer()));
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerInteractEvent event, Player player) {
 		if (event.getAction().toString().contains("CLICK_BLOCK")) {
 			Block block = event.getClickedBlock();
 			Player leader = quest.getLeader().toPlayer();
 			ClickType clickType = getClickType(leader);
 			if (getLocation().isValid(block.getLocation(), player, leader)
-					&& isBlockType(Mat.from(block), leader)
+					&& isBlockType(Mat.fromBlock(block), leader)
 					&& (clickType == null ? true : clickType.toString().equals(event.getAction().toString().replace("_BLOCK", "")))) {
 				// watcher
 				Integer delay = getSameBlockDelay(leader);
-				ObjectActionWatcher<BlockCoords> watcher = null;
+				ActionWatcher<BlockCoords> watcher = null;
 				BlockCoords coords = new BlockCoords(block);
 				if (delay != null && delay > 0) {
-					watcher = QuestCreator.inst().getData().getBoard().getObjectActionWatcher(player.getUniqueId(), BlockCoords.class);
-					if (watcher == null) watcher = new ObjectActionWatcher<BlockCoords>();
-					if (!watcher.isOldEnough(getType().getId(), coords, Utils.getSecondsInMillis(delay))) {
+					watcher = QuestCreator.inst().getQuestManager().getActionWatcher(player.getUniqueId(), BlockCoords.class);
+					if (watcher == null) watcher = new ActionWatcher<BlockCoords>();
+					if (!watcher.isOldEnough(this, coords, Utils.getSecondsInMillis(delay))) {
 						QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
-						return CallResult.NONE;
+						return BranchProgressAttemptResult.NONE;
 					}
 				}
 				// hasn't the items
@@ -134,24 +134,24 @@ public class ObjectPlayerBlockInteract extends EventObject<PlayerInteractEvent> 
 				if (!items.contains(player, leader, itemsNeeded)) {
 					Text message = getItemErrorMessage(leader);
 					if (message != null) message.send(player);
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				// progress conditions
 				if (!checkAndTakeProgressConditions(quest)) {
-					return CallResult.NONE;
+					return BranchProgressAttemptResult.NONE;
 				}
 				// set watcher data
 				if (watcher != null) {
-					watcher.setLast(getType().getId(), coords, System.currentTimeMillis());
-					QuestCreator.inst().getData().getBoard().updateObjectActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
+					watcher.setLast(this, coords, System.currentTimeMillis());
+					QuestCreator.inst().getQuestManager().updateActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
 				}
 				// take items and progress
 				progress.alterCurrent(1D);
 				items.take(player, leader, false, itemsNeeded);
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	// click type

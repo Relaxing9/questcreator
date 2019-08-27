@@ -3,8 +3,8 @@ package com.guillaumevdn.questcreator.api;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 /**
  * Called when a quest is stopped

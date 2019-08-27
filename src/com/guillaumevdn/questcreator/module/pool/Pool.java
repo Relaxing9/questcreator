@@ -19,10 +19,10 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.PoolData;
 import com.guillaumevdn.questcreator.data.PoolDataFrame;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
 import com.guillaumevdn.questcreator.module.pool.timeframe.Period;
 import com.guillaumevdn.questcreator.module.pool.timeframe.TimeFrame;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.parseable.list.LPPoolQuest;
 import com.guillaumevdn.questcreator.util.parseable.list.LPTimeFrame;
 
@@ -84,6 +84,11 @@ public class Pool extends ContainerParseable {
 	 * @return a result depending on the attempt
 	 */
 	public AttemptResult attemptProcess(Player player) {
+		// user isn't loaded
+		QCUser user = QCUser.get(player);
+		if (user == null) {
+			return AttemptResult.INVALID;
+		}
 		// try to parse everything
 		Integer activeAmount = getActiveAmount(player);
 		StartType startType = getStartType(player);
@@ -96,7 +101,6 @@ public class Pool extends ContainerParseable {
 			return AttemptResult.NO_TIME_FRAME;
 		}
 		// we already tried with this pool successfully before in this period
-		QCUser user = QCUser.get(player);
 		PoolData poolData = user.getPoolData(getId());
 		if (poolData == null) poolData = new PoolData(getId());
 		PoolDataFrame poolDataFrame = poolData.getFrame(currentPeriod.getA().getId());

@@ -4,9 +4,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.object.QObject;
 import com.guillaumevdn.questcreator.module.object.type.ObjectDivergePhysical;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 /**
  * Called when the quest diverges due to a physical object completed - object 'DIVERGE_PHYSICAL'.

@@ -19,13 +19,13 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.NpcObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 
@@ -102,11 +102,11 @@ public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// progress
 		Player leader = quest.getLeader().toPlayer();
 		List<Player> online = UserInfo.getOnlinePlayers(quest.getUsers());
@@ -115,7 +115,7 @@ public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 		if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
 			logError("NPC with id " + getNpcId().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			progress.setCurrent(1d);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// invalid data
 		Location target = getLocation().getLocationOrRandom(leader, online, leader);
@@ -145,11 +145,11 @@ public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 		if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d || start == null) {
 			logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", start " + Utils.serializeWXYZLocation(start) + " (quest " + quest.getModel().getId() + ", object " + getId() + "), skipping object");
 			progress.setCurrent(1d);
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		if (!start.getWorld().equals(target.getWorld())) {
@@ -160,7 +160,7 @@ public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 		new GroupNavigator(npcId, affectedUsers, start.getWorld(), new Point(start), new Point(target), pathfindingStep, pathfindingSpeed, yToleranceUp, yToleranceDown, targetDistanceTolerance, tickPerStep.longValue()).start();
 		// success
 		progress.setCurrent(1d);
-		return CallResult.COMPLETE;
+		return BranchProgressAttemptResult.COMPLETE;
 	}
 
 }

@@ -30,19 +30,17 @@ public abstract class ConfirmGUI extends GUI {
 			if (confirmItem == null) confirmItem = DEFAULT_ITEMS.get(itemConfigPath);
 			setRegularItem(new ClickeableItem(new ItemData(confirmItem.getId(), confirmItem.getSlot(), confirmItem.getItemStack(replacements))) {
 				@Override
-				public boolean onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
 					player.closeInventory();
 					onConfirm();
-					return true;
 				}
 			});
 			// cancel
 			setRegularItem(new ClickeableItem(QuestCreator.inst().getConfiguration().getItem("gui.confirm_gui.item_cancel")) {
 				@Override
-				public boolean onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
 					player.closeInventory();
 					onCancel();
-					return true;
 				}
 			});
 			// other items

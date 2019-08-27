@@ -6,8 +6,8 @@ import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StopCause;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class QuestsCancelTask extends BukkitRunnable {
 

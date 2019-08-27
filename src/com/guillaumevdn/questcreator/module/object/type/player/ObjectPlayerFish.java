@@ -15,13 +15,14 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPMob;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
+import com.guillaumevdn.gcore.lib.util.ServerVersion;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.EventObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 
@@ -62,7 +63,7 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		double itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount > 1 ? itemAmount : getAmount(leader).doubleValue());
@@ -71,40 +72,43 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 	private List<Player> BITE = new ArrayList<Player>();
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerFishEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		PlayerFishEvent.State state = event.getState();
 		CaughtTolerance caughtTolerance = getCaughtTolerance(leader);
-		if (caughtTolerance == null) return CallResult.NONE;
+		if (caughtTolerance == null) return BranchProgressAttemptResult.NONE;
 		// caught an entity
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && caughtTolerance.getAllowEntity()) {
 			if (mob.isValid(event.getCaught(), leader)
 					&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
 					&& checkAndTakeProgressConditions(quest)) {
 				progress.alterCurrent(1D);
-				return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}
 		}
 		// caught a fish
 		else if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH) && caughtTolerance.getAllowFish()) {
 			// make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
-			if (BITE.contains(player)) {
+			// also in 1.8 there's no BITE state so don't check it
+			if (ServerVersion.CURRENT.isOrLess(ServerVersion.MC_1_8) ? true : BITE.contains(player)) {
 				ItemStack stack = ((Item) event.getCaught()).getItemStack();
 				if (item.isValid(stack, false, leader)
 						&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
 						&& checkAndTakeProgressConditions(quest)) {
 					progress.alterCurrent(stack.getAmount());
-					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
+					return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 				}
 			}
 		}
 		// update bite state
-		if (state.equals(PlayerFishEvent.State.BITE)) {
-			BITE.add(player);
-		} else {
-			BITE.remove(player);
+		if (ServerVersion.CURRENT.isAtLeast(ServerVersion.MC_1_9)) {
+			if (state.equals(PlayerFishEvent.State.BITE)) {
+				BITE.add(player);
+			} else {
+				BITE.remove(player);
+			}
 		}
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 	// caught tolerance

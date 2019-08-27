@@ -16,7 +16,7 @@ public class PlaceholderAPIIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// register hook
-		PlaceholderAPI.registerPlaceholderHook("questcreator", new QuestPlaceholdersHook());
+		PlaceholderAPI.registerPlaceholderHook("questcreator", new QuestCreatorPlaceholdersHook());
 		// register
 		QuestCreator.inst().setIntegrationPlaceholderAPI(this);
 	}

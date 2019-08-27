@@ -12,12 +12,12 @@ import com.guillaumevdn.gcore.lib.parseable.container.CPItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectPlayerItemHas extends TimerObject {
 
@@ -44,14 +44,14 @@ public class ObjectPlayerItemHas extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 		Player leader = quest.getLeader().toPlayer();
 		Integer itemAmount = item.getAmount(leader);
 		progress.setGoal(itemAmount == null || itemAmount <= 1 ? getAmount(leader).doubleValue() : itemAmount.doubleValue());
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		// check players
 		progress.setCurrent(0d);
@@ -68,7 +68,7 @@ public class ObjectPlayerItemHas extends TimerObject {
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
 				progress.setCurrent(0d);
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// take and complete
 			int remaining = (int) progress.getGoal();
@@ -76,10 +76,10 @@ public class ObjectPlayerItemHas extends TimerObject {
 				remaining -= item.remove(player, leader, remaining, false);
 				if (remaining <= 0) break;
 			}
-			return CallResult.COMPLETE;
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// none
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

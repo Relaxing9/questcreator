@@ -22,10 +22,11 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.group.Group;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestManager.PreconditionsCheckResult;
 
 public abstract class Activator extends ContainerParseable {
 
@@ -50,38 +51,40 @@ public abstract class Activator extends ContainerParseable {
 		List<Model> unavailable = new ArrayList<Model>();
 		QCUser user = QCUser.get(player);
 		// check all registrations
-		for (RegModel reg : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
-			if (reg.getActivators(player).contains(this.getId())) {
-				// get model and group
-				Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
-				if (model == null) {
-					continue;
-				}
-				String groupId = reg.getGroup(player);
-				Group group = null;
-				if (groupId != null) {
-					group = QuestCreator.inst().getModuleManager().getGroup(groupId);
-					if (group == null) {
+		if (user != null) {
+			for (RegModel reg : QuestCreator.inst().getModuleManager().getSortedRegistration()) {
+				if (reg.getActivators(player).contains(this.getId())) {
+					// get model and group
+					Model model = QuestCreator.inst().getModuleManager().getModel(reg.getId());
+					if (model == null) {
 						continue;
 					}
-				}
-				// in progress
-				Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
-				if (quest != null) {
-					progress.add(quest);
-				} else {
-					// completed
-					int maxCompletions = model.getMaxCompletions(player);
-					if (maxCompletions > 0 && user.getQuestHistorySize(model.getId()) >= maxCompletions) {
-						completed.add(model);
+					String groupId = reg.getGroup(player);
+					Group group = null;
+					if (groupId != null) {
+						group = QuestCreator.inst().getModuleManager().getGroup(groupId);
+						if (group == null) {
+							continue;
+						}
 					}
-					// cooldown
-					else if (!user.isCooldownOver(model.getId())) {
-						cooldown.put(model, user.getRemainingCooldown(model.getId()));
+					// in progress
+					Quest quest = QuestCreator.inst().getData().getQuests().getElement(user.getInfo(), model.getId());
+					if (quest != null) {
+						progress.add(quest);
 					} else {
-						// (un)available
-						(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true) ?
-								available : unavailable).add(model);
+						// completed
+						int maxCompletions = model.getMaxCompletions(player);
+						if (maxCompletions > 0 && user.getQuestHistorySize(model.getId()) >= maxCompletions) {
+							completed.add(model);
+						}
+						// cooldown
+						else if (!user.isCooldownOver(model.getId())) {
+							cooldown.put(model, user.getRemainingCooldown(model.getId()));
+						} else {
+							// (un)available
+							(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.VALID) ?
+									available : unavailable).add(model);
+						}
 					}
 				}
 			}

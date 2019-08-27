@@ -18,11 +18,12 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.StartCause;
 import com.guillaumevdn.questcreator.module.activator.PlayerStatus;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.model.RegModel;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.QuestManager.PreconditionsCheckResult;
 
 public class Group extends ContainerParseable {
 
@@ -100,7 +101,7 @@ public class Group extends ContainerParseable {
 						cooldown.put(model, user.getRemainingCooldown(model.getId()));
 					} else {
 						// (un)available
-						(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true) ?
+						(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.VALID) ?
 								available : unavailable).add(model);
 					}
 				}

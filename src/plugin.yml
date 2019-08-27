@@ -4,11 +4,11 @@ description: 'The post powerful questing plugin ever seen for Spigot !'
 author: GuillaumeVDN
 website: www.guillaumevdn.be
 # Techy
-version: 5.11.0
+version: 5.14.0
 api-version: 1.13
 main: com.guillaumevdn.questcreator.QuestCreator
 depend: [GCore]
-softdepend: [Citizens,PlaceholderAPI,dynmap,WorldEdit,MythicMobs,mcMMO,SkillAPI,Heroes,PhatLoots,GPS,QuantumRPG,RacesOfThana,Magic]
+softdepend: [Citizens,PlaceholderAPI,dynmap,WorldEdit,MythicMobs,mcMMO,SkillAPI,Heroes,PhatLoots,GPS,QuantumRPG,RacesOfThana,Magic,DeluxeChat]
 # Commands
 commands:
   qc:

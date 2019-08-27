@@ -21,13 +21,13 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPDouble;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.NpcObject;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 
@@ -105,11 +105,11 @@ public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// already has navigator
 		if (navigators == null) navigators = new HashMap<Quest, GroupNavigator>();
 		if (navigators.containsKey(quest)) {
@@ -117,10 +117,10 @@ public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 			GroupNavigator navigator = navigators.get(quest);
 			if (navigator.getState().equals(PathfindingNavigator.State.DONE)) {
 				progress.setCurrent(1d);
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			}
 			// progress
-			return CallResult.PROGRESS;
+			return BranchProgressAttemptResult.PROGRESS;
 		}
 		// initialize navigator
 		else {
@@ -131,7 +131,7 @@ public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 			// unknown npc
 			if (npcId == null || GCore.inst().getNpcManager().getNpcData(npcId) == null) {
 				logError("NPC with id " + getNpcId().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			}
 			// invalid data
 			Location target = getLocation().getLocationOrRandom(leader, online, leader);
@@ -161,11 +161,11 @@ public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 			if (target == null || pathfindingStep == null || pathfindingStep < 1 || pathfindingSpeed == null || pathfindingSpeed < 1 || yToleranceUp == null || yToleranceUp < 1 || yToleranceDown == null || yToleranceDown < 1 || tickPerStep == null || tickPerStep < 1 || targetDistanceTolerance == null || targetDistanceTolerance < 1d || start == null) {
 				logError("Invalid data, target " + target + ", step " + pathfindingStep + ", speed " + pathfindingSpeed + ", up " + yToleranceUp + ", down " + yToleranceDown + ", target dist " + targetDistanceTolerance + ", tick " + tickPerStep + ", start " + start + " (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 				progress.setCurrent(1d);
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			}
 			// progress conditions
 			if (!checkAndTakeProgressConditions(quest)) {
-				return CallResult.NONE;
+				return BranchProgressAttemptResult.NONE;
 			}
 			// progress
 			if (!start.getWorld().equals(target.getWorld())) {
@@ -177,7 +177,7 @@ public class ObjectServerNpcMoveWait extends TimerObject implements NpcObject {
 			navigator.start();
 			navigators.put(quest, navigator);
 			// progress
-			return CallResult.PROGRESS;
+			return BranchProgressAttemptResult.PROGRESS;
 		}
 	}
 

@@ -25,7 +25,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um modelo de missão existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7 debería ser un modelo"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas ieškojimo")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas ieškojimo"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你輸入的參數 &c{parameter} &7必須是已存在的任務模型.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_INVALIDBRANCHPARAM = new Text(
@@ -36,7 +37,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um ramo de missão existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务分支。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro c{parameter} &7debería ser una rama de"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esanti ieškojimo")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esanti ieškojimo"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你輸入的參數 &c{parameter} &7必須是已存在的任務分支.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_INVALIDOBJECTPARAM = new Text(
@@ -47,7 +49,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um objeto de busca existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7debería ser un objeto de"),
-			"lt_LT", Utils.asList("&7Parameter &c{parameter} &7turėtų būti esamas ieškojimo objektas.")
+			"lt_LT", Utils.asList("&7Parameter &c{parameter} &7turėtų būti esamas ieškojimo objektas."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你輸入的參數 &c{parameter} &7必須是已存在的任務目標.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_INVALIDPOOLPARAM = new Text(
@@ -57,7 +60,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Parametro &c{parameter} &7deve ser um pool de busca existente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7参数 &c{parameter} &7必须是已存在的任务池。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El parámetro &c{parameter} &7 debería ser un grupo de"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas paieškos")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Parametras &c{parameter} &7turėtų būti esamas paieškos"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你輸入的參數 &c{parameter} &7必须是已存在的任務池。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_INVALIDMODEL = new Text(
@@ -67,7 +71,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &cModelo de missão desconhecida."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c未知的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &cModelo de misión desconocido."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &cNežinomas misijos modėlis.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &cNežinomas misijos modėlis."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c未知的任務模型。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_INVALIDMODELACTIVATOR = new Text(
@@ -98,7 +103,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não está seguindo nenhuma missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7没有进行任何任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no está realizando ninguna misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7šiuo metu neturi jokių pradėtų misijų.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7šiuo metu neturi jokių pradėtų misijų."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7沒有正在進行的任務.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOTACTIVEQUEST = new Text(
@@ -109,7 +115,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não está seguindo a missão &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7未进行任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no está realizando la misión &c{quest}&7"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra pradėjas šios misijos &c{quest}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra pradėjas šios misijos &c{quest}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7未進行任務 &c{quest}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOTCOMPLETEDQUEST = new Text(
@@ -120,7 +127,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não completou nenhuma missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7还未完成任何任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no ha completado ninguna misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra užbaigęs jokių misijų.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nėra užbaigęs jokių misijų."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7沒有已完成的任務.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPOOLHISTORY = new Text(
@@ -141,7 +149,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não iniciou nenhuma missão de cooperação."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你没有接受任何组队任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No has comenzado ninguna misión cooperativa"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nepradėjote jokių grupinių misijų.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nepradėjote jokių grupinių misijų."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你沒有開始任何組隊任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_ONLYLEADERSTART = new Text(
@@ -152,7 +161,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Apenas o líder da missão pode iniciá-lo."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7只有队长可以开始任务。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Solo el líder de la misión la puede comenzar."),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tik misijos lyderis gali pradėti misiją.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tik misijos lyderis gali pradėti misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7只有隊長可以開始任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_ONLYLEADERDIVERGE = new Text(
@@ -163,7 +173,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Apenas o líder da missão pode fazer escolhas."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7只有队长可以做出决定。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Solo el líder de la misión puede tomar decisiones"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tik misijos lyderis gali atlikti pasirinkimą.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tik misijos lyderis gali atlikti pasirinkimą."),
+			"zh_TW", Utils.asList("&6QuestCreator>> {quest} &7只有隊長可以做出決定。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOTENOUGHCOOP = new Text(
@@ -174,7 +185,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Não há jogadores suficientes."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7玩家数不足。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7No hay suficientes jugadores."),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Nėra pakankamai žaidėjų.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Nėra pakankamai žaidėjų."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7玩家人數不足，無法開始任務 &a{quest} 。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPQUESTALREADY = new Text(
@@ -185,7 +197,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Este jogador já está em sua missão."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7这名玩家已加入你的任务队伍中。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Este jugador ya está en tu misión cooperativa."),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Šis žaidėjas jau yra jūsų grupėje.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Šis žaidėjas jau yra jūsų grupėje."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7這名玩家已加入你的任務隊伍中.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPQUESTALREADYSELF = new Text(
@@ -196,7 +209,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Você já está nessa missão."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7你已经接受了这个任务。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Ya estás realizando esta misión"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jūs jau pradėjote šią misiją.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jūs jau pradėjote šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7你已經加入這個小隊了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPQUESTFULL = new Text(
@@ -207,7 +221,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Essa missão está cheia."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7任务已满。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7La misión esta llena"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Ši misija pilna.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Ši misija pilna."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7已達隊伍最大人數上限。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTDAMAGEMOB = new Text(
@@ -218,7 +233,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode danificar esta turma de busca."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能伤害这个任务怪物。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes dañar a este mob de misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite pakenkti šios misijos miniai.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite pakenkti šios misijos miniai."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能傷害這個任務怪物。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTABANDONITEM = new Text(
@@ -229,14 +245,16 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode abandonar este item da missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能丢弃这个任务物品。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes abandonar este item de misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite išmesti šios misijos daikto.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite išmesti šios misijos daikto."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能丟棄這個任務物品。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTMODIFYITEM = new Text(
 			"MSG_QUESTCREATOR_CANTMODIFYITEM", file,
 			"en_US", "&6QuestCreator >> &7You can't modify this quest item.",
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas modifier cet item de quête.",
-			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes modificar este item de la misión.")
+			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes modificar este item de la misión."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能修改這個任務物品。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPOOLTOKEN = new Text(
@@ -246,7 +264,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já concluiu esta missão para o período de tempo atual."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经在当前周期内完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya has completado esta misión para este período de tiempo"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau baigėte šią misiją .")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau baigėte šią misiją ."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你已經在當前的週期內完成了這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPOOLTOKENCOOP = new Text(
@@ -256,7 +275,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já completou essa busca pelo período de tempo atual."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经在当前周期内完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya ha completado esta misión para este período"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau baigė šią misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau baigė šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7已經在當前的週期內完成了這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTALREADY = new Text(
@@ -267,7 +287,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já está seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经在进行这个任务了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya estas realizando esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau pradėjote šią misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau pradėjote šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你已經在進行這個任務了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOOP = new Text(
@@ -277,7 +298,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já está seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经在进行这个任务了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7esta realizando esta misión."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau pradėjo šią misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau pradėjo šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7已經在進行這個任務了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTMAX = new Text(
@@ -287,7 +309,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem muitas missões ativas."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已有过多的进行中任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes empezar más que &c{max} &7misiones{plural}."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite perdaug aktyvių misijų.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite perdaug aktyvių misijų."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能開始多於&c{max}&7個任務{plural}.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTMAXCOOP = new Text(
@@ -307,7 +330,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem muitas missões do mesmo grupo."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已在相同任务组内接取了过多的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya estás realizando demasiadas misiones del mismo grupo"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite per daug misijų iš tos pačios grupės.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs turite per daug misijų iš tos pačios grupės."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你有太多個相同任務組別的任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTMAXGROUPCOOP = new Text(
@@ -317,7 +341,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7tem muitas missões do mesmo grupo."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已在相同任务组内接取了过多的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya está realizando demasiadas misiones del"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7turi per daug misijų iš tos pačios grupės.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7turi per daug misijų iš tos pačios grupės."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7有太多個相同組別的任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTPREVIOUSGROUP = new Text(
@@ -327,7 +352,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você precisa completar a missão do grupo anterior primeiro."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你需要先完成前置任务组中的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Debes completar la misión de grupo anterior primero."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Pirmiausia turite atlikti ankstesnę grupės misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Pirmiausia turite atlikti ankstesnę grupės misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你必須要先完成在這任務組別之前的任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTPREVIOUSGROUPCOOP = new Text(
@@ -337,7 +363,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7precisa completar a missão do grupo anterior primeiro."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7需要先完成前置任务组中的任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7debe completar la misión de grupo anterior"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi užbaigęs ankstesnės grupių misijos.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi užbaigęs ankstesnės grupių misijos."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7必須要先完成在這任務組別之前的任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOMPLETED = new Text(
@@ -347,7 +374,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você já completou essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你已经完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ya has completado esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau užbaigėte šią misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs jau užbaigėte šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你已經完成了任務&c {quest} &7。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTALREADYCOMPLETEDCOOP = new Text(
@@ -357,7 +385,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7já completou essa quest."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7已经完成了该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ya ha completado esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau turi užbaigęs šią misiją.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7jau turi užbaigęs šią misiją."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7已经完成了這個任务。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTMAXINSTANCES = new Text(
@@ -368,7 +397,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Muitos jogadores estão seguindo essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7接受这个任务的玩家太多了。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Demasiados jugadores están realizando esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Perdaug žaidėjų šiuo metu dirba ties šia misija.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Perdaug žaidėjų šiuo metu dirba ties šia misija."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7同時進行這個任務的玩家太多了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_NOPERMISSIONCOOP = new Text(
@@ -378,7 +408,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7não tem permissão para começar esta missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7没有权限开始这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7no posee permiso para comenzar esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi leidimo pradėti šios misijos.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7neturi leidimo pradėti šios misijos."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7沒有權限開始這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_DISALLOWEDWORLD = new Text(
@@ -388,7 +419,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você está em um mundo proibido para essa missão."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你所在的世界不能进行该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Te encuentras en un mundo no permitido para esta misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs esate neleistame pasaulyje su šia misija.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs esate neleistame pasaulyje su šia misija."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你所在的世界不能進行這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_DISALLOWEDWORLDCOOP = new Text(
@@ -398,7 +430,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7está em um mundo proibido para esta busca."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7所在的世界不能进行该任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7se encuentra en un mundo no permitido para"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7yra neleistame pasaulyje su šia misija.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7yra neleistame pasaulyje su šia misija."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7所在的世界不能進行這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPOFFLINE = new Text(
@@ -409,7 +442,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Jogador &c{player} &7está offline, então não poderia adicioná-lo à missão atual do coop."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7玩家 &c{player} &7不在线, 因此无法邀请他到任务队伍中。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Player &c{player} &7está desconectado, entonces no"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Žaidėjas &c{player} &7yra atsijungęs, todėl negalite")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Žaidėjas &c{player} &7yra atsijungęs, todėl negalite"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7玩家 &c{player} &7不在線上, 所以無法邀請他到任務隊伍中.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_PREVIOUSNOTCOMPLETED = new Text(
@@ -420,7 +454,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&cPor favor complete a missão anterior primeiro!"),
 			"zh_CN", Utils.asList("&c请先完成上一个任务!"),
 			"es_ES", Utils.asList("&cPor favor, complete la misión anterior primero."),
-			"lt_LT", Utils.asList("&cPrašome pirmiau užbaigti ankstesnę misiją !")
+			"lt_LT", Utils.asList("&cPrašome pirmiau užbaigti ankstesnę misiją !"),
+			"zh_TW", Utils.asList("&c請先完成前一個任務!")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTSTOPQUEST = new Text(
@@ -430,14 +465,16 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você não pode parar a missao &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能终止任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes interrumpir la misión &c{quest}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite nutraukti šios misijos &c{quest}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs negalite nutraukti šios misijos &c{quest}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能停止任務 &c{quest}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CANTLEAVECOOPQUEST = new Text(
 			"MSG_QUESTCREATOR_CANTLEAVECOOPQUEST", file,
 			"en_US", "&6QuestCreator >> &7You can't leave coop quest &c{quest}&7, otherwise it wouldn't have enough players. Ask the quest leader to stop it.",
 			"fr_FR", "&6QuestCreator >> &7Vous ne pouvez pas quitter la quête en coopération &c{quest}&7, sinon elle n'aurait pas assez de joueurs. Demandez au leader de la quête de l'arrêter.",
-			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes salir de la misión &c{quest}&7, de lo contrario")
+			"es_ES", Utils.asList("&6QuestCreator >> &7No puedes salir de la misión &c{quest}&7, de lo contrario"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能退出 &c{quest} &7的組隊任務,更糟糕的是你會害其他人無法順利完成任務。 如果必要可以請")
 			);
 
 	public static final Text MSG_QUESTCREATOR_STOPQUEST = new Text(
@@ -448,7 +485,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você parou a missao &c{quest} &7para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你终止了&c{player}的 &c{quest} &7任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has interrumpido la misión &c{quest} &7para &c{player}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs sustabdėte misija pavadinimu &c{quest} &7žaidėjui")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs sustabdėte misija pavadinimu &c{quest} &7žaidėjui"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你停止了&c{player}&7的 &c{quest} &7任務.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_STOPQUESTBY = new Text(
@@ -459,7 +497,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7parou sua busca &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7终止了你的任务 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha interrumpido tu misión &c{quest}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo nutraukta jūsų misija &c{quest}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo nutraukta jūsų misija &c{quest}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7停止了你的任務 &c{quest}&7.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETQUEST = new Text(
@@ -470,7 +509,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico de missões &c{quest} &7para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务纪录 &c{quest}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado la historia de misión &c{quest} &7de &c{player}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo inicijavote misijos istoriją &c{quest}")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo inicijavote misijos istoriją &c{quest}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你重置了&c{player}&7的 &c{quest} &7任務紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETQUESTBY = new Text(
@@ -481,21 +521,24 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico de missões para &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录 &c{quest}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7Ha reiniciado su historial de la misión para"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7iš naujo inicijuota jūsų misijos &c{quest}")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7iš naujo inicijuota jūsų misijos &c{quest}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的 &c{quest} &7任務紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCS = new Text(
 			"MSG_QUESTCREATOR_RESETQUESTNPCS", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs &c{quest} &7for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitialisé les NPCs de la quête &c{quest} &7pour &c{player}&7.",
-			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado la misión por NPCs &c{quest} &7para &c{player}&7.")
+			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado la misión por NPCs &c{quest} &7para &c{player}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你幫 &c{player} &7重置了 &c{quest} &7的任務NPC。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETQUESTNPCSBY = new Text(
 			"MSG_QUESTCREATOR_RESETQUESTNPCSBY", file,
 			"en_US", "&6QuestCreator >> &c{player} &7reinitialized your quest NPCs for &c{quest}&7.",
 			"fr_FR", "&6QuestCreator >> &c{player} &7a réinitialisé votre NPCs pour la quête &c{quest}&7.",
-			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha re inicializado tu misión por NPCs &c{quest}&7.")
+			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha re inicializado tu misión por NPCs &c{quest}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的 &c{quest} &7的任務NPC。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOL = new Text(
@@ -505,7 +548,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico do pool de missões &c{pool} &7para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了玩家&c{player}&7的 &c{pool}&7 任务池的记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el grupo de historias de misión &c{pool}"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo atstatėte misijos [ POOL-Baseinų ] istoriją")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo atstatėte misijos [ POOL-Baseinų ] istoriją"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你幫 &c{player} &7重置了 &c{pool} &7任務池紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOLBY = new Text(
@@ -515,7 +559,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico do pool de missões para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7玩家&c{player}&7重置了你的 &c{pool}&7 任务池的记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu grupo de historias de misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7Buvo iš naujo nustatyta misijos [ POOL-Baseinų")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7Buvo iš naujo nustatyta misijos [ POOL-Baseinų"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的 &c{pool}&7 任務池记录。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SETCOMPLETEDQUEST = new Text(
@@ -525,7 +570,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você definiu a história da missão &a{quest} &7para &a{amount}"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你将&a {player} &7的 &a{quest} &7 任务记录设置为:&a{amount}&7完成{plural}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has colocado la historia de la misión &a{quest} &7en"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nustatėte misiją &a{quest} &7į &a{amount} &7kaip")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs nustatėte misiją &a{quest} &7į &a{amount} &7kaip"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你將 &a{player} &7的 &a{quest} &7任務紀錄設置為: &a{amount} &a完成{plural}。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SETCOMPLETEDQUESTBY = new Text(
@@ -546,7 +592,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico de missões para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务纪录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el historial de misión para el jugador"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo nustatėte visų misijų istoriją žaidėjui")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs iš naujo nustatėte visų misijų istoriją žaidėjui"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你重置了 &c{player} &7的任務紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETALLBY = new Text(
@@ -557,14 +604,16 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务纪录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu historial de misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7atstatytos iš naujo jūsų misijų istorijos.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7atstatytos iš naujo jūsų misijų istorijos."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的任務紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETALLNPCS = new Text(
 			"MSG_QUESTCREATOR_RESETALLNPCS", file,
 			"en_US", "&6QuestCreator >> &7You reinitialized quest NPCs for &c{player}&7.",
 			"fr_FR", "&6QuestCreator >> &7Vous avez réinitializé les NPCs de quêtes &7pour &c{player}&7.",
-			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado las misiones por NPCs para &c{player}&7.")
+			"es_ES", Utils.asList("&6QuestCreator >> &7Has re inicializado las misiones por NPCs para &c{player}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你重置了 &c{player} &7的任務NPC。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETALLNPCSBY = new Text(
@@ -581,7 +630,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você reinicializou o histórico do pool de missões para &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了&c{player}&7的任务池记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reanudado el historial de grupo de misiones para"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo nustatėte misijų [ POOL-BASEINŲ ] istoriją")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs išnaujo nustatėte misijų [ POOL-BASEINŲ ] istoriją"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你重置了 &c{player} &7的任務池紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_RESETPOOLALLBY = new Text(
@@ -591,7 +641,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7reinicializou seu histórico do pool de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player}&7重置了你的任务池记录。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reanudado tu historial de grupos de misiones"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo išnaujo nustatyta misijų [ POOL-BASEINŲ")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo išnaujo nustatyta misijų [ POOL-BASEINŲ"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的任務池紀錄。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SKIPOBJECT = new Text(
@@ -602,7 +653,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você pulou objetos ativos de missão &c{quest} &7para"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你跳过了玩家&c{player}&7的&c{quest}的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has salteado objetos activos de misión &c{quest} &7para"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs praleidote aktyvius objektus misijoje &c{quest}")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūs praleidote aktyvius objektus misijoje &c{quest}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你跳過了 &c{player} &7的 &c{quest} 當前的任務目標。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SKIPOBJECTBY = new Text(
@@ -613,7 +665,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7o jogador pulou objetos ativos da sua missão &c{quest}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7跳过了你&c{quest}&7任务的目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha salteado objetos activos de tu misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo praleisti katyvūs objektai jūsų misijoje")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7buvo praleisti katyvūs objektai jūsų misijoje"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7跳過了你當前的 &c{quest} &7任務目標.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_GOTO = new Text(
@@ -624,7 +677,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você foi para se opor &a{branch}.{object} &7da missão"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你到达了目标&a{branch}.&a{quest}任务的{object} ,&7玩家: &a{player}&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has cambiado el objeto &a{branch}.{object} &7de la misión"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų eitas objektas prieš tai &a{branch}.{object} &7misijoje")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų eitas objektas prieš tai &a{branch}.{object} &7misijoje"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你達到了目標&a{branch}。&a{quest} &7任務的 &a{object} &7，玩家: &a{player}&7。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_GOTOBY = new Text(
@@ -635,7 +689,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &a{player} &7foi para o objeto &a{branch}.{object} &7da missão"),
 			"zh_CN", Utils.asList("&6QuestCreator >> &a{player} &7到达了目标&a{branch}.&a{quest}任务的{object}。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &a{player} &7te ha cambiado el objeto de misión a &a{branch}.{object}"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &a{player} &7jūs pakeitėte misijos objektą į &a{branch}.{object}")
+			"lt_LT", Utils.asList("&6QuestCreator >> &a{player} &7jūs pakeitėte misijos objektą į &a{branch}.{object}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{player} &7達到了目標 &a{branch}。&a{quest} &7任務的 &a{object}。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTQUEUEPLACE = new Text(
@@ -646,7 +701,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Seu lugar na fila : &a{queue_place}&7/&a{queue_size}"),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7排队中: &a{queue_place}&7/&a{queue_size}"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Tu lugar en la cola : &a{queue_place}&7/&a{queue_size}"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tavo vieta eilėje : &a{queue_place}&7/&a{queue_size}")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Tavo vieta eilėje : &a{queue_place}&7/&a{queue_size}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7排隊中: &a{queue_place}&7/&a{queue_size}")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALRESET = new Text(
@@ -657,7 +713,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você redefine o diário de missões de &c{player}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你重置了玩家&c{player}&7的任务日志。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Has reiniciado el diario de misiones para &c{player}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš naujo nustatėte misijų žurnalą žaidėjui &c{player}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš naujo nustatėte misijų žurnalą žaidėjui &c{player}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你重置了玩家 &c{player} &7的任務日誌.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALRESETBY = new Text(
@@ -668,7 +725,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7 redefiniu seu diário de missões."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7重置了你的任务日志。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7ha reiniciado tu diario de misiones"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nustatė iš naujo jūsų misijų žurnalą.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7nustatė iš naujo jūsų misijų žurnalą."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7重置了你的任務日誌.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEON = new Text(
@@ -679,7 +737,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Seu diário de missões está agora &ano seu inventário&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已&a放到你的背包内&7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Ahora posees el diario de misiones &aen tu inventorio"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Užduočių žurnalas buvo įdėtas &aį jūsų inventorių&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Užduočių žurnalas buvo įdėtas &aį jūsų inventorių&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7任務日誌已&a放到你的背包中&7。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEOFF = new Text(
@@ -690,7 +749,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Seu diário de missões foi removido do seu inventário."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7任务日志已从你的背包内移除。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El diario de misiones ha sido &cremovido de tu inventario&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš jūsų inventoriaus buvo pašalintas užduočių žurnalas.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Iš jūsų inventoriaus buvo pašalintas užduočių žurnalas."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7任務日誌已從你的背包內移除。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEONSENDER = new Text(
@@ -698,7 +758,8 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7The quest journal of &a{player} &7is now &ain his inventory&7.",
 			"fr_FR", "&6QuestCreator >> &7Le journal de quêtes de &a{player} &7est maintenant &adans son inventaire&7.",
 			"es_ES", Utils.asList("&6QuestCreator >> &7El diario de misiones de &a{player} &7está ahora &aen"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Misijų žurnalas žaidėjo &a{player} &7Dabar yra jo inventorius&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Misijų žurnalas žaidėjo &a{player} &7Dabar yra jo inventorius&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{player} &7的任務日誌現在已經放入他的包包了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALTOGGLEOFFSENDER = new Text(
@@ -706,7 +767,8 @@ public class QCLocale {
 			"en_US", "&6QuestCreator >> &7The quest journal of &c{player} &7was &cremoved from his inventory&7.",
 			"fr_FR", "&6QuestCreator >> &7Le journal de quêtes de &c{player} &7a été &cretiré de son inventaire&7.",
 			"es_ES", Utils.asList("&6QuestCreator >> &7El diario de misiones de &c{player} &7ha sido &cremovido"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Misijų žurnalas žaidėjo &c{player} &7yra &cpanaikintas")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Misijų žurnalas žaidėjo &c{player} &7yra &cpanaikintas"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{player} &7的任務日誌現在已經從他的包包內移除。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SCOREBOARDTOGGLEOFF = new Text(
@@ -717,7 +779,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Sua scoreboard de missões não é mais mostrado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已隐藏你的任务计分版。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Tu lista de puntajes de misiones ya no está siendo mostrada"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų misijos rezultatas yra paslėptas.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų misijos rezultatas yra paslėptas."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7已隱藏你的任務計分版。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SCOREBOARDTOGGLEON = new Text(
@@ -728,7 +791,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Sua scoreboard de missões está ativado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7已显示你的任务计分版。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Tu lista de puntajes de misiones ahora está activado"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų užduočių rezultatų suvestinė buvo parodyta.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jūsų užduočių rezultatų suvestinė buvo parodyta."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7已顯示你的任務計分版。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_STATS = new Text(
@@ -739,7 +803,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&2Missões >> Estatísticas ({player}) :", "&aMissões ativadas : &7{active_quests}", "&aMissões completas : &7{completed_quests}"),
 			"zh_CN", Utils.asList("&2QuestCreator >> 统计 ({player}) :", "&a进行中的任务 : &7{active_quests}", "&a完成的任务 : &7{completed_quests}"),
 			"es_ES", Utils.asList("&2QuestCreator >> Estadísticas ({player}) :", "&aMisiones activas : &7{active_quests}", "&aMisiones completadas: &7{completed_quests}"),
-			"lt_LT", Utils.asList("&2QuestCreator >> Statistika ({player}) :", "&aAktyvios misijos : &7{active_quests}", "&aUžbaigtos misijos : &7{completed_quests}")
+			"lt_LT", Utils.asList("&2QuestCreator >> Statistika ({player}) :", "&aAktyvios misijos : &7{active_quests}", "&aUžbaigtos misijos : &7{completed_quests}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &f統計 ({player}) :", "&c進行中的任務 : &7{active_quests}", "&a完成的任務 : &7{completed_quests}")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPREQUEST = new Text(
@@ -750,7 +815,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Missão {quest} >> &a{player} &7O jogador convidou você para participar da missão.", "&6Missão {quest} >> &aClique para aceitar o convite!"),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &a{player} &7邀请你加入到任务队伍中.", "&6Quest {quest} >> &a点击接受!"),
 			"es_ES", Utils.asList("&6Misión {quest} >> &a{player} &7te ha invitado a su misión cooperativa.", "&6Misión {quest} >> &aClick para aceptar!"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &a{player} &7pakvietė jūs prisijungti į grupinę misiją.", "&6Quest {quest} >> &aSpustelkite norint priimti !")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &a{player} &7pakvietė jūs prisijungti į grupinę misiją.", "&6Quest {quest} >> &aSpustelkite norint priimti !"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{player} &7邀請你加入 {quest} 隊伍中", "&6QuestCreator>> &a{quest} &a點擊加入")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPREQUESTSELF = new Text(
@@ -761,7 +827,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Uma solicitação para entrar foi enviada."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7已发送组队邀请。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Se ha enviado la invitación"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Prisijungimo užklausa buvo išsiųsta.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Prisijungimo užklausa buvo išsiųsta."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7已發送組隊邀請。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CREATEMODEL = new Text(
@@ -772,7 +839,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Modelo de busca criado com id &a{id}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}&7的任务模型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un modelo de misión con id &a{id}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas misijos modelis kurio ID &a{id}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas misijos modelis kurio ID &a{id}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7創建ID為 &a{id} &7的任務模型。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CREATEBRANCH = new Text(
@@ -783,7 +851,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Filial criada com id &a{id} &7para o modelo &a{model}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}的&a{model}&7任务模型的分支。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado una rama de misión con id&a{id} &7para"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurta šaka kurio ID &a{id} &7modėliui &a{model}&7")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurta šaka kurio ID &a{id} &7modėliui &a{model}&7"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7創建ID為 &a{id} &7的 &a{model} &7任務模型的分支。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CREATEOBJECT = new Text(
@@ -794,7 +863,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Objeto criado com id &a{id} &7para filial &a{branch}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7为分支&a{branch}&7创建id为&a{id}的任务目标。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un objeto con id &a{id} &7para la rama"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7atšakai &a{branch}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7atšakai &a{branch}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7為分支 &a{branch} &7創建ID為&a{id}的任務目標。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CREATEOBJECTEND = new Text(
@@ -805,7 +875,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Objeto criado com id &a{id} &7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7创建id为&a{id}的任务目标 &7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Se ha creado un objeto con id &a{id} &7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Sukurtas objektas kurio ID yra &a{id} &7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7創建ID為 &a{id} &7的任務目標。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_DISALLOWEDOBJECTTYPE = new Text(
@@ -816,7 +887,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Este tipo de objeto não é permitido aqui."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你不能在这里使用这种任务类型。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Este objeto no está permitido aquí"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Šis objekto tipas čia neleidžiamas.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Šis objekto tipas čia neleidžiamas."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你不能在這裡使用這種任務類型。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTINFO = new Text(
@@ -827,7 +899,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&a{name} &f- &a{description}"),
 			"zh_CN", Utils.asList("&a{name} &f- &a{description}"),
 			"es_ES", Utils.asList("&a{name} &f- &a{description}"),
-			"lt_LT", Utils.asList("&a{name} &f- &a{description}")
+			"lt_LT", Utils.asList("&a{name} &f- &a{description}"),
+			"zh_TW", Utils.asList("&a{name} &f- &a{description}")
 			);
 
 	public static final Text MSG_QUESTCREATOR_OBJECTCOMPLETE = new Text(
@@ -838,7 +911,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Você acabou de completar o objetivo &a{objective}&7."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7你完成了任务目标 &a{objective}&7。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Has completado el objetivo &a{objective}&7."),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jūs įvykdėte misijos tikslą &a{objective}&7。")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jūs įvykdėte misijos tikslą &a{objective}&7。"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7你完成了任務目標 &a{objective}&7。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTEND = new Text(
@@ -849,7 +923,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7A missão terminou."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7任务结束。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7La misión ha finalizado"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija baigta.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija baigta."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7任務結束。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTENDSUCCESS = new Text(
@@ -860,7 +935,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7A missão acabou !"),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7任务完成！"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7La misión ha acabado!"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija baigta!")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija baigta!"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7任務完成。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTENDMAXTIME = new Text(
@@ -871,7 +947,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Você não conseguiu concluir a missão em menos de &c{time} &7então acabou."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7你未在&c{time} 内完成任务&7，任务结束。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7No conseguiste terminar la misión en menos de &c{time}"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jums nepavyko baigti užduoties mažiau nei per &c{time}")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Jums nepavyko baigti užduoties mažiau nei per &c{time}"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7由於你未在 &c{time} 內完成 &a{quest} &7所以任務結束了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTENDINACTIVE = new Text(
@@ -882,7 +959,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7A missão ficou inativa por {time}, então acabou."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7任务持续&c{time}都没有进展&7，任务结束。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7La misión ha estado inactiva por &c{time} &7asi que"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija buvo neaktyvi &c{time} &7dėl šios priežasties")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija buvo neaktyvi &c{time} &7dėl šios priežasties"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7由於 &a{quest} &7持續 &c{time} &7都沒有進展，所以任務結束了。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPCANSTART = new Text(
@@ -893,7 +971,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Existem jogadores suficientes. Você pode começar a missão se quiser, com &a/missão iniciar&7."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7玩家充足。你可以输入&a/quest start&7开始任务。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Hay suficientes jugadores, puedes empezar la misión"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Žaidėjų yra pakankamai. jūs galite pradėti misiją parašius")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Žaidėjų yra pakankamai. jūs galite pradėti misiją parašius"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7以達到 &a{quest} &7所需最低玩家數，你可以輸入&a/quest start&7開始任務.")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPNEW = new Text(
@@ -904,7 +983,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7Convide jogadores em sua missão de cooperação com &a/missão convidar&7."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7输入&a/quest invite&7邀请玩家到你的队伍中。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7Invite jugadores a su grupo cooperativo utilizando"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Pakvieskite žaidėjų į grupinę misiją &a/quest invite&7.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Pakvieskite žaidėjų į grupinę misiją &a/quest invite&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7輸入 &a/quest invite -p:&c玩家ID &7邀請玩家到你的隊伍中。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPSTART = new Text(
@@ -915,7 +995,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &7A missão foi iniciada."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &7任务已开始。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &7La misión cooperativa a comenzado"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija buvo pradėta.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &7Misija buvo pradėta."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &7任務已開始。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPJOIN = new Text(
@@ -926,7 +1007,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &a{player} &7se juntou a missão."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &a{player} &7加入了任务队伍。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &a{player} &7se ha unido a la misión"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &a{player} &7prisijungė prie misijos.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &a{player} &7prisijungė prie misijos."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &a{player} &7加入了任務隊伍。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_COOPQUIT = new Text(
@@ -937,7 +1019,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Quest {quest} >> &c{player} &7saiu da missão."),
 			"zh_CN", Utils.asList("&6Quest {quest} >> &c{player} &7离开了任务队伍。"),
 			"es_ES", Utils.asList("&6Quest {quest} >> &c{player} &7se ha ido de la misión"),
-			"lt_LT", Utils.asList("&6Quest {quest} >> &c{player} &7pasitraukė iš misijos.")
+			"lt_LT", Utils.asList("&6Quest {quest} >> &c{player} &7pasitraukė iš misijos."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &a{quest} &c{player} &7離開了隊伍。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTCOOLDOWN = new Text(
@@ -947,7 +1030,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Você tem que esperar &c{time} &7para seguir essa missão novamente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7你需要等待&c{time} &7才能再次接取这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Debes esperar &c{time} &7para volver a realizar esta"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Jums reikia palaukti &c{time} &7norint pradėti misiją")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Jums reikia palaukti &c{time} &7norint pradėti misiją"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7你必須等待 &c{time} &7才能再次進行 &c{quest} &7任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_QUESTCOOLDOWNCOOP = new Text(
@@ -957,7 +1041,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &c{player} &7tem que esperar &c{time} &7para seguir essa missão novamente."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &c{player} &7需要等待&c{time} &7才能再次接取这个任务。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &c{player} &7debe esperar &c{time} &7antes de volver a"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7žaidėjui reikia palaukti &c{time} &7kol jis")
+			"lt_LT", Utils.asList("&6QuestCreator >> &c{player} &7žaidėjui reikia palaukti &c{time} &7kol jis"),
+			"zh_TW", Utils.asList("&6QuestCreator>> &c{player} &7需要等待& c{time} &7才能再次進行這個任務。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_JOURNALEMPTY = new Text(
@@ -968,7 +1053,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7&oSeu diário de missões está vazio."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7&o你的任务日志是空的。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7&oTu diario de misiones se encuentra vacío."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7&oJūsų misijų žurnalas tusčias.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7&oJūsų misijų žurnalas tusčias."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7&o你的任務日誌是空的。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_OUTSIDERANGE = new Text(
@@ -979,7 +1065,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor deve estar entre &c{min} &7e &c{max}&7."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值应该介于 &c{min} &7和 &c{max}&7之间。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor debe estar entre &c{min} &7y &c{max}&7."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė turėtų būti tarp &c{min} &7ir &c{max}&7.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė turėtų būti tarp &c{min} &7ir &c{max}&7."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7這個數值應該介於 &c{min} &7和 &c{max} &7之間。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_ALLENCHANTS = new Text(
@@ -990,7 +1077,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Todos os tipos de encantamentos já estão neste item."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个物品已拥有所有类型的附魔。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7Todos los tipos de encantamiento ya se encuentran en"),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Visi užkerėjimų tipai jau yra ant šio daikto.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Visi užkerėjimų tipai jau yra ant šio daikto."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7這個物品已擁有所有類型的附魔。")
 			);
 
 	public static final Text MSG_QUESTCREATOR_DIVERGECHOICEPREFIX = new Text(
@@ -1001,7 +1089,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7 > &r"),
 			"zh_CN", Utils.asList("&7 > &r"),
 			"es_ES", Utils.asList("&7 > &r"),
-			"lt_LT", Utils.asList("&7 ⋗ &r")
+			"lt_LT", Utils.asList("&7 ⋗ &r"),
+			"zh_TW", Utils.asList("&7 &9> &r")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CHATERRORSHORT = new Text(
@@ -1012,7 +1101,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor é muito curto (minimum &c{min} &7character{plural})."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值太短了 (最少为 &c{min} &7字符{plural})。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado corto (&c{min} &7character{plural})."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per maža (mažiausiai &c{min} &7Veikėjas{plural}).")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per maža (mažiausiai &c{min} &7Veikėjas{plural})."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7這個數值太短了 (最小為 &c{min} &7字元{plural})")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CHATERRORLONG = new Text(
@@ -1023,7 +1113,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Este valor é muito longo (maximum &c{max} &7character{plural})."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7这个数值太长了 (最多为 &c{max} &7字符{plural})。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7El valor es demasiado largo (máximo &c{max} &7character{plural})."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per didelė (didžiausia &c{max} &7Veikėjas{plural}).")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Ši vertė per didelė (didžiausia &c{max} &7Veikėjas{plural})."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7這個數值太長了 (最大為 &c{max} &7字元{plural})")
 			);
 
 	public static final Text MSG_QUESTCREATOR_CHATDISALLOWEDWORD = new Text(
@@ -1034,21 +1125,24 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6QuestCreator >> &7Mundo &c{word} &7não é tolerado."),
 			"zh_CN", Utils.asList("&6QuestCreator >> &7禁止使用 &c{word} &7。"),
 			"es_ES", Utils.asList("&6QuestCreator >> &7La palabra &c{word} &7no es tolerada."),
-			"lt_LT", Utils.asList("&6QuestCreator >> &7Pasaulis &c{word} &7isn't tolerated.")
+			"lt_LT", Utils.asList("&6QuestCreator >> &7Pasaulis &c{word} &7isn't tolerated."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7禁止使用 &c{word} ")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR = new Text(
 			"MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR", file,
 			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this block too recently."),
 			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce bloc trop récemment."),
-			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha en este bloque recientemente.")
+			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha en este bloque recientemente."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7相同方塊判定限制冷卻中，目前的動作將不計入任務")
 			);
 
 	public static final Text MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR = new Text(
 			"MSG_QUESTCREATOR_SAMEPLAYERDELAYERROR", file,
 			"en_US", Utils.asList("&6QuestCreator >> &7A quest action was done on this player too recently."),
 			"fr_FR", Utils.asList("&6QuestCreator >> &7Une action de quête a été effectuée sur ce joueur trop récemment."),
-			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha sobre este jugador recientemente.")
+			"es_ES", Utils.asList("&6QuestCreator >> &7Una acción de la misión fue hecha sobre este jugador recientemente."),
+			"zh_TW", Utils.asList("&6QuestCreator>> &7相同玩家判定限制冷卻中，目前的動作將不計入任務")
 			);
 
 	// ----------------------------------------------------------------------
@@ -1063,7 +1157,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&2&l&m      &r &2&l{quest} &m     "),
 			"zh_CN", Utils.asList("&2&l&m      &r &2&l{quest} &m     "),
 			"es_ES", Utils.asList("&2&l&m      &r &2&l{quest} &m     "),
-			"lt_LT", Utils.asList("&2&l&m      &r &2&l{quest} &m     ")
+			"lt_LT", Utils.asList("&2&l&m      &r &2&l{quest} &m     "),
+			"zh_TW", Utils.asList("&2&l&m      &r &2&l{quest} &m     ")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_HEADERADMIN = new Text(
@@ -1074,7 +1169,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     "),
 			"zh_CN", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     "),
 			"es_ES", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     "),
-			"lt_LT", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     ")
+			"lt_LT", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     "),
+			"zh_TW", Utils.asList("&2&l&m     &r &2&l{quest} &r&2&l({quest_id}) &m     ")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_STARTED = new Text(
@@ -1085,7 +1181,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Iniciado : &a{date}"),
 			"zh_CN", Utils.asList("&7已开始 : &a{date}"),
 			"es_ES", Utils.asList("&7Comenzó : &a{date}"),
-			"lt_LT", Utils.asList("&7Pradėta : &a{date}")
+			"lt_LT", Utils.asList("&7Pradėta : &a{date}"),
+			"zh_TW", Utils.asList("&7已開始 : &a{date}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_STARTEDADMIN = new Text(
@@ -1118,7 +1215,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Líder : &a{leader}"),
 			"zh_CN", Utils.asList("&7队长 : &a{leader}"),
 			"es_ES", Utils.asList("&7Líder : &a{leader}"),
-			"lt_LT", Utils.asList("&7Lyderis : &a{leader}")
+			"lt_LT", Utils.asList("&7Lyderis : &a{leader}"),
+			"zh_TW", Utils.asList("&7隊長 : &a{leader}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_PLAYERS = new Text(
@@ -1129,7 +1227,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Jogadores : &a{players}"),
 			"zh_CN", Utils.asList("&7玩家 : &a{players}"),
 			"es_ES", Utils.asList("&7Jugadores : &a{players}"),
-			"lt_LT", Utils.asList("&7Žaidėjas : &a{players}")
+			"lt_LT", Utils.asList("&7Žaidėjas : &a{players}"),
+			"zh_TW", Utils.asList("&7隊員 : &a{players}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_FOLLOWEDPATH = new Text(
@@ -1140,7 +1239,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Caminho seguido : &a{followed_path}"),
 			"zh_CN", Utils.asList("&7跟随路径 : &a{followed_path}"),
 			"es_ES", Utils.asList("&7Siguiendo el camino : &a{followed_path}"),
-			"lt_LT", Utils.asList("&7Nueitas kelias : &a{followed_path}")
+			"lt_LT", Utils.asList("&7Nueitas kelias : &a{followed_path}"),
+			"zh_TW", Utils.asList("&7跟隨路徑 : &a{followed_path}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_BRANCHNAME = new Text(
@@ -1156,7 +1256,8 @@ public class QCLocale {
 			"en_US", "&a&l???",
 			"pt_BR", Utils.asList("&a&l???"),
 			"es_ES", Utils.asList("&a&l???"),
-			"lt_LT", Utils.asList("&a&l???")
+			"lt_LT", Utils.asList("&a&l???"),
+			"zh_TW", Utils.asList("&a&l???")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTSECRET = new Text(
@@ -1169,7 +1270,8 @@ public class QCLocale {
 			"en_US", "&2&l",
 			"pt_BR", Utils.asList("&2&l"),
 			"es_ES", Utils.asList("&2&l"),
-			"lt_LT", Utils.asList("&2&l")
+			"lt_LT", Utils.asList("&2&l"),
+			"zh_TW", Utils.asList("&2&l")
 			);
 
 	public static final Text MISC_QUESTCREATOR_STOPQUESTGUINAME = new Text(
@@ -1177,7 +1279,8 @@ public class QCLocale {
 			"en_US", "Stop quest",
 			"fr_FR", "Arrêter quête",
 			"es_ES", Utils.asList("Parar misión   "),
-			"lt_LT", Utils.asList("Nutraukta misija")
+			"lt_LT", Utils.asList("Nutraukta misija"),
+			"zh_TW", Utils.asList("停止任務")
 			);
 
 	// regular
@@ -1186,7 +1289,8 @@ public class QCLocale {
 			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
 			"pt_BR", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
 			"es_ES", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"lt_LT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
+			"lt_LT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
+			"zh_TW", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCE = new Text(
@@ -1195,7 +1299,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)"),
 			"zh_CN", Utils.asList("&a- &7{objective_detail_name} &7(&7距离 : &a{objective_detail_progress}&7)"),
 			"es_ES", Utils.asList("&a- &7{objective_detail_name} &7(&7distancia : &a{objective_detail_progress}&7)"),
-			"lt_LT", Utils.asList("&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)")
+			"lt_LT", Utils.asList("&a- &7{objective_detail_name} &7(&7distance : &a{objective_detail_progress}&7)"),
+			"zh_TW", Utils.asList("&a- &7{objective_detail_name} &7(&7直線距離: &a{objective_detail_progress}公尺&7)")
 			);
 
 	// scoreboard
@@ -1204,7 +1309,8 @@ public class QCLocale {
 			"en_US", "&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)",
 			"pt_BR", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"),
 			"es_ES", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"),
-			"lt_LT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)")
+			"lt_LT", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)"),
+			"zh_TW", Utils.asList("&a> &7{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCESCOREBOARD = new Text(
@@ -1212,16 +1318,14 @@ public class QCLocale {
 			"en_US", "&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)",
 			"pt_BR", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)"),
 			"es_ES", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)"),
-			"lt_LT", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)")
+			"lt_LT", Utils.asList("&a- &7{objective_detail_name} &7(&7dist. &a{objective_detail_progress}m&7)"),
+			"zh_TW", Utils.asList("&a- &7{objective_detail_name} &7(&7直線距離: &a{objective_detail_progress}公尺&7)")
 			);
 
 	// actionbar
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR = new Text(
 			"MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBAR", file,
-			"en_US", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
-			"pt_BR", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"es_ES", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"lt_LT", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
+			"en_US", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEACTIONBAR = new Text(
@@ -1232,7 +1336,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
 			"zh_CN", Utils.asList("&a{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
 			"es_ES", Utils.asList("&a{objective_detail_name} &7(distancia : &a{objective_detail_progress}m&7)"),
-			"lt_LT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
+			"lt_LT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"zh_TW", Utils.asList("&a- &7{objective_detail_name} &7(&7直線距離: &a{objective_detail_progress}公尺&7)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTACTIONBARSECRET = new Text(
@@ -1240,7 +1345,8 @@ public class QCLocale {
 			"en_US", "&a&l...",
 			"pt_BR", Utils.asList("&a&l..."),
 			"es_ES", Utils.asList("&a&l..."),
-			"lt_LT", Utils.asList("&a&l...")
+			"lt_LT", Utils.asList("&a&l..."),
+			"zh_TW", Utils.asList("&a&l...")
 			);
 
 	// bossbar
@@ -1249,7 +1355,8 @@ public class QCLocale {
 			"en_US", "&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7 - &a{objective_detail_percentage}%&7)",
 			"pt_BR", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
 			"es_ES", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
-			"lt_LT", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
+			"lt_LT", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7"),
+			"zh_TW", Utils.asList("&a{objective_detail_name} &7(&a{objective_detail_progress}&7/&a{objective_detail_goal}&7")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTDISTANCEBOSSBAR = new Text(
@@ -1260,7 +1367,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
 			"zh_CN", Utils.asList("&a{objective_detail_name} &7(距离 : &a{objective_detail_progress}m&7)"),
 			"es_ES", Utils.asList("&a{objective_detail_name} &7(distancia : &a{objective_detail_progress}m&7)"),
-			"lt_LT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)")
+			"lt_LT", Utils.asList("&a{objective_detail_name} &7(distance : &a{objective_detail_progress}m&7)"),
+			"zh_TW", Utils.asList("&a{objective_detail_name} &7(&7直線距離: &a{objective_detail_progress}公尺&7)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_QUESTDETAIL_OBJECTBOSSBARSECRET = new Text(
@@ -1268,7 +1376,8 @@ public class QCLocale {
 			"en_US", "&a&l...",
 			"pt_BR", Utils.asList("&a&l..."),
 			"es_ES", Utils.asList("&a&l..."),
-			"lt_LT", Utils.asList("&a&l...")
+			"lt_LT", Utils.asList("&a&l..."),
+			"zh_TW", Utils.asList("&a&l...")
 			);
 
 	// ----------------------------------------------------------------------
@@ -1279,7 +1388,8 @@ public class QCLocale {
 			"MISC_QUESTCREATOR_COOPQUESTDESC", file,
 			"en_US", Utils.asList("", "&6Coop quest (leader : &e{leader}&6)"),
 			"fr_FR", Utils.asList("", "&6Quête en coopération (leader : &e{leader}&6)"),
-			"es_ES", Utils.asList("", "&6Misión cooperativa (líder : &e{leader}&6)")
+			"es_ES", Utils.asList("", "&6Misión cooperativa (líder : &e{leader}&6)"),
+			"zh_TW", Utils.asList("", "&6目前正在進行組隊任務 (隊長 : &e{leader}&6)")
 			);
 
 	public static final Text MISC_QUESTCREATOR_JOINCLICKCHAT = new Text(
@@ -1287,7 +1397,8 @@ public class QCLocale {
 			"en_US", "&b&l [join]",
 			"fr_FR", "&b&l [rejoindre]",
 			"es_ES", Utils.asList("&b&l [Unirse]"),
-			"lt_LT", Utils.asList("&b&l [prisijungti]")
+			"lt_LT", Utils.asList("&b&l [prisijungti]"),
+			"zh_TW", Utils.asList("&f&l [點擊加入]")
 			);
 
 	public static final Text MISC_QUESTCREATOR_JOURNALITEM = new Text(
@@ -1298,7 +1409,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6&lDiário de missões"),
 			"zh_CN", Utils.asList("&6&l任务日志"),
 			"es_ES", Utils.asList("&6&lDiario de Misiones"),
-			"lt_LT", Utils.asList("&6&lMisijų žurnalas")
+			"lt_LT", Utils.asList("&6&lMisijų žurnalas"),
+			"zh_TW", Utils.asList("&6&l任務日誌")
 			);
 
 	public static final Text MISC_QUESTCREATOR_JOURNALITEMLORE = new Text(
@@ -1309,7 +1421,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7&oEste diário irá segui-lo", "&7&oatravés de suas aventuras."),
 			"zh_CN", Utils.asList("&7&o这本日志将", "&7&o跟随着你走过你的冒险旅程."),
 			"es_ES", Utils.asList("&7&o Este diario lo seguirá", "&7&oa través de sus aventuras"),
-			"lt_LT", Utils.asList("&7&oŠis žurnalas seks jus", "&7&oPer jūsų nuotykius.")
+			"lt_LT", Utils.asList("&7&oŠis žurnalas seks jus", "&7&oPer jūsų nuotykius."),
+			"zh_TW", Utils.asList("&7&o這本日誌將陪著你", "&7&o記錄著每一刻冒險時光。")
 			);
 
 	public static final Text MISC_QUESTCREATOR_SOUNDDESCRIBE = new Text(
@@ -1320,7 +1433,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("{sound}, volume {volume}, pitch {pitch}"),
 			"zh_CN", Utils.asList("{sound}, 音量: {volume}, 音高: {pitch}"),
 			"es_ES", Utils.asList("{sound}, volumen {volume}, tono {pitch}"),
-			"lt_LT", Utils.asList("{sound}, garsas {volume}, žingsnis {pitch}")
+			"lt_LT", Utils.asList("{sound}, garsas {volume}, žingsnis {pitch}"),
+			"zh_TW", Utils.asList("{sound}, 音量: {volume}, 音高: {pitch}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_CONDITIONCOUNT = new Text(
@@ -1331,7 +1445,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("{count} condition{plural}"),
 			"zh_CN", Utils.asList("{count} 条件{plural}"),
 			"es_ES", Utils.asList("{count} condición{plural}"),
-			"lt_LT", Utils.asList("{count} sąlyga{plural}")
+			"lt_LT", Utils.asList("{count} sąlyga{plural}"),
+			"zh_TW", Utils.asList("{count} 條件{plural}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_INFINITE = new Text(
@@ -1342,7 +1457,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("infinita"),
 			"zh_CN", Utils.asList("无限"),
 			"es_ES", Utils.asList("infinito"),
-			"lt_LT", Utils.asList("begalinis")
+			"lt_LT", Utils.asList("begalinis"),
+			"zh_TW", Utils.asList("無限")
 			);
 
 	public static final Text MISC_QUESTCREATOR_ITEMCOUNT = new Text(
@@ -1353,7 +1469,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("{count} item{plural}"),
 			"zh_CN", Utils.asList("{count}物品{plural}"),
 			"es_ES", Utils.asList("{count} item{plural}"),
-			"lt_LT", Utils.asList("{count} dainus{plural}")
+			"lt_LT", Utils.asList("{count} dainus{plural}"),
+			"zh_TW", Utils.asList("{count} 物品{plural}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_EFFECTCOUNT = new Text(
@@ -1364,7 +1481,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("{count} efeito{plural}"),
 			"zh_CN", Utils.asList("{count} 效果{plural}"),
 			"es_ES", Utils.asList("{count} efecto{plural}"),
-			"lt_LT", Utils.asList("{count} efektas{plural}")
+			"lt_LT", Utils.asList("{count} efektas{plural}"),
+			"zh_TW", Utils.asList("{count} 效果{plural}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_DYNMAPMARKERNAME = new Text(
@@ -1375,14 +1493,16 @@ public class QCLocale {
 			"pt_BR", Utils.asList("Missões"),
 			"zh_CN", Utils.asList("任务"),
 			"es_ES", Utils.asList("Misiones"),
-			"lt_LT", Utils.asList("Misijos")
+			"lt_LT", Utils.asList("Misijos"),
+			"zh_TW", Utils.asList("任務")
 			);
 
 	public static final Text MISC_QUESTCREATOR_DYNMAPMARKERQUESTNAME = new Text(
 			"MISC_QUESTCREATOR_DYNMAPMARKERQUESTNAME", file,
 			"en_US", "<span style=\"font-weight: 650;color: #FF8C00;\">Quest : {name}</span>",
 			"es_ES", Utils.asList("<span style=\"font-weight: 650;color: #FF8C00;\">Misión : {name}</span>"),
-			"lt_LT", Utils.asList("<span style=\"font-weight: 650;color: #FF8C00;\">Misija : {name}</span>")
+			"lt_LT", Utils.asList("<span style=\"font-weight: 650;color: #FF8C00;\">Misija : {name}</span>"),
+			"zh_TW", Utils.asList("<span style=\"font-weight: 650;color: #FF8C00;\"&9>任務 : {name}</span>")
 			);
 
 	public static final Text MISC_QUESTCREATOR_SCOREBOARDNAME = new Text(
@@ -1393,14 +1513,16 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&6Missão : &e{quest}"),
 			"zh_CN", Utils.asList("&6任务 : &e{quest}"),
 			"es_ES", Utils.asList("&6Misión : &e{quest}"),
-			"lt_LT", Utils.asList("&6Misija : &e{quest}")
+			"lt_LT", Utils.asList("&6Misija : &e{quest}"),
+			"zh_TW", Utils.asList("&6任務 : &e{quest}")
 			);
 
 	public static final Text MISC_QUESTCREATOR_SCOREBOARDBODY = new Text(
 			"MISC_QUESTCREATOR_SCOREBOARDBODY", file,
 			"en_US", Utils.asList("", "{detailed_progression}"),
 			"es_ES", Utils.asList("", "{detailed_progression}"),
-			"lt_LT", Utils.asList("", "{detailed_progression}")
+			"lt_LT", Utils.asList("", "{detailed_progression}"),
+			"zh_TW", Utils.asList("", "{detailed_progression}")
 			);
 
 	// ----------------------------------------------------------------------
@@ -1412,7 +1534,8 @@ public class QCLocale {
 			"en_US", "&aStart quest {quest}",
 			"fr_FR", "&aDémarrer la quête {quest}",
 			"es_ES", Utils.asList("&aComenzar misión"),
-			"lt_LT", Utils.asList("&aPradėti misiją {quest}")
+			"lt_LT", Utils.asList("&aPradėti misiją {quest}"),
+			"zh_TW", Utils.asList("&a確認")
 			);
 
 	public static final Text GUI_QUESTCREATOR_SELECTQUESTNAME = new Text(
@@ -1421,7 +1544,8 @@ public class QCLocale {
 			"fr_FR", "Sélectionnez une quête",
 			"pt_BR", Utils.asList("Selecionar a missão"),
 			"es_ES", Utils.asList("Seleccione una misión"),
-			"lt_LT", Utils.asList("Pasirinkti misiją")
+			"lt_LT", Utils.asList("Pasirinkti misiją"),
+			"zh_TW", Utils.asList("選擇一個任務")
 			);
 
 	public static final Text GUI_QUESTCREATOR_MODELSELECTNAME = new Text(
@@ -1432,7 +1556,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("Selecionar o modelo de missão"),
 			"zh_CN", Utils.asList("选择一个任务模型"),
 			"es_ES", Utils.asList("Seleccione un modelo de misión"),
-			"lt_LT", Utils.asList("Pasirinkti misijos modėlį")
+			"lt_LT", Utils.asList("Pasirinkti misijos modėlį"),
+			"zh_TW", Utils.asList("選擇一個任務模型")
 			);
 
 	public static final Text GUI_QUESTCREATOR_STOPSELECTNAME = new Text(
@@ -1443,7 +1568,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("Selecione uma missão para parar de um {player}"),
 			"zh_CN", Utils.asList("选择终止的{player}的任务"),
 			"es_ES", Utils.asList("Seleccione la misión a frenar de un {player}"),
-			"lt_LT", Utils.asList("Pasirinkite misiją kurią norite nutraukti žaidėjui {player}")
+			"lt_LT", Utils.asList("Pasirinkite misiją kurią norite nutraukti žaidėjui {player}"),
+			"zh_TW", Utils.asList("選擇一個任務停止，玩家:{player}")
 			);
 
 	public static final Text GUI_QUESTCREATOR_SETSELECTNAME = new Text(
@@ -1463,7 +1589,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("Selecione uma missão para redefinir{player}"),
 			"zh_CN", Utils.asList("选择重置{player}的任务"),
 			"es_ES", Utils.asList("Seleccione una misión para reiniciar para {player}"),
-			"lt_LT", Utils.asList("Pasirinkite misiją kurią norite nustatyti iš naujo žaidėjui {player}")
+			"lt_LT", Utils.asList("Pasirinkite misiją kurią norite nustatyti iš naujo žaidėjui {player}"),
+			"zh_TW", Utils.asList("選擇一個任務重設，玩家:{player}")
 			);
 
 	public static final Text GUI_QUESTCREATOR_SKIPSELECTNAME = new Text(
@@ -1474,7 +1601,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("Selecione uma missão para pular para {player}"),
 			"zh_CN", Utils.asList("选择跳过{player}的任务"),
 			"es_ES", Utils.asList("Seleccione una misión para saltearla para {player}"),
-			"lt_LT", Utils.asList("Pasirinkite misiją kuria norite praleisti žaidėjui {player}")
+			"lt_LT", Utils.asList("Pasirinkite misiją kuria norite praleisti žaidėjui {player}"),
+			"zh_TW", Utils.asList("選擇一個任務跳過，玩家:{player}")
 			);
 
 	public static final Text GUI_QUESTCREATOR_CONFIRMITEMCONFIRM = new Text(
@@ -1485,7 +1613,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&cConfirmar"),
 			"zh_CN", Utils.asList("&c确认"),
 			"es_ES", Utils.asList("&cConfirmar"),
-			"lt_LT", Utils.asList("&cPatvirtinti")
+			"lt_LT", Utils.asList("&cPatvirtinti"),
+			"zh_TW", Utils.asList("&c確認")
 			);
 
 	public static final Text GUI_QUESTCREATOR_CONFIRMITEMCONFIRMLORE = new Text(
@@ -1496,7 +1625,8 @@ public class QCLocale {
 			"pt_BR", Utils.asList("&7Clique aqui para &c{action}"),
 			"zh_CN", Utils.asList("&7点击这里来&c{action}"),
 			"es_ES", Utils.asList("&7Haga click para &c{action}"),
-			"lt_LT", Utils.asList("&7Spustelkite čia &c{action}")
+			"lt_LT", Utils.asList("&7Spustelkite čia &c{action}"),
+			"zh_TW", Utils.asList("&7點擊這裡 &c{action}")
 			);
 
 }

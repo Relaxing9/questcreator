@@ -226,46 +226,7 @@ public class CPLocation extends ContainerParseable {
 	}
 
 	public boolean isValid(Player player, Player parser) {
-		// invalid
-		if (player == null || parser == null || !isValid()) {
-			return false;
-		}
-		// empty
-		if (isEmpty()) {
-			return true;
-		}
-		// world
-		if (isWorld()) {
-			return player.getWorld().getName().equalsIgnoreCase(getWorld(player).getName());
-		}
-		// base
-		if (isBase()) {
-			double distance = Utils.distance(player.getLocation(), getBase(player));
-			return distance < 0D ? false : distance < 3D;
-		}
-		// base with near
-		if (isBaseWithNear()) {
-			Location base = getBase(player);
-			Double near = getNear(player);
-			double distance = Utils.distance(player.getLocation(), base);
-			return distance >= 0D && distance <= near;
-		}
-		// base with away
-		if (isBaseWithAway()) {
-			return Utils.distance(player.getLocation(), getBase(player)) >= getAway(player);
-		}
-		// base with extra bound
-		if (isBaseWithBound()) {
-			return Utils.isLocInArea(player.getLocation(), getBase(player), getBound(player));
-		}
-		// worldguard region
-		if (isWorldGuardRegion() && QuestCreator.inst().getIntegrationWorldGuard() != null) {
-			World world = getWorld(player);
-			return world.getName().equals(player.getWorld().getName())
-					&& QuestCreator.inst().getIntegrationWorldGuard().isLocInRegion(player.getLocation(), world, getWorldguardRegion(player));
-		}
-		// unknown
-		return false;
+		return isValid(player.getLocation(), player, parser);
 	}
 
 	public boolean isValid(Location location, Player player, Player parser) {
@@ -287,8 +248,8 @@ public class CPLocation extends ContainerParseable {
 		}
 		// base
 		if (isBase()) {
-			double distance = Utils.distance(location, getBase(parser));
-			return distance < 0D ? false : distance < 3D;
+			Location base = getBase(parser);
+			return !location.getWorld().equals(base.getWorld()) ? false : (coordEqualsForBases ? Utils.coordsEquals(location, base) : Utils.distance(location, base) < 2D);
 		}
 		// base with near
 		if (isBaseWithNear()) {
@@ -313,7 +274,7 @@ public class CPLocation extends ContainerParseable {
 		// player relative base
 		if (isPlayerRelativeBase() && player != null) {
 			Location relativeBase = getPlayerRelativeBase().getParsedValue(player, parser);
-			return coordEqualsForBases ? Utils.coordsEquals(location, relativeBase) : Utils.distance(location, relativeBase) < 3D;
+			return !location.getWorld().equals(relativeBase.getWorld()) ? false : (coordEqualsForBases ? Utils.coordsEquals(location, relativeBase) : Utils.distance(location, relativeBase) < 2D);
 		}
 		// unknown
 		return false;

@@ -13,11 +13,11 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
@@ -60,14 +60,14 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		// progress conditions
 		if (!checkAndTakeProgressConditions(quest)) {
-			return CallResult.NONE;
+			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
 		Player leader = quest.getLeader().toPlayer();
@@ -85,7 +85,7 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 			QuestCreator.inst().error("Could not give MMOItems item " + itemId + " (type : " + itemType + ")");
 		}
 		progress.setCurrent(1D);
-		return CallResult.COMPLETE;
+		return BranchProgressAttemptResult.COMPLETE;
 	}
 
 	private static void give(Player player, ItemStack item) {
@@ -94,7 +94,7 @@ public class ObjectServerMMOItemsItemGive extends TimerObject {
 		int count = item.getAmount();
 		for (int slot = 0; slot < player.getInventory().getSize() && count > 0; slot++) {
 			ItemStack slotItem = player.getInventory().getItem(slot);
-			if (slotItem == null || Mat.from(slotItem).isAir()) {
+			if (slotItem == null || Mat.fromItem(slotItem).isAir()) {
 				int newSlotCount = count;
 				if (newSlotCount > item.getMaxStackSize()) {
 					count = newSlotCount - item.getMaxStackSize();

@@ -14,7 +14,7 @@ public class BlockBreakEventsAutoSell implements Listener {
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void event(DropsToInventoryEvent event) {
 		BlockBreakEvent ev = new BlockBreakEvent(event.getBlock(), event.getPlayer());
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(ev, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(ev, event.getPlayer(), null);
 	}
 
 }

@@ -13,17 +13,17 @@ public class EventsSkillAPI implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PlayerExperienceGainEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayerData().getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayerData().getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PlayerCastSkillEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayer(), null);
 	}
 
 	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
 	public void event(PlayerSkillUpgradeEvent event) {
-		QuestCreator.inst().getQuestManager().checkPlayerEvent(event, event.getPlayerData().getPlayer());
+		QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, event.getPlayerData().getPlayer(), null);
 	}
 
 }

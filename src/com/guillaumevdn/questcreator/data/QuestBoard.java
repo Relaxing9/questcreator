@@ -6,12 +6,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
-
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
@@ -21,12 +21,12 @@ import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.group.Group;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 
 public class QuestBoard extends DataBoard<Quest> {
 
 	// fields
 	private Map<UUID, Quest> activeQuests = new HashMap<UUID, Quest>();
-	private BukkitTask saveTask = null;
 
 	// methods
 	/**
@@ -189,49 +189,54 @@ public class QuestBoard extends DataBoard<Quest> {
 		return false;
 	}
 
-	// data
-	public void enable() {
-		this.saveTask = new BukkitRunnable() {
-			@Override
-			public void run() {
-				List<Quest> push = new ArrayList<Quest>();
-				for (Quest quest : activeQuests.values()) {
-					if (!quest.isPaused()) {
-						push.add(quest);
-					}
+	public void cleanDuplicates() {
+		// get leaders of quests
+		LinkedHashSet<UserInfo> users = new LinkedHashSet<UserInfo>();
+		for (Quest quest : activeQuests.values()) {
+			users.add(quest.getLeader());
+		}
+		// check all leaders
+		Set<Quest> toRemove = new HashSet<Quest>();
+		for (UserInfo user : users) {
+			Set<String> models = new HashSet<String>();
+			for (Quest quest : getElements(user)) {
+				if (!models.add(quest.getModelId())) {
+					toRemove.add(quest);
 				}
-				pushAsync(push);
 			}
-		}.runTaskTimer(getDataManager().getPlugin(), 1200L, 1200L);
-	}
-
-	public void disable() {
-		if (saveTask != null) {
-			saveTask.cancel();
+		}
+		// remove quests
+		if (!toRemove.isEmpty()) {
+			for (Quest quest : toRemove) {
+				activeQuests.remove(quest.getUniqueId());
+				QuestCreator.inst().pluginLog(quest, null, null, null, null, "This quest is considered duplicated for leader and was stopped");
+			}
+			deleteAsync(toRemove);
 		}
 	}
 
+	// data
 	@Override
 	public QCDataManager getDataManager() {
 		return QuestCreator.inst().getData();
 	}
 
-	private List<UserInfo> worthwhileQuestsUsers = null;
+	private Set<UserInfo> worthwhileQuestsUsers = new HashSet<UserInfo>();
 	public void pullAsync(List<UserInfo> forUsers, final Callback callback) {
-		worthwhileQuestsUsers = forUsers;
-		QuestCreator.inst().pluginLog(null, null, null, null, null, "Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
+		worthwhileQuestsUsers.addAll(forUsers);
+		QuestCreator.inst().pluginLog(null, null, null, null, null, "{QUEST-LOAD} Pulling quest board for users " + Utils.asNiceString(UserInfo.getPlayerNames(forUsers), true));
 		pullAsync(callback);
 	}
 
 	@Override
-	protected final File getJsonFile(Quest element) {
+	public final File getJsonFile(Quest element) {
 		return new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/" + element.getUniqueId().toString() + ".json");
 	}
 
 	@Override
 	protected final void jsonPull() {
-		if (worthwhileQuestsUsers == null) {
-			throw new UnsupportedOperationException("can't pull the whole quest board");
+		if (worthwhileQuestsUsers.isEmpty()) {
+			return;
 		}
 		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/");
 		if (root.exists() && root.isDirectory()) {
@@ -258,7 +263,7 @@ public class QuestBoard extends DataBoard<Quest> {
 					// set as active
 					else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
 						activeQuests.put(uuid, quest);
-						QuestCreator.inst().pluginLog(null, null, null, null, null, "Pulled quest " + quest.getUniqueId().toString() + ", users " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
+						QuestCreator.inst().pluginLog(null, null, null, null, null, "{QUEST-LOAD} Pulled quest " + quest.getUniqueId().toString() + ", users : " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
 					}
 				}
 			}
@@ -268,6 +273,7 @@ public class QuestBoard extends DataBoard<Quest> {
 				QuestCreator.inst().warning("Cleaned " + toDelete.size() + " quest" + Utils.getPlural(toDelete.size()) + " with invalid model" + Utils.getPlural(cleanModels.size()) + " : " + Utils.asNiceString(cleanModels, true));
 			}
 		}
+		worthwhileQuestsUsers.clear();
 	}
 
 	@Override
@@ -280,7 +286,7 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	// MySQL
 	@Override
-	protected final String getMySQLTable() {
+	public final String getMySQLTable() {
 		return "questcreator_quests_v5";
 	}
 
@@ -295,7 +301,7 @@ public class QuestBoard extends DataBoard<Quest> {
 
 	@Override
 	protected final void mysqlPull() throws SQLException {
-		if (worthwhileQuestsUsers == null) {
+		if (worthwhileQuestsUsers.isEmpty()) {
 			throw new UnsupportedOperationException("can't pull the whole quest board");
 		}
 		List<String> cleanModels = new ArrayList<String>();
@@ -317,6 +323,7 @@ public class QuestBoard extends DataBoard<Quest> {
 				activeQuests.put(uuid, quest);
 			}
 		}
+		worthwhileQuestsUsers.clear();
 		// delete and log
 		if (!toDelete.isEmpty()) {
 			deleteAsync(toDelete);

@@ -12,15 +12,15 @@ import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
-import com.guillaumevdn.questcreator.data.BranchProgression;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.module.CallResult;
+import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.Goto;
 import com.guillaumevdn.questcreator.module.condition.type.ConditionQuestWentthroughObject;
 import com.guillaumevdn.questcreator.module.model.Branch;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.object.TimerObject;
+import com.guillaumevdn.questcreator.module.quest.ActiveBranch;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.parseable.primitive.PPGoto;
 
 public class ObjectRandom extends TimerObject {
@@ -51,11 +51,11 @@ public class ObjectRandom extends TimerObject {
 
 	// methods
 	@Override
-	public void initialize(Quest quest, BranchProgression activeBranch, ObjectProgression progress) {
+	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
 	}
 
 	@Override
-	public CallResult checkProgress(Quest quest, BranchProgression activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
+	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
 		Player leader = quest.getLeader().toPlayer();
 		List<String> setting = getRandom(leader);
 		if (setting != null) {
@@ -105,11 +105,11 @@ public class ObjectRandom extends TimerObject {
 			if (selectedGoto != null) {
 				activeBranch.getActiveObject().setCustomGoto(selectedGoto);
 				progress.setCurrent(1D);
-				return CallResult.COMPLETE;
+				return BranchProgressAttemptResult.COMPLETE;
 			}			
 		}
 		// none
-		return CallResult.NONE;
+		return BranchProgressAttemptResult.NONE;
 	}
 
 }

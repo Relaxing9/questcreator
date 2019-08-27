@@ -8,9 +8,9 @@ import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.questcreator.QCEditorLocale;
-import com.guillaumevdn.questcreator.data.Quest;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.condition.ConditionType;
+import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.util.parseable.container.CPLocation;
 
 public class ConditionLocation extends Condition {
@@ -30,7 +30,7 @@ public class ConditionLocation extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
-		return isValid(player, parser, quest);
+		return location.isValid(player, parser);
 	}
 
 	@Override

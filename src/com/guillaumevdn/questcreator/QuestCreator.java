@@ -51,11 +51,8 @@ import com.guillaumevdn.questcreator.commands.ArgStats;
 import com.guillaumevdn.questcreator.commands.ArgStop;
 import com.guillaumevdn.questcreator.commands.ArgSystem;
 import com.guillaumevdn.questcreator.commands.ArgVariable;
-import com.guillaumevdn.questcreator.data.ObjectProgression;
 import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
-import com.guillaumevdn.questcreator.data.Quest;
-import com.guillaumevdn.questcreator.data.Quest.PauseResult;
 import com.guillaumevdn.questcreator.integration.autosell.AutoSellIntegration;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
@@ -95,7 +92,10 @@ import com.guillaumevdn.questcreator.module.ModuleManager;
 import com.guillaumevdn.questcreator.module.model.Model;
 import com.guillaumevdn.questcreator.module.object.QObjectType;
 import com.guillaumevdn.questcreator.module.pool.Pool;
-import com.guillaumevdn.questcreator.quest.QuestManager;
+import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
+import com.guillaumevdn.questcreator.module.quest.Quest;
+import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
+import com.guillaumevdn.questcreator.module.quest.QuestManager;
 import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
 import com.guillaumevdn.questcreator.task.CameraModeTask;
 import com.guillaumevdn.questcreator.task.CitizensGoalsCleanupTask;
@@ -112,7 +112,7 @@ import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.JournalUtils;
 
-// TODO : later for NPCs, particles patterns (such as GParticles)
+// TODO : later for NPCs, particles patterns (such as SupremeShops)
 // TODO : when it's not a player action and the progress is only 1 and we're in the GUI, don't display 0/1 somehow (add option in locale)
 // TODO : editor : allow ids edition (for objects and branches as well, and for quests)
 // TODO : object 'SERVER_STRUCTURE_PASTE' (command /qc savestructure --id [id] --saveair, to structure files)
@@ -272,11 +272,11 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationMythicMobs(MythicMobsIntegration integrationMythicMobs) {
 		this.integrationMythicMobs = integrationMythicMobs;
 	}
-	
+
 	public NuVotifierIntegration getIntegrationNuVotifier() {
 		return integrationNuVotifier;
 	}
-	
+
 	public void setIntegrationNuVotifier(NuVotifierIntegration integrationNuVotifier) {
 		this.integrationNuVotifier = integrationNuVotifier;
 	}
@@ -320,11 +320,11 @@ public class QuestCreator extends GPlugin {
 	public void setIntegrationSkillAPI(SkillAPIIntegration integrationSkillAPI) {
 		this.integrationSkillAPI = integrationSkillAPI;
 	}
-	
+
 	public VotingPluginIntegration getIntegrationVotingPlugin() {
 		return integrationVotingPlugin;
 	}
-	
+
 	public void setIntegrationVotingPlugin(VotingPluginIntegration integrationVotingPlugin) {
 		this.integrationVotingPlugin = integrationVotingPlugin;
 	}
@@ -422,6 +422,12 @@ public class QuestCreator extends GPlugin {
 			.setPrettyPrinting()
 			.create();
 
+	public static final Gson UNPRETTY_GSON = Utils.createGsonBuilder()
+			.registerTypeAdapter(QObjectType.class, new AdapterQuestObjectType())
+			.registerTypeAdapter(ObjectProgression.class, new AdapterObjectProgression())
+			.registerTypeAdapter(FollowedObjectData.class, new AdapterFollowedObjectData())
+			.create();
+
 	// managers
 	private ModuleManager modelManager = null;
 	private QuestManager questManager = null;
@@ -429,6 +435,7 @@ public class QuestCreator extends GPlugin {
 
 	// misc
 	private boolean pluginLog = false;
+	private boolean consolePluginLog = false;
 	private boolean concurrentQuestsProgression = true;
 	private long cameraModeRefreshTicks = 5L;
 	private boolean cameraModeLockView = false;
@@ -498,18 +505,22 @@ public class QuestCreator extends GPlugin {
 		}
 		try {
 			// build line
-			String line = "[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] ";
+			String line = "";
 			if (quest != null) {
 				int coop = quest.getCoopUsers().size();
 				line += "{QUEST " + quest.getModelId() + "} {LEADER " + quest.getLeader().toOfflinePlayer().getName() + "} " + (coop > 0 ? " {COOP " + coop + "} " : "");
 			}
-			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "} ";
+			line += message + " ";
 			if (branchId != null) line += "{BRANCH " + branchId + "} ";
+			if (forIndividual != null && !forIndividual.isEmpty()) line += "{" + forIndividual + "} ";
 			if (objectId != null) line += "{OBJECT " + objectId + "} ";
 			if (poolId != null) line += "{POOL " + poolId + "} ";
-			line += "-> " + message;
-			// add line
-			toLog.add( line);
+			// add line with timestamp in file
+			toLog.add("[" + logFileDateFormat.format(GCore.inst().getCalendarInstance().getTime()) + "] " + line);
+			// log in console
+			if (consolePluginLog) {
+				debug(line);
+			}
 		} catch (Exception exception) {
 			exception.printStackTrace();
 			error("Couldn't log '" + message + "'");
@@ -638,6 +649,7 @@ public class QuestCreator extends GPlugin {
 
 		// settings
 		pluginLog = getConfiguration().getBoolean("detailed_debug_informations", false);
+		consolePluginLog = getConfiguration().getBoolean("console_detailed_debug_informations", false);
 		concurrentQuestsProgression = getConfiguration().getBoolean("allow_concurrent_quests_progression", true);
 		maxConcurrentQuestsPerPlayer = getConfiguration().getInt("max_active_quests_player", 1);
 		cameraModeLockView = getConfiguration().getBoolean("camera_mode_lock_view", false);
@@ -765,7 +777,7 @@ public class QuestCreator extends GPlugin {
 	}
 
 	private void delayedActivation() {
-		// Placeholder parsers
+		// register placeholders parsers
 		PlaceholderParser.register("questcreator_variables", new SimplePlaceholderParser(100, '{', '}', Utils.asList("§7QC variables : §8{variable:VARIABLE}")) {
 			@Override
 			protected String parsePlaceholders(Player player, String placeholderContent) {
@@ -818,7 +830,13 @@ public class QuestCreator extends GPlugin {
 					public void run() {
 						savePluginLog();
 					}
-				}.runTaskTimer(this, 20L, 20L)
+				}.runTaskTimer(this, 20L, 20L),
+				new BukkitRunnable() {
+					@Override
+					public void run() {
+						saveNeededData(true);
+					}
+				}.runTaskTimerAsynchronously(this, 20L * 30L, 20L * 30L)
 				));
 
 		// events
@@ -902,6 +920,21 @@ public class QuestCreator extends GPlugin {
 			}
 			getData().getQuests().push(false, toSave);
 			getData().getQuests().delete(false, toDelete);
+		}
+		// save data
+		saveNeededData(false);
+	}
+
+	// ----------------------------------------------------------------------
+	// data
+	// ----------------------------------------------------------------------
+
+	public void saveNeededData(boolean withQuests) {
+		// save disk board
+		dataManager.getBoard().saveIfNeeded();
+		// save quests
+		if (withQuests) {
+			dataManager.getQuests().pushAsync(Utils.asList(dataManager.getQuests().getAll().values()));// push them all because in the push method of Quest we check if it must be saved
 		}
 	}
 

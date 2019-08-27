@@ -23,9 +23,8 @@ public abstract class ModelSelectGUI extends GUI {
 		for (final Model model : models) {
 			setRegularItem(new ClickeableItem(new ItemData("quest_" + model.getId(), -1, Mat.WRITABLE_BOOK, 1, "§6" + model.getId(), null)) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					onSelect(model);
-					return true;
 				}
 			});
 		}

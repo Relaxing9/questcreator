@@ -24,11 +24,11 @@ public class ArgMenu extends CommandArgument {
 
 	@Override
 	public void perform(CommandCall call) {
-		CommandSender sender = call.getSenderAsPlayer();
+		CommandSender sender = call.getSender();
 		Player target = paramPlayer.getPlayer(call, true);
 		if (target != null) {
 			boolean self = sender.getName().equalsIgnoreCase(target.getName());
-			String id = paramMenu.has(call) ? paramMenu.getString(call) : QuestCreator.inst().getConfiguration().getString("gui.main_gui", "gui.main_gui");
+			String id = paramMenu.has(call) ? paramMenu.getString(call) : QuestCreator.inst().getConfiguration().getString("gui.main_gui", "main_gui");
 			if (id != null) {
 				// open
 				QGui gui = QuestCreator.inst().getModuleManager().getGui(id);
