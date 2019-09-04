@@ -51,7 +51,7 @@ public class QCUser extends DataElement {
 	private Map<String, Long> questCooldownEnd = new HashMap<String, Long>();
 	private Map<String, String> variables = new HashMap<String, String>();
 	private List<JournalEntry> journal = new ArrayList<JournalEntry>();
-	private Boolean journalToggle = false, scoreboardToggle = true;
+	private Boolean journalToggle = false, scoreboardToggle = true, actionbarToggle = true, bossbarToggle = true;
 	private Map<String, PoolData> poolData = new HashMap<String, PoolData>();
 
 	QCUser(UserInfo user) {
@@ -354,6 +354,24 @@ public class QCUser extends DataElement {
 		this.scoreboardToggle = scoreboardToggle;
 		pushAsync();
 	}
+	
+	public boolean isActionbarToggle() {
+		return actionbarToggle;
+	}
+	
+	public void setActionbarToggle(boolean actionbarToggle) {
+		this.actionbarToggle = actionbarToggle;
+		pushAsync();
+	}
+	
+	public boolean isBossbarToggle() {
+		return bossbarToggle;
+	}
+	
+	public void setBossbarToggle(boolean bossbarToggle) {
+		this.bossbarToggle = bossbarToggle;
+		pushAsync();
+	}
 
 	public Map<String, PoolData> getPoolData() {
 		return Collections.unmodifiableMap(poolData);
@@ -412,7 +430,7 @@ public class QCUser extends DataElement {
 		private final Map<String, Long> questCooldownEnd;
 		private final Map<String, String> variables;
 		private final List<JournalEntry> journal;
-		private final Boolean journalToggle, scoreboardToggle;
+		private final Boolean journalToggle, scoreboardToggle, actionbarToggle, bossbarToggle;
 		private final Map<String, PoolData> poolData;
 		private JsonData(QCUser user) {
 			this.questHistory = user.questHistory;
@@ -421,6 +439,8 @@ public class QCUser extends DataElement {
 			this.journal = user.journal;
 			this.journalToggle = user.journalToggle;
 			this.scoreboardToggle = user.scoreboardToggle;
+			this.actionbarToggle = user.actionbarToggle;
+			this.bossbarToggle = user.bossbarToggle;
 			this.poolData = user.poolData;
 		}
 	}
@@ -440,6 +460,8 @@ public class QCUser extends DataElement {
 		this.journal.addAll(data.journal);
 		this.journalToggle = data.journalToggle;
 		if (data.scoreboardToggle != null) this.scoreboardToggle = data.scoreboardToggle;
+		if (data.actionbarToggle != null) this.actionbarToggle = data.actionbarToggle;
+		if (data.bossbarToggle != null) this.bossbarToggle = data.bossbarToggle;
 		if (data.poolData != null) this.poolData.putAll(data.poolData);
 	}
 

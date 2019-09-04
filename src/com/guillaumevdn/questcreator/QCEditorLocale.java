@@ -1040,6 +1040,24 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7參數名")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDTAGNAMELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDTAGNAMELORE", QCLocale.file,
+			"en_US", Utils.asList("&7Name of scoreboard tag"),
+			"fr_FR", Utils.asList("&7Nom du tag de scoreboard")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDOBJECTIVENAMELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDOBJECTIVENAMELORE", QCLocale.file,
+			"en_US", Utils.asList("&7Name of scoreboard objective"),
+			"fr_FR", Utils.asList("&7Nom de l'objectif du scoreboard")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDOBJECTIVESCORENAMELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_CONDITION_SCOREBOARDOBJECTIVESCORENAMELORE", QCLocale.file,
+			"en_US", Utils.asList("&7Name of scoreboard objective score"),
+			"fr_FR", Utils.asList("&7Nom du score de l'objectif du scoreboard")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_CONDITION_VALUELORE", QCLocale.file,
 			"en_US", Utils.asList("&7Value of variable"),
@@ -2647,6 +2665,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7需擊殺的玩家名")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_POINTSCATEGORYLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_POINTSCATEGORYLORE", QCLocale.file,
+			"en_US", Utils.asList("&7The points category to modify (like a variable)"),
+			"fr_FR", Utils.asList("&7La catégorie de points à modifier (comme une variable)")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_VARIABLELORE", QCLocale.file,
 			"en_US", Utils.asList("&7The variable to modify"),
@@ -2723,6 +2747,12 @@ public class QCEditorLocale {
 			"es_ES", Utils.asList("&7Debería restringirse el PVE de los mobs generados", "&7durante la misión a los jugadores que la están realizando"),
 			"lt_LT", Utils.asList("&7Ar apriboti atliekant šią užduotį", "&7Tarp sugeneruoto monstro ir žaidėjo PvE"),
 			"zh_TW", Utils.asList("&7是否限制玩家在這個任務中", "&7對自然生成怪物的PvE")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_QUESTLIMITEDMOBMUSTBELORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_QUESTLIMITEDMOBMUSTBELORE", QCLocale.file,
+			"en_US", Utils.asList("&7Should the mob must be linked to this quest"),
+			"fr_FR", Utils.asList("&7Est-ce que le mob doit être lié à cette quête")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_LIGHTNINGDAMAGELORE = new Text(
@@ -3196,6 +3226,18 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7DungeonsXL副本名稱")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ADVANCEDMOBARENAARENAIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_ADVANCEDMOBARENAARENAIDLORE", QCLocale.file,
+			"en_US", Utils.asList("&7ID of AdvancedMobArena arena"),
+			"fr_FR", Utils.asList("&7Id de l'arène AdvancedMobArena")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_ADVANCEDMOBARENAWAVEIDLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_ADVANCEDMOBARENAWAVEIDLORE", QCLocale.file,
+			"en_US", Utils.asList("&7ID of AdvancedMobArena wave"),
+			"fr_FR", Utils.asList("&7Id de la vague AdvancedMobArena")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBNAMELORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBNAMELORE", QCLocale.file,
 			"en_US", Utils.asList("&7Name of MythicMob mob"),
@@ -3218,6 +3260,12 @@ public class QCEditorLocale {
 			"es_ES", Utils.asList("&7Id del mob de MythicMobs, dependiendo de &6mob_id_method"),
 			"lt_LT", Utils.asList("&7ID/Pavadinimas MythicMob monstro, priklausomai nuo &6mob_id_method"),
 			"zh_TW", Utils.asList("&7Mythicmob怪物ID名稱，取決於 &6mob_id_method")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBSIGNALLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBSIGNALLORE", QCLocale.file,
+			"en_US", Utils.asList("&7Signal to send"),
+			"fr_FR", Utils.asList("&7Signal à envoyer")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_MAGICMOBIDLORE = new Text(
@@ -3368,6 +3416,12 @@ public class QCEditorLocale {
 			"es_ES", Utils.asList("&7Un mensaje de error mostrado", "&7 cuando el jugador no tiene items"),
 			"lt_LT", Utils.asList("&7Klaidos pranešimas rodomas, kai", "&7 kai žaidėjas neturi daiktų."),
 			"zh_TW", Utils.asList("&7當玩家沒有這個物品時", "&7系統顯示的錯誤訊息")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_BLOCKSTATES = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_BLOCKSTATES", QCLocale.file,
+			"en_US", Utils.asList("&7A list of states for this block"),
+			"fr_FR", Utils.asList("&7Une liste d'états pour ce bloc")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_NPCIDLORE = new Text(

@@ -19,7 +19,7 @@ public class LPPoolQuest extends ListParseable<PoolQuest> {
 	@Override
 	public PoolQuest createElement(String elementId) {
 		// create data
-		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId, getLastData().isSilent());
 		// create
 		PoolQuest element = new PoolQuest(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
 		// load, add and return

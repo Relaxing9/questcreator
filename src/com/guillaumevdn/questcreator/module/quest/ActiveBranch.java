@@ -20,6 +20,7 @@ import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.api.QuestDivergePhysicalEvent;
 import com.guillaumevdn.questcreator.api.QuestObjectCompleteEvent;
+import com.guillaumevdn.questcreator.data.QCUser;
 import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
 import com.guillaumevdn.questcreator.module.ForbiddenActionType;
 import com.guillaumevdn.questcreator.module.Goto;
@@ -202,11 +203,21 @@ public class ActiveBranch {
 						bossbar = Utils.format(bossbar.replace("{time}", Utils.formatDurationSeconds(limit)));
 						if (individual != null) {
 							Player pl = individual.toPlayer();
-							if (pl != null) {
+							QCUser user = pl == null ? null : QCUser.get(pl);
+							if (user != null && user.isBossbarToggle()) {
 								BossBarCompat.sendBossbar(Utils.asList(pl), bossbar, 5, 100);
 							}
 						} else {
-							BossBarCompat.sendBossbar(UserInfo.getOnlinePlayers(quest.getUsers()), bossbar, 5, 100);
+							List<Player> players = new ArrayList<>();
+							for (Player pl : UserInfo.getOnlinePlayers(quest.getUsers())) {
+								QCUser user = QCUser.get(pl);
+								if (user != null && user.isBossbarToggle()) {
+									players.add(pl);
+								}
+							}
+							if (!players.isEmpty()) {
+								BossBarCompat.sendBossbar(players, bossbar, 5, 100);
+							}
 						}
 					}
 					// title

@@ -20,11 +20,13 @@ public class QuestAwaiting {
 	private Player leader;
 	private List<Player> coopPlayers = new ArrayList<Player>();
 	private StartCause startCause;
+	private boolean alreadyQueued;
 
-	public QuestAwaiting(Model model, Player leader, StartCause startCause) {
+	public QuestAwaiting(Model model, Player leader, StartCause startCause, boolean alreadyQueued) {
 		this.model = model;
 		this.leader = leader;
 		this.startCause = startCause;
+		this.alreadyQueued = alreadyQueued;
 	}
 
 	// get
@@ -66,6 +68,10 @@ public class QuestAwaiting {
 			}
 		}
 		return false;
+	}
+	
+	public boolean hasAlreadyQueued() {
+		return alreadyQueued;
 	}
 
 	// methods

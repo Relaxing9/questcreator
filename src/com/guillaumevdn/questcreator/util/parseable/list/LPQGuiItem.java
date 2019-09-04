@@ -19,7 +19,7 @@ public class LPQGuiItem extends ListParseable<QGuiItem> {
 	@Override
 	public QGuiItem createElement(String elementId) {
 		// create data
-		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId, getLastData().isSilent());
 		// create
 		QGuiItem element = new QGuiItem(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
 		// load, add and return

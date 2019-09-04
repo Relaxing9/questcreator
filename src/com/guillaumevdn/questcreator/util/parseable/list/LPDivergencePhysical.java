@@ -19,7 +19,7 @@ public class LPDivergencePhysical extends ListParseable<DivergencePhysical> {
 	@Override
 	public DivergencePhysical createElement(String elementId) {
 		// create data
-		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId);
+		ConfigData data = new ConfigData(getLastData().getPlugin(), getLastData().getSuperId(), getLastData().getConfig(), getLastData().getPath().isEmpty() ? elementId : getLastData().getPath() + "." + elementId, getLastData().isSilent());
 		// create
 		DivergencePhysical element = new DivergencePhysical(elementId, this, false, -1, getEditorIcon(), getEditorDescription());
 		// load, add and return

@@ -37,6 +37,18 @@ public class QuestQueue extends DataSingleton {
 		return Collections.unmodifiableMap(copy);
 	}
 
+	public List<QuestAwaitingQueue> getAll(UserInfo user) {
+		List<QuestAwaitingQueue> result = new ArrayList<>();
+		queue.values().forEach(modelQueue -> {
+			modelQueue.forEach(queue -> {
+				if (queue.hasPlayer(user)) {
+					result.add(queue);
+				}
+			});
+		});
+		return result;
+	}
+
 	public List<QuestAwaitingQueue> get(String model) {
 		return queue.containsKey(model) ? Collections.unmodifiableList(queue.get(model)) : new ArrayList<QuestAwaitingQueue>();
 	}
@@ -53,7 +65,7 @@ public class QuestQueue extends DataSingleton {
 		return null;
 	}
 
-	public void add(QuestAwaitingQueue awaiting) {
+	public void addQueue(QuestAwaitingQueue awaiting) {
 		if (queue.containsKey(awaiting.getModel())) {
 			queue.get(awaiting.getModel()).add(awaiting);
 		} else {
@@ -62,10 +74,44 @@ public class QuestQueue extends DataSingleton {
 		pushAsync(awaiting);
 	}
 
-	public void remove(QuestAwaitingQueue awaiting) {
+	public void removeQueue(QuestAwaitingQueue awaiting) {
 		if (queue.containsKey(awaiting.getModel()) && queue.get(awaiting.getModel()).contains(awaiting)) {
-			queue.get(awaiting.getModel()).remove(awaiting);
-			deleteAsync(awaiting);
+			removePlayersFromQueues(awaiting.getModel(), awaiting.getAllPlayers());
+		}
+	}
+
+	public void removePlayersFromQueues(String modelId, Collection<UserInfo> users) {
+		// check queue for this quest
+		List<QuestAwaitingQueue> queue = this.queue.get(modelId);
+		if (queue != null) {
+			List<QuestAwaitingQueue> toPush = new ArrayList<>(), toDelete = new ArrayList<>();
+			queues:for (QuestAwaitingQueue awaiting : queue) {
+				// check players
+				for (UserInfo user : users) {
+					if (user.equals(awaiting.getLeader())) {
+						toDelete.add(awaiting);
+						continue queues;
+					} else if (awaiting.getCoopPlayers().remove(user)) {
+						toPush.add(awaiting);
+						continue queues;
+					}
+				}
+			}
+			// push and delete
+			if (!toDelete.isEmpty()) {
+				queue.removeAll(toDelete);
+				deleteAsync(toDelete);
+				// notify others
+				Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
+				for (int priority = 1; priority <= queue.size(); priority++) {
+					QuestAwaitingQueue awaiting = queue.get(priority - 1);
+					awaiting.setPriority(priority);
+					QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", model == null ? modelId : model.getName(awaiting.getLeader().toPlayer()), "{queue_place}", priority, "{queue_size}", queue.size());
+				}
+			}
+			if (!toPush.isEmpty()) {
+				pushAsync(toPush);
+			}
 		}
 	}
 
@@ -74,34 +120,42 @@ public class QuestQueue extends DataSingleton {
 	 */
 	public void startQuestQueues() {
 		for (String modelId : Utils.asList(queue.keySet())) {
-			// unknown model
-			Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
-			if (model == null) {
-				queue.remove(modelId);
-				QuestCreator.inst().debug("Removing queue with unknown model id '" + modelId + "'");
-				deleteAsync(modelId);
-				continue;
-			}
-			// try to start current queue
-			List<QuestAwaitingQueue> queue = this.queue.get(modelId);
-			List<QuestAwaitingQueue> toDelete = new ArrayList<QuestAwaitingQueue>();
-			final int initialSize = queue.size();
-			for (QuestAwaitingQueue awaiting : Utils.asList(queue)) {
-				if (awaiting.isOnline() && QuestCreator.inst().getQuestManager().startOrAwait(model, awaiting.getStartCause(), awaiting.getLeader().toPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers()), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(StartOrAwaitResult.STARTED)) {
+			startQuestQueue(modelId);
+		}
+	}
+
+	public void startQuestQueue(String modelId) {
+		// unknown model
+		Model model = QuestCreator.inst().getModuleManager().getModel(modelId);
+		if (model == null) {
+			queue.remove(modelId);
+			QuestCreator.inst().debug("Removing queue with unknown model id '" + modelId + "'");
+			deleteAsync(modelId);
+			return;
+		}
+		// try to start current queue
+		List<QuestAwaitingQueue> queue = this.queue.get(modelId);
+		if (queue == null) return;
+		List<QuestAwaitingQueue> toDelete = new ArrayList<QuestAwaitingQueue>();
+		final int initialSize = queue.size();
+		for (QuestAwaitingQueue awaiting : Utils.asList(queue)) {
+			if (awaiting.isOnline()) {
+				StartOrAwaitResult result = QuestCreator.inst().getQuestManager().startOrAwait(model, awaiting.getStartCause(), awaiting.getLeader().toPlayer(), UserInfo.getOnlinePlayers(awaiting.getCoopPlayers()), false, true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+				if (result.equals(StartOrAwaitResult.STARTED) || result.equals(StartOrAwaitResult.AWAITING_PLAYERS)) {
 					queue.remove(awaiting);
 					toDelete.add(awaiting);
 				}
 			}
-			// notify place change
-			if (queue.size() != initialSize) {
-				for (int priority = 1; priority <= queue.size(); priority++) {
-					QuestAwaitingQueue awaiting = queue.get(priority - 1);
-					awaiting.setPriority(priority);
-					QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", model.getName(awaiting.getLeader().toPlayer()), "{queue_place}", priority, "{queue_size}", queue.size());
-				}
-				pushAsync(queue);
-				deleteAsync(toDelete);
+		}
+		// notify place change
+		if (queue.size() != initialSize) {
+			for (int priority = 1; priority <= queue.size(); priority++) {
+				QuestAwaitingQueue awaiting = queue.get(priority - 1);
+				awaiting.setPriority(priority);
+				QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(awaiting.getAllPlayers(), "{quest}", model.getName(awaiting.getLeader().toPlayer()), "{queue_place}", priority, "{queue_size}", queue.size());
 			}
+			pushAsync(queue);
+			if (!toDelete.isEmpty()) deleteAsync(toDelete);
 		}
 	}
 
@@ -224,7 +278,7 @@ public class QuestQueue extends DataSingleton {
 				for (QuestAwaitingQueue awaiting : (Collection<QuestAwaitingQueue>) params[0]) {
 					ids.add(awaiting.getUniqueId().toString());
 				}
-				getDataManager().performMySQLUpdateQuery(new Query("DELETE FROM `" + getMySQLTable() + "` WHERE `id` IN ?", Utils.asNiceString(ids, false)));
+				getDataManager().performMySQLUpdateQuery(new Query("DELETE FROM `" + getMySQLTable() + "` WHERE `id` IN (?)", Utils.asNiceString(ids, false)));
 			}
 		} else {
 			getDataManager().performMySQLUpdateQuery(new Query("DELETE FROM `" + getMySQLTable() + "`;"));

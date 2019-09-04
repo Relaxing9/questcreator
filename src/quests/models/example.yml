@@ -122,6 +122,15 @@ gui:
       - '&7You choose to call yourself {variable:example_nickname}. Noice.'
       - '&7&lYou have completed this quest {completions} time{plural}.'
       - '&7&l{cooldown} remaining before you can start this quest again.'
+  # item_cooldown_pool : will be shown when the quest status is 'completed' and the player hasn't reached max_completions and the quest pool cooldown is not over
+  item_cooldown_pool:
+    type: DIAMOND_SWORD
+    name: '&8{name} &8- COOLDOWN'
+    lore:
+      - '&7{description}'
+      - '&7You choose to call yourself {variable:example_nickname}. Noice.'
+      - '&7&lYou have completed this quest {completions} time{plural}.'
+      - '&7&l{cooldown} remaining before you can start this quest again.'
   # item_completed : will be shown when the quest status is 'completed' and the player has reached max_completions
   item_completed:
     type: DIAMOND_SWORD
@@ -563,6 +572,12 @@ success_objects:
         vertical_offset: 1.0
         distance: 2.5
         random_player: false
+  '2':
+    message: '&aYou won 60 example quest points !'
+    type: SERVER_QUEST_POINTS_CHANGE
+    points_category: 'example'
+    operation: ADD
+    value: 60
 
 # --------------------------------------------------
 # Fail objects

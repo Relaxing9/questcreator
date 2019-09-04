@@ -30,6 +30,7 @@ public class AutoSellIntegration extends PluginIntegration {
 	public void disable() {
 		// toggle listeners
 		if (autoSellListeners != null) HandlerList.unregisterAll(autoSellListeners);
+		autoSellListeners = null;
 		Bukkit.getPluginManager().registerEvents(QuestCreator.inst().getBlockBreakRegularListeners(), QuestCreator.inst());
 		// unregister
 		QuestCreator.inst().setIntegrationAutoSell(null);

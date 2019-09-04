@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -1482,7 +1483,10 @@ public class Quest extends DataElement {
 			// bar
 			String bar = new Replacer("{detailed_progression}", detailedProgression, getMessageReplacers(true, true)).apply(actionbar);
 			for (Player pl : players) {
-				Compat.INSTANCE.sendActionBar(pl, bar);
+				QCUser user = QCUser.get(pl);
+				if (user != null && user.isActionbarToggle()) {
+					Compat.INSTANCE.sendActionBar(pl, bar);
+				}
 			}
 		}
 	}
@@ -1538,7 +1542,16 @@ public class Quest extends DataElement {
 
 			// send bar
 			String bar = new Replacer("{detailed_progression}", detailedProgression, getMessageReplacers(true, true)).apply(bossbar);
-			BossBarCompat.sendBossbar(players, bar, 1, barProgress);
+			Iterator<Player> iterator = players.iterator();
+			while (iterator.hasNext()) {
+				QCUser user = QCUser.get(iterator.next());
+				if (user == null || !user.isBossbarToggle()) {
+					iterator.remove();
+				}
+			}
+			if (!players.isEmpty()) {
+				BossBarCompat.sendBossbar(players, bar, 1, barProgress);
+			}
 		}
 	}
 

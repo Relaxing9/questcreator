@@ -25,44 +25,58 @@ public class QCPerm {
 	public static final Perm QUESTCREATOR_COMMAND_LIST = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.list");
 	public static final Perm QUESTCREATOR_COMMAND_SILENT = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.silent");
 
+	public static final Perm QUESTCREATOR_COMMAND_QUEUE = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.queue");
+	public static final Perm QUESTCREATOR_COMMAND_QUEUE_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.queue.others");
+
 	public static final Perm QUESTCREATOR_COMMAND_STOP = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stop");
-	public static final Perm QUESTCREATOR_COMMAND_STOP_OTHERS = new Perm(QUESTCREATOR_COMMAND_STOP, "questcreator.command.stop.others");
-	public static final Perm QUESTCREATOR_COMMAND_STOP_ALL = new Perm(QUESTCREATOR_COMMAND_STOP, "questcreator.command.stop.all");
+	public static final Perm QUESTCREATOR_COMMAND_STOP_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stop.others");
+	public static final Perm QUESTCREATOR_COMMAND_STOP_ALL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stop.all");
 
 	public static final Perm QUESTCREATOR_COMMAND_RESET = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.reset");
-	public static final Perm QUESTCREATOR_COMMAND_RESET_OTHERS = new Perm(QUESTCREATOR_COMMAND_RESET, "questcreator.command.reset.others");
-	public static final Perm QUESTCREATOR_COMMAND_RESET_ALL = new Perm(QUESTCREATOR_COMMAND_RESET, "questcreator.command.reset.all");
+	public static final Perm QUESTCREATOR_COMMAND_RESET_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.reset.others");
+	public static final Perm QUESTCREATOR_COMMAND_RESET_ALL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.reset.all");
 
 	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.resetpool");
-	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_OTHERS = new Perm(QUESTCREATOR_COMMAND_RESETPOOL, "questcreator.command.resetpool.others");
-	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_ALL = new Perm(QUESTCREATOR_COMMAND_RESETPOOL, "questcreator.command.resetpool.all");
+	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.resetpool.others");
+	public static final Perm QUESTCREATOR_COMMAND_RESETPOOL_ALL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.resetpool.all");
 
 	public static final Perm QUESTCREATOR_COMMAND_SETCOMPLETED = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.setcompleted");
-	public static final Perm QUESTCREATOR_COMMAND_SETCOMPLETED_OTHERS = new Perm(QUESTCREATOR_COMMAND_SETCOMPLETED, "questcreator.command.setcompleted.others");
+	public static final Perm QUESTCREATOR_COMMAND_SETCOMPLETED_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.setcompleted.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_QUEST_GOTO = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.goto");
-	public static final Perm QUESTCREATOR_COMMAND_QUEST_GOTO_OTHERS = new Perm(QUESTCREATOR_COMMAND_QUEST_GOTO, "questcreator.command.goto.others");
+	public static final Perm QUESTCREATOR_COMMAND_QUEST_GOTO_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.goto.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_PROGRESS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.progress");
-	public static final Perm QUESTCREATOR_COMMAND_PROGRESS_ADMIN = new Perm(QUESTCREATOR_COMMAND_PROGRESS, "questcreator.command.progress.admin");
-	public static final Perm QUESTCREATOR_COMMAND_PROGRESS_OTHERS = new Perm(QUESTCREATOR_COMMAND_PROGRESS, "questcreator.command.progress.others");
+	public static final Perm QUESTCREATOR_COMMAND_PROGRESS_ADMIN = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.progress.admin");
+	public static final Perm QUESTCREATOR_COMMAND_PROGRESS_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.progress.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_JOURNAL = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.journal");
-	public static final Perm QUESTCREATOR_COMMAND_JOURNAL_RESET = new Perm(QUESTCREATOR_COMMAND_JOURNAL, "questcreator.command.journal.reset");
-	public static final Perm QUESTCREATOR_COMMAND_JOURNAL_RESET_OTHERS = new Perm(QUESTCREATOR_COMMAND_JOURNAL, "questcreator.command.journal.others");
+	public static final Perm QUESTCREATOR_COMMAND_JOURNAL_RESET = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.journal.reset");
+	public static final Perm QUESTCREATOR_COMMAND_JOURNAL_RESET_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.journal.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_SCOREBOARD = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.scoreboard");
+	public static final Perm QUESTCREATOR_COMMAND_SCOREBOARD_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.scoreboard.others");
+
+	public static final Perm QUESTCREATOR_COMMAND_ACTIONBAR = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.actionbar");
+	public static final Perm QUESTCREATOR_COMMAND_ACTIONBAR_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.actionbar.others");
+
+	public static final Perm QUESTCREATOR_COMMAND_BOSSBAR = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.bossbar");
+	public static final Perm QUESTCREATOR_COMMAND_BOSSBAR_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.bossbar.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_MENU = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.menu");
-	public static final Perm QUESTCREATOR_COMMAND_MENU_OTHERS = new Perm(QUESTCREATOR_COMMAND_MENU, "questcreator.command.menu.others");
-	public static final Perm QUESTCREATOR_COMMAND_MENU_SPECIFIC = new Perm(QUESTCREATOR_COMMAND_MENU, "questcreator.command.menu.specific");
+	public static final Perm QUESTCREATOR_COMMAND_MENU_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.menu.others");
+	public static final Perm QUESTCREATOR_COMMAND_MENU_SPECIFIC = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.menu.specific");
+
+	public static final Perm QUESTCREATOR_COMMAND_RANKING = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.ranking");
+	public static final Perm QUESTCREATOR_COMMAND_RANKING_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.ranking.others");
+	public static final Perm QUESTCREATOR_COMMAND_RANKING_SPECIFIC = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.ranking.specific");
 
 	public static final Perm QUESTCREATOR_COMMAND_STATS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stats");
-	public static final Perm QUESTCREATOR_COMMAND_STATS_OTHERS = new Perm(QUESTCREATOR_COMMAND_STATS, "questcreator.command.stats.others");
+	public static final Perm QUESTCREATOR_COMMAND_STATS_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.stats.others");
 
 	public static final Perm QUESTCREATOR_COMMAND_START = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.start");
-	public static final Perm QUESTCREATOR_COMMAND_START_OTHERS = new Perm(QUESTCREATOR_COMMAND_START, "questcreator.command.start.others");
-	public static final Perm QUESTCREATOR_COMMAND_START_ONLINE = new Perm(QUESTCREATOR_COMMAND_START, "questcreator.command.start.online");
+	public static final Perm QUESTCREATOR_COMMAND_START_OTHERS = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.start.others");
+	public static final Perm QUESTCREATOR_COMMAND_START_ONLINE = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.start.online");
 
 	public static final Perm QUESTCREATOR_COMMAND_INVITE = new Perm(QUESTCREATOR_COMMAND_ROOT, "questcreator.command.invite");
 

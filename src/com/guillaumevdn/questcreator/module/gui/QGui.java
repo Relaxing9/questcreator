@@ -438,6 +438,10 @@ public class QGui extends ContainerParseable {
 		};
 	}
 
+	public static RankingGUI buildRanking(Player who, String pointsCategory) {
+		return new RankingGUI(who, pointsCategory);
+	}
+
 	private static void addQuest(Model model, List<QGuiItem> content) {
 		QGuiItem item = new QGuiItem("quest_" + model.getId(), null, false, -1, EditorGUI.ICON_QUEST, null);
 		item.getType().setValue(Utils.asList(QGuiItemType.Type.QUEST.name() + " " + model.getId()));

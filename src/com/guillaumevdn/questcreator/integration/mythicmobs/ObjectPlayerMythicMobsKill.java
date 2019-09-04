@@ -9,7 +9,7 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPEnum;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
-import com.guillaumevdn.gcore.lib.parseable.primitive.PPString;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QuestCreator;
@@ -24,7 +24,7 @@ import io.lumine.xikage.mythicmobs.api.bukkit.events.MythicMobDeathEvent;
 public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent> {
 
 	// base
-	private PPString mobId = addComponent(new PPString("mob_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_MOB, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDLORE.getLines()));
+	private PPStringList mobIds = addComponent(new PPStringList("mob_id", this, null, true, SETTINGS_SLOT_START, EditorGUI.ICON_MOB, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDLORE.getLines()));
 	private PPEnum<IdentificationMethod> mobIdMethod = addComponent(new PPEnum<IdentificationMethod>("mob_id_method", this, null, IdentificationMethod.class, "mob identification method", true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_MYTHICMOBIDMETHODLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
@@ -33,12 +33,12 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 	}
 
 	// get
-	public PPString getMobId() {
-		return mobId;
+	public PPStringList getMobId() {
+		return mobIds;
 	}
 
-	public String getMobId(Player parser) {
-		return mobId.getParsedValue(parser);
+	public List<String> getMobIds(Player parser) {
+		return mobIds.getParsedValue(parser);
 	}
 
 	public PPEnum<IdentificationMethod> getMobIdMethod() {
@@ -66,11 +66,11 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, MythicMobDeathEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		String mobId = getMobId(leader);
+		List<String> mobIds = getMobIds(leader);
 		IdentificationMethod mobIdMethod = getMobIdMethod(leader);
-		if ((mobId == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
-				Utils.equals(event.getMob().getFaction(), mobId)
-				: Utils.equals(event.getMob().getType().getInternalName(), mobId)))))
+		if ((mobIds == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
+				Utils.containsIgnoreCase(mobIds, event.getMob().getFaction())
+				: Utils.containsIgnoreCase(mobIds, event.getMob().getType().getInternalName())))))
 				&& getLocation().isValid(player, leader)
 				&& checkAndTakeProgressConditions(quest)) {
 			progress.alterCurrent(1D);

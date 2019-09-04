@@ -33,6 +33,8 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.libs.com.google.gson.Gson;
 import com.guillaumevdn.gcore.libs.me.cybermaxke.enderbox.api.resource.ResourceExtractor;
 import com.guillaumevdn.gcore.libs.org.apache.commons.io.FileUtils;
+import com.guillaumevdn.questcreator.commands.ArgActionbar;
+import com.guillaumevdn.questcreator.commands.ArgBossbar;
 import com.guillaumevdn.questcreator.commands.ArgEdit;
 import com.guillaumevdn.questcreator.commands.ArgGoto;
 import com.guillaumevdn.questcreator.commands.ArgInvite;
@@ -40,6 +42,8 @@ import com.guillaumevdn.questcreator.commands.ArgJournal;
 import com.guillaumevdn.questcreator.commands.ArgList;
 import com.guillaumevdn.questcreator.commands.ArgMenu;
 import com.guillaumevdn.questcreator.commands.ArgProgress;
+import com.guillaumevdn.questcreator.commands.ArgQueue;
+import com.guillaumevdn.questcreator.commands.ArgRanking;
 import com.guillaumevdn.questcreator.commands.ArgReset;
 import com.guillaumevdn.questcreator.commands.ArgResetnpcs;
 import com.guillaumevdn.questcreator.commands.ArgResetpool;
@@ -53,8 +57,10 @@ import com.guillaumevdn.questcreator.commands.ArgSystem;
 import com.guillaumevdn.questcreator.commands.ArgVariable;
 import com.guillaumevdn.questcreator.data.QCDataManager;
 import com.guillaumevdn.questcreator.data.QCUser;
+import com.guillaumevdn.questcreator.integration.advancedmobarena.AdvancedMobArenaIntegration;
 import com.guillaumevdn.questcreator.integration.autosell.AutoSellIntegration;
 import com.guillaumevdn.questcreator.integration.citizens.CitizensIntegration;
+import com.guillaumevdn.questcreator.integration.deluxechat.DeluxeChatIntegration;
 import com.guillaumevdn.questcreator.integration.dungeonsxl.DungeonsXLIntegration;
 import com.guillaumevdn.questcreator.integration.dynmap.DynmapIntegration;
 import com.guillaumevdn.questcreator.integration.featherboard.FeatherBoardIntegration;
@@ -109,6 +115,8 @@ import com.guillaumevdn.questcreator.task.QuestsStartTask;
 import com.guillaumevdn.questcreator.util.AdapterFollowedObjectData;
 import com.guillaumevdn.questcreator.util.AdapterObjectProgression;
 import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
+import com.guillaumevdn.questcreator.util.DescUtils;
+import com.guillaumevdn.questcreator.util.DescUtils.DescType;
 import com.guillaumevdn.questcreator.util.FollowedObjectData;
 import com.guillaumevdn.questcreator.util.JournalUtils;
 
@@ -140,9 +148,11 @@ public class QuestCreator extends GPlugin {
 	// ----------------------------------------------------------------------
 
 	// fields
+	private AdvancedMobArenaIntegration integrationAdvancedMobArena = null;
 	private AutoSellIntegration integrationAutoSell = null;
 	private BlockBreakEventsRegular blockBreakRegularListeners = new BlockBreakEventsRegular();
 	private CitizensIntegration integrationCitizens = null;
+	private DeluxeChatIntegration integrationDeluxeChat = null;
 	private DungeonsXLIntegration integrationDungeonsXL = null;
 	private DynmapIntegration integrationDynmap = null;
 	private FeatherBoardIntegration integrationFeatherBoard = null;
@@ -165,6 +175,14 @@ public class QuestCreator extends GPlugin {
 	private WorldGuardIntegration integrationWorldGuard = null;
 
 	// integration getters
+	public AdvancedMobArenaIntegration getIntegrationAdvancedMobArena() {
+		return integrationAdvancedMobArena;
+	}
+
+	public void setIntegrationAdvancedMobArena(AdvancedMobArenaIntegration integrationAdvancedMobArena) {
+		this.integrationAdvancedMobArena = integrationAdvancedMobArena;
+	}
+
 	public AutoSellIntegration getIntegrationAutoSell() {
 		return integrationAutoSell;
 	}
@@ -183,6 +201,14 @@ public class QuestCreator extends GPlugin {
 
 	public void setIntegrationCitizens(CitizensIntegration integrationCitizens) {
 		this.integrationCitizens = integrationCitizens;
+	}
+
+	public DeluxeChatIntegration getIntegrationDeluxeChat() {
+		return integrationDeluxeChat;
+	}
+
+	public void setIntegrationDeluxeChat(DeluxeChatIntegration integrationDeluxeChat) {
+		this.integrationDeluxeChat = integrationDeluxeChat;
 	}
 
 	public DungeonsXLIntegration getIntegrationDungeonsXL() {
@@ -347,8 +373,10 @@ public class QuestCreator extends GPlugin {
 
 	// methods
 	private void initializeIntegration() {
+		registerPluginIntegration("AdvancedMobArena", AdvancedMobArenaIntegration.class);
 		registerPluginIntegration("AutoSell", AutoSellIntegration.class);
 		registerPluginIntegration("Citizens", CitizensIntegration.class);
+		registerPluginIntegration("DeluxeChat", DeluxeChatIntegration.class);
 		registerPluginIntegration("DungeonsXL", DungeonsXLIntegration.class);
 		registerPluginIntegration("dynmap", DynmapIntegration.class);
 		registerPluginIntegration("FeatherBoard", FeatherBoardIntegration.class);
@@ -442,6 +470,7 @@ public class QuestCreator extends GPlugin {
 	private List<BukkitTask> tasks = new ArrayList<BukkitTask>();
 	private int maxConcurrentQuestsPerPlayer = 1;
 	private Set<Integer> timeLimitReminderTimes = new HashSet<Integer>();
+	private boolean deluxeChatHideChat, deluxeChatHideChatJson, deluxeChatHidePrivateMessage;
 
 	// get
 	/**
@@ -491,6 +520,18 @@ public class QuestCreator extends GPlugin {
 	 */
 	public Set<Integer> getTimeLimitReminderTimes() {
 		return timeLimitReminderTimes;
+	}
+
+	public boolean isDeluxeChatHideChat() {
+		return deluxeChatHideChat;
+	}
+
+	public boolean isDeluxeChatHideChatJson() {
+		return deluxeChatHideChatJson;
+	}
+
+	public boolean isDeluxeChatHidePrivateMessage() {
+		return deluxeChatHidePrivateMessage;
 	}
 
 	// methods
@@ -661,6 +702,9 @@ public class QuestCreator extends GPlugin {
 				timeLimitReminderTimes.add(parsed);
 			}
 		}
+		deluxeChatHideChat = getConfiguration().getBoolean("deluxe_chat_hide_chat", true);
+		deluxeChatHideChatJson = getConfiguration().getBoolean("deluxe_chat_hide_chat_json", true);
+		deluxeChatHidePrivateMessage = getConfiguration().getBoolean("deluxe_chat_hide_private_message", true);
 
 		// global variables
 		YMLConfiguration gvars = new YMLConfiguration(this, new File(getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
@@ -871,12 +915,24 @@ public class QuestCreator extends GPlugin {
 		root.addChild(new ArgList());
 		root.addChild(new ArgStart());
 		root.addChild(new ArgInvite());
+		root.addChild(new ArgQueue());
 		root.addChild(new ArgStop());
 		root.addChild(new ArgStats());
 		root.addChild(new ArgMenu());
+		root.addChild(new ArgRanking());
 		root.addChild(new ArgProgress());
 		root.addChild(new ArgScoreboard());
+		root.addChild(new ArgActionbar());
+		root.addChild(new ArgBossbar());
 		root.addChild(new ArgJournal());
+
+		// export object and condition list
+		try {
+			DescUtils.describe(DescType.OBJECT_LIST, false, Bukkit.getConsoleSender());
+			DescUtils.describe(DescType.CONDITION_LIST, false, Bukkit.getConsoleSender());
+		} catch (Throwable exception) {
+			error("Couldn't save object/condition list");
+		}
 	}
 
 	// ----------------------------------------------------------------------

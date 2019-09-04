@@ -82,7 +82,7 @@ public abstract class Activator extends ContainerParseable {
 							cooldown.put(model, user.getRemainingCooldown(model.getId()));
 						} else {
 							// (un)available
-							(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.VALID) ?
+							(QuestCreator.inst().getQuestManager().preconditionsCheck(model, player, Utils.asList(player), false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.VALID) ?
 									available : unavailable).add(model);
 						}
 					}
