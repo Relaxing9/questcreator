@@ -234,6 +234,11 @@ public class QuestManager {
 		UserInfo actorUser = new UserInfo(actor.getUniqueId());
 		List<Quest> progressedDueToEvent = new ArrayList<Quest>();
 		for (final Quest quest : QuestCreator.inst().getData().getQuests().getElements(actorUser)) {
+			// skip if was already progressed (coop quests for some events, for example DungeonsXL or AdvancedMobArena)
+			if (progressedDueToEvent.contains(quest)) {
+				continue;
+			}
+			// is user
 			if (quest.isUser(actorUser)) {
 				// player world isn't allowed so don't update this quest
 				Player leader = quest.getLeader().toPlayer();
@@ -313,6 +318,10 @@ public class QuestManager {
 		// check all quests
 		List<Quest> progressedDueToEvent = new ArrayList<Quest>();
 		for (final Quest quest : Utils.asList(QuestCreator.inst().getData().getQuests().getAll().values())) {
+			// skip if was already progressed (coop quests for some events, for example DungeonsXL or AdvancedMobArena)
+			if (progressedDueToEvent.contains(quest)) {
+				continue;
+			}
 			// world isn't allowed so don't update
 			if (world != null) {
 				Player leader = quest.getLeader().toPlayer();
@@ -618,7 +627,7 @@ public class QuestManager {
 		VALID_FOR_QUEUE;
 	}
 
-	public PreconditionsCheckResult preconditionsCheck(Model model, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
+	public PreconditionsCheckResult preconditionsCheck(Model model, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean alreadyQueued, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
 		// checkModel
 		if (!preconditionsCheckModel(model, leader)) {
 			if (logError) QuestCreator.inst().pluginLog(null, "player " + leader.getName(), null, null, null, "{quest " + model.getId() + "} couldn't start quest, unknown model");
@@ -639,7 +648,7 @@ public class QuestManager {
 		}
 		// checkMaxInstances
 		boolean tooManyInstances = false;
-		if (checkMaxInstances && !preconditionsCheckMaxInstances(model, leader)) {
+		if (!alreadyQueued && checkMaxInstances && !preconditionsCheckMaxInstances(model, leader)) {
 			if (model.getMaxConcurrentInstancesQueue(leader)) {
 				tooManyInstances = true;
 			} else {
@@ -818,7 +827,7 @@ public class QuestManager {
 		STARTED;
 	}
 
-	public StartOrAwaitResult startOrAwait(Model model, StartCause startCause, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
+	public StartOrAwaitResult startOrAwait(Model model, StartCause startCause, Player leader, Collection<Player> allPlayers, boolean autoStartContext, boolean alreadyQueued, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
 		// user is not loaded
 		if (!QCUser.areQuestsLoaded(leader)) {
 			QuestCreator.inst().pluginLog(null, null, null, null, null, "{USER-LOAD} Player " + leader.getName() + " : tried to start quest " + model.getId() + " but user data isn't loaded yet");
@@ -832,7 +841,7 @@ public class QuestManager {
 		}
 
 		// check preconditions
-		PreconditionsCheckResult checkResult = preconditionsCheck(model, leader, allPlayers, autoStartContext, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
+		PreconditionsCheckResult checkResult = preconditionsCheck(model, leader, allPlayers, autoStartContext, alreadyQueued, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
 
 		// invalid
 		if (checkResult.equals(PreconditionsCheckResult.INVALID)) {
@@ -847,7 +856,7 @@ public class QuestManager {
 			QuestAwaitingQueue awaiting = QuestCreator.inst().getData().getQuestQueue().get(model.getId(), new UserInfo(leader), coopUsers);
 			if (awaiting == null) {
 				awaiting = new QuestAwaitingQueue(UUID.randomUUID(), model.getId(), new UserInfo(leader), coopUsers, startCause, QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size() + 1);
-				QuestCreator.inst().getData().getQuestQueue().add(awaiting);
+				QuestCreator.inst().getData().getQuestQueue().addQueue(awaiting);
 			}
 			if (!startCause.equals(StartCause.AUTO_START) && !startCause.equals(StartCause.POOL_START)) {
 				QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(allPlayers, "{quest}", model.getName(leader), "{queue_place}", awaiting.getPriority(), "{queue_size}", QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size());
@@ -865,7 +874,7 @@ public class QuestManager {
 
 		// no coop is needed, instantly start the quest
 		if (max <= 1) {
-			startQuest(model, startCause, leader, allPlayers, false, autoStartContext, sendError, logError, false, false, false, false, false, false, false, false, false, false, false, false, false);
+			startQuest(model, startCause, leader, allPlayers, false, autoStartContext, alreadyQueued, sendError, logError, false, false, false, false, false, false, false, false, false, false, false, false, false);
 			return StartOrAwaitResult.STARTED;
 		}
 		// coop
@@ -879,7 +888,7 @@ public class QuestManager {
 			model = event.getModel();
 
 			// init
-			QuestAwaiting awaiting = new QuestAwaiting(model, leader, startCause);
+			QuestAwaiting awaiting = new QuestAwaiting(model, leader, startCause, alreadyQueued);
 			awaitingQuests.put(leader, awaiting);
 
 			// auto join coop players
@@ -901,9 +910,9 @@ public class QuestManager {
 		}
 	}
 
-	public Quest startQuest(QuestAwaiting awaiting, boolean queue, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
+	public Quest startQuest(QuestAwaiting awaiting, boolean queue, boolean alreadyQueued, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
 		// attempt to start
-		Quest started = startQuest(awaiting.getModel(), awaiting.getStartCause(), awaiting.getLeader(), awaiting.getPlayers(), queue, false, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
+		Quest started = startQuest(awaiting.getModel(), awaiting.getStartCause(), awaiting.getLeader(), awaiting.getPlayers(), queue, false, alreadyQueued, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
 		// unregister the awaiting quest if any
 		if (started != null) {
 			QuestCreator.inst().getQuestManager().getAwaitingQuests().remove(awaiting.getLeader());
@@ -912,9 +921,9 @@ public class QuestManager {
 		return started;
 	}
 
-	private Quest startQuest(Model model, StartCause startCause, Player leader, Collection<Player> allPlayers, boolean queue, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
+	private Quest startQuest(Model model, StartCause startCause, Player leader, Collection<Player> allPlayers, boolean queue, boolean alreadyQueued, boolean autoStartContext, boolean sendError, boolean logError, boolean checkModelHasActivator, boolean checkStartAllowed, boolean checkMaxInstances, boolean checkNoPermission, boolean checkDisallowedWorld, boolean checkAlreadyActive, boolean checkGroupMaxInstances, boolean checkGroupPreviousQuest, boolean checkMaxUserActive, boolean checkMaxCompletions, boolean checkCooldown, boolean checkPoolTokens, boolean checkStartConditions) {
 		// check preconditions that might have changed
-		PreconditionsCheckResult checkResult = preconditionsCheck(model, leader, allPlayers, autoStartContext, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
+		PreconditionsCheckResult checkResult = preconditionsCheck(model, leader, allPlayers, autoStartContext, alreadyQueued, sendError, logError, checkModelHasActivator, checkStartAllowed, checkMaxInstances, checkNoPermission, checkDisallowedWorld, checkAlreadyActive, checkGroupMaxInstances, checkGroupPreviousQuest, checkMaxUserActive, checkMaxCompletions, checkCooldown, checkPoolTokens, checkStartConditions);
 
 		// invalid
 		if (checkResult.equals(PreconditionsCheckResult.INVALID)) {
@@ -930,7 +939,7 @@ public class QuestManager {
 				QuestAwaitingQueue awaiting = QuestCreator.inst().getData().getQuestQueue().get(model.getId(), new UserInfo(leader), coopUsers);
 				if (awaiting == null) {
 					awaiting = new QuestAwaitingQueue(UUID.randomUUID(), model.getId(), new UserInfo(leader), coopUsers, startCause, QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size() + 1);
-					QuestCreator.inst().getData().getQuestQueue().add(awaiting);
+					QuestCreator.inst().getData().getQuestQueue().addQueue(awaiting);
 				}
 				if (!startCause.equals(StartCause.AUTO_START) && !startCause.equals(StartCause.POOL_START)) {
 					QCLocale.MSG_QUESTCREATOR_QUESTQUEUEPLACE.send(allPlayers, "{quest}", model.getName(leader), "{queue_place}", awaiting.getPriority(), "{queue_size}", QuestCreator.inst().getData().getQuestQueue().get(model.getId()).size());
@@ -945,6 +954,10 @@ public class QuestManager {
 		if (event.isCancelled()) {
 			return null;
 		}
+
+		// remove players from queue
+		QuestCreator.inst().getData().getQuestQueue().removePlayersFromQueues(model.getId(), UserInfo.getUsers(allPlayers));
+
 		// take a token from the pool data and update (ignoring if we don't have frame or period, since it was either checked or the params wanted to ignored it)
 		Pool pool = model.getPool();
 		if (pool != null) {
@@ -969,15 +982,19 @@ public class QuestManager {
 				}
 			}
 		}
+
 		// take the start conditions
 		model.takeStartConditions(leader, allPlayers);
+
 		// init
 		List<Player> coopPlayers = Utils.asList(allPlayers);
 		coopPlayers.remove(leader);
 		Quest quest = new Quest(model, new UserInfo(leader), UserInfo.getUsers(coopPlayers));
+
 		// log and notify
 		QuestCreator.inst().pluginLog(quest, null, null, null, null, "STARTED QUEST");
 		if (allPlayers.size() > 1) QCLocale.MSG_QUESTCREATOR_COOPSTART.send(allPlayers, "{quest}", model.getName(leader));
+
 		// stats
 		GCore.inst().getData().getStatistics().add(allPlayers.size() == 1 ? "questcreator_quests_started" : "questcreator_coop_quests_started_as_leader", leader.getUniqueId(), 1);
 		for (Player pl : allPlayers) {
@@ -985,8 +1002,14 @@ public class QuestManager {
 				GCore.inst().getData().getStatistics().add("questcreator_coop_quests_started", pl.getUniqueId(), 1);
 			}
 		}
+
 		// start
 		quest.start(startCause);
+
+		// update queue
+		QuestCreator.inst().getData().getQuestQueue().startQuestQueue(model.getId());
+
+		// done
 		return quest;
 	}
 
@@ -1052,7 +1075,7 @@ public class QuestManager {
 				// firstconnect
 				if (activator instanceof ActivatorFirstConnect) {
 					if (System.currentTimeMillis() - player.getFirstPlayed() <= 90000L) {
-						startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+						startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
 					}
 					break;
 				}
@@ -1063,14 +1086,14 @@ public class QuestManager {
 						World world = activatorRegion.getWorld(player);
 						String region = activatorRegion.getRegion(player);
 						if (world != null && region != null && QuestCreator.inst().getIntegrationWorldGuard().isLocInRegion(player.getLocation(), world, region)) {
-							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 					}
 					break;
 				}
 				// automatic
 				else if (activator instanceof ActivatorAuto) {
-					startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+					startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
 					break;
 				}
 				// fixed delay
@@ -1080,7 +1103,7 @@ public class QuestManager {
 					if (delay != null) {
 						QuestHistoryElement last = user.getLastQuestHistory(model.getId());
 						if (last == null || System.currentTimeMillis() - last.getEnded() >= (delay.longValue() * 60L * 1000L)) {
-							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 					}
 					break;
@@ -1092,7 +1115,7 @@ public class QuestManager {
 					if (hourOfDay != null) {
 						QuestHistoryElement last = user.getLastQuestHistory(model.getId());
 						if (GCore.inst().getCalendarInstance().get(Calendar.HOUR_OF_DAY) == hourOfDay && (last == null || System.currentTimeMillis() - last.getEnded() >= (2L * 60L * 60L * 1000L))) {
-							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
+							startOrAwait(model, StartCause.AUTO_START, player, Utils.asList(player), true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true);
 						}
 					}
 					break;

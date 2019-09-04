@@ -11,7 +11,7 @@
 # --------------------------------------------------
 
 # Display settings (color codes are allowed in both but only recommended in description)
-name: 'Example Farm - I'
+name: 'Example Farm - II'
 description:
   - '&7Just a sample farm quest'
   - '&7Farm {math:{gvariable:quest_example_farm_baseamount} * 2} stones in this quest !'
@@ -122,6 +122,15 @@ gui:
       - '&7{description}'
       - '&7&lYou have completed this quest {completions} time{plural}.'
       - '&7&l{cooldown} remaining before you can start this quest again.'
+  # item_cooldown_pool : will be shown when the quest status is 'completed' and the player hasn't reached max_completions and the quest pool cooldown is not over
+  item_cooldown_pool:
+    type: DIAMOND_SWORD
+    name: '&8{name} &8- COOLDOWN'
+    lore:
+      - '&7{description}'
+      - '&7You choose to call yourself {variable:example_nickname}. Noice.'
+      - '&7&lYou have completed this quest {completions} time{plural}.'
+      - '&7&l{cooldown} remaining before you can start this quest again.'
   # item_completed : will be shown when the quest status is 'completed' and the player has reached max_completions
   item_completed:
     type: DIAMOND_SWORD
@@ -192,8 +201,8 @@ success_objects:
   '2':
     type: SERVER_TITLE_SEND
     title:
-      title: '&aFarm Quest I Completed'
-      subtitle: '&7You won 10$'
+      title: '&aFarm Quest II Completed'
+      subtitle: '&7You won 10$ and 20 example quest points'
       fade_in: 5
       duration: 50
       fade_out: 5
@@ -201,8 +210,13 @@ success_objects:
     type: SERVER_ACTION_LIST
     actions:
       - 'SOUND VILLAGER_IDLE'
-      - 'MESSAGE &2[ExampleFarmQuestI] &aWell played {player} ! You won 10$ ! :D'
+      - 'MESSAGE &2[ExampleFarmQuestI] &aWell played {player} ! You won 10$ and 20 example quest points ! :D'
   '4':
     type: SERVER_MONEY_CHANGE
     operation: ADD
     amount: 10.0
+  '5':
+    type: SERVER_QUEST_POINTS_CHANGE
+    points_category: 'example'
+    operation: ADD
+    value: 20

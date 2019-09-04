@@ -126,6 +126,18 @@ public class QGuiItem extends ContainerParseable {
 				};
 			}
 		}
+		// gui ranking
+		else if (type.getType().equals(Type.GUI_QUEST_POINTS_RANKING)) {
+			if (item != null) {
+				String setting = type.getSetting();
+				return setting == null ? null : new QClickeableItem(parser, null, QClickeableItem.Type.GUI, item) {
+					@Override
+					public void onClick(Player player, org.bukkit.event.inventory.ClickType clickType, GUI gui, int pageIndex) {
+						QGui.buildRanking(parser, setting).open(player);
+					}
+				};
+			}
+		}
 		// none
 		else if (type.getType().equals(Type.NONE)) {
 			if (item != null) {

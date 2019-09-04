@@ -111,6 +111,7 @@ import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlaye
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlayerEffectsGive;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlayerEffectsRemove;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerPlayerTeleport;
+import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerQuestPointsChange;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerTabChange;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerTitleSend;
 import com.guillaumevdn.questcreator.module.object.type.server.ObjectServerVariableChange;
@@ -227,6 +228,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 	public static final QObjectType SERVER_PLAYER_EFFECTS_GIVE = registerType("SERVER_PLAYER_EFFECTS_GIVE", ObjectServerPlayerEffectsGive.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_PLAYER_EFFECTS_REMOVE = registerType("SERVER_PLAYER_EFFECTS_REMOVE", ObjectServerPlayerEffectsRemove.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_PLAYER_TELEPORT = registerType("SERVER_PLAYER_TELEPORT", ObjectServerPlayerTeleport.class, Category.SERVER, CPLocation.Need.REQUIRED);
+	public static final QObjectType SERVER_QUEST_POINTS_CHANGE = registerType("SERVER_QUEST_POINTS_CHANGE", ObjectServerQuestPointsChange.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_TAB_CHANGE = registerType("SERVER_TAB_CHANGE", ObjectServerTabChange.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_TITLE_SEND = registerType("SERVER_TITLE_SEND", ObjectServerTitleSend.class, Category.SERVER, CPLocation.Need.USELESS);
 	public static final QObjectType SERVER_VARIABLE_CHANGE = registerType("SERVER_VARIABLE_CHANGE", ObjectServerVariableChange.class, Category.SERVER, CPLocation.Need.USELESS);

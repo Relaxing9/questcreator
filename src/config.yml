@@ -65,6 +65,11 @@ camera_mode_refresh_ticks: 5
 # Default : exclamation
 dynmap_quest_marker_icon: 'exclamation'
 
+# DeluxeChat options when setting 'hide_chat' is enabled for an object
+deluxe_chat_hide_chat: true
+deluxe_chat_hide_chat_json: true
+deluxe_chat_hide_private_message: true
+
 # Times (in seconds) when we should remind the player of an object time limit (if the message/actionbar/title is configured)
 time_limit_reminder: [1,2,3,4,5,10,15,30,60,180,300,600,900,1800,3000,6000]
 
@@ -73,6 +78,10 @@ time_limit_reminder: [1,2,3,4,5,10,15,30,60,180,300,600,900,1800,3000,6000]
 disallowed_server_commands_perform:
   - 'op'
   - 'stop'
+
+# Quest points category names (optional)
+quest_points_category_names:
+  global: 'Global'
 
 # Generate example quests
 generate_example_quests: true
@@ -97,6 +106,20 @@ gui:
   
   # Main GUI id (the first one to show up when using /quests)
   main_gui: 'main_gui'
+  
+  # Ranking GUI look
+  ranking_gui:
+    size: 54
+    name: 'Ranking GUI - {category}'
+    item_self_page:
+      slot: 49
+      type: BLAZE_ROD
+      name: '&6Jump to my page'
+      lore:
+        - '&7Ranking : &a{ranking}'
+  
+  # Default ranking GUI points category to show up using /qc ranking without the -category parameter
+  default_ranking_gui: 'example'
   
   # Confirm GUI look
   confirm_gui:

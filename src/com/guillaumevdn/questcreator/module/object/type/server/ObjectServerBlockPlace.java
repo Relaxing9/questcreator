@@ -15,6 +15,8 @@ import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMat;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
+import com.guillaumevdn.gcore.lib.util.StateSetting;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.module.BranchProgressAttemptResult;
@@ -29,6 +31,7 @@ public class ObjectServerBlockPlace extends TimerObject {
 	// base
 	private PPMat blockType = addComponent(new PPMat("block_type", this, null, false, SETTINGS_SLOT_START, EditorGUI.ICON_BLOCK, GLocale.GUI_GENERIC_EDITOR_BLOCKTYPELORE.getLines()));
 	private PPInteger randomMaxAmount = addComponent(new PPInteger("random_max_amount", this, "-1", -1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 1, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_RANDOMMAXAMOUNT.getLines()));
+	private PPStringList blockStates = addComponent(new PPStringList("block_states", this, null, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_BLOCKSTATES.getLines()));
 
 	public ObjectServerBlockPlace(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.SERVER_BLOCK_PLACE, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -51,6 +54,19 @@ public class ObjectServerBlockPlace extends TimerObject {
 		return randomMaxAmount.getParsedValue(parser);
 	}
 
+	public PPStringList getBlockStates() {
+		return blockStates;
+	}
+
+	public List<String> getBlockStates(Player parser) {
+		return blockStates.getParsedValue(parser);
+	}
+
+	public void setBlock(Block block, Mat type, List<StateSetting> states) {
+		type.setBlock(block);
+		StateSetting.setAll(states, block);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
@@ -65,10 +81,11 @@ public class ObjectServerBlockPlace extends TimerObject {
 		// progress
 		Player leader = quest.getLeader().toPlayer();
 		Mat blockType = getBlockType(leader);
+		List<StateSetting> states = StateSetting.decode(getBlockStates(leader));
 		Integer randomMaxAmount = getRandomMaxAmount(leader);
 		// base
 		if (getLocation().isBase()) {
-			blockType.setBlock(getLocation().getBase(leader).getBlock());
+			setBlock(getLocation().getBase(leader).getBlock(), blockType, states);
 		}
 		// base with near
 		else if (getLocation().isBaseWithNear()) {
@@ -76,13 +93,13 @@ public class ObjectServerBlockPlace extends TimerObject {
 			// random amount
 			if (randomMaxAmount > 0 && randomMaxAmount < blocks.size()) {
 				for (int i = 0; i < randomMaxAmount; ++i) {
-					blockType.setBlock(blocks.remove(Utils.random(blocks.size())));
+					setBlock(blocks.remove(Utils.random(blocks.size())), blockType, states);
 				}
 			}
 			// all blocks
 			else {
 				for (Block block : blocks) {
-					blockType.setBlock(block);
+					setBlock(block, blockType, states);
 				}
 			}
 		}
@@ -103,7 +120,7 @@ public class ObjectServerBlockPlace extends TimerObject {
 					for (int tries = 0; tries < 100; ++tries) {
 						Point point = new Point(Utils.random(minX, maxX), Utils.random(minY, maxY), Utils.random(minZ, maxZ));
 						if (!done.contains(point)) {
-							blockType.setBlock(point.toBlock(world));
+							setBlock(point.toBlock(world), blockType, states);
 							done.add(point);
 							break;
 						}
@@ -115,7 +132,7 @@ public class ObjectServerBlockPlace extends TimerObject {
 				for (int x = minX; x <= maxX; ++x) {
 					for (int y = minY; y <= maxY; ++y) {
 						for (int z = minZ; z <= maxZ; ++z) {
-							blockType.setBlock(world.getBlockAt(x, y, z));
+							setBlock(world.getBlockAt(x, y, z), blockType, states);
 						}
 					}
 				}

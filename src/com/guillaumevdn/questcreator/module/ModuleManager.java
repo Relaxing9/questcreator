@@ -518,7 +518,7 @@ public class ModuleManager {
 					}
 				}
 				// unavailable (preconditions)
-				if (QuestCreator.inst().getQuestManager().preconditionsCheck(model, parser, Utils.asList(parser), false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.INVALID)) {
+				if (QuestCreator.inst().getQuestManager().preconditionsCheck(model, parser, Utils.asList(parser), false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(PreconditionsCheckResult.INVALID)) {
 					detailedErrors = model.getStartConditionsErrors(parser, new ArrayList<Player>());
 				}
 				// unavailable
@@ -544,7 +544,7 @@ public class ModuleManager {
 									new ConfirmGUI("item_confirm_startquest", "{quest}", model.getName(player)) {
 										@Override
 										protected void onConfirm() {
-											if (QuestCreator.inst().getQuestManager().startOrAwait(model, startCause, player, Utils.asList(player), false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(StartOrAwaitResult.STARTED)) {
+											if (QuestCreator.inst().getQuestManager().startOrAwait(model, startCause, player, Utils.asList(player), false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true).equals(StartOrAwaitResult.STARTED)) {
 												if (QuestCreator.inst().getConfiguration().getBoolean("gui.confirm_gui.close_gui_after_quest_start", false)) {
 													player.closeInventory();
 												} else {

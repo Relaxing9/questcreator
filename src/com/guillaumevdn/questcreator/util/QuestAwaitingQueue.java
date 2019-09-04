@@ -44,7 +44,7 @@ public class QuestAwaitingQueue {
 		return coopPlayers;
 	}
 
-	public List<String> getAllPlayers() {
+	public List<UserInfo> getAllPlayers() {
 		return Utils.asListMultiple(leader, coopPlayers);
 	}
 
@@ -62,6 +62,10 @@ public class QuestAwaitingQueue {
 
 	public boolean isOnline() {
 		return leader.toPlayer() != null && UserInfo.getOnlinePlayers(coopPlayers).size() == coopPlayers.size();
+	}
+	
+	public boolean hasPlayer(UserInfo user) {
+		return leader.equals(user) || coopPlayers.contains(user);
 	}
 
 	// methods

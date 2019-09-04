@@ -100,7 +100,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 			if (data.getConfig().isConfigurationSection(data.getPath())) {
 				byReference = false;
 				for (String elementId : data.getConfig().getKeysForSection(data.getPath(), false)) {
-					ConfigData elementData = new ConfigData(data.getPlugin(), data.getSuperId(), data.getConfig(), data.getPath().isEmpty() ? elementId : data.getPath() + "." + elementId);
+					ConfigData elementData = new ConfigData(data.getPlugin(), data.getSuperId(), data.getConfig(), data.getPath().isEmpty() ? elementId : data.getPath() + "." + elementId, data.isSilent());
 					Condition element = Condition.load(elementId = elementId.toLowerCase(), this, elementData, false, -1, getEditorIcon(), null);
 					if (element != null) {
 						localElements.put(elementId, element);
@@ -129,7 +129,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 		if (!byReference) {
 			data.getConfig().set(data.getPath(), null);
 			for (Parseable element : Utils.asSortedList(localElements.values())) {
-				element.save(new ConfigData(data.getPlugin(), data.getSuperId(), data.getConfig(), data.getPath().isEmpty() ? element.getId() : data.getPath() + "." + element.getId()));
+				element.save(new ConfigData(data.getPlugin(), data.getSuperId(), data.getConfig(), data.getPath().isEmpty() ? element.getId() : data.getPath() + "." + element.getId(), data.isSilent()));
 			}
 		}
 		// by reference : list

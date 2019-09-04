@@ -43,8 +43,8 @@ public class QGuiItemType {
 		QUEST(true),
 		QUEST_GROUP(true),
 		GUI(true),
-		//GUI_GROUP(true),
 		GUI_ACTIVE_QUESTS(false),
+		GUI_QUEST_POINTS_RANKING(true),
 		NONE(false);
 
 		private boolean setting;

@@ -248,7 +248,7 @@ public class PlayerEvents implements Listener {
 							}
 							// start first available
 							if (!status.getAvailable().isEmpty()) {
-								QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
+								QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 							}
 							// don't open
 							return false;
@@ -313,7 +313,7 @@ public class PlayerEvents implements Listener {
 							}
 							// start first available
 							if (!status.getAvailable().isEmpty()) {
-								QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
+								QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.ENTITY_INTERACT, player, Utils.asList(player), false, false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 							}
 							// don't open
 							return false;
@@ -407,7 +407,7 @@ public class PlayerEvents implements Listener {
 										}
 										// start first available
 										if (!status.getAvailable().isEmpty()) {
-											QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, Utils.asList(player), false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
+											QuestCreator.inst().getQuestManager().startOrAwait(status.getAvailable().get(0), StartCause.BLOCK_INTERACT, player, Utils.asList(player), false, false, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true);
 										}
 										// don't open
 										return false;

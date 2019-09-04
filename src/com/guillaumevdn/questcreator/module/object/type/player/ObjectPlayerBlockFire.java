@@ -14,8 +14,10 @@ import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.list.LPItem;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPInteger;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPMatList;
+import com.guillaumevdn.gcore.lib.parseable.primitive.PPStringList;
 import com.guillaumevdn.gcore.lib.parseable.primitive.PPText;
 import com.guillaumevdn.gcore.lib.util.BlockCoords;
+import com.guillaumevdn.gcore.lib.util.StateSetting;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCEditorLocale;
 import com.guillaumevdn.questcreator.QCLocale;
@@ -37,6 +39,7 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 	private LPItem items = addComponent(new LPItem("items", this, false, SETTINGS_SLOT_START + 3, EditorGUI.ICON_ITEM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMLORE.getLines()));
 	private PPInteger itemsNeeded = addComponent(new PPInteger("items_needed", this, "100", 1, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 4, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_ITEMSNEEDEDLORE.getLines()));
 	private PPText itemErrorMessage = addComponent(new PPText("items_error_message", this, Utils.emptyList(), false, SETTINGS_SLOT_START + 5, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_ITEMERRORMESSAGELORE.getLines()));
+	private PPStringList blockStates = addComponent(new PPStringList("block_states", this, null, false, SETTINGS_SLOT_START + 6, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_BLOCKSTATES.getLines()));
 
 	public ObjectPlayerBlockFire(String id, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, QObjectType.PLAYER_BLOCK_FIRE, PlayerFireBlockEvent.class, parent, mandatory, editorSlot, editorIcon, editorDescription);
@@ -49,11 +52,6 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 
 	public List<Mat> getBlockType(Player parser) {
 		return blockType.getParsedValue(parser);
-	}
-
-	public boolean isBlockType(Mat mat, Player parser) {
-		List<Mat> types = getBlockType(parser);
-		return types != null ? types.contains(mat) : true;
 	}
 
 	public PPInteger getAmount() {
@@ -92,6 +90,19 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 		return itemErrorMessage.getParsedValue(parser);
 	}
 
+	public PPStringList getBlockStates() {
+		return blockStates;
+	}
+
+	public List<String> getBlockStates(Player parser) {
+		return blockStates.getParsedValue(parser);
+	}
+
+	public boolean isBlockValid(Block block, Player parser) {
+		List<Mat> types = getBlockType(parser);
+		return types == null ? false : (types.contains(Mat.fromBlock(block)) ? StateSetting.hasAll(StateSetting.decode(getBlockStates(parser)), block) : false);
+	}
+
 	// methods
 	@Override
 	public void initialize(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
@@ -102,7 +113,7 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerFireBlockEvent event, Player player) {
 		Block block = event.getBlock();
 		Player leader = quest.getLeader().toPlayer();
-		if (getLocation().isValid(block.getLocation(), player, leader) && isBlockType(Mat.fromBlock(block), leader)) {
+		if (getLocation().isValid(block.getLocation(), player, leader) && isBlockValid(block, leader)) {
 			// watcher
 			Integer delay = getSameBlockDelay(leader);
 			ActionWatcher<BlockCoords> watcher = null;

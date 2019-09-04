@@ -22,6 +22,14 @@ content:
       type: DIAMOND_PICKAXE
       name: '&aExample Farm Quests'
   
+  # opens the points ranking menu
+  4:
+    type: GUI_QUEST_POINTS_RANKING example # 'example' is the points category
+    item:
+      slot: 4
+      type: BLAZE_POWDER
+      name: '&6Example points ranking'
+  
   # opens the active quests menu
   8:
     type: GUI_ACTIVE_QUESTS # linked to the active quests GUI
