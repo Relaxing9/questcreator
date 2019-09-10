@@ -71,8 +71,15 @@ public class ObjectPlayerMythicMobsKill extends EventObject<MythicMobDeathEvent>
 		if ((mobIds == null ? true : (mobIdMethod == null ? false : ((mobIdMethod.equals(IdentificationMethod.BY_FACTION) ?
 				Utils.containsIgnoreCase(mobIds, event.getMob().getFaction())
 				: Utils.containsIgnoreCase(mobIds, event.getMob().getType().getInternalName())))))
-				&& getLocation().isValid(player, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& getLocation().isValid(player, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

@@ -83,13 +83,13 @@ public class Quest extends DataElement {
 	private long started = -1L, lastUpdate = -1L, ended = -1L, pauseTime = 0L;
 	private StartCause startCause = null;
 	private StopCause stopCause = null;
-	private Map<UserInfo, QuestUserRole> users = new HashMap<UserInfo, QuestUserRole>();
+	private Map<UserInfo, QuestUserRole> users = new HashMap<>();
 
 	// branches and objects
-	private Map<String, ActiveBranch> currentBranches = new HashMap<String, ActiveBranch>();
-	private Map<UserInfo, Map<String, ActiveBranch>> currentIndividualBranches = new HashMap<UserInfo, Map<String, ActiveBranch>>();
-	private List<FollowedObjectData> followedPath = new ArrayList<FollowedObjectData>();
-	private Pair<String, String> lastPlayerObject = new Pair<String, String>(null, null);
+	private Map<String, ActiveBranch> currentBranches = new HashMap<>();
+	private Map<UserInfo, Map<String, ActiveBranch>> currentIndividualBranches = new HashMap<>();
+	private List<FollowedObjectData> followedPath = new ArrayList<>();
+	private Pair<String, String> lastPlayerObject = new Pair<>(null, null);
 	private boolean cameraMode = false;
 
 	// items and mobs
@@ -1494,7 +1494,7 @@ public class Quest extends DataElement {
 	public String getActionbar() {
 		Player leader = getLeader().toPlayer();
 		String actionbar = getModel().getActionbar(leader);
-		return actionbar != null && !Utils.unformat(actionbar.replace(" ", "")).isEmpty() ? actionbar : null;
+		return actionbar != null && !Utils.unformat(Utils.format(actionbar.replace(" ", "").replace("\t", ""))).isEmpty() ? actionbar : null;
 	}
 
 	/*** Send the bossbar to quest players  */
@@ -1558,7 +1558,7 @@ public class Quest extends DataElement {
 	public String getBossbar() {
 		Player leader = getLeader().toPlayer();
 		String bossbar = getModel().getBossbar(leader);
-		return bossbar != null && !Utils.unformat(bossbar.replace(" ", "")).isEmpty() ? bossbar : null;
+		return bossbar != null && !Utils.unformat(Utils.format(bossbar.replace(" ", "").replace("\t", ""))).isEmpty() ? bossbar : null;
 	}
 
 	public void stopGPS() {
@@ -1605,24 +1605,27 @@ public class Quest extends DataElement {
 		return uuid.toString();
 	}
 
-	private static final class JsonData {
+	public static final class QuestJsonData {
 		// settings
-		private final String modelId;
-		private final QuestState state;
-		private final long started, lastUpdate, ended, pauseTime;
-		private final StartCause startCause;
-		private final StopCause stopCause;
-		private final Map<UserInfo, QuestUserRole> users;
+		public final UUID uuid;
+		public final String modelId;
+		public final QuestState state;
+		public final Long started, lastUpdate, ended, pauseTime;
+		public final StartCause startCause;
+		public final StopCause stopCause;
+		public final Map<UserInfo, QuestUserRole> users;
 		// branches and objects
-		private final Map<String, ActiveBranch> currentBranches;
-		private final List<FollowedObjectData> followedPath;
-		private final Pair<String, String> lastPlayerObject;
-		private final boolean cameraMode;
+		public final Map<String, ActiveBranch> currentBranches;
+		public final Map<UserInfo, Map<String, ActiveBranch>> currentIndividualBranches;
+		public final List<FollowedObjectData> followedPath;
+		public final Pair<String, String> lastPlayerObject;
+		public final Boolean cameraMode;
 		// items and mobs
-		private final List<String> items;
-		private final List<UUID> mobs;
+		public final List<String> items;
+		public final List<UUID> mobs;
 		// base
-		private JsonData(Quest quest) {
+		public QuestJsonData(Quest quest) {
+			this.uuid = quest.uuid;
 			this.modelId = quest.modelId;
 			this.state = quest.state;
 			this.started = quest.started;
@@ -1633,11 +1636,31 @@ public class Quest extends DataElement {
 			this.stopCause = quest.stopCause;
 			this.users = quest.users;
 			this.currentBranches = quest.currentBranches;
+			this.currentIndividualBranches = quest.currentIndividualBranches;
 			this.followedPath = quest.followedPath;
 			this.lastPlayerObject = quest.lastPlayerObject;
 			this.cameraMode = quest.cameraMode;
 			this.items = quest.items;
 			this.mobs = quest.mobs;
+		}
+		public QuestJsonData(UUID uuid, String modelId, QuestState state, Long started, Long lastUpdate, Long ended, Long pauseTime, StartCause startCause, StopCause stopCause, Map<UserInfo, QuestUserRole> users, Map<String, ActiveBranch> currentBranches, Map<UserInfo, Map<String, ActiveBranch>> currentIndividualBranches, List<FollowedObjectData> followedPath, Pair<String, String> lastPlayerObject, Boolean cameraMode, List<String> items, List<UUID> mobs) {
+			this.uuid = uuid;
+			this.modelId = modelId;
+			this.state = state;
+			this.started = started;
+			this.lastUpdate = lastUpdate;
+			this.ended = ended;
+			this.pauseTime = pauseTime;
+			this.startCause = startCause;
+			this.stopCause = stopCause;
+			this.users = users;
+			this.currentBranches = currentBranches;
+			this.currentIndividualBranches = currentIndividualBranches;
+			this.followedPath = followedPath;
+			this.lastPlayerObject = lastPlayerObject;
+			this.cameraMode = cameraMode;
+			this.items = items;
+			this.mobs = mobs;
 		}
 	}
 
@@ -1645,14 +1668,14 @@ public class Quest extends DataElement {
 	public final void jsonPull() {
 		File file = getBoard().getJsonFile(this);
 		if (file.exists()) {
-			JsonData data = Utils.loadFromGson(JsonData.class, file, true, QuestCreator.GSON);
+			QuestJsonData data = Utils.loadFromGson(QuestJsonData.class, file, true, QuestCreator.GSON);
 			if (data != null) {
 				readJsonData(data);
 			}
 		}
 	}
 
-	private void readJsonData(JsonData data) {
+	private void readJsonData(QuestJsonData data) {
 		// clear cache
 		this.users.clear();
 		this.currentBranches.clear();
@@ -1662,26 +1685,27 @@ public class Quest extends DataElement {
 		// replace
 		this.modelId = data.modelId;
 		this.state = data.state;
-		this.started = data.started;
-		this.lastUpdate = data.lastUpdate;
-		this.ended = data.ended;
+		if (data.started != null) this.started = data.started;
+		if (data.lastUpdate != null) this.lastUpdate = data.lastUpdate;
+		if (data.ended != null) this.ended = data.ended;
 		this.startCause = data.startCause;
-		this.stopCause = data.stopCause;
-		this.pauseTime = data.pauseTime;
-		this.users.putAll(data.users);
-		this.currentBranches.putAll(data.currentBranches);
-		this.followedPath.addAll(data.followedPath);
-		this.lastPlayerObject = data.lastPlayerObject != null ? data.lastPlayerObject.clone() : null;
-		this.cameraMode = data.cameraMode;
-		this.items.addAll(data.items);
-		this.mobs.addAll(data.mobs);
+		if (data.stopCause != null) this.stopCause = data.stopCause;
+		if (data.pauseTime != null) this.pauseTime = data.pauseTime;
+		if (data.users != null) this.users.putAll(data.users);
+		if (data.currentBranches != null) this.currentBranches.putAll(data.currentBranches);
+		if (data.currentIndividualBranches != null) this.currentIndividualBranches.putAll(data.currentIndividualBranches);
+		if (data.followedPath != null) this.followedPath.addAll(data.followedPath);
+		if (data.lastPlayerObject != null) this.lastPlayerObject = data.lastPlayerObject;
+		if (data.cameraMode != null) this.cameraMode = data.cameraMode;
+		if (data.items != null) this.items.addAll(data.items);
+		if (data.mobs != null) this.mobs.addAll(data.mobs);
 	}
 
 	@Override
 	protected final void jsonPush() {
 		if (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave) {
 			File file = getBoard().getJsonFile(this);
-			if (Utils.saveToGson(new JsonData(this), file, QuestCreator.GSON)) {
+			if (Utils.saveToGson(new QuestJsonData(this), file, QuestCreator.GSON)) {
 				mustSave = false;
 			}
 		}
@@ -1698,7 +1722,7 @@ public class Quest extends DataElement {
 	// MySQL
 	@Override
 	public final void mysqlPull(ResultSet set) throws SQLException {
-		JsonData data = QuestCreator.UNPRETTY_GSON.fromJson(set.getString("data"), JsonData.class);
+		QuestJsonData data = QuestCreator.UNPRETTY_GSON.fromJson(set.getString("data"), QuestJsonData.class);
 		if (data != null) {
 			readJsonData(data);
 		}
@@ -1713,7 +1737,7 @@ public class Quest extends DataElement {
 	protected final Query getMySQLPushQuery() {
 		if (QuestSaving.ENABLED.equals(getModel().getSaving(getLeader().toPlayer())) && mustSave) {
 			mustSave = false;
-			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), QuestCreator.UNPRETTY_GSON.toJson(new JsonData(this)));
+			return new Query("REPLACE INTO `" + getBoard().getMySQLTable() + "`(`id`,`data`) VALUES(?,?);", getDataId(), QuestCreator.UNPRETTY_GSON.toJson(new QuestJsonData(this)));
 		} else {
 			return new Query();
 		}

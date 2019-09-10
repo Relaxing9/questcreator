@@ -101,6 +101,7 @@ import com.guillaumevdn.questcreator.module.pool.Pool;
 import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.module.quest.Quest;
 import com.guillaumevdn.questcreator.module.quest.Quest.PauseResult;
+import com.guillaumevdn.questcreator.module.quest.Quest.QuestJsonData;
 import com.guillaumevdn.questcreator.module.quest.QuestManager;
 import com.guillaumevdn.questcreator.task.ActionbarUpdateTask;
 import com.guillaumevdn.questcreator.task.CameraModeTask;
@@ -114,6 +115,7 @@ import com.guillaumevdn.questcreator.task.QuestsCancelTask;
 import com.guillaumevdn.questcreator.task.QuestsStartTask;
 import com.guillaumevdn.questcreator.util.AdapterFollowedObjectData;
 import com.guillaumevdn.questcreator.util.AdapterObjectProgression;
+import com.guillaumevdn.questcreator.util.AdapterQuestJsonData;
 import com.guillaumevdn.questcreator.util.AdapterQuestObjectType;
 import com.guillaumevdn.questcreator.util.DescUtils;
 import com.guillaumevdn.questcreator.util.DescUtils.DescType;
@@ -421,32 +423,25 @@ public class QuestCreator extends GPlugin {
 		}
 	};
 
-	public static final ParamParser<Pool> POOL_PARSER = new ParamParser<Pool>() {
-		@Override
-		public Pool parse(CommandSender sender, Param parameter, String value) {
-			// doesn't exist
-			Pool pool = QuestCreator.instance.getModuleManager().getPool(value);
-			if (pool == null) {
-				QCLocale.MSG_QUESTCREATOR_INVALIDPOOLPARAM.send(sender, "{parameter}", "-" + parameter.toString(), "{value}", value);
-				return null;
-			}
-			// exists
-			return pool;
+	public static final ParamParser<Pool> POOL_PARSER = (sender, parameter, value) -> {
+		// doesn't exist
+		Pool pool = QuestCreator.instance.getModuleManager().getPool(value);
+		if (pool == null) {
+			QCLocale.MSG_QUESTCREATOR_INVALIDPOOLPARAM.send(sender, "{parameter}", "-" + parameter.toString(), "{value}", value);
+			return null;
 		}
+		// exists
+		return pool;
 	};
 
-	public static final Comparator<Quest> QUEST_START_DATE_SORTER = new Comparator<Quest>() {
-		@Override
-		public int compare(Quest o1, Quest o2) {
-			return Long.compare(o1.getStarted(), o2.getStarted());
-		}
-	};
+	public static final Comparator<Quest> QUEST_START_DATE_SORTER = Comparator.comparingLong(Quest::getStarted);
 
 	// storage
 	public static final Gson GSON = Utils.createGsonBuilder()
 			.registerTypeAdapter(QObjectType.class, new AdapterQuestObjectType())
 			.registerTypeAdapter(ObjectProgression.class, new AdapterObjectProgression())
 			.registerTypeAdapter(FollowedObjectData.class, new AdapterFollowedObjectData())
+			.registerTypeAdapter(QuestJsonData.class, new AdapterQuestJsonData())
 			.setPrettyPrinting()
 			.create();
 
@@ -454,6 +449,7 @@ public class QuestCreator extends GPlugin {
 			.registerTypeAdapter(QObjectType.class, new AdapterQuestObjectType())
 			.registerTypeAdapter(ObjectProgression.class, new AdapterObjectProgression())
 			.registerTypeAdapter(FollowedObjectData.class, new AdapterFollowedObjectData())
+			.registerTypeAdapter(QuestJsonData.class, new AdapterQuestJsonData())
 			.create();
 
 	// managers
@@ -467,9 +463,9 @@ public class QuestCreator extends GPlugin {
 	private boolean concurrentQuestsProgression = true;
 	private long cameraModeRefreshTicks = 5L;
 	private boolean cameraModeLockView = false;
-	private List<BukkitTask> tasks = new ArrayList<BukkitTask>();
+	private List<BukkitTask> tasks = new ArrayList<>();
 	private int maxConcurrentQuestsPerPlayer = 1;
-	private Set<Integer> timeLimitReminderTimes = new HashSet<Integer>();
+	private Set<Integer> timeLimitReminderTimes = new HashSet<>();
 	private boolean deluxeChatHideChat, deluxeChatHideChatJson, deluxeChatHidePrivateMessage;
 
 	// get
@@ -537,7 +533,7 @@ public class QuestCreator extends GPlugin {
 	// methods
 	private File logFile = null;
 	private SimpleDateFormat logFileDateFormat = new SimpleDateFormat("HH':'mm':'ss");
-	private List<String> toLog = new ArrayList<String>();
+	private List<String> toLog = new ArrayList<>();
 
 	public void pluginLog(Quest quest, String forIndividual, String branchId, String objectId, String poolId, String message) {
 		// not enabled
@@ -599,7 +595,7 @@ public class QuestCreator extends GPlugin {
 
 	private QCDataManager dataManager = null;
 	private YMLConfiguration configuration = null;
-	private Map<String, String> globalVariables = new HashMap<String, String>();
+	private Map<String, String> globalVariables = new HashMap<>();
 
 	@Override
 	public YMLConfiguration getConfiguration() {
@@ -675,12 +671,12 @@ public class QuestCreator extends GPlugin {
 		return true;
 	}
 
-	private boolean isFirstEnable = true;
+	private boolean isFirstReload = true;
 
 	@Override
 	protected boolean innerReload() {
 		// configuration
-		if (!isFirstEnable) {
+		if (!isFirstReload) {
 			this.configuration = new YMLConfiguration(this, new File(getDataFolder() + "/config.yml"), "config.yml", false, true);
 			success("Loaded config.yml");
 		}
@@ -767,20 +763,10 @@ public class QuestCreator extends GPlugin {
 		success("Loaded config.yml");
 
 		// write default files
-		File questsFolder = new File(getDataFolder() + "/quests/");
-		if (!questsFolder.exists()) questsFolder.mkdirs();
-		ResourceExtractor extractor = new ResourceExtractor(QuestCreator.inst(), questsFolder, "quests", null);
-		try {
-			extractor.extract(false, false);
-		} catch (IOException exception) {
-			exception.printStackTrace();
-			error("Could not extract the default quest files");
-		}
-
 		File questsModelsFolder = new File(getDataFolder() + "/quests/models/");
 		if (!questsModelsFolder.exists()) questsModelsFolder.mkdirs();
 		if (getConfiguration().getBoolean("generate_example_quests", true)) {
-			extractor = new ResourceExtractor(QuestCreator.inst(), questsModelsFolder, "quests/models", null);
+			ResourceExtractor extractor = new ResourceExtractor(QuestCreator.inst(), questsModelsFolder, "quests/models", null);
 			try {
 				extractor.extract(false, true);
 			} catch (IOException exception) {
@@ -791,7 +777,7 @@ public class QuestCreator extends GPlugin {
 
 		File guisFolder = new File(getDataFolder() + "/guis/");
 		if (!guisFolder.exists()) guisFolder.mkdirs();
-		extractor = new ResourceExtractor(QuestCreator.inst(), guisFolder, "guis", null);
+		ResourceExtractor extractor = new ResourceExtractor(QuestCreator.inst(), guisFolder, "guis", null);
 		try {
 			extractor.extract(false, true);
 		} catch (IOException exception) {
@@ -855,7 +841,7 @@ public class QuestCreator extends GPlugin {
 
 		// inner reload
 		innerReload();
-		isFirstEnable = false;
+		isFirstReload = false;
 
 		// tasks
 		debug("Starting tasks soon");
@@ -927,12 +913,17 @@ public class QuestCreator extends GPlugin {
 		root.addChild(new ArgJournal());
 
 		// export object and condition list
-		try {
-			DescUtils.describe(DescType.OBJECT_LIST, false, Bukkit.getConsoleSender());
-			DescUtils.describe(DescType.CONDITION_LIST, false, Bukkit.getConsoleSender());
-		} catch (Throwable exception) {
-			error("Couldn't save object/condition list");
-		}
+		new BukkitRunnable() {
+			@Override
+			public void run() {
+				try {
+					DescUtils.describe(DescType.OBJECT_LIST, false, Bukkit.getConsoleSender());
+					DescUtils.describe(DescType.CONDITION_LIST, false, Bukkit.getConsoleSender());
+				} catch (Throwable exception) {
+					error("Couldn't save object/condition list");
+				}
+			}
+		}.runTaskLater(this, 20L);
 	}
 
 	// ----------------------------------------------------------------------

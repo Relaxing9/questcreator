@@ -57,8 +57,15 @@ public class ObjectPlayerVotingpluginVote extends EventObject<PlayerVoteEvent> {
 		Player leader = quest.getLeader().toPlayer();
 		List<String> sites = getSites(leader);
 		if (getLocation().isValid(player.getLocation(), player, leader)
-				&& (sites == null || sites.isEmpty() ? true : Utils.containsIgnoreCase(sites, event.getVoteSite().getKey()))
-				&& checkAndTakeProgressConditions(quest)) {
+				&& (sites == null || sites.isEmpty() ? true : Utils.containsIgnoreCase(sites, event.getVoteSite().getKey()))) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

@@ -65,11 +65,14 @@ public class ObjectPlayerItemHas extends TimerObject {
 		}
 		// done ?
 		if (progress.isComplete()) {
-			// progress conditions
-			if (!checkAndTakeProgressConditions(quest)) {
-				progress.setCurrent(0d);
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
 			// take and complete
 			int remaining = (int) progress.getGoal();
 			for (Player player : have) {

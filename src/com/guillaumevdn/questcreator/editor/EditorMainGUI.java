@@ -1,6 +1,7 @@
 package com.guillaumevdn.questcreator.editor;
 
 import java.io.File;
+import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.entity.Player;
@@ -11,11 +12,13 @@ import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.material.Mat;
+import com.guillaumevdn.gcore.lib.messenger.JsonMessage;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorItem;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorSelectionGUI;
 import com.guillaumevdn.gcore.lib.parseable.editor.ModifCallback;
+import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.util.input.ChatInput;
 import com.guillaumevdn.questcreator.QCEditorLocale;
@@ -60,11 +63,11 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void onElementClick(final Model element, Player player, ClickType clickType, int pageIndex) {
-						element.createEditor(this, player, new ModifCallback() {
+						element.createEditor(this, player, new ModifCallback<Model>(element) {
 							@Override
-							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, true);
-								element.save(new ConfigData(QuestCreator.inst(), "quest model " + element.getId(), config, ""));
+							protected void onModif(Model instance, EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), instance.getFile(), null, true, true);
+								instance.save(new ConfigData(QuestCreator.inst(), "quest model " + instance.getId(), config, ""));
 								config.save();
 							}
 						}).open(player);
@@ -116,11 +119,12 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void onElementClick(final Condition element, Player player, ClickType clickType, int pageIndex) {
-						element.createEditor(this, player, new ModifCallback() {
+						element.createEditor(this, player, new ModifCallback<Condition>(element) {
 							@Override
-							public void callback(EditorGUI from, Player player) {
+							protected void onModif(Condition instance, EditorGUI from, Player player) {
+								QuestCreator.inst().getModuleManager().getConditions().put(instance.getId().toLowerCase(), instance);// replace instance
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/conditions.yml"), "quests/conditions.yml", true, true);
-								element.save(new ConfigData(QuestCreator.inst(), "condition " + element.getId(), config, "conditions." + element.getId()));
+								instance.save(new ConfigData(QuestCreator.inst(), "condition " + instance.getId(), config, "conditions." + instance.getId()));
 								config.save();
 							}
 						}).open(player);
@@ -157,7 +161,8 @@ public class EditorMainGUI extends EditorGUI {
 						// add values
 						int slot = -1;
 						for (String variable : Utils.asSortedList(QuestCreator.inst().getGlobalVariables().keySet())) {
-							addItem(variable, Mat.CHEST, variable, "§6" + variable, ++slot);
+							List<String> lore = GLocale.GUI_GENERIC_EDITORTEXTLINELORE.getLines("{current}", QuestCreator.inst().getGlobalVariables().get(variable), "{placeholders}", PlaceholderParser.describeAll());
+							addItem(variable, Mat.CHEST, variable, "§6" + variable, lore, ++slot);
 						}
 					}
 					@Override
@@ -166,21 +171,42 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void onElementClick(final String element, Player player, ClickType clickType, int pageIndex) {
-						player.closeInventory();
-						GLocale.MSG_GENERIC_CHATINPUT.send(player);
-						GCore.inst().getChatInputs().put(player, new ChatInput() {
-							@Override
-							public void onChat(Player player, String value) {
-								if (!value.replace(" ", "").equalsIgnoreCase("cancel")) {
-									// modify and save file
-									QuestCreator.inst().getGlobalVariables().put(element, value);
-									YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
-									config.set("global_variables." + element, null);
-									config.save();
-								}
-								open(player);
+						// edit
+						if (clickType.isLeftClick()) {
+							player.closeInventory();
+							JsonMessage json = new JsonMessage();
+							for (String str : GLocale.MSG_GENERIC_CHATINPUTMODIFY.getLines()) {
+								json.append(str).setClickAsSuggestCmd(QuestCreator.inst().getGlobalVariables().get(element).replace("§", "&")).save();
 							}
-						});
+							json.send(player);
+							GCore.inst().getChatInputs().put(player, new ChatInput() {
+								@Override
+								public void onChat(Player player, String value) {
+									// replace value
+									if (!value.replace(" ", "").equalsIgnoreCase("cancel")) {
+										// replace instance
+										QuestCreator.inst().getGlobalVariables().put(element.toLowerCase(), value);
+										// modify and save file
+										YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
+										config.set("global_variables." + element, value);
+										config.save();
+									}
+									// re-fill and open
+									open(player);
+								}
+							});
+						}
+						// delete
+						else if (clickType.isRightClick()) {
+							// replace instance
+							QuestCreator.inst().getGlobalVariables().remove(element.toLowerCase());
+							// modify and save file
+							YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/global_variables.yml"), "global_variables.yml", true, true);
+							config.set("global_variables." + element, null);
+							config.save();
+							// re-fill and open
+							open(player);
+						}
 					}
 					@Override
 					protected void createElement(String id) {
@@ -230,11 +256,12 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void onElementClick(final Pool element, Player player, ClickType clickType, int pageIndex) {
-						element.createEditor(this, player, new ModifCallback() {
+						element.createEditor(this, player, new ModifCallback<Pool>(element) {
 							@Override
-							public void callback(EditorGUI from, Player player) {
+							protected void onModif(Pool instance, EditorGUI from, Player player) {
+								QuestCreator.inst().getModuleManager().getPools().put(instance.getId().toLowerCase(), instance);// replace instance
 								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), new File(QuestCreator.inst().getDataFolder() + "/quests/pools.yml"), "quests/pools.yml", true, true);
-								element.save(new ConfigData(QuestCreator.inst(), "quest pool " + element.getId(), config, "pools." + element.getId()));
+								instance.save(new ConfigData(QuestCreator.inst(), "quest pool " + instance.getId(), config, "pools." + instance.getId()));
 								config.save();
 							}
 						}).open(player);
@@ -283,11 +310,11 @@ public class EditorMainGUI extends EditorGUI {
 					}
 					@Override
 					protected void onElementClick(final QGui element, Player player, ClickType clickType, int pageIndex) {
-						element.createEditor(this, player, new ModifCallback() {
+						element.createEditor(this, player, new ModifCallback<QGui>(element) {
 							@Override
-							public void callback(EditorGUI from, Player player) {
-								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), element.getFile(), null, true, true);
-								element.save(new ConfigData(QuestCreator.inst(), "gui " + element.getId(), config, ""));
+							protected void onModif(QGui instance, EditorGUI from, Player player) {
+								YMLConfiguration config = new YMLConfiguration(QuestCreator.inst(), instance.getFile(), null, true, true);
+								instance.save(new ConfigData(QuestCreator.inst(), "gui " + instance.getId(), config, ""));
 								config.save();
 							}
 						}).open(player);

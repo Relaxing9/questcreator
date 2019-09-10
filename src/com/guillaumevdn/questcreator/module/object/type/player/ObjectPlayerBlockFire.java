@@ -133,10 +133,14 @@ public class ObjectPlayerBlockFire extends EventObject<PlayerFireBlockEvent> {
 				if (message != null) message.send(player);
 				return BranchProgressAttemptResult.NONE;
 			}
-			// progress conditions
-			if (!checkAndTakeProgressConditions(quest)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
 			// set watcher data
 			if (watcher != null) {
 				watcher.setLast(this, coords, System.currentTimeMillis());

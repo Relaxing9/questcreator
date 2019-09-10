@@ -46,8 +46,15 @@ public class ObjectPlayerXpGain extends EventObject<PlayerExpChangeEvent> {
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerExpChangeEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)
-				&& event.getAmount() > 0
-				&& checkAndTakeProgressConditions(quest)) {
+				&& event.getAmount() > 0) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent((double) event.getAmount());
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

@@ -56,8 +56,15 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 		Item pickup = event.getItem();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(pickup.getLocation(), false, player, leader)
-				&& item.isValid(pickup.getItemStack(), false, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& item.isValid(pickup.getItemStack(), false, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(pickup.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

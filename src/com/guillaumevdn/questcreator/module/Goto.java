@@ -1,5 +1,8 @@
 package com.guillaumevdn.questcreator.module;
 
+import com.guillaumevdn.gcore.lib.util.Pair;
+import com.guillaumevdn.gcore.lib.util.Utils;
+
 public class Goto {
 
 	// base
@@ -35,6 +38,16 @@ public class Goto {
 	@Override
 	public String toString() {
 		return "Goto{type=" + (type == null ? "null" : type.toString()) + ",setting=" + setting + "}";
+	}
+	
+	// serialization
+	public String serialize() {
+		return type.name() + (setting == null ? "" : " " + setting);
+	}
+	
+	public static Goto unserialize(String serialized) {
+		Pair<String, String> separated = Utils.separateRootAtChar(serialized, ' ');
+		return new Goto(Type.valueOf(separated.getA()), separated.getB());
 	}
 
 	// type

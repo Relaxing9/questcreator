@@ -61,11 +61,15 @@ public class ObjectPlayerQuantumRPGItemUse extends EventObject<QuantumPlayerItem
 			return BranchProgressAttemptResult.NONE;
 		}
 		// check progress conditions
-		if (checkAndTakeProgressConditions(quest)) {
-			progress.alterCurrent(event.getItemStack().getAmount());
-			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
-		return BranchProgressAttemptResult.NONE;
+		// progress conditions are valid, continue
+		progress.alterCurrent(event.getItemStack().getAmount());
+		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 	}
 
 }

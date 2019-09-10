@@ -76,7 +76,7 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	// methods
 	public void pullOnline() {
 		// get users
-		final List<QCUser> toPull = new ArrayList<QCUser>();
+		final List<QCUser> toPull = new ArrayList<>();
 		for (Player pl : Utils.getOnlinePlayers()) {
 			UserInfo info = new UserInfo(pl);
 			QCUser user = cache.get(info);

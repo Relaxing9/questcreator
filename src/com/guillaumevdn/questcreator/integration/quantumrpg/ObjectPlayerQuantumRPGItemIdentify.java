@@ -72,14 +72,27 @@ public class ObjectPlayerQuantumRPGItemIdentify extends EventObject<QuantumPlaye
 		}
 		// check item name
 		if (itemName != null) {
-			if (event.getResult().getItemMeta().getDisplayName().equals(itemName)
-					&& checkAndTakeProgressConditions(quest)) {
+			if (event.getResult().getItemMeta().getDisplayName().equals(itemName)) {
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
+				}
+				// progress conditions are valid, continue
 				progress.alterCurrent(event.getResult().getAmount());
 			}
 		} else {
-			if (checkAndTakeProgressConditions(quest)) {
-				progress.alterCurrent(event.getResult().getAmount());
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
+			progress.alterCurrent(event.getResult().getAmount());
 		}
 		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 	}

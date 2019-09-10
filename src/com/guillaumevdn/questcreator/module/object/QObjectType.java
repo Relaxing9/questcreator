@@ -327,7 +327,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 		return null;
 	}
 
-	public QObject createNew(String id, Parseable parent, ConfigData data, boolean loadOrSave, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
+	public QObject createNew(String id, Parseable parent, ConfigData data, boolean loadOrSave, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription, boolean silentLogError) {
 		// invalid version
 		if (!ServerVersion.CURRENT.isAtLeast(getMinVersion())) {
 			data.log("quest object type " + getId() + " requires at least server version " + getMinVersion().getName());
@@ -361,7 +361,7 @@ public final class QObjectType implements Comparable<QObjectType> {
 		// couldn't create
 		catch (Throwable exception) {
 			if (data != null) data.log("unknown error when creating quest object " + id + " (" + getObjectClass().getName() + ") with type " + getId());
-			exception.printStackTrace();
+			if (!silentLogError) exception.printStackTrace();
 			return null;
 		}
 	}

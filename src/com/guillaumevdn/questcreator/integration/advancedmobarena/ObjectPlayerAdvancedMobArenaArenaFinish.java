@@ -33,7 +33,7 @@ public class ObjectPlayerAdvancedMobArenaArenaFinish extends EventObject<ArenaEn
 	public PPString getArenaId() {
 		return arenaId;
 	}
-	
+
 	public String getArenaId(Player parser) {
 		return arenaId.getParsedValue(parser);
 	}
@@ -56,8 +56,15 @@ public class ObjectPlayerAdvancedMobArenaArenaFinish extends EventObject<ArenaEn
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, ArenaEndEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String arenaId = getArenaId(leader);
-		if ((arenaId != null ? arenaId.equals(event.getArena().getOptions().getId()) : true)
-				&& checkAndTakeProgressConditions(quest)) {
+		if ((arenaId != null ? arenaId.equals(event.getArena().getOptions().getId()) : true)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

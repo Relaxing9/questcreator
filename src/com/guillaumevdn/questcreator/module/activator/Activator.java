@@ -44,11 +44,11 @@ public abstract class Activator extends ContainerParseable {
 	}
 
 	public PlayerStatus getStatus(Player player) {
-		List<Model> available = new ArrayList<Model>();
-		List<Quest> progress = new ArrayList<Quest>();
-		Map<Model, Long> cooldown = new HashMap<Model, Long>();
-		List<Model> completed = new ArrayList<Model>();
-		List<Model> unavailable = new ArrayList<Model>();
+		List<Model> available = new ArrayList<>();
+		List<Quest> progress = new ArrayList<>();
+		Map<Model, Long> cooldown = new HashMap<>();
+		List<Model> completed = new ArrayList<>();
+		List<Model> unavailable = new ArrayList<>();
 		QCUser user = QCUser.get(player);
 		// check all registrations
 		if (user != null) {
@@ -147,28 +147,27 @@ public abstract class Activator extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														if (Utils.instanceOf(Activator.this.getParent(), ContainerParseable.class)) {
-															((ContainerParseable) Activator.this.getParent()).addComponent(result);
-														} else if (Utils.instanceOf(Activator.this.getParent(), ListParseable.class)) {
-															((ListParseable<Activator>) Activator.this.getParent()).addElement(result);
+														if (Utils.instanceOf(curr.getParent(), ContainerParseable.class)) {
+															((ContainerParseable) curr.getParent()).addComponent(result);
+														} else if (Utils.instanceOf(curr.getParent(), ListParseable.class)) {
+															((ListParseable<Activator>) curr.getParent()).addElement(result);
 														}
-														onModif.callback(subThis, player);
+														onModif.callback(result, subThis, player);
 														// create result GUI
-														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
-														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
+														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), gui.getName(), result.getEditorSize(), result.getEditorRegularSlots()) {
 															private EditorGUI compThis = this;
 															@Override
 															protected void fill() {
 																result.fillEditor(compThis, player, onModif);
+																// back item (do it there after filling the other GUI because otherwise it doesn't appear somehow)
+																compThis.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+																	@Override
+																	protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																		gui.getParent().open(player);
+																	}
+																});
 															}
 														};
-														// back item
-														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
-															@Override
-															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
-																gui.getParent().open(player);
-															}
-														});
 														// open it
 														comp.open(player);
 													}

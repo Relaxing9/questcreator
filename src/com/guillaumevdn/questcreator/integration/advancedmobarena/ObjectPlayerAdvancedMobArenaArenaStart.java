@@ -56,8 +56,15 @@ public class ObjectPlayerAdvancedMobArenaArenaStart extends EventObject<ArenaSta
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, ArenaStartEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
 		String arenaId = getArenaId(leader);
-		if ((arenaId != null ? arenaId.equals(event.getArena().getOptions().getId()) : true)
-				&& checkAndTakeProgressConditions(quest)) {
+		if ((arenaId != null ? arenaId.equals(event.getArena().getOptions().getId()) : true)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

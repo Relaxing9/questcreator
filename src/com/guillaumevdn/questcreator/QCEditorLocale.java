@@ -2071,6 +2071,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7觸發這個任務目標內容的機率", "&7例:當你使用PLAYER_BLOCK_BREAK時", "&7要求玩家破壞64個石頭 那麼玩家", "&7每破壞一次石頭有幾%的機率會被計算", "&7(單位:0.0~100.0)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCEFAILCANCELEVENTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCEFAILCANCELEVENTLORE", QCLocale.file,
+			"en_US", Utils.asList("&7If the object isn't progressed due to &6progress_chance&7,", "&7 should the event be cancelled"),
+			"fr_FR", Utils.asList("&7Si l'objet n'est pas progressé du à &6progress_chance&7,", "&7 est-ce que l'event doit être annulé")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE", QCLocale.file,
 			"en_US", Utils.asList("&7Actions forbidden when this object is running"),

@@ -60,7 +60,7 @@ public class Model extends ContainerParseable {
 	private File file = null;
 	private PPString name = addComponent(new PPString("name", this, null, true, 0, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_NAMELORE.getLines()));
 	private PPStringList description = addComponent(new PPStringList("description", this, Utils.emptyList(), false, 1, EditorGUI.ICON_STRING_LIST, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_DESCRIPTIONLORE.getLines()));
-	private PPString actionbar = addComponent(new PPString("actionbar", this, "&a{quest} &7- Objective : &a{detailed_progression}", false, 2, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ACTIONBARLORE.getLines()));
+	private PPString actionbar = addComponent(new PPString("actionbar", this, "§a{quest} §7- Objective : §a{detailed_progression}", false, 2, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_ACTIONBARLORE.getLines()));
 	private PPString bossbar = addComponent(new PPString("bossbar", this, "&a{quest} &7- Objective : &a{detailed_progression}", false, 3, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_BOSSBARLORE.getLines()));
 	private PPBoolean scoreboardEnable = addComponent(new PPBoolean("scoreboard_enable", this, "false", false, 4, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_SCOREBOARDENABLELORE.getLines()));
 	private PPBoolean gpsEnable = addComponent(new PPBoolean("gps_enable", this, "false", false, 5, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_MODEL_GPSENABLELORE.getLines()));

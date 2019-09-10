@@ -19,12 +19,23 @@ import com.guillaumevdn.questcreator.module.quest.ObjectProgression;
 import com.guillaumevdn.questcreator.module.quest.Quest;
 
 import su.nightexpress.quantumrpg.modules.extractor.events.QuantumPlayerSocketExtractEvent;
-import su.nightexpress.quantumrpg.types.SocketType;
 
 public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlayerSocketExtractEvent> {
 
+	// since compiler is dumb af but what could you expect from a computer
+	private static final Class<?> socketTypeClass;
+	static {
+		Class<?> clazz = null;
+		try {
+			clazz = Class.forName("su.nightexpress.quantumrpg.types.SocketType");
+		} catch (ClassNotFoundException exception) {
+			exception.printStackTrace();
+		}
+		socketTypeClass = clazz;
+	}
+
 	// base
-	private PPEnum<SocketType> socketType = addComponent(new PPEnum<SocketType>("socket_type", this, null, SocketType.class, "socket type", true, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGSOCKETLORE.getLines()));
+	private PPEnum<?> socketType = addComponent(new PPEnum("socket_type", this, null, socketTypeClass, "socket type", true, SETTINGS_SLOT_START, EditorGUI.ICON_ENUM, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGSOCKETLORE.getLines()));
 	private PPString itemName = addComponent(new PPString("item_name", this, null, true, SETTINGS_SLOT_START + 1, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_QUANTUMRPGITEMLORE.getLines()));
 	private PPInteger amount = addComponent(new PPInteger("amount", this, "1", 0, Integer.MAX_VALUE, false, SETTINGS_SLOT_START + 2, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_GENERIC_AMOUNTLORE.getLines()));
 
@@ -33,11 +44,11 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 	}
 
 	// get
-	public PPEnum<SocketType> getSocketType() {
+	public PPEnum<?> getSocketType() {
 		return socketType;
 	}
 
-	public SocketType getSocketType(Player parser) {
+	public Object getSocketType(Player parser) {
 		return socketType.getParsedValue(parser);
 	}
 
@@ -66,22 +77,41 @@ public class ObjectPlayerQuantumRPGSocketExtract extends EventObject<QuantumPlay
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, QuantumPlayerSocketExtractEvent event, Player player) {
 		Player leader = quest.getLeader().toPlayer();
-		SocketType socket = getSocketType(leader);
+		Object socket = getSocketType(leader);
 		String itemName = getItemName(leader);
-		if ((socket != null ? socket.equals(event.getSocketType()) : true)) {
-			if (itemName != null) {
-				if (event.getItem().getItemMeta().getDisplayName().equals(itemName)
-						&& checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(event.getItem().getAmount());
+		if (socket != null) {
+			try {
+				if (!event.getClass().getMethod("getSocketType").invoke(event).equals(socket)) {
+					return BranchProgressAttemptResult.NONE;
 				}
-			} else {
-				if (checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(event.getItem().getAmount());
-				}
+			} catch (Throwable ignored) {
+				return BranchProgressAttemptResult.NONE;
 			}
-			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}
-		return BranchProgressAttemptResult.NONE;
+		if (itemName != null) {
+			if (event.getItem().getItemMeta().getDisplayName().equals(itemName)) {
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
+				}
+				// progress conditions are valid, continue
+				progress.alterCurrent(event.getItem().getAmount());
+			}
+		} else {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
+			progress.alterCurrent(event.getItem().getAmount());
+		}
+		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 	}
 
 }

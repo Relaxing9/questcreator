@@ -119,10 +119,14 @@ public class ObjectPlayerMMOItemsCitizensNpcInteract extends EventObject<NPCClic
 				if (getMustHaveInHand(leader)) {
 					ItemStack check = player.getItemInHand();
 					if (check != null && check.isSimilar(item) && check.getAmount() > item.getAmount()) {
-						// progress conditions
-						if (!checkAndTakeProgressConditions(quest)) {
+						// check progress conditions
+						ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+						if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 							return BranchProgressAttemptResult.NONE;
+						} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+							return BranchProgressAttemptResult.COMPLETE;
 						}
+						// progress conditions are valid, continue
 						// take
 						if (getRemoveAfterAction(leader)) {
 							int newAmount = check.getAmount() - item.getAmount();
@@ -144,10 +148,14 @@ public class ObjectPlayerMMOItemsCitizensNpcInteract extends EventObject<NPCClic
 					for (int slot = 0; slot < player.getInventory().getSize(); ++slot) {
 						ItemStack cont = player.getInventory().getContents()[slot];
 						if (cont != null && cont.isSimilar(item) && cont.getAmount() > item.getAmount()) {
-							// progress conditions
-							if (!checkAndTakeProgressConditions(quest)) {
+							// check progress conditions
+							ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+							if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 								return BranchProgressAttemptResult.NONE;
+							} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+								return BranchProgressAttemptResult.COMPLETE;
 							}
+							// progress conditions are valid, continue
 							// take
 							if (getRemoveAfterAction(leader)) {
 								int newAmount = cont.getAmount() - item.getAmount();

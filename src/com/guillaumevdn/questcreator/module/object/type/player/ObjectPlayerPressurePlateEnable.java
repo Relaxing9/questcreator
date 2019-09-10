@@ -113,17 +113,26 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 							QCLocale.MSG_QUESTCREATOR_SAMEBLOCKDELAYERROR.send(player);
 							return BranchProgressAttemptResult.NONE;
 						}
-						// progress conditions
-						if (!checkAndTakeProgressConditions(quest)) {
+						// check progress conditions
+						ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+						if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 							return BranchProgressAttemptResult.NONE;
+						} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+							return BranchProgressAttemptResult.COMPLETE;
 						}
+						// progress conditions are valid, continue
 						// set watcher data
 						watcher.setLast(this, coords, System.currentTimeMillis());
 						QuestCreator.inst().getQuestManager().updateActionWatcher(player.getUniqueId(), BlockCoords.class, watcher);
 					} else {
-						if (!checkAndTakeProgressConditions(quest)) {
+						// check progress conditions
+						ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+						if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 							return BranchProgressAttemptResult.NONE;
+						} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+							return BranchProgressAttemptResult.COMPLETE;
 						}
+						// progress conditions are valid, continue
 					}
 					// progress
 					progress.alterCurrent(1D);
@@ -133,8 +142,15 @@ public class ObjectPlayerPressurePlateEnable extends EventObject<PlayerInteractE
 				else {
 					Goto failGoto = getGotoIfNotValid(leader);
 					if (failGoto != null
-							&& !failGoto.getType().equals(Goto.Type.NONE)
-							&& checkAndTakeProgressConditions(quest)) {
+							&& !failGoto.getType().equals(Goto.Type.NONE)) {
+						// check progress conditions
+						ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+						if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+							return BranchProgressAttemptResult.NONE;
+						} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+							return BranchProgressAttemptResult.COMPLETE;
+						}
+						// progress conditions are valid, continue
 						activeBranch.getActiveObject().setCustomGoto(failGoto);
 						progress.setCurrent(progress.getGoal());
 						return BranchProgressAttemptResult.COMPLETE;

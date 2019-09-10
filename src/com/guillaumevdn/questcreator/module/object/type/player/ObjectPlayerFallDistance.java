@@ -46,13 +46,15 @@ public class ObjectPlayerFallDistance extends EventObject<PlayerMoveEvent> {
 		double offy = event.getFrom().getY() - event.getTo().getY();
 		if (offy >= 0.4D) {
 			Player leader = quest.getLeader().toPlayer();
-			if (getLocation().isValid(event.getFrom(), player, leader)
-					&& checkAndTakeProgressConditions(quest)) {
-				/*double distance = Utils.distance(event.getFrom(), event.getTo());
-				if (distance > 0D) {
-					progress.alterCurrent(distance);
-					return progress.isComplete() ? CallResult.COMPLETE : CallResult.PROGRESS;
-				}*/
+			if (getLocation().isValid(event.getFrom(), player, leader)) {
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
+				}
+				// progress conditions are valid, continue
 				progress.alterCurrent(offy);
 				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}

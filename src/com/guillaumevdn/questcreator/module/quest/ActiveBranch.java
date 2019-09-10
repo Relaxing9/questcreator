@@ -121,6 +121,10 @@ public class ActiveBranch {
 	public void setLatestCheckpointId(String latestCheckpointId) {
 		this.latestCheckpointId = latestCheckpointId;
 	}
+	
+	public void setActiveObject(ActiveBranchObject activeObject) {
+		this.activeObject = activeObject;
+	}
 
 	/** @return the affected online players for the current object */
 	public List<Player> getAllowedOnlinePlayers(Quest quest, QObject object, Player parser) {

@@ -56,10 +56,16 @@ public class ObjectPlayerAchievementAward extends EventObject<PlayerAchievementA
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerAchievementAwardedEvent event, Player player) {
 		Achievement type = getAchievementType(quest.getLeader().toPlayer());
 		if (type == null) {
-			if (checkAndTakeProgressConditions(quest)) {
-				progress.alterCurrent(1D);
-				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
+			progress.alterCurrent(1D);
+			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		} else if (event.getAchievement().equals(type) || player.hasAchievement(type)) {
 			progress.setCurrent(1D);
 			return BranchProgressAttemptResult.COMPLETE;

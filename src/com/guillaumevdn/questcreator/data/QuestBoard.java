@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import com.guillaumevdn.gcore.libs.com.google.gson.JsonSyntaxException;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataBoard;
@@ -240,8 +241,8 @@ public class QuestBoard extends DataBoard<Quest> {
 		}
 		File root = new File(GCore.inst().getDataRootFolder() + "/questcreator_quests_v5/");
 		if (root.exists() && root.isDirectory()) {
-			List<String> cleanModels = new ArrayList<String>();
-			List<Quest> toDelete = new ArrayList<Quest>();
+			List<String> cleanModels = new ArrayList<>();
+			List<Quest> toDelete = new ArrayList<>();
 			// iterate through files
 			for (File questFile : root.listFiles()) {
 				if (questFile.getName().endsWith(".json")) {
@@ -254,16 +255,20 @@ public class QuestBoard extends DataBoard<Quest> {
 					}
 					// pull quest
 					Quest quest = new Quest(uuid);
-					quest.jsonPull();
-					// remove if model is invalid
-					if (QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
-						toDelete.add(quest);
-						if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
-					}
-					// set as active
-					else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
-						activeQuests.put(uuid, quest);
-						QuestCreator.inst().pluginLog(null, null, null, null, null, "{QUEST-LOAD} Pulled quest " + quest.getUniqueId().toString() + ", users : " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
+					try {
+						quest.jsonPull();
+						// remove if model is invalid
+						if (quest.getModelId() != null && !quest.getModelId().equals("null") && /* loading error, don't remove */QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
+							toDelete.add(quest);
+							if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
+						}
+						// set as active
+						else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
+							activeQuests.put(uuid, quest);
+							QuestCreator.inst().pluginLog(null, null, null, null, null, "{QUEST-LOAD} Pulled quest " + quest.getUniqueId().toString() + ", users : " + Utils.asNiceString(UserInfo.getPlayerNames(quest.getUsers()), true));
+						}
+					} catch (JsonSyntaxException exception) {
+						exception.printStackTrace();
 					}
 				}
 			}
@@ -304,23 +309,27 @@ public class QuestBoard extends DataBoard<Quest> {
 		if (worthwhileQuestsUsers.isEmpty()) {
 			throw new UnsupportedOperationException("can't pull the whole quest board");
 		}
-		List<String> cleanModels = new ArrayList<String>();
-		List<Quest> toDelete = new ArrayList<Quest>();
+		List<String> cleanModels = new ArrayList<>();
+		List<Quest> toDelete = new ArrayList<>();
 		// iterate through rows
 		ResultSet set = getDataManager().performMySQLGetQuery(new Query("SELECT * FROM `" + getMySQLTable() + "`;"));
 		while (set.next()) {
 			// decode quest
 			UUID uuid = UUID.fromString(set.getString("id"));
 			Quest quest = new Quest(uuid);
-			quest.mysqlPull(set);
-			// remove if model is invalid
-			if (QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
-				toDelete.add(quest);
-				if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
-			}
-			// set as active
-			else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
-				activeQuests.put(uuid, quest);
+			try {
+				quest.mysqlPull(set);
+				// remove if model is invalid
+				if (quest.getModelId() != null && !quest.getModelId().equals("null") && /* loading error, don't remove */QuestCreator.inst().getModuleManager().getModel(quest.getModelId()) == null) {
+					toDelete.add(quest);
+					if (!cleanModels.contains(quest.getModelId())) cleanModels.add(quest.getModelId());
+				}
+				// set as active
+				else if (quest.isAtLeastOneUser(worthwhileQuestsUsers)) {
+					activeQuests.put(uuid, quest);
+				}
+			} catch (JsonSyntaxException exception) {
+				exception.printStackTrace();
 			}
 		}
 		worthwhileQuestsUsers.clear();
