@@ -92,10 +92,14 @@ public class ObjectPlayerNpcInteract extends EventObject<NpcInteractEvent> imple
 				if (message != null) message.send(player);
 				return BranchProgressAttemptResult.PROGRESS;// return PROGRESS so it doesn't open the activator menu (QuestManager.check returns true) ; the player is DOOOOOMMMED there he MUST GIVE THE ITEMMMSSS
 			}
-			// progress conditions
-			if (!checkAndTakeProgressConditions(quest)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
 			// take items and progress
 			items.take(player, leader, false, itemsNeeded);
 			progress.alterCurrent(1D);

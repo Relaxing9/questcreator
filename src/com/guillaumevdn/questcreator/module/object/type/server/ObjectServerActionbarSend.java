@@ -45,10 +45,14 @@ public class ObjectServerActionbarSend extends TimerObject {
 
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
+		// check progress conditions
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
+		// progress conditions are valid, continue
 		// progress
 		Player leader = quest.getLeader().toPlayer();
 		String actionbar = getActionbar(leader);

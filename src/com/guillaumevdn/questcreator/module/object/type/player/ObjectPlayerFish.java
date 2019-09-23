@@ -80,8 +80,15 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 		// caught an entity
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_ENTITY) && caughtTolerance.getAllowEntity()) {
 			if (mob.isValid(event.getCaught(), leader)
-					&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
-					&& checkAndTakeProgressConditions(quest)) {
+					&& getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
+				}
+				// progress conditions are valid, continue
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}
@@ -93,8 +100,15 @@ public class ObjectPlayerFish extends EventObject<PlayerFishEvent> {
 			if (ServerVersion.CURRENT.isOrLess(ServerVersion.MC_1_8) ? true : BITE.contains(player)) {
 				ItemStack stack = ((Item) event.getCaught()).getItemStack();
 				if (item.isValid(stack, false, leader)
-						&& getLocation().isValid(event.getCaught().getLocation(), player, leader)
-						&& checkAndTakeProgressConditions(quest)) {
+						&& getLocation().isValid(event.getCaught().getLocation(), player, leader)) {
+					// check progress conditions
+					ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+					if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+						return BranchProgressAttemptResult.NONE;
+					} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+						return BranchProgressAttemptResult.COMPLETE;
+					}
+					// progress conditions are valid, continue
 					progress.alterCurrent(stack.getAmount());
 					return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 				}

@@ -212,7 +212,7 @@ public class QGui extends ContainerParseable {
 				boolean showQuestCooldown = getShowQuestCooldown(parser);
 				boolean showQuestCompleted = getShowQuestCompleted(parser);
 				boolean showQuestUnavailable = getShowQuestUnavailable(parser);
-				List<QClickeableItem> awaiting = new ArrayList<QClickeableItem>();
+				List<QClickeableItem> awaiting = new ArrayList<>();
 				// content
 				for (QGuiItem item : getContent().getElements().values()) {
 					QClickeableItem add = item.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
@@ -264,6 +264,11 @@ public class QGui extends ContainerParseable {
 					private QClickeableItem previous = item;
 					@Override
 					public void run() {
+						// stop
+						if (getViewers().isEmpty()) {
+							cancel();
+							return;
+						}
 						// get new item
 						List<Quest> userQuests = QuestCreator.inst().getData().getQuests().getElements(user.getInfo());
 						QClickeableItem add = guiItem.build(parser, user, userQuests, startCause, clickTypeInfo, clickTypeStart, clickTypeStop, showQuestAvailable, showQuestProgress, showQuestCooldown, showQuestCompleted, showQuestUnavailable);
@@ -286,6 +291,11 @@ public class QGui extends ContainerParseable {
 					private QClickeableItem previous = item;
 					@Override
 					public void run() {
+						// stop
+						if (getViewers().isEmpty()) {
+							cancel();
+							return;
+						}
 						// if any exception occurs, just cancel the task
 						try {
 							// get new item
@@ -312,12 +322,6 @@ public class QGui extends ContainerParseable {
 				for (BukkitTask task : cooldownUpdateTasks) {
 					task.cancel();
 				}
-			}
-
-			@Override
-			protected boolean onClose(List<Player> players, int pageIndex) {
-				cancelCooldownUpdateTasks();
-				return false;
 			}
 
 		};
@@ -401,6 +405,11 @@ public class QGui extends ContainerParseable {
 					private QClickeableItem previous = item;
 					@Override
 					public void run() {
+						// stop
+						if (getViewers().isEmpty()) {
+							cancel();
+							return;
+						}
 						// if any exception occurs, just cancel the task
 						try {
 							// get new item

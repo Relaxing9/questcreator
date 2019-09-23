@@ -11,7 +11,7 @@ public class AdapterFollowedObjectData extends TypeAdapter<FollowedObjectData> {
 
 	@Override
 	public FollowedObjectData read(JsonReader reader) throws IOException {
-		if (reader.peek() == JsonToken.NULL) {
+		if (reader.peek().equals(JsonToken.NULL)) {
 			reader.nextNull();
 			return null;
 		}

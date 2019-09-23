@@ -188,10 +188,9 @@ public abstract class Condition extends ContainerParseable {
 														if (Utils.instanceOf(curr.getParent(), ParseableContainment.class)) {
 															((ParseableContainment<Condition>) curr.getParent()).replaceContaining(result);
 														}
-														onModif.callback(subThis, player);
+														onModif.callback(result, subThis, player);
 														// create result GUI
-														String name = Utils.getNewInventoryName(gui.getParent().getName(), result.getId());
-														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
+														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), gui.getName(), result.getEditorSize(), result.getEditorRegularSlots()) {
 															private EditorGUI compThis = this;
 															@Override
 															protected void fill() {

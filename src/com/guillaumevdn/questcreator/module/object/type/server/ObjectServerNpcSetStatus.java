@@ -69,11 +69,14 @@ public class ObjectServerNpcSetStatus extends TimerObject implements NpcObject {
 			logError("NPC with id " + getNpcId().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return BranchProgressAttemptResult.COMPLETE;
 		}
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
+		// check progress conditions
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
-		// progress
+		// progress conditions are valid, continue
 		// for all users
 		final List<NpcStatus> status = getStatus(leader);
 		for (final UserInfo info : affectedUsers) {

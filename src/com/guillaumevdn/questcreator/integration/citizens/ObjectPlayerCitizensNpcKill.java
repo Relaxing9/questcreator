@@ -47,8 +47,15 @@ public class ObjectPlayerCitizensNpcKill extends EventObject<NPCDeathEvent> {
 		Player leader = quest.getLeader().toPlayer();
 		NPC clicked = event.getNPC();
 		if (clicked.getId() == getNpc(leader)
-				&& getLocation().isValid(clicked.getEntity().getLocation(), player, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& getLocation().isValid(clicked.getEntity().getLocation(), player, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1D);
 			return BranchProgressAttemptResult.COMPLETE;
 		}

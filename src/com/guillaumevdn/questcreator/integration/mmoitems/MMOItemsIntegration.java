@@ -23,9 +23,9 @@ public class MMOItemsIntegration extends PluginIntegration {
 	@Override
 	public void enable() {
 		// object types
-		OBJECT_SERVER_MMOITEMS_ITEM_GIVE = QObjectType.registerType("SERVER_MMOITEMS_ITEM_GIVE", ObjectServerMMOItemsItemGive.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems");
-		OBJECT_PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT", ObjectPlayerMMOItemsCitizensNpcInteract.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems", "Citizens");
-		OBJECT_PLAYER_MMOITEMS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_NPC_INTERACT", ObjectPlayerMMOItemsNpcInteract.class, Category.SERVER, CPLocation.Need.USELESS, "MMOItems", "ProtocolLib");
+		OBJECT_SERVER_MMOITEMS_ITEM_GIVE = QObjectType.registerType("SERVER_MMOITEMS_ITEM_GIVE", ObjectServerMMOItemsItemGive.class, Category.SERVER, CPLocation.Need.OPTIONAL, "MMOItems");
+		OBJECT_PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_CITIZENS_NPC_INTERACT", ObjectPlayerMMOItemsCitizensNpcInteract.class, Category.SERVER, CPLocation.Need.OPTIONAL, "MMOItems", "Citizens");
+		OBJECT_PLAYER_MMOITEMS_NPC_INTERACT = QObjectType.registerType("PLAYER_MMOITEMS_NPC_INTERACT", ObjectPlayerMMOItemsNpcInteract.class, Category.SERVER, CPLocation.Need.OPTIONAL, "MMOItems", "ProtocolLib");
 		// condition types
 		CONDITION_MMOITEMS_ITEM = ConditionType.registerType("MMOITEMS_ITEM", ConditionMMOItemsItem.class, "MMOItems");
 		// register

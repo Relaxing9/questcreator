@@ -55,8 +55,15 @@ public class ObjectPlayerItemDrop extends EventObject<PlayerDropItemEvent> {
 		Item drop = event.getItemDrop();
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(drop.getLocation(), false, player, leader)
-				&& item.isValid(drop.getItemStack(), false, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& item.isValid(drop.getItemStack(), false, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(drop.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

@@ -69,10 +69,14 @@ public class ObjectServerCitizensNpcMove extends TimerObject {
 			logError("NPC with id " + getNpc().getValue() + " could not be found (quest " + quest.getModel().getId() + ", object " + getId() + ")");
 			return BranchProgressAttemptResult.NONE;
 		}
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
+		// check progress conditions
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
+		// progress conditions are valid, continue
 		// npc has finished walked
 		if (walkToWaitCompletion.containsKey(quest)) {
 			if (walkToWaitCompletion.get(quest).isOver()) {

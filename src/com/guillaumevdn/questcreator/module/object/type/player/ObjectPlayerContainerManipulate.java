@@ -77,8 +77,15 @@ public class ObjectPlayerContainerManipulate extends EventObject<InventoryClickE
 		if (event.getClickedInventory() != null && (inventoryType == null ? true : inventoryType.equals(event.getInventory().getType()))
 				&& (manipulationType == null ? true : (event.isShiftClick() ? (event.getClickedInventory().equals(event.getView().getTopInventory()) ? manipulationType.equals(ManipulationType.MOVE_TO_BOTTOM) : manipulationType.equals(ManipulationType.MOVE_TO_TOP))
 						: (event.getClickedInventory().equals(event.getView().getTopInventory()) ? manipulationType.equals(ManipulationType.MOVE_TO_TOP) : manipulationType.equals(ManipulationType.MOVE_TO_TOP))))
-				&& getLocation().isValid(player, leader) && item.isValid(event.getCurrentItem(), false, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& getLocation().isValid(player, leader) && item.isValid(event.getCurrentItem(), false, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(event.getCurrentItem().getAmount());
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

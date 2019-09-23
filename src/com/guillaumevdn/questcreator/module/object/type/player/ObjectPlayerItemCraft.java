@@ -56,11 +56,16 @@ public class ObjectPlayerItemCraft extends EventObject<PlayerCraftedItemsEvent> 
 			// check for object end
 			int amount = item.getValidAmount(event.getCrafted().values(), player);
 			if (amount > 0) {
-				// progress conditions
-				if (checkAndTakeProgressConditions(quest)) {
-					progress.alterCurrent(amount);
-					return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
 				}
+				// progress conditions are valid, continue
+				progress.alterCurrent(amount);
+				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}
 		}
 		return BranchProgressAttemptResult.NONE;

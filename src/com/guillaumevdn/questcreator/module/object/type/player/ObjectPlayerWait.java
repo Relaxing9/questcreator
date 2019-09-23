@@ -50,10 +50,14 @@ public class ObjectPlayerWait extends TimerObject {
 				return BranchProgressAttemptResult.NONE;
 			}
 		}
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
+		// check progress conditions
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
+		// progress conditions are valid, continue
 		// progress
 		progress.alterCurrent(1D);
 		return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;

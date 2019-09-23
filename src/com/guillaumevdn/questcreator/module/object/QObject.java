@@ -63,6 +63,7 @@ public abstract class QObject extends ContainerParseable {
 	private PPString timeLimitReminderChat = addComponent(new PPString("time_limit_reminder_chat", this, null, false, 23, EditorGUI.ICON_STRING, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_TIMELIMITCHATLORE.getLines()));
 	private PPInteger chance = addComponent(new PPInteger("chance", this, "100", 0, 100, false, 24, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_CHANCELORE.getLines()));// TODO : make this a double
 	private PPInteger progressChance = addComponent(new PPInteger("progress_chance", this, "100", 0, 100, false, 25, EditorGUI.ICON_NUMBER, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCELORE.getLines()));// TODO : make this a double
+	private PPBoolean progressChanceFailCancelEvent = addComponent(new PPBoolean("progress_chance_fail_cancel_event", this, "false", false, 26, EditorGUI.ICON_BOOLEAN, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCEFAILCANCELEVENTLORE.getLines()));
 
 	private PPGoto goto_ = addComponent(new PPGoto("goto", this, null, false, 27, EditorGUI.ICON_GOTO, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOLORE.getLines()));
 	private PPStringList gotoStartBranches = addComponent(new PPStringList("goto_start_branches", this, null, false, 28, EditorGUI.ICON_GOTO, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_GOTOSTARTBRANCHESLORE.getLines()));
@@ -80,7 +81,6 @@ public abstract class QObject extends ContainerParseable {
 	public QObject(String id, QObjectType type, Parseable parent, boolean mandatory, int editorSlot, Mat editorIcon, List<String> editorDescription) {
 		super(id, parent, "quest object", mandatory, editorSlot, editorIcon, editorDescription);
 		this.type = type;
-		// slot
 		this.location = !type.getLocationNeed().equals(CPLocation.Need.USELESS) ? addComponent(new CPLocation("location", this, type.getLocationNeed().equals(CPLocation.Need.REQUIRED), 17, EditorGUI.ICON_LOCATION, QCEditorLocale.GUI_QUESTCREATOR_EDITOR_OBJECT_LOCATIONLORE.getLines())) : null;
 	}
 
@@ -167,6 +167,14 @@ public abstract class QObject extends ContainerParseable {
 
 	public Integer getProgressChance(Player parser) {
 		return progressChance.getParsedValue(parser);
+	}
+
+	public PPBoolean getProgressChanceFailCancelEvent() {
+		return progressChanceFailCancelEvent;
+	}
+
+	public Boolean getProgressChanceFailCancelEvent(Player parser) {
+		return progressChanceFailCancelEvent.getParsedValue(parser);
 	}
 
 	public CPConditions getProgressConditions() {
@@ -303,14 +311,31 @@ public abstract class QObject extends ContainerParseable {
 		getPostSound().play(players, leader);
 	}
 
-	public boolean checkAndTakeProgressConditions(Quest quest) {
-		// check progress conditions
-		if (!getProgressConditions().isValid(quest, true)) {
-			return false;
+	public ProgressConditionsCheckResult checkAndTakeProgressConditions(Quest quest, ActiveBranch activeBranch, ObjectProgression progress) {
+		// success
+		Goto failGoto = getProgressConditions().getGotoIfNotValid(quest.getLeader().toPlayer());
+		if (getProgressConditions().isValid(quest, failGoto != null && !failGoto.getType().equals(Goto.Type.NONE))) {
+			// take and complete
+			getProgressConditions().take(quest, TakeContext.AFTER_COMPLETION);
+			return ProgressConditionsCheckResult.CAN_PROGRESS;
 		}
-		// take progress conditions
-		getProgressConditions().take(quest, TakeContext.AFTER_COMPLETION);
-		return true;
+		// fail
+		else {
+			// has fail goto
+			if (failGoto != null && !failGoto.getType().equals(Goto.Type.NONE)) {
+				activeBranch.getActiveObject().setCustomGoto(failGoto);
+				progress.setCurrent(progress.getGoal());
+				return ProgressConditionsCheckResult.CANT_PROGRESS_GOTO;
+			}
+			// no fail goto, so just wait until the conditions are completed
+			return ProgressConditionsCheckResult.CANT_PROGRESS;
+		}
+	}
+
+	public static enum ProgressConditionsCheckResult {
+		CAN_PROGRESS,
+		CANT_PROGRESS,
+		CANT_PROGRESS_GOTO;
 	}
 
 	/**
@@ -389,7 +414,7 @@ public abstract class QObject extends ContainerParseable {
 												@Override
 												protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 													QObject curr = QObject.this;
-													final QObject result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), false, curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription());
+													final QObject result = val.createNew(curr.getId(), curr.getParent(), curr.getLastData().clone(), false, curr.isMandatory(), curr.getEditorSlot(), curr.getEditorIcon(), curr.getEditorDescription(), false);
 													// error loading
 													if (result == null) {
 														player.sendMessage("§cAn unknown error occured, check the console for more details.");
@@ -398,10 +423,10 @@ public abstract class QObject extends ContainerParseable {
 													// success
 													else {
 														// replace result
-														try {
+														if (Utils.instanceOf(QObject.this.getParent(), ParseableContainment.class)) {
 															((ParseableContainment<QObject>) QObject.this.getParent()).replaceContaining(result);
-														} catch (Throwable ignored) {}
-														onModif.callback(subThis, player);
+														}
+														onModif.callback(result, subThis, player);
 														// create result GUI
 														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
 														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
@@ -475,7 +500,7 @@ public abstract class QObject extends ContainerParseable {
 			return null;
 		}
 		// create
-		return type.createNew(id, parent, data, true, mandatory, editorSlot, editorIcon, editorDescription);
+		return type.createNew(id, parent, data, true, mandatory, editorSlot, editorIcon, editorDescription, false);
 	}
 
 }

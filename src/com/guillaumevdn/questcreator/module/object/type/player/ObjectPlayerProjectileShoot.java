@@ -72,8 +72,15 @@ public class ObjectPlayerProjectileShoot extends EventObject<ProjectileHitEvent>
 		ProjectileType projectileType = getProjectileType(leader);
 		if (getLocation().isValid(entity.getLocation(), player, leader)
 				&& (blockType != null ? blockType.isMat(event.getHitBlock()) : true)
-				&& (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& (projectileType != null ? projectileType.equals(ProjectileType.get(entity)) : true)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

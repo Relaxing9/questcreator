@@ -17,7 +17,13 @@ public class AdapterObjectProgression extends TypeAdapter<ObjectProgression> {
 			reader.nextNull();
 			return null;
 		}
+		if (reader.peek().equals(JsonToken.BEGIN_OBJECT)) {
+			reader.beginObject();
+		}
 		String[] raw = reader.nextString().split(",");
+		if (reader.peek().equals(JsonToken.END_OBJECT)) {
+			reader.endObject();
+		}
 		return new ObjectProgression(UUID.fromString(raw[0]), Double.parseDouble(raw[1]), Double.parseDouble(raw[2]));
 	}
 

@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 
@@ -74,6 +75,7 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, AsyncPlayerChatEvent event, Player player) {
+		Bukkit.getLogger().info("event " + event.getClass() + ", text " + event.getMessage());
 		Player leader = quest.getLeader().toPlayer();
 		if (getLocation().isValid(player, leader)) {
 			// min length
@@ -97,10 +99,14 @@ public class ObjectPlayerChatVariable extends EventObject<AsyncPlayerChatEvent> 
 					return BranchProgressAttemptResult.NONE;
 				}
 			}
-			// progress conditions
-			if (!checkAndTakeProgressConditions(quest)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
 			// valid
 			QCUser.get(leader).setVariable(getVariable(leader), value);
 			progress.setCurrent(1D);

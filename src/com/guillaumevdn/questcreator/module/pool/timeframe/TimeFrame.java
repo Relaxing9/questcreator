@@ -123,7 +123,7 @@ public abstract class TimeFrame extends ContainerParseable {
 														} else if (Utils.instanceOf(TimeFrame.this.getParent(), ListParseable.class)) {
 															((ListParseable<TimeFrame>) TimeFrame.this.getParent()).addElement(result);
 														}
-														onModif.callback(subThis, player);
+														onModif.callback(result, subThis, player);
 														// create result GUI
 														String name = Utils.getNewInventoryName(gui.getName(), result.getId());
 														EditorGUI comp = new EditorGUI(result.getLastData().getPlugin(), gui.getParent(), name, result.getEditorSize(), result.getEditorRegularSlots()) {
@@ -131,15 +131,15 @@ public abstract class TimeFrame extends ContainerParseable {
 															@Override
 															protected void fill() {
 																result.fillEditor(compThis, player, onModif);
+																// back item (inside fill())
+																compThis.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
+																	@Override
+																	protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
+																		gui.getParent().open(player);
+																	}
+																});
 															}
 														};
-														// back item
-														comp.setPersistentItem(new EditorItem("control_item_back", result.getEditorBackSlot(), Mat.ARROW, GLocale.GUI_GENERIC_EDITORITEMBACK.getLine(), null) {
-															@Override
-															protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
-																gui.getParent().open(player);
-															}
-														});
 														// open it
 														comp.open(player);
 													}

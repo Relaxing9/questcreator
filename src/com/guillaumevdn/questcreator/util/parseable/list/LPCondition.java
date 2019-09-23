@@ -201,7 +201,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 									// replace value
 									if (!value.replace(" ", "").equalsIgnoreCase("cancel")) {
 										referencedIds.set(index, value.toLowerCase());
-										onModif.callback(gui, player);
+										onModif.callback(null, gui, player);
 									}
 									// re-fill and open
 									gui.open(player);
@@ -212,7 +212,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 						else if (clickType.isRightClick()) {
 							// delete value
 							referencedIds.remove(index);
-							onModif.callback(gui, player);
+							onModif.callback(null, gui, player);
 							// re-fill and open
 							gui.open(player);
 						}
@@ -225,7 +225,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 				protected void onClick(Player player, ClickType clickType, int pageIndex) {
 					// add value
 					referencedIds.add("condition_id");
-					onModif.callback(gui, player);
+					onModif.callback(null, gui, player);
 					// re-fill and open
 					gui.open(player);
 				}
@@ -236,7 +236,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 				protected void onClick(final Player player, final ClickType clickType, final int pageIndex) {
 					// delete value
 					referencedIds.clear();
-					onModif.callback(gui, player);
+					onModif.callback(null, gui, player);
 					// re-fill and open
 					gui.open(player);
 				}
@@ -259,7 +259,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 					guiNew.open(player);
 					gui.unregister();
 					// callback
-					onModif.callback(guiNew, player);
+					onModif.callback(null, guiNew, player);
 				}
 			});
 		}
@@ -290,7 +290,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 							delete.setValue(Boolean.FALSE);
 							// delete and callback
 							localElements.remove(element.getId());
-							onModif.callback(gui, player);
+							onModif.callback(null, gui, player);
 							// re-fill and open
 							gui.open(player);
 							return;
@@ -338,7 +338,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 									Condition element = new ConditionMoney(value, LPCondition.this, false, -1, EditorGUI.ICON_CONDITION, null);
 									// add and callback
 									localElements.put(value, element);
-									onModif.callback(gui, player);
+									onModif.callback(null, gui, player);
 								}
 							}
 							gui.open(player);// re-fill and open
@@ -378,7 +378,7 @@ public class LPCondition extends Parseable implements ParseableContainment<Condi
 					guiNew.open(player);
 					gui.unregister();
 					// callback
-					onModif.callback(guiNew, player);
+					onModif.callback(null, guiNew, player);
 				}
 			});
 		}

@@ -6,9 +6,11 @@ import java.util.Set;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
@@ -120,6 +122,10 @@ public class ActiveBranch {
 	 */
 	public void setLatestCheckpointId(String latestCheckpointId) {
 		this.latestCheckpointId = latestCheckpointId;
+	}
+
+	public void setActiveObject(ActiveBranchObject activeObject) {
+		this.activeObject = activeObject;
 	}
 
 	/** @return the affected online players for the current object */
@@ -264,8 +270,20 @@ public class ActiveBranch {
 					// move
 					if (forbidden.equals(ForbiddenActionType.PLAYER_MOVE)) {
 						PlayerMoveEvent moveEvent = (PlayerMoveEvent) event;
-						if (Utils.distance(moveEvent.getFrom(), moveEvent.getTo()) > 0.1D) {
-							player.teleport(moveEvent.getFrom(), TeleportCause.PLUGIN);
+						if (Utils.distance(moveEvent.getFrom(), moveEvent.getTo()) >= 0.025D) {
+							Location loc = moveEvent.getFrom().clone();
+							loc.setYaw(player.getLocation().getYaw());
+							loc.setPitch(player.getLocation().getPitch());
+							player.teleport(loc, TeleportCause.PLUGIN);
+						}
+					}
+					// command
+					else if (forbidden.equals(ForbiddenActionType.PLAYER_COMMAND)) {
+						PlayerCommandPreprocessEvent commandEvent = (PlayerCommandPreprocessEvent) event;
+						String command = commandEvent.getMessage().toLowerCase().trim();
+						if (command.charAt(0) == '/') command = command.substring(1);
+						if (!(command.startsWith("questcreator") || command.startsWith("qc") || command.startsWith("quest") || command.startsWith("quests"))) {
+							commandEvent.setCancelled(true);
 						}
 					}
 					// other

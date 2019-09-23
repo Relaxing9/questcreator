@@ -72,7 +72,7 @@ public class DescUtils {
 			for (QObjectType type : Utils.asSortedList(QObjectType.values())) {
 				try {
 					ConfigData data = new ConfigData(QuestCreator.inst(), "fake object " + type.getId(), new YMLConfiguration(QuestCreator.inst(), new File(GCore.inst().getDataFolder() + "/data/temp/fake_config.yml"), null, true, false), "object", true);
-					QObject inst = type.createNew("object", null, data, false, false, -1, null, null);
+					QObject inst = type.createNew("object", null, data, false, false, -1, null, null, true);
 					if (inst == null) continue;
 					inst.load(data);
 					lines.add(forWiki ? "### " + type.getId() + "\n" : "# " + type.getId() + "\n");
@@ -188,8 +188,8 @@ public class DescUtils {
 			}
 			// find primitives
 			ContainerParseable container = (ContainerParseable) component;
-			List<PrimitiveParseable> primitives = new ArrayList<PrimitiveParseable>();
-			List<Parseable> others = new ArrayList<Parseable>();
+			List<PrimitiveParseable> primitives = new ArrayList<>();
+			List<Parseable> others = new ArrayList<>();
 			List<String> generic = Utils.asList("name", "progress_name", "goto", "message", "post_message", "wait", "chance", "forbidden", "sound", "post_sound", "location");
 			for (Parseable comp : container.getComponents().values()) {
 				if (component instanceof QObject && generic.contains(comp.getId())) continue;

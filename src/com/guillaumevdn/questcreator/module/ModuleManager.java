@@ -17,6 +17,7 @@ import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.parseable.ConfigData;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
+import com.guillaumevdn.gcore.lib.parseable.placeholder.PlaceholderParser;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.questcreator.QCLocale;
 import com.guillaumevdn.questcreator.QCPerm;
@@ -460,7 +461,26 @@ public class ModuleManager {
 										new ConfirmGUI("item_confirm_quitcoopquest", "{quest}", quest.getModel().getName(player)) {
 											@Override
 											protected void onConfirm() {
+												// leave user
 												quest.removeCoopUser(user.getInfo());
+												// apply cooldown eventually
+												Player leader = quest.getLeader().toPlayer();
+												QCUser playerUser = QCUser.get(player);
+												if (playerUser != null && quest.getModel().getCooldownIfLeave(leader)) {
+													Cooldown cooldown = model.getCooldown(leader);
+													if (cooldown != null && cooldown.getType().toString().contains("ENABLED")) {
+														try {
+															long cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
+															if (cooldownMillis > 0L) {
+																playerUser.setCooldownEnd(model.getId(), System.currentTimeMillis() + cooldownMillis, true);
+															}
+														} catch (Throwable exception) {
+															exception.printStackTrace();
+															QuestCreator.inst().error("Can't parse cooldown " + cooldown.getSetting() + " for quest " + model.getId() + " (leader " + leader.getName() + ")");
+														}
+													}
+												}
+												// reopen GUI
 												gui.open(player);
 											}
 											@Override

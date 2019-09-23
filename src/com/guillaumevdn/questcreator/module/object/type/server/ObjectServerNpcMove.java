@@ -147,10 +147,14 @@ public class ObjectServerNpcMove extends TimerObject implements NpcObject {
 			progress.setCurrent(1d);
 			return BranchProgressAttemptResult.COMPLETE;
 		}
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
+		// check progress conditions
+		ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+		if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 			return BranchProgressAttemptResult.NONE;
+		} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+			return BranchProgressAttemptResult.COMPLETE;
 		}
+		// progress conditions are valid, continue
 		// progress
 		if (!start.getWorld().equals(target.getWorld())) {
 			logError("Npc " + npcId + " isn't in target world, using leader location as a starting point (quest " + quest.getModel().getId() + ", object " + getId() + ")");

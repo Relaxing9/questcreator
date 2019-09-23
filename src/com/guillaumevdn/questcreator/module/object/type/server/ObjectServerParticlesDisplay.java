@@ -68,7 +68,15 @@ public class ObjectServerParticlesDisplay extends TimerObject {
 		ParticleManager.Type particleType = getParticleType(leader);
 		Integer amount = getAmount(leader);
 		Boolean questPlayersOnly = getQuestsPlayerOnly(leader);
-		if (getLocation().isValid() && checkAndTakeProgressConditions(quest)) {
+		if (getLocation().isValid()) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			List<Player> users = affected;
 			for (int i = 0; i < amount; i++) {
 				Location locat = getLocation().getLocationOrRandom(leader, users, leader);

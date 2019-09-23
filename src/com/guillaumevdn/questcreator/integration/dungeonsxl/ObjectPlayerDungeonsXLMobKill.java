@@ -50,8 +50,15 @@ public class ObjectPlayerDungeonsXLMobKill extends EventObject<DMobDeathEvent> {
 
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, DMobDeathEvent event, Player player) {
-		if (mob.isValid(event.getDMob().getEntity(), quest.getLeader().toPlayer())
-				&& checkAndTakeProgressConditions(quest)) {
+		if (mob.isValid(event.getDMob().getEntity(), quest.getLeader().toPlayer())) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

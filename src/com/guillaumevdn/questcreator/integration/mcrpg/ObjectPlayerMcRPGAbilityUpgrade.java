@@ -57,8 +57,15 @@ public class ObjectPlayerMcRPGAbilityUpgrade extends EventObject<AbilityUpgradeE
 		Player leader = quest.getLeader().toPlayer();
 		String skillName = getSkillName(leader);
 		if (getLocation().isValid(player, leader)
-				&& event.getAbilityUpgrading().getGenericAbility().getSkill().equalsIgnoreCase(skillName)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& event.getAbilityUpgrading().getGenericAbility().getSkill().equalsIgnoreCase(skillName)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

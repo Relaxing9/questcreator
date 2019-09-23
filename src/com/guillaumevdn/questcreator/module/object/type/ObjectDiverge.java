@@ -63,7 +63,15 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, QuestDivergeEvent event, Player player) {
-		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId()) && checkAndTakeProgressConditions(quest)) {
+		if (quest.equals(event.getQuest()) && choices.getElements().containsKey(event.getChoice().getId())) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			activeBranch.getActiveObject().setCustomGoto(event.getChoice().getGoto(quest.getLeader().toPlayer()));
 			quest.getFollowedPath().add(new FollowedObjectData(activeBranch.getBranchId(), getId(), event.getChoice().getId()));
 			progress.setCurrent(1D);
@@ -108,7 +116,11 @@ public class ObjectDiverge extends EventObject<QuestDivergeEvent> {
 					}
 				}
 				// send text
-				String text = Utils.random(Utils.fillPlaceholderAPI(leader, replacer.apply(redo ? divergence.getRedoText(leader) : divergence.getText(leader))));
+				List<String> list = redo ? divergence.getRedoText(leader) : null;
+				if (list == null || list.isEmpty()) {
+					list = divergence.getText(leader);
+				}
+				String text = Utils.fillPlaceholderAPI(leader, replacer.apply(Utils.random(list)));
 				for (Player pl : online) {
 					String hover = pl.equals(leader) ? text : cantChoose;
 					String command = pl.equals(leader) ? "/questcreator system -a:diverge -p:" + pl.getName() + " -q:" + quest.getModel().getId() + " -b:" + activeBranch.getBranchId() + " -o:" + getId() + " -d:" + divergence.getId() : null;

@@ -226,7 +226,7 @@ public class ActivatorBlock extends Activator implements ParticleAssignable {
 	@Override
 	public Location calculateParticlesBaseLocation(Player player) {
 		Location location = getBlock(player);
-		return player.getWorld().equals(location.getWorld()) ? location : null;
+		return location != null && player.getWorld().equals(location.getWorld()) ? location : null;
 	}
 
 	@Override

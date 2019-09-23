@@ -17,7 +17,7 @@ public class ArgQueue extends CommandArgument {
 	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", QCPerm.QUESTCREATOR_COMMAND_QUEUE_OTHERS, false, false);
 
 	public ArgQueue() {
-		super(QuestCreator.inst(), Utils.asList("stop", "cancel"), "cancel a quest", QCPerm.QUESTCREATOR_COMMAND_QUEUE, true, paramPlayer);
+		super(QuestCreator.inst(), Utils.asList("queue"), "manage quests queue", QCPerm.QUESTCREATOR_COMMAND_QUEUE, true, paramPlayer);
 	}
 
 	@Override

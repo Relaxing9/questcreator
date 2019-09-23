@@ -83,12 +83,17 @@ public abstract class EventObject<T extends Event> extends QObject {
 			}
 		}
 		// progress chance
+		T event = (T) rawEvent;
 		Integer progressChance = getProgressChance(quest.getLeader().toPlayer());
 		if (progressChance != null && progressChance >= 0 && progressChance < 100 && Utils.random(0, 99) >= progressChance) {
+			// eventually cancel event
+			if (Utils.instanceOf(event, Cancellable.class) && getProgressChanceFailCancelEvent(quest.getLeader().toPlayer())) {
+				((Cancellable) event).setCancelled(true);
+			}
+			// return none
 			return BranchProgressAttemptResult.NONE;
 		}
 		// progress
-		T event = (T) rawEvent;
 		BranchProgressAttemptResult result = progressAttempt(quest, activeBranch, progress, event, player);
 		// eventually cancel event
 		if (result.isAtLeast(BranchProgressAttemptResult.PROGRESS) && Utils.instanceOf(event, Cancellable.class) && getCancelEvent(quest.getLeader().toPlayer())) {

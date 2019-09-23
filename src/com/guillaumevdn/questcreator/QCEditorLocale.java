@@ -1587,6 +1587,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7任務隊長/隊員是否可以取消任務", "&7 (如果没有管理員權限)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNIFLEAVE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNIFLEAVE", QCLocale.file,
+			"en_US", Utils.asList("&7Should the cooldown be applied if a", "&7 coop user leaves it"),
+			"fr_FR", Utils.asList("&7Est-ce que le cooldown doit être appliqué", "&7 si un joueur coop la quitte")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE", QCLocale.file,
 			"en_US", Utils.asList("&7If not empty, this quest will only be started/progressed", "&7 in these worlds"),
@@ -2069,6 +2075,12 @@ public class QCEditorLocale {
 			"es_ES", Utils.asList("&7Porcentaje de chances de que este objeto", "&7 sea progresado (cuando la progresión", "&7 pueda ser añadida) (0.0-100.0)"),
 			"lt_LT", Utils.asList("&7Šio objekto tikimybės procentas", "&7 daro pažangą (kai progresavimo gali būti", "&7 pridėtas) (0.0-100.0)"),
 			"zh_TW", Utils.asList("&7觸發這個任務目標內容的機率", "&7例:當你使用PLAYER_BLOCK_BREAK時", "&7要求玩家破壞64個石頭 那麼玩家", "&7每破壞一次石頭有幾%的機率會被計算", "&7(單位:0.0~100.0)")
+			);
+
+	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCEFAILCANCELEVENTLORE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_OBJECT_PROGRESSCHANCEFAILCANCELEVENTLORE", QCLocale.file,
+			"en_US", Utils.asList("&7If the object isn't progressed due to &6progress_chance&7,", "&7 should the event be cancelled"),
+			"fr_FR", Utils.asList("&7Si l'objet n'est pas progressé du à &6progress_chance&7,", "&7 est-ce que l'event doit être annulé")
 			);
 
 	public static final Text GUI_QUESTCREATOR_EDITOR_OBJECT_FORBIDDENLORE = new Text(

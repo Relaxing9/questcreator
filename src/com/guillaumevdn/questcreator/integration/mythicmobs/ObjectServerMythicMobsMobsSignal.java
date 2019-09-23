@@ -78,11 +78,6 @@ public class ObjectServerMythicMobsMobsSignal extends TimerObject {
 
 	@Override
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, List<UserInfo> affectedUsers, List<Player> affected) {
-		// progress conditions
-		if (!checkAndTakeProgressConditions(quest)) {
-			return BranchProgressAttemptResult.NONE;
-		}
-		// progress
 		Player leader = quest.getLeader().toPlayer();
 		List<String> mobIds = getMobIds(leader);
 		IdentificationMethod mobIdMethod = getMobIdMethod(leader);
@@ -95,23 +90,36 @@ public class ObjectServerMythicMobsMobsSignal extends TimerObject {
 					: Utils.containsIgnoreCase(mobIds, mob.getType().getInternalName())))))
 					&& (questLimitedMob != null && questLimitedMob ? quest.isMobLinked(mob.getLivingEntity()) : true)
 					&& getLocation().isValid(mob.getLivingEntity().getLocation(), leader, leader)) {
+				// check progress conditions
+				ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+				if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+					return BranchProgressAttemptResult.NONE;
+				} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+					return BranchProgressAttemptResult.COMPLETE;
+				}
+				// progress conditions are valid, continue
 				progress.alterCurrent(1D);
 				return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 			}
 		}
 		// send signal
 		if (!mobs.isEmpty()) {
-			// check and take progress conditions
-			if (checkAndTakeProgressConditions(quest)) {
-				// signal
-				String signal = getSignal(leader);
-				for (ActiveMob mob : mobs) {
-					mob.signalMob(mob.getEntity(), signal);
-				}
-				// complete
-				progress.setCurrent(1D);
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
 				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
+			// signal
+			String signal = getSignal(leader);
+			for (ActiveMob mob : mobs) {
+				mob.signalMob(mob.getEntity(), signal);
+			}
+			// complete
+			progress.setCurrent(1D);
+			return BranchProgressAttemptResult.COMPLETE;
 		}
 		// no found
 		return BranchProgressAttemptResult.NONE;

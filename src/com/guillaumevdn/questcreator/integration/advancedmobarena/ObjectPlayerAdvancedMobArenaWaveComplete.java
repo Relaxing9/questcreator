@@ -38,11 +38,11 @@ public class ObjectPlayerAdvancedMobArenaWaveComplete extends EventObject<ArenaW
 	public String getArenaId(Player parser) {
 		return arenaId.getParsedValue(parser);
 	}
-	
+
 	public PPString getWaveId() {
 		return waveId;
 	}
-	
+
 	public String getWaveId(Player parser) {
 		return waveId.getParsedValue(parser);
 	}
@@ -67,8 +67,15 @@ public class ObjectPlayerAdvancedMobArenaWaveComplete extends EventObject<ArenaW
 		String arenaId = getArenaId(leader);
 		String waveId = getWaveId(leader);
 		if ((arenaId != null ? arenaId.equals(event.getArena().getOptions().getId()) : true)
-				&& (waveId != null ? waveId.equals(event.getArena().getWave().getWaveId()) : true)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& (waveId != null ? waveId.equals(event.getArena().getWave().getWaveId()) : true)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1d);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

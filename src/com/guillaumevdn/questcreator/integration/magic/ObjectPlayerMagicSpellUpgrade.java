@@ -67,8 +67,15 @@ public class ObjectPlayerMagicSpellUpgrade extends EventObject<SpellUpgradeEvent
 		String wandId = getWandId(leader);
 		if ((spellId == null ? true : spellId.equals(event.getNewSpell().getKey()))
 				&& (wandId == null ? true : wandId.equals(event.getWand().getId()))
-				&& getLocation().isValid(player, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& getLocation().isValid(player, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			progress.alterCurrent(1D);
 			return progress.isComplete() ? BranchProgressAttemptResult.COMPLETE : BranchProgressAttemptResult.PROGRESS;
 		}

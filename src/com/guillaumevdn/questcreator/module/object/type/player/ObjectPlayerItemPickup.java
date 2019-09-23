@@ -2,6 +2,7 @@ package com.guillaumevdn.questcreator.module.object.type.player;
 
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerPickupItemEvent;
@@ -55,9 +56,17 @@ public class ObjectPlayerItemPickup extends EventObject<PlayerPickupItemEvent> {
 	public BranchProgressAttemptResult progressAttempt(Quest quest, ActiveBranch activeBranch, ObjectProgression progress, PlayerPickupItemEvent event, Player player) {
 		Item pickup = event.getItem();
 		Player leader = quest.getLeader().toPlayer();
+		Bukkit.getLogger().info("expecting " + item.getType(leader) + ", this is " + Mat.fromItem(pickup.getItemStack()));
 		if (getLocation().isValid(pickup.getLocation(), false, player, leader)
-				&& item.isValid(pickup.getItemStack(), false, leader)
-				&& checkAndTakeProgressConditions(quest)) {
+				&& item.isValid(pickup.getItemStack(), false, leader)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
+				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
+			}
+			// progress conditions are valid, continue
 			int remaining = (int) (progress.getGoal() - progress.getCurrent());
 			progress.alterCurrent(pickup.getItemStack().getAmount());
 			if (item.getRemoveAfterAction(leader)) {

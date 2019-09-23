@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.parseable.Parseable;
 import com.guillaumevdn.gcore.lib.parseable.editor.EditorGUI;
@@ -17,7 +16,6 @@ import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.module.condition.Condition;
 import com.guillaumevdn.questcreator.module.quest.Quest;
 
-import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
 import net.Indyuce.mmoitems.api.item.NBTItem;
 
@@ -96,12 +94,24 @@ public class ConditionMMOItemsItem extends Condition {
 				String rawItemType = getItemType(parser);
 				Type itemType = rawItemType != null ? Type.get(rawItemType) : null;
 				String itemId = getItemId(parser);
-				Integer amount = getAmount(parser);
-				ItemData lookItem = itemType != null && itemId != null ? new ItemData(null, MMOItems.plugin.getItems().getItem(itemType, itemId)) : null;
-				if (lookItem == null || lookItem.getItemStack() == null) {
-					return;
+				Integer remaining = getAmount(parser);
+				for (int i = 0; i < player.getInventory().getSize(); ++i) {
+					ItemStack item = player.getInventory().getItem(i);
+					if (item != null && !Mat.fromItem(item).isAir()) {
+						NBTItem nbtItem = NBTItem.get(item);
+						if (nbtItem != null && nbtItem.getType() != null && nbtItem.getType().equals(itemType) && (itemId == null ? true : itemId.equals(nbtItem.getString("MMOITEMS_ITEM_ID")))) {
+							if (remaining >= item.getAmount()) {
+								player.getInventory().clear(i);
+								remaining -= item.getAmount();
+							} else {
+								item.setAmount(item.getAmount() - remaining);
+								remaining = 0;
+								break;
+							}
+						}
+					}
 				}
-				lookItem.remove(player.getInventory(), amount);
+				player.updateInventory();
 			}
 		}
 	}

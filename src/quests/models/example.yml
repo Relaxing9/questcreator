@@ -337,6 +337,7 @@ branches:
         walk_type: WALK_TO
         location:
           base: '{variable:example_player_location}'
+          near: 3.0
         # end
         goto: OBJECT 4_DROPMIC_PRE
         

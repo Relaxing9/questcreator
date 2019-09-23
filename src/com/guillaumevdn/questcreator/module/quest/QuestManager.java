@@ -148,14 +148,14 @@ public class QuestManager {
 	public Quest getActionbarQuest(Player player) {
 		Quest quest = lastProgressedQuests.get(player);
 		if (quest != null) {
-			String actionbar = quest.getModel().getActionbar(player);
+			String actionbar = quest.getActionbar();
 			if (quest.getState().isActive() && actionbar != null && !actionbar.isEmpty()) {
 				return quest;
 			}
 			lastProgressedQuests.remove(player);
 		}
 		for (Quest q : QuestCreator.inst().getData().getQuests().getElements(new UserInfo(player))) {
-			String actionbar = q.getModel().getActionbar(player);
+			String actionbar = q.getActionbar();
 			if (q.getState().isActive() && actionbar != null && !actionbar.isEmpty()) {
 				lastProgressedQuests.put(player, q);
 				return q;
@@ -1198,7 +1198,13 @@ public class QuestManager {
 				}
 				// update scoreboard
 				if (scoreboards.containsKey(player)) {
-					scoreboards.get(player).update();
+					try {
+						scoreboards.get(player).update();
+					} catch (Throwable ignored) {
+						try {
+							scoreboards.remove(player).deactivate();
+						} catch (Throwable ignored2) {}
+					}
 				}
 				// create scoreboard
 				else {

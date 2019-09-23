@@ -30,7 +30,7 @@ public class QCUser extends DataElement {
 	}
 
 	public static boolean areQuestsLoaded(Object param) {
-		QCUser user =  get(param);
+		QCUser user = get(param);
 		return user != null && user.loadedQuests();
 	}
 

@@ -93,10 +93,14 @@ public class ObjectPlayerEntityInteract extends EventObject<PlayerInteractEntity
 				if (message != null) message.send(player);
 				return BranchProgressAttemptResult.NONE;
 			}
-			// progress conditions
-			if (!checkAndTakeProgressConditions(quest)) {
+			// check progress conditions
+			ProgressConditionsCheckResult progressResult = checkAndTakeProgressConditions(quest, activeBranch, progress);
+			if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS)) {
 				return BranchProgressAttemptResult.NONE;
+			} else if (progressResult.equals(ProgressConditionsCheckResult.CANT_PROGRESS_GOTO)) {
+				return BranchProgressAttemptResult.COMPLETE;
 			}
+			// progress conditions are valid, continue
 			// take items and progress
 			items.take(player, leader, false, itemsNeeded);
 			progress.alterCurrent(1D);
