@@ -1150,7 +1150,12 @@ public class Quest extends DataElement {
 			long cooldownMillis = -1L;
 			if (cooldown != null) {
 				if (cooldown.getType().equals(Cooldown.Type.ENABLED) || (cooldown.getType().equals(Cooldown.Type.ENABLED_SUCCESS) && succeed) || (cooldown.getType().equals(Cooldown.Type.ENABLED_FAIL) && !succeed)) {
-					cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
+					try {
+						cooldownMillis = Utils.getMinutesInMillis(Integer.parseInt(PlaceholderParser.parseAll(leader, cooldown.getSetting())));
+					} catch (Throwable exception) {
+						exception.printStackTrace();
+						QuestCreator.inst().error("Can't parse cooldown " + cooldown.getSetting() + " for quest " + getModelId() + " (leader " + leader.getName() + ")");
+					}
 				}
 			}
 

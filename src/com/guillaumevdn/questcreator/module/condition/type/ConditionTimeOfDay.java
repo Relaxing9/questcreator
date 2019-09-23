@@ -1,7 +1,6 @@
 package com.guillaumevdn.questcreator.module.condition.type;
 
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 import org.bukkit.entity.Player;
@@ -64,14 +63,16 @@ public class ConditionTimeOfDay extends Condition {
 	// methods
 	@Override
 	public boolean isValid(Player player, Player parser, Quest quest) {
+		// generate complete numbers and then just compare them as if it was a GAME_TIME condition
 		Calendar calendar = GCore.inst().getCalendarInstance();
-		int year = calendar.get(Calendar.YEAR);
-		int month = calendar.get(Calendar.MONTH);
-		int date = calendar.get(Calendar.DATE);
-		Date start = new Date(year, month, date, getStartHour(parser), getStartMinute(parser));
-		Date end = new Date(year, month, date, getEndHour(parser), getEndMinute(parser));
-		Date now = new Date();
-		return now.after(start) && now.before(end);
+		int start = Integer.parseInt(String.valueOf(getStartHour(player)) + String.valueOf(getStartMinute(player)));
+		int end = Integer.parseInt(String.valueOf(getEndHour(player)) + String.valueOf(getEndMinute(player)));
+		int now = Integer.parseInt(String.valueOf(calendar.get(Calendar.HOUR_OF_DAY)) + String.valueOf(calendar.get(Calendar.MINUTE)));
+		if (end < start) {// going through 2 days (end is after start, for example start: 2300 / end: 7000)
+			return now >= start || now <= end;
+		} else {// during a day (for example start: 7000 / end: 2300)
+			return now >= start && now <= end;
+		}
 	}
 
 	@Override

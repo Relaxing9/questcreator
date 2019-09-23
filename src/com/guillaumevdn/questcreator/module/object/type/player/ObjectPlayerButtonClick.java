@@ -73,9 +73,9 @@ public class ObjectPlayerButtonClick extends EventObject<PlayerInteractEvent> {
 		return blockStates.getParsedValue(parser);
 	}
 
-	public boolean isBlockValid(Block block, Player parser) {
+	private boolean isBlockValid(Block block, Player parser) {
 		List<Mat> types = getBlockType(parser);
-		return types == null ? false : (types.contains(Mat.fromBlock(block)) ? StateSetting.hasAll(StateSetting.decode(getBlockStates(parser)), block) : false);
+		return (types == null || types.contains(Mat.fromBlock(block))) && StateSetting.hasAll(StateSetting.decode(getBlockStates(parser)), block);
 	}
 
 	// methods

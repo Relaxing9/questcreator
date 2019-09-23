@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import com.guillaumevdn.gcore.GCore;
@@ -242,6 +243,13 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 	}
 
 	// events
+	private Map<Player, PlayerJoinEvent> lastJoinEvents = new HashMap<>();
+
+	@EventHandler(priority = EventPriority.LOWEST)
+	public void event(PlayerJoinEvent event) {
+		lastJoinEvents.put(event.getPlayer(), event);
+	}
+
 	@EventHandler(priority = EventPriority.LOW)
 	public void event(final GUserPulledEvent event) {
 		// uninteresting context
@@ -257,13 +265,16 @@ public class UserBoard extends DataBoard<QCUser> implements Listener {
 		loadUser(event.getUser().getInfo(), new Callback() {
 			@Override
 			public void callback() {
-				// progress quests eventually
-				new Handler() {
-					@Override
-					public void execute() {
-						QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(event, player, null);
-					}
-				}.runSync();
+				// progress quests because of the join event
+				PlayerJoinEvent joinEvent = lastJoinEvents.remove(player);
+				if (joinEvent != null) {
+					new Handler() {
+						@Override
+						public void execute() {
+							QuestCreator.inst().getQuestManager().progressAttemptPlayerEvent(joinEvent, player, null);
+						}
+					}.runSync();
+				}
 			}
 		});
 	}

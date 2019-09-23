@@ -77,11 +77,18 @@ public class AdapterQuestJsonData extends TypeAdapter<QuestJsonData> {
 				// old
 				if (reader.peek().equals(JsonToken.BEGIN_OBJECT)) {
 					reader.beginObject();
-					reader.nextName();
-					String a = reader.nextString();
-					reader.nextName();
-					lastPlayerObject = new Pair<>(a, reader.nextString());
-					reader.endObject();
+					// maybe there's nothing here, just an empty object ? issue #339 https://gitlab.com/GuillaumeVDN/questcreator/issues/339
+					if (reader.peek().equals(JsonToken.END_OBJECT)) {
+						reader.endObject();
+					}
+					// has an actual value, decode it
+					else {
+						reader.nextName();
+						String a = reader.nextString();
+						reader.nextName();
+						lastPlayerObject = new Pair<>(a, reader.nextString());
+						reader.endObject();
+					}
 				}
 				// new
 				else {
@@ -166,6 +173,8 @@ public class AdapterQuestJsonData extends TypeAdapter<QuestJsonData> {
 				reader.nextString();// consume and skip
 			} else if (branchName.equalsIgnoreCase("forIndividual")) {
 				reader.nextString();// consume and skip
+			} else if (branchName.equalsIgnoreCase("ended")) {
+				reader.nextBoolean();// consume and skip
 			}
 			// new
 			else if (branchName.equalsIgnoreCase("latestCheckpointId")) {

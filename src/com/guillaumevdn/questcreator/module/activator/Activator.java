@@ -132,7 +132,7 @@ public abstract class Activator extends ContainerParseable {
 									@Override
 									protected void fill() {
 										// add values
-										for (final ActivatorType val : ActivatorType.values()) {
+										for (final ActivatorType val : Utils.asSortedList(ActivatorType.values(), Utils.objectSorter)) {
 											final String valName = val.getId();
 											setRegularItem(new EditorItem("value_" + valName, -1, Mat.ENDER_CHEST, "§6" + valName, null) {
 												@Override

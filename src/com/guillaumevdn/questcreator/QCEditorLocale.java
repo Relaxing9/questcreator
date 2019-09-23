@@ -1587,6 +1587,12 @@ public class QCEditorLocale {
 			"zh_TW", Utils.asList("&7任務隊長/隊員是否可以取消任務", "&7 (如果没有管理員權限)")
 			);
 
+	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNIFLEAVE = new Text(
+			"GUI_QUESTCREATOR_EDITOR_MODEL_COOLDOWNIFLEAVE", QCLocale.file,
+			"en_US", Utils.asList("&7Should the cooldown be applied if a", "&7 coop user leaves it"),
+			"fr_FR", Utils.asList("&7Est-ce que le cooldown doit être appliqué", "&7 si un joueur coop la quitte")
+			);
+
 	public static final Text GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE = new Text(
 			"GUI_QUESTCREATOR_EDITOR_MODEL_WORLDWHITELISTLORE", QCLocale.file,
 			"en_US", Utils.asList("&7If not empty, this quest will only be started/progressed", "&7 in these worlds"),
