@@ -1,0 +1,217 @@
+# display
+name: QuestCreator
+description: The most powerful questing plugin ever seen for Spigot
+author: GuillaumeVDN
+website: www.guillaumevdn.com
+# techy
+version: 6.42.0
+api-version: 1.13
+main: com.guillaumevdn.questcreator.QuestCreator
+depend: [GCore]
+softdepend:
+  - Vault
+  - ProtocolLib
+  - AdvancedMobArena
+  - AdvancedSpawners
+  - AutoSell
+  - Boss
+  - Citizens
+  - Denizen
+  - DreamFish
+  - DungeonsXL
+  - dynmap
+  - FeatherBoard
+  - GangsPlus
+  - GPS
+  - Guilds
+  - Heroes
+  - HolographicDisplays
+  - Jobs
+  - Magic
+  - mcMMO
+  - MMOCore
+  - MMOItems
+  - MythicMobs
+  - Votifier
+  - Parties
+  - PhatLoots
+  - PlaceholderAPI
+  - QuantumRPG
+  - RacesOfThana
+  - Shopkeepers
+  - SkillAPI
+  - SuperiorSkyblock2
+  - TokenEnchant
+  - VotingPlugin
+# commands
+commands:
+  questcreator:
+    aliases: [qc,quest,quests]
+    description: 'Main command for QuestCreator'
+# permissions
+permissions:
+  # (super)
+  questcreator.*:
+    default: op
+    children:
+      # ----- ADMIN STUFF -----
+      questcreator.admin:
+        default: op
+      questcreator.bypasshidechat:
+        default: false
+      # ----- QUEST STUFF -----
+      questcreator.quest.*:
+        default: op
+        children:
+          # allows to stop a quest
+          questcreator.quest.stop:
+            default: true
+          # allows to leave a quest
+          questcreator.quest.leave:
+            default: true
+      # ----- GUI STUFF -----
+      questcreator.gui.*:
+        default: op
+        children:
+          # allows to start a quest from the GUI
+          questcreator.gui.start:
+            default: true
+          # allows to stop a quest from the GUI
+          questcreator.gui.stop:
+            default: true
+          # allows to leave a quest from the GUI
+          questcreator.gui.leave:
+            default: true
+      # ----- COMMANDS -----
+      questcreator.command.*:
+        default: op
+        children:
+          # ----- USER COMMANDS -----
+          # allow to open the quests menu with the base command
+          questcreator.command.directmenu:
+            default: true
+          # actionbar
+          questcreator.command.actionbar:
+            default: true
+          questcreator.command.actionbar.others:
+            default: op
+          # bossbar
+          questcreator.command.bossbar:
+            default: true
+          questcreator.command.bossbar.others:
+            default: op
+          # gps
+          questcreator.command.gps:
+            default: true
+          questcreator.command.gps.others:
+            default: op
+          # increase progress
+          questcreator.command.increaseprogress:
+            default: op
+          # journal
+          questcreator.command.journal:
+            default: true
+            children:
+              questcreator.command.journal.open:
+                default: true
+          questcreator.command.journal.others:
+            default: op
+          # gps
+          questcreator.command.gps:
+            default: true
+          questcreator.command.gps.others:
+            default: op
+          # title
+          questcreator.command.title:
+            default: true
+          questcreator.command.title.others:
+            default: op
+          # scoreboard
+          questcreator.command.scoreboard:
+            default: true
+          questcreator.command.scoreboard.others:
+            default: op
+          # coop
+          questcreator.command.coop:
+            default: true
+            children:
+              questcreator.command.coop.leave:
+                default: true
+          # queue
+          questcreator.command.queue:
+            default: true
+            children:
+              questcreator.command.queue.leave:
+                default: true
+          questcreator.command.queue.others:
+            default: op
+          # points
+          questcreator.command.points:
+            default: true
+          questcreator.command.points.others:
+            default: op
+          questcreator.command.points.modify:
+            default: op
+          # stop
+          questcreator.command.stop:
+            default: true
+          questcreator.command.stop.others:
+           default: op
+          questcreator.command.stop.all:
+            default: op
+          # ----- ADMIN COMMANDS -----
+          # allow to use the -silent argument on commands
+          questcreator.command.silent:
+            default: op
+          # logging
+          questcreator.command.logspam:
+            default: op
+          # quests edition
+          questcreator.command.list:
+            default: op
+          questcreator.command.edit:
+            default: op
+          # affect users
+          questcreator.command.menu:
+            default: op
+          questcreator.command.menu.active:
+            default: op
+          questcreator.command.menu.others:
+            default: op
+          questcreator.command.progress:
+            default: op
+          questcreator.command.progress.others:
+            default: op
+          questcreator.command.user:
+            default: op
+          questcreator.command.variable:
+            default: op
+          questcreator.command.servervariable:
+            default: op
+          questcreator.command.modelvariable:
+            default: op
+          # affect quest
+          questcreator.command.completebranch:
+            default: op
+          questcreator.command.goto:
+            default: op
+          questcreator.command.complete:
+            default: op
+          questcreator.command.reset:
+            default: op
+          questcreator.command.resetpool:
+            default: op
+          questcreator.command.setpooltokens:
+            default: op
+          questcreator.command.state:
+            default: op
+          questcreator.command.performglobalobject:
+            default: op
+          questcreator.command.performglobalbranch:
+            default: op
+          questcreator.command.start:
+            default: op
+          questcreator.command.start.coop:
+            default: op
+          questcreator.command.start.others:
+            default: op

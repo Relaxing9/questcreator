@@ -1,0 +1,704 @@
+package com.guillaumevdn.questcreator;
+
+import com.guillaumevdn.gcore.lib.string.TextElement;
+import com.guillaumevdn.gcore.lib.string.TextEnumElement;
+
+/**
+ * @author GuillaumeVDN
+ */
+public enum TextEditorQC implements TextEnumElement {
+
+	// ----- editor
+	editorMainTitle,
+	editorActivatorsTitle,
+	editorActivatorsIconName,
+	editorGlobalBranchesTitle,
+	editorGlobalBranchesIconName,
+	editorGlobalConditionsTitle,
+	editorGlobalConditionsIconName,
+	editorGlobalGUIItemsTitle,
+	editorGlobalGUIItemsIconName,
+	editorGlobalObjectsTitle,
+	editorGlobalObjectsIconName,
+	editorGlobalTimeFramesTitle,
+	editorGlobalTimeFramesIconName,
+	editorGlobalStatesTitle,
+	editorGlobalStatesIconName,
+	editorGlobalVariablesTitle,
+	editorGlobalVariablesIconName,
+	editorGlobalVariableElementLore,
+	editorGroupsTitle,
+	editorGroupsIconName,
+	editorGUIsTitle,
+	editorGUIsIconName,
+	editorModelsTitle,
+	editorModelsIconName,
+	editorPoolsTitle,
+	editorPoolsIconName,
+	elementGlobalObject,
+	elementBasicShopkeeperSelect,
+	messageElementBasicImportShopkeeper,
+
+	// ----- model
+	descriptionModelDisplayName,
+	descriptionModelDescription,
+	descriptionModelDescriptionPlaceholder,
+	descriptionModelInformationMessage,
+	descriptionModelStartNotify,
+	descriptionModelProgressNotify,
+	descriptionModelProgressNotifyScoreboard,
+	descriptionModelDisplayPriority,
+	descriptionModelDynmapMarker,
+	descriptionModelAllStatusItem,
+	descriptionModelStatusItems,
+	descriptionModelPermissionStartRestriction,
+	descriptionModelPermissionStartCommandRestriction,
+	descriptionModelConditionsStartRestriction,
+	descriptionModelWorldRestriction,
+	descriptionModelCommandRestriction,
+	descriptionModelCooldown,
+	descriptionModelTimeLimit,
+	descriptionModelTimeLimitFailGoto,
+	descriptionModelSaving,
+	descriptionModelCompletion,
+	descriptionModelMaxConcurrentInstances,
+	descriptionModelMaxConcurrentInstancesQueue,
+	descriptionModelModelVariables,
+	descriptionModelMinPlayers,
+	descriptionModelMaxPlayers,
+	descriptionModelMinActivePlayers,
+	descriptionModelAllowLeaderStop,
+	descriptionModelDisposeOnLeaderDisconnect,
+	descriptionModelOnlyLeaderParsing,
+	descriptionModelNotifyCoopPlayerLeave,
+	descriptionModelBypassMaxConcurrentQuestsPerPlayer,
+	descriptionModelActivators,
+	descriptionModelActivatorsDialog,
+	descriptionModelActivatorsDialogReset,
+	descriptionModelBranches,
+	descriptionModelEndObjects,
+	descriptionModelEndObjectsForOfflinePlayers,
+	descriptionModelFunctionalAutoStart,
+
+	// ----- quest cooldown
+	descriptionQuestCooldownDuration,
+	descriptionQuestCooldownEndTypes,
+	descriptionQuestCooldownApplyActorRestriction,
+
+	// ----- quest completion
+	descriptionQuestCompletionMaxCompletions,
+	descriptionQuestCompletionApplyActorRestriction,
+	descriptionQuestCompletionNotify,
+	descriptionQuestCompletionNotifyCoop,
+
+	// ----- dialog
+	descriptionDialogAutoStartDistance,
+	descriptionDialogResetDelay,
+	descriptionDialogResetDistance,
+	descriptionDialogResetNotify,
+	descriptionDialogResetGoto,
+
+	// ----- quest object
+	descriptionQuestObjectType,
+	descriptionQuestObjectNameLong,
+	descriptionQuestObjectNameShort,
+	descriptionQuestObjectObjectiveDetail,
+	descriptionQuestObjectObjectiveDetailVerbose,
+	descriptionQuestObjectForceDisplayDetail,
+	descriptionQuestObjectStartNotify,
+	descriptionQuestObjectCompleteNotify,
+	descriptionQuestObjectCompleteNotifyParticleScript,
+	descriptionQuestObjectProgressNotify,
+	descriptionQuestObjectUpdateNotify,
+	descriptionQuestObjectUpdateNotifyParticleScript,
+	descriptionQuestObjectUpdateNotifyParticleScriptPosition,
+	descriptionQuestObjectUpdateNotifyDelay,
+	descriptionQuestObjectExecutionChance,
+	descriptionQuestObjectExecutionChanceFailGoto,
+	descriptionQuestObjectWaitTime,
+	descriptionQuestObjectTimeLimit,
+	descriptionQuestObjectCheckpoint,
+	descriptionQuestObjectHideChat,
+	descriptionQuestObjectHidePlayers,
+	descriptionQuestObjectAddToHistory,
+	descriptionQuestObjectProgressActorRestriction,
+	descriptionQuestObjectProgressConditions,
+	descriptionQuestObjectProgressConditionsFailGoto,
+	descriptionQuestObjectProgressChance,
+	descriptionQuestObjectProgressChanceFailGoto,
+	descriptionQuestObjectPositionFailGoto,
+	descriptionQuestObjectNoMatchFailGoto,
+	descriptionQuestObjectWaitAfterMatchFail,
+	descriptionQuestObjectGPS,
+	descriptionQuestObjectGoto,
+	descriptionQuestObjectGotoStartBranches,
+	descriptionQuestObjectGotoStartIndividualBranches,
+	descriptionQuestObjectGotoStopBranches,
+	descriptionQuestObjectJournalEntry,
+	descriptionQuestObjectJournalEntryTitle,
+	descriptionQuestObjectJournalEntryDetail,
+	descriptionQuestObjectJournalEntryEndTypes,
+	descriptionQuestObjectPosition,
+	descriptionQuestObjectPositionStay,
+	descriptionQuestObjectPositionStayWarningDelay,
+	descriptionQuestObjectPositionStayWarningNotify,
+	descriptionQuestObjectPositionStayFailGoto,
+	descriptionQuestObjectItemsNeeded,
+	descriptionQuestObjectItemsNeededFailGoto,
+	descriptionQuestObjectInitialProgression,
+	descriptionQuestObjectItemsDynamicProgression,
+	descriptionQuestObjectItemsDynamicProgressionPartId,
+	descriptionQuestObjectItemsDynamicProgressionCurrent,
+	descriptionQuestObjectItemsDynamicProgressionGoal,
+
+	// ----- quest object : event
+	descriptionQuestObjectMatchFailCancelEvent,
+	descriptionQuestObjectProgressChanceFailCancelEvent,
+	descriptionQuestObjectProgressConditionsFailCancelEvent,
+	descriptionQuestObjectProgressCancelEvent,
+
+	// ----- quest object : types
+	descriptionObjectTypeGenericGoal,
+	descriptionObjectTypeGenericBlockObjectives,
+	descriptionObjectTypeGenericBlockObjectiveTypes,
+	descriptionObjectTypeGenericBlockObjectiveStates,
+	descriptionObjectTypeGenericBlockObjectiveStatesRequiredCount,
+	descriptionObjectTypeGenericBlockObjectiveGoal,
+	descriptionObjectTypeGenericEntityObjectives,
+	descriptionObjectTypeGenericEntityObjectiveTypes,
+	descriptionObjectTypeGenericEntityObjectiveNames,
+	descriptionObjectTypeGenericEntityObjectiveColors,
+	descriptionObjectTypeGenericEntityObjectiveHorseColors,
+	descriptionObjectTypeGenericEntityObjectiveHorseStyles,
+	descriptionObjectTypeGenericEntityObjectivePlayerPermission,
+	descriptionObjectTypeGenericEntityObjectiveGoal,
+	descriptionObjectTypeGenericEntityAllowSpawnerEntities,
+	descriptionObjectTypeGenericEntityAllowSpawnerEntitiesErrorMessage,
+	descriptionObjectTypeGenericItemObjectives,
+	descriptionObjectTypeGenericItemObjectiveItem,
+	descriptionObjectTypeGenericItemObjectiveItems,
+	descriptionObjectTypeGenericItemObjectiveCheck,
+	descriptionObjectTypeGenericItemObjectiveGoal,
+	descriptionObjectTypeGenericItemObjectiveTake,
+
+	descriptionObjectTypeConditionsSwitchCases,
+	descriptionObjectTypeConditionsSwitchElementConditions,
+	descriptionObjectTypeConditionsSwitchElementGoto,
+
+	descriptionObjectTypeDivergeChatChoices,
+	descriptionObjectTypeDivergeChatRepeatDelay,
+
+	descriptionObjectTypeDivergeGUIChoices,
+	descriptionObjectTypeDivergeGUIReopenDelay,
+
+	descriptionObjectTypeDivergeChoicesChoices,
+
+	descriptionObjectTypeGroupObjects,
+	descriptionObjectTypeGroupOrderedObjects,
+	descriptionObjectTypeGroupRequiredObjects,
+
+	descriptionObjectTypeRandomGotos,
+	descriptionObjectTypeRandomGotosAvoidRepeatEndTypes,
+
+	descriptionObjectTypeLogicSwitchCases,
+	descriptionObjectTypeLogicSwitchElementGoto,
+
+	// ----- quest object : types (player)
+	descriptionObjectTypePlayerAchievementAwardAchievementType,
+
+	descriptionObjectTypePlayerChatWhitelist,
+	descriptionObjectTypePlayerChatBlacklist,
+	descriptionObjectTypePlayerChatRegex,
+	descriptionObjectTypePlayerChatMinLength,
+	descriptionObjectTypePlayerChatMaxLength,
+	descriptionObjectTypePlayerChatErrorMessage,
+	descriptionObjectTypePlayerChatStoreInVariable,
+
+	descriptionObjectTypePlayerWaitGoal,
+
+	// ----- quest object : types (player blocks)
+	descriptionObjectTypePlayerBlocksBreakAllowPlayerBlocks,
+	descriptionObjectTypePlayerBlocksBreakAllowPlayerBlocksErrorMessage,
+
+	descriptionObjectTypePlayerBlocksIgniteAllowPlayerBlocks,
+	descriptionObjectTypePlayerBlocksIgniteAllowPlayerBlocksErrorMessage,
+
+	descriptionObjectTypePlayerBlocksInteractClickType,
+	descriptionObjectTypePlayerBlocksInteractAllowPlayerBlocks,
+	descriptionObjectTypePlayerBlocksInteractAllowPlayerBlocksErrorMessage,
+	descriptionObjectTypePlayerBlocksInteractAllowSameBlocks,
+	descriptionObjectTypePlayerBlocksInteractAllowSameBlocksErrorMessage,
+
+	descriptionObjectTypePlayerBlocksStripAllowPlayerBlocks,
+	descriptionObjectTypePlayerBlocksStripAllowPlayerBlocksErrorMessage,
+
+	descriptionObjectTypePlayerSpawnerPlaceTypes,
+	descriptionObjectTypePlayerTreeGrowTreeType,
+
+	// ----- quest object : types (player entities)
+	descriptionObjectTypePlayerEntitiesCatchAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesCatchAllowSameEntitiesErrorMessage,
+
+	descriptionObjectTypePlayerEntitiesDamageAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesDamageAllowSameEntitiesErrorMessage,
+
+	descriptionObjectTypePlayerEntitiesDeathNearbyMaxDistance,
+
+	descriptionObjectTypePlayerEntitiesDismountAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesDismountAllowSameEntitiesErrorMessage,
+
+	descriptionObjectTypePlayerEntitiesGetDamagedAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesGetDamagedAllowSameEntitiesErrorMessage,
+
+	descriptionObjectTypePlayerEntitiesInteractAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesInteractAllowSameEntitiesErrorMessage,
+
+	descriptionObjectTypePlayerEntitiesMountAllowSameEntities,
+	descriptionObjectTypePlayerEntitiesMountAllowSameEntitiesErrorMessage,
+
+	// ----- quest object : types (player items)
+	descriptionObjectTypePlayerItemsContainerPutInventoryTypes,
+	descriptionObjectTypePlayerItemsContainerPutInventorySlots,
+
+	descriptionObjectTypePlayerItemsContainerTakeInventoryTypes,
+
+	descriptionObjectTypePlayerItemsTradeAllowSameVillagers,
+	descriptionObjectTypePlayerItemsTradeAllowSameVillagersErrorMessage,
+
+	// ----- quest object : types (player move)
+	descriptionObjectTypePlayerPositionMatchDisplayDistance,
+
+	descriptionObjectTypePlayerVehicleDistanceVehicleType,
+
+	// ----- quest object : types (player physical)
+	descriptionObjectTypePlayerBucketFillBucketType,
+
+	descriptionObjectTypePlayerBurnGoal,
+
+	descriptionObjectTypePlayerGainHealthFinalHealth,
+	descriptionObjectTypePlayerGainHealthRegainCauses,
+
+	descriptionObjectTypePlayerGainXPFinalXP,
+
+	descriptionObjectTypePlayerShootProjectileProjectileType,
+
+	descriptionObjectTypePlayerSneakGoal,
+
+	descriptionObjectTypePlayerTakeDamageCauses,
+
+	descriptionObjectTypePlayerVehicleEnterVehicleType,
+	descriptionObjectTypePlayerVehicleLeaveVehicleType,
+
+	// ----- quest object : types (server)
+	descriptionObjectTypeServerAchievementAwardAchievementType,
+
+	descriptionObjectTypeServerActionsActions,
+	descriptionObjectTypeServerActionsCompleteJournalEntryMessage,
+
+	descriptionObjectTypeServerCameraModeToggleToggle,
+
+	descriptionObjectTypeServerCommandsPerformCommands,
+	descriptionObjectTypeServerCommandsPerformAsPlayer,
+
+	// ----- quest object : types (server items)
+	descriptionObjectTypeServerItemsDropItems,
+	descriptionObjectTypeServerItemsDropCount,
+
+	descriptionObjectTypeServerItemsGiveItems,
+	descriptionObjectTypeServerItemsGiveCount,
+	descriptionObjectTypeServerItemsGiveLinkToQuest,
+
+	descriptionObjectTypeServerItemsModifyItems,
+	descriptionObjectTypeServerItemsModifyCount,
+	descriptionObjectTypeServerItemsModifyUnlinkQuest,
+	descriptionObjectTypeServerItemsModifyDurabilitySet,
+	descriptionObjectTypeServerItemsModifyCustomModelDataSet,
+	descriptionObjectTypeServerItemsModifyNameSet,
+	descriptionObjectTypeServerItemsModifyNameRemove,
+	descriptionObjectTypeServerItemsModifyLoreSet,
+	descriptionObjectTypeServerItemsModifyLoreAdd,
+	descriptionObjectTypeServerItemsModifyLoreRemove,
+	descriptionObjectTypeServerItemsModifyEnchantmentsAdd,
+	descriptionObjectTypeServerItemsModifyEnchantmentsRemove,
+
+	descriptionObjectTypeServerItemsTakeItems,
+	descriptionObjectTypeServerItemsTakeCount,
+
+	// ----- quest object : types (server entities)
+	descriptionObjectTypeServerEntitiesDamageEntitiesObjectives,
+	descriptionObjectTypeServerEntitiesDamageDamage,
+
+	descriptionObjectTypeServerEntitiesKillEntitiesObjectives,
+
+	descriptionObjectTypeServerEntitiesSpawnEntitiesObjectives,
+	descriptionObjectTypeServerEntitiesSpawnLinkToQuest,
+
+	descriptionObjectTypeServerEntitiesTeleportEntitiesObjectives,
+	descriptionObjectTypeServerEntitiesTeleportTeleportPosition,
+
+	// ----- quest object : types (server physical)
+	descriptionObjectTypeServerBlocksPlaceBlockType,
+	descriptionObjectTypeServerBlocksPlaceBlockStates,
+
+	descriptionObjectTypeServerExplosionsCreatePower,
+	descriptionObjectTypeServerExplosionsCreateCount,
+
+	descriptionObjectTypeServerFireworksLaunchEffects,
+	descriptionObjectTypeServerFireworksLaunchCount,
+	descriptionObjectTypeServerFireworksDamage,
+
+	descriptionObjectTypeServerLightningStrikeDamage,
+	descriptionObjectTypeServerLightningStrikeCount,
+
+	descriptionObjectTypeServerPlayerDamageDamage,
+
+	descriptionObjectTypeServerPlayerEffectsGiveEffects,
+	descriptionObjectTypeServerPlayerEffectsGiveCount,
+
+	descriptionObjectTypeServerPlayerEffectsRemoveEffects,
+	descriptionObjectTypeServerPlayerEffectsRemoveCount,
+
+	// ----- quest object : types (server logic)
+	descriptionObjectTypeGenericServerLogicValueFormula,
+
+	descriptionObjectTypeServerLogicModelVariableVariable,
+
+	descriptionObjectTypeServerLogicServerVariableVariable,
+
+	descriptionObjectTypeServerLogicMoneyCurrency,
+
+	descriptionObjectTypeServerLogicPointsCategory,
+
+	descriptionObjectTypeServerLogicVariableVariable,
+
+	// ----- quest object : types (integrations)
+	descriptionIntegrationAdvancedMobArenaArena,
+	descriptionIntegrationAdvancedMobArenaWaveNumber,
+
+	descriptionIntegrationBossObjectives,
+	descriptionIntegrationBossObjectiveBosses,
+	descriptionIntegrationBossObjectiveGoal,
+	descriptionIntegrationBossSpawnLinkToQuest,
+
+	descriptionIntegrationCitizensNPC,
+	descriptionIntegrationCitizensNPCNames,
+	descriptionIntegrationCitizensClickTypes,
+	descriptionIntegrationCitizensNPCs,
+	descriptionIntegrationCitizensDialogMessages,
+	descriptionIntegrationCitizensDialogReset,
+	descriptionObjectTypeCitizensDialogCompleteJournalEntryMessage,
+	descriptionIntegrationCitizensNavigateWaitForCompletion,
+	descriptionIntegrationCitizensNavigateWaitForPlayerRadius,
+	descriptionIntegrationCitizensNavigateWaitForPlayerNotify,
+	descriptionIntegrationCitizensNavigateWaitForPlayerNotifyDelay,
+
+	descriptionIntegrationDenizenAction,
+
+	descriptionIntegrationDreamFishObjectives,
+	descriptionIntegrationDreamFishObjectiveFishes,
+	descriptionIntegrationDreamFishObjectiveGoal,
+	descriptionIntegrationDreamFishObjectiveTake,
+
+	descriptionIntegrationDungeonsXLDungeon,
+
+	descriptionIntegrationGPSObjectEnabled,
+	descriptionIntegrationGPSObjectMode,
+	descriptionIntegrationGPSObjectCustomPoint,
+
+	descriptionIntegrationHeroesClass,
+	descriptionIntegrationHeroesSkill,
+
+	descriptionIntegrationHolographicHologram,
+	descriptionIntegrationHolographicDisplaysLines,
+	descriptionIntegrationHolographicDisplaysItem,
+	descriptionIntegrationHolographicDisplaysExpiration,
+
+	descriptionIntegrationJobsRebornJob,
+
+	descriptionIntegrationMagicMob,
+	descriptionIntegrationMagicSpell,
+	descriptionIntegrationMagicWand,
+
+	descriptionIntegrationMCMMOSkill,
+
+	descriptionIntegrationMMOCoreSkill,
+	descriptionIntegrationMMOCoreClass,
+	descriptionIntegrationMMOCoreProfession,
+	descriptionIntegrationMMOCoreExpSource,
+	descriptionIntegrationMMOCorePlayerResource,
+	descriptionIntegrationMMOCorePlayerAttribute,
+	descriptionIntegrationMMOCoreCombatMode,
+
+	descriptionIntegrationMythicMobsObjectives,
+	descriptionIntegrationMythicMobsObjectiveMobs,
+	descriptionIntegrationMythicMobsObjectiveFactions,
+	descriptionIntegrationMythicMobsObjectiveLevelMin,
+	descriptionIntegrationMythicMobsObjectiveLevelMax,
+	descriptionIntegrationMythicMobsObjectiveGoal,
+	descriptionIntegrationMythicMobsObjectiveDeathInRadius,
+	descriptionIntegrationMythicMobsSpawnLinkToQuest,
+	descriptionIntegrationMythicMobsSignal,
+
+	descriptionIntegrationQuantumRPGClass,
+	descriptionIntegrationQuantumRPGClassAttribute,
+
+	descriptionIntegrationRacesOfThanaRace,
+
+	descriptionIntegrationShopkeepersShopkeeper,
+
+	descriptionIntegrationSkillAPIClass,
+	descriptionIntegrationSkillAPISkill,
+
+	descriptionIntegrationSuperiorSkyblockUpgrade,
+	descriptionIntegrationSuperiorSkyblockMission,
+
+	descriptionIntegrationTokenEnchantTokenType,
+	descriptionIntegrationTokenEnchantEnchant,
+	descriptionIntegrationTokenEnchantEnchantLevel,
+
+	// ----- divergence : chat
+	descriptionDivergenceChatText,
+	descriptionDivergenceChatRedoText,
+	descriptionDivergenceChatUnavailableText,
+	descriptionDivergenceChatMaxCompletions,
+	descriptionDivergenceChatConditions,
+	descriptionDivergenceChatGoto,
+
+	// ----- divergence : GUI
+	descriptionDivergenceGUISlot,
+	descriptionDivergenceGUIItem,
+	descriptionDivergenceGUIRedoItem,
+	descriptionDivergenceGUIUnavailableItem,
+	descriptionDivergenceGUIMaxCompletions,
+	descriptionDivergenceGUIConditions,
+	descriptionDivergenceGUIGoto,
+
+	// ----- divergence : objects
+	descriptionDivergenceObjectsObject,
+	descriptionDivergenceObjectsConditions,
+	descriptionDivergenceObjectsGoto,
+
+	// ----- quest branch
+	descriptionBranchType,
+
+	descriptionBranchObjects,
+	descriptionBranchStartsAt,
+	descriptionBranchStartsDirectly,
+
+	// ----- quest branch : named
+	descriptionBranchDisplayName,
+
+	// ----- quest group
+	descriptionGroupQuests,
+	descriptionGroupMaxConcurrent,
+	descriptionGroupExecutionOrder,
+	descriptionGroupConditionsStartRestriction,
+	descriptionGroupRewards,
+
+	// ----- conditions
+	descriptionConditionsConditions,
+	descriptionConditionsMatchAmount,
+	descriptionConditionsNoMatchAmount,
+	descriptionConditionsAllPlayersMustMatchSame,
+	descriptionConditionsErrorMessage,
+
+	// ----- condition : common
+	descriptionConditionType,
+	descriptionConditionErrorMessage,
+
+	descriptionConditionGameTimeStartTicks,
+	descriptionConditionGameTimeEndTicks,
+
+	descriptionConditionInventoryFreeForItemsItems,
+	descriptionConditionItemsItems,
+
+	descriptionConditionGenericLogicLogic,
+	descriptionConditionGenericLogicLogicPlaceholder,
+	
+	descriptionConditionGenericLogicOnlineGoal,
+
+	descriptionConditionLogicMoneyCurrency,
+
+	descriptionConditionPermissionPermission,
+
+	descriptionConditionPermissionOnlineGoal,
+
+	descriptionConditionPositionPosition,
+
+	descriptionConditionScoreboardTagTagName,
+	descriptionConditionScoreboardTagMustHave,
+
+	descriptionConditionLogicScoreboardValueObjectiveName,
+	descriptionConditionLogicScoreboardValueScoreName,
+
+	descriptionConditionDayTimeStart,
+	descriptionConditionDayTimeEnd,
+
+	descriptionConditionWeekTimeStart,
+	descriptionConditionWeekTimeEnd,
+
+	descriptionConditionMonthTimeStart,
+	descriptionConditionMonthTimeEnd,
+
+	descriptionConditionYearTimeStart,
+	descriptionConditionYearTimeEnd,
+
+	// ----- condition
+	descriptionConditionActorRestriction,
+	descriptionConditionMustTake,
+
+	descriptionConditionGroupCompletedGroup,
+	descriptionConditionGroupCompletedAmount,
+
+	descriptionConditionQuestCompletedModel,
+	descriptionConditionQuestCompletedEndTypes,
+	descriptionConditionQuestCompletedInTime,
+	descriptionConditionQuestCompletedAmount,
+
+	descriptionConditionQuestPlayersAmount,
+
+	descriptionConditionQuestPointsCategory,
+
+	descriptionConditionQuestCompletedObjectQuest,
+	descriptionConditionQuestCompletedObjectBranch,
+	descriptionConditionQuestCompletedObjectObject,
+	descriptionConditionQuestCompletedObjectCheckActive,
+	descriptionConditionQuestCompletedObjectEndTypes,
+	descriptionConditionQuestCompletedObjectInTime,
+	descriptionConditionQuestCompletedObjectAmount,
+
+	// ----- pool
+	descriptionPoolDisplayName,
+	descriptionPoolTimeFrames,
+	descriptionPoolOrder,
+	descriptionPoolAmount,
+	descriptionPoolAmountTolerance,
+	descriptionPoolQuests,
+	descriptionPoolQuestsGroups,
+
+	descriptionPoolQuestProcessConditions,
+	descriptionPoolQuestPreResetTokens,
+	descriptionPoolQuestPreStop,
+	descriptionPoolQuestPreResetHistory,
+	descriptionPoolQuestSelectedResetTokens,
+	descriptionPoolQuestSelectedStop,
+	descriptionPoolQuestSelectedResetHistory,
+	descriptionPoolQuestRefundTokenOnEndTypes,
+	descriptionPoolQuestMinTokens,
+	descriptionPoolQuestMaxTokens,
+
+	descriptionPoolQuestGroupProcessConditions,
+	descriptionPoolQuestGroupAmount,
+	descriptionPoolQuestGroupPreResetTokens,
+	descriptionPoolQuestGroupPreStop,
+	descriptionPoolQuestGroupPreResetHistory,
+	descriptionPoolQuestGroupSelectedResetTokens,
+	descriptionPoolQuestGroupSelectedStop,
+	descriptionPoolQuestGroupSelectedResetHistory,
+	descriptionPoolQuestGroupRefundTokenOnEndTypes,
+	descriptionPoolQuestGroupMinTokens,
+	descriptionPoolQuestGroupMaxTokens,
+
+	descriptionPoolRewards,
+
+	// ----- reward
+	descriptionRewardObjectObject,
+	descriptionRewardObjectMinStreak,
+	descriptionRewardObjectMaxStreak,
+
+	// ----- activator
+	descriptionActivatorType,
+
+	descriptionActivatorParticles,
+	descriptionActivatorParticlesLocation,
+	descriptionActivatorHolograms,
+	descriptionActivatorHologramLocation,
+	descriptionActivatorCustomGui,
+	descriptionActivatorRequiredGuiQuests,
+	descriptionActivatorInteractionClicks,
+	descriptionActivatorSneakClickCancel,
+	descriptionActivatorSendErrorsOnInteract,
+	descriptionActivatorGuiShowStatus,
+	descriptionActivatorGuiName,
+	descriptionActivatorGuiType,
+
+	descriptionActivatorPositionsInteract,
+	descriptionActivatorEntitiesEntityTypes,
+	descriptionActivatorEntitiesEntityNames,
+	descriptionActivatorEntitiesEntityColors,
+	descriptionActivatorAutoDelay,
+	descriptionActivatorPosition,
+	descriptionActivatorPositionDelay,
+
+	// ----- gui
+	descriptionGuiShowStatus,
+	descriptionGuiOrderQuests,
+	descriptionGuiSortQuestsByStatus,
+	descriptionGuiOverrideClickTypeInfo,
+	descriptionGuiOverrideClickTypeStart,
+	descriptionGuiOverrideClickTypeStartCoop,
+	descriptionGuiOverrideClickTypeStop,
+	descriptionGuiOverrideClickTypeLeave,
+
+	descriptionGuiItemQuestsQuests,
+	descriptionGuiItemQuestsMode,
+
+	descriptionGuiItemGUIGUI,
+	descriptionGuiItemGUIPointsRankingCategory,
+
+	descriptionGuiItemPointsRankingCategory,
+
+	descriptionGuiItemToggleSettingSetting,
+	descriptionGuiItemToggleSettingIconOn,
+	descriptionGuiItemToggleSettingIconOff,
+
+	// ----- checkpoint
+	descriptionCheckpointSaveLocation,
+	descriptionCheckpointSaveSpecificLocation,
+	descriptionCheckpointSaveBranches,
+	descriptionCheckpointSaveIndividualBranches,
+	descriptionCheckpointSaveModelVariables,
+	descriptionCheckpointSaveUserVariables,
+
+	descriptionCheckpointRestoreOnRespawn,
+	descriptionCheckpointRestoreOnConnect,
+	descriptionCheckpointRestoreOnResume,
+	descriptionCheckpointRestoreOnConditions,
+	descriptionCheckpointRestoreOnIndividualConditions,
+	descriptionCheckpointRestoreNotify,
+	descriptionCheckpointRestoreObjects,
+
+	// ----- state
+	descriptionStateDisplayName,
+	descriptionStateQuests,
+	descriptionStateStopQuests,
+	descriptionStateUserVariables,
+	descriptionStatePosition,
+	descriptionStatePreStateObjects,
+	descriptionStatePostStateObjects,
+
+	descriptionQuestStateBranches,
+	descriptionQuestStateIndividualBranches,
+	descriptionQuestStateModelVariables,
+	descriptionQuestStatePreStateObjects,
+	descriptionQuestStatePostStateObjects,
+
+	;
+
+	private TextElement text = new TextElement();
+
+	TextEditorQC() {
+	}
+
+	// ----- get
+	@Override
+	public String getId() {
+		return name();
+	}
+
+	@Override
+	public TextElement getText() {
+		return text;
+	}
+
+}

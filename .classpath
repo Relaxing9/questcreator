@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/GCore v8"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/AutoSell-1.9.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/DreamFish-4.4.6.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/AgarthaLib.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Citizens-2.0.24.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/FeatherBoard-4.11.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Heroes.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/JobsReborn_4.9.5.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Magic-7.9.11.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PhatLoots_4.2.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PhatLoots-5.0.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PlaceholderAPI-2.10.9.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/HolographicDisplays116.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/GangsPlus-2.10.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Denizen-1.1.4-b1712-REL.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/RacesOfThana-3.0.5.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/dungeonsxl-dist-0.18-SNAPSHOT-1063.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/VotingPlugin.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Guilds-3.5.5.6-DEV.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/mcMMO_179.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/AdvancedSpawnersAPI.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SkillAPI-v3.108.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/QuantumRPG-5.10.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Parties-3.0.4.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/spigot-1.17-original.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Dynmap-3.2-beta-2-spigot.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/GPS.jar" sourcepath="C:/Users/vande/AppData/Local/Temp/.org.sf.feeling.decompiler1644433268524/source/commons-lang3-3.9-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-b163.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Shopkeepers-2.13.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/FastCraft-3.2.10.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOItems-6.6.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/TokenEnchant-18.29.35.jar"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/NexEngine.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/AdvancedMobArena-7.5.10.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/VotingPlugin_5.13.6_1.8.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOLib-1.2.8.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MythicLib-1.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MythicMobs-4.11.0-BETA.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MythicMobs-5.0.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Boss-4.3.11.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/NuVotifier_2.7.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOCore-1.9.4.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SuperiorSkyblock2-1.11.0-b728.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

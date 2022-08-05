@@ -1,0 +1,314 @@
+package com.guillaumevdn.questcreator;
+
+import com.guillaumevdn.gcore.lib.string.TextElement;
+import com.guillaumevdn.gcore.lib.string.TextEnumElement;
+
+/**
+ * @author GuillaumeVDN
+ */
+public enum TextQC implements TextEnumElement {
+
+	// ----- command
+	commandParameterUsageModel,
+	commandParameterUsageBranch,
+	commandParameterUsageObject,
+	commandParameterUsagePartId,
+	commandParameterUsageGUI,
+	commandParameterUsagePool,
+	commandParameterUsageState,
+	commandParameterUsagePointsCategory,
+	commandParameterUsageVariable,
+
+	commandDescriptionQuestcreator,
+	commandDescriptionQuestcreatorActionbar,
+	commandDescriptionQuestcreatorBossbar,
+	commandDescriptionQuestcreatorComplete,
+	commandDescriptionQuestcreatorCompletebranch,
+	commandDescriptionQuestcreatorCoop,
+	commandDescriptionQuestcreatorEdit,
+	commandDescriptionQuestcreatorGoto,
+	commandDescriptionQuestcreatorGPS,
+	commandDescriptionQuestcreatorIncreaseProgress,
+	commandDescriptionQuestcreatorJournal,
+	commandDescriptionQuestcreatorList,
+	commandDescriptionQuestcreatorLogspam,
+	commandDescriptionQuestcreatorMenu,
+	commandDescriptionQuestcreatorModelVariable,
+	commandDescriptionQuestcreatorPerformglobalbranch,
+	commandDescriptionQuestcreatorPerformglobalobject,
+	commandDescriptionQuestcreatorPoints,
+	commandDescriptionQuestcreatorProgress,
+	commandDescriptionQuestcreatorQueue,
+	commandDescriptionQuestcreatorReset,
+	commandDescriptionQuestcreatorResetpool,
+	commandDescriptionQuestcreatorScoreboard,
+	commandDescriptionQuestcreatorServerVariable,
+	commandDescriptionQuestcreatorSetpooltokens,
+	commandDescriptionQuestcreatorStart,
+	commandDescriptionQuestcreatorState,
+	commandDescriptionQuestcreatorStop,
+	commandDescriptionQuestcreatorTitle,
+	commandDescriptionQuestcreatorUser,
+	commandDescriptionQuestcreatorVariable,
+
+	messageCommandInvalidModel,
+	messageCommandInvalidBranch,
+	messageCommandInvalidQuestObject,
+	messageCommandQuestcreatorBungeePlayerIsntOffline,
+	messageCommandQuestcreatorActionbarToggleOn,
+	messageCommandQuestcreatorActionbarToggleOff,
+	messageCommandQuestcreatorBossbarToggleOn,
+	messageCommandQuestcreatorBossbarToggleOff,
+	messageCommandQuestcreatorCoopNotInvited,
+	messageCommandQuestcreatorCoopLeaveEmpty,
+	messageCommandQuestcreatorCoopLeaveCouldnt,
+	messageCommandQuestcreatorCoopLeaveLeft,
+	messageCommandQuestcreatorComplete,
+	messageCommandQuestcreatorCompleteBranch,
+	messageCommandQuestcreatorCompleteBranchNoQuest,
+	messageCommandQuestcreatorGoto,
+	messageCommandQuestcreatorGotoNoQuest,
+	messageCommandQuestcreatorGPSToggleOn,
+	messageCommandQuestcreatorGPSToggleOff,
+	messageCommandQuestcreatorIncreaseProgressNotFound,
+	messageCommandQuestcreatorIncreaseProgressIncreased,
+	messageCommandQuestcreatorJournalToggleOn,
+	messageCommandQuestcreatorJournalToggleOff,
+	messageCommandQuestcreatorListEmpty,
+	messageCommandQuestcreatorListHeader,
+	messageCommandQuestcreatorListElement,
+	messageCommandQuestcreatorLogspamToggleOn,
+	messageCommandQuestcreatorLogspamToggleOff,
+	messageCommandQuestcreatorModelVariableNoQuest,
+	messageCommandQuestcreatorRunglobalbranchUnknown,
+	messageCommandQuestcreatorRunglobalobjectUnknown,
+	messageCommandQuestcreatorPoints,
+	messageCommandQuestcreatorPointsOperate,
+	messageCommandQuestcreatorProgressEmpty,
+	messageCommandQuestcreatorProgressOnlineElementBranch,
+	messageCommandQuestcreatorProgressOnlineElementProgression,
+	messageCommandQuestcreatorProgressOnlineElement,
+	messageCommandQuestcreatorQueueNone,
+	messageCommandQuestcreatorQueueActive,
+	messageCommandQuestcreatorQueueActiveError,
+	messageCommandQuestcreatorResetEmpty,
+	messageCommandQuestcreatorReset,
+	messageCommandQuestcreatorResetpoolEmpty,
+	messageCommandQuestcreatorResetpoolReprocessed,
+	messageCommandQuestcreatorResetpool,
+	messageCommandQuestcreatorScoreboardToggleOn,
+	messageCommandQuestcreatorScoreboardToggleOff,
+	messageCommandQuestcreatorServerVariable,
+	messageCommandQuestcreatorServerVariableOperate,
+	messageCommandQuestcreatorSetpooltokens,
+	messageCommandQuestcreatorStartCouldnt,
+	messageCommandQuestcreatorStartEmpty,
+	messageCommandQuestcreatorStarted,
+	messageCommandQuestcreatorState,
+	messageCommandQuestcreatorStopEmpty,
+	messageCommandQuestcreatorStopCouldnt,
+	messageCommandQuestcreatorStopped,
+	messageCommandQuestcreatorTitleToggleOn,
+	messageCommandQuestcreatorTitleToggleOff,
+	messageCommandQuestcreatorUser,
+	messageCommandQuestcreatorUserCompletedQuestElement,
+	messageCommandQuestcreatorVariable,
+	messageCommandQuestcreatorVariableOperate,
+
+	// ----- quest
+	messageQuestCancelInactive,
+
+	// ----- coop
+	messageCoopCreateLeader,
+	messageCoopCreateAlreadyCoop,
+	messageCoopFull,
+	messageCoopInvite,
+	messageCoopInviteAlreadyThereLeader,
+	messageCoopInvited,
+	messageCoopInvitedLeader,
+	messageCoopNotInvited,
+	messageCoopNotInvitedLeader,
+	messageCoopJoin,
+	messageCoopJoinOthers,
+	messageCoopLeave,
+	messageCoopLeaveOthers,
+	messageCoopDisband,
+	messageCoopDisbandOthers,
+	messageCoopKickNotInLeader,
+	messageCoopKickInviteLeader,
+	messageCoopKick,
+	messageCoopKickOthers,
+
+	// ----- queue
+	messageQueueCreateAlreadyCoop,
+	messageQueueCreateCantMultiple,
+	messageQueueCouldntStartPosition,
+	messageQueuePosition,
+	messageQueueStarted,
+	messageQueueLeave,
+
+	// ----- preconditions
+	messagePreconditionsError,
+	textPreconditionsErrorInvalidModelErrors,
+	textPreconditionsErrorAloneUserNotLoader,
+	textPreconditionsErrorCoopUserNotLoader,
+	textPreconditionsErrorQuestTooManyInstances,
+	textPreconditionsErrorAlonePlayerAlreadyActive,
+	textPreconditionsErrorCoopPlayerAlreadyActive,
+	textPreconditionsErrorAlonePlayerTooManyQuests,
+	textPreconditionsErrorCoopPlayerTooManyQuests,
+	textPreconditionsErrorAlonePlayerMaxCompletions,
+	textPreconditionsErrorCoopPlayerMaxCompletions,
+	textPreconditionsErrorAlonePlayerGroupTooManyQuests,
+	textPreconditionsErrorCoopPlayerGroupTooManyQuests,
+	textPreconditionsErrorAlonePlayerGroupPreviousQuestNotCompleted,
+	textPreconditionsErrorCoopPlayerGroupPreviousQuestNotCompleted,
+	textPreconditionsErrorAlonePlayerCooldown,
+	textPreconditionsErrorCoopPlayerCooldown,
+	textPreconditionsErrorAlonePlayerNoTokens,
+	textPreconditionsErrorCoopPlayerNoTokens,
+	textPreconditionsErrorQuestCoopQuest,
+	textPreconditionsErrorQuestNotCoopQuest,
+	textPreconditionsErrorQuestNotEnoughPlayers,
+	textPreconditionsErrorQuestTooManyPlayers,
+	textPreconditionsErrorAlonePlayerNoPermission,
+	textPreconditionsErrorCoopPlayerNoPermission,
+	textPreconditionsErrorAlonePlayerDisallowedWorld,
+	textPreconditionsErrorCoopPlayerDisallowedWorld,
+	textPreconditionsErrorStartConditionsDontMatch,
+	textPreconditionsErrorGroupStartConditionsDontMatch,
+
+	// ----- detailed progression
+	textDetailedProgressionBranch,
+	textDetailedProgressionBranchNoName,
+
+	textDetailedProgressionObject,
+	textDetailedProgressionObjectNoDetail,
+	textDetailedProgressionObjectDistance,
+	textDetailedProgressionObjectTime,
+	textDetailedProgressionObjectNoName,
+
+	textDetailedProgressionObjectDelegateHeader,
+	textDetailedProgressionObjectDelegateHeaderNoName,
+
+	textDetailedProgressionObjectDelegate,
+	textDetailedProgressionObjectDelegateCompleted,
+	textDetailedProgressionObjectDelegateNoDetail,
+	textDetailedProgressionObjectDelegateNoDetailCompleted,
+	textDetailedProgressionObjectDelegateDistance,
+	textDetailedProgressionObjectDelegateDistanceCompleted,
+	textDetailedProgressionObjectDelegateTime,
+	textDetailedProgressionObjectDelegateTimeCompleted,
+	textDetailedProgressionObjectDelegateNoName,
+	textDetailedProgressionObjectDelegateNoNameCompleted,
+
+	// ----- detailed progression (scoreboard)
+	textDetailedProgressionScoreboardBranch,
+	textDetailedProgressionScoreboardBranchNoName,
+
+	textDetailedProgressionScoreboardObject,
+	textDetailedProgressionScoreboardObjectNoDetail,
+	textDetailedProgressionScoreboardObjectDistance,
+	textDetailedProgressionScoreboardObjectTime,
+	textDetailedProgressionScoreboardObjectNoName,
+
+	textDetailedProgressionScoreboardObjectDelegateHeader,
+	textDetailedProgressionScoreboardObjectDelegateHeaderNoName,
+
+	textDetailedProgressionScoreboardObjectDelegate,
+	textDetailedProgressionScoreboardObjectDelegateCompleted,
+	textDetailedProgressionScoreboardObjectDelegateNoDetail,
+	textDetailedProgressionScoreboardObjectDelegateNoDetailCompleted,
+	textDetailedProgressionScoreboardObjectDelegateDistance,
+	textDetailedProgressionScoreboardObjectDelegateDistanceCompleted,
+	textDetailedProgressionScoreboardObjectDelegateTime,
+	textDetailedProgressionScoreboardObjectDelegateTimeCompleted,
+	textDetailedProgressionScoreboardObjectDelegateNoName,
+	textDetailedProgressionScoreboardObjectDelegateNoNameCompleted,
+
+	// ----- detailed progression (PlaceholderAPI)
+	textDetailedProgressionPlaceholderAPIObject,
+	textDetailedProgressionPlaceholderAPIObjectNoDetail,
+	textDetailedProgressionPlaceholderAPIObjectDistance,
+	textDetailedProgressionPlaceholderAPIObjectTime,
+	textDetailedProgressionPlaceholderAPIObjectNoName,
+
+	// ----- journal
+	textJournalEmpty,
+
+	// ----- diverge
+	textDivergeLineSplit,
+	textDivergeSelect,
+	textDivergeCantSelect,
+	textDivergeCantSelectUnavailable,
+	textServerActionPromptNext,
+
+	// ----- scoreboard
+	textScoreboarOneQuestTitle,
+	textScoreboardOneQuestContent,
+	textScoreboardOneQuestContentNone,
+	textScoreboardMultipleQuestTitle,
+	textScoreboardMultipleQuestContent,
+	textScoreboardMultipleQuestContentQuest,
+	textScoreboardMultipleQuestContentNone,
+
+	// ----- gui
+	guiDefaultActivatorName,
+	guiQuestCoopPlayers,
+	guiQuestCoopLeader,
+	guiQuestCoopNotLeader,
+	guiQuestControls,
+	guiQuestControlsInfo,
+	guiQuestControlsStart,
+	guiQuestControlsStartCoop,
+	guiQuestControlsPhysicalActivatorGUIStart,
+	guiQuestControlsPhysicalActivatorGUIStartCoop,
+	guiQuestControlsStop,
+	guiQuestControlsLeave,
+	guiQuestDetailedProgression,
+	guiQuestDetailedErrors,
+	guiQuestCompletionCount,
+	guiQuestCompletionCountGoal,
+	guiQuestCooldown,
+	guiQuestCooldownPool,
+	guiQuestCompleted,
+	guiConfirmLoreStopQuest,
+	guiConfirmLoreLeaveCoopQuest,
+	guiConfirmLoreStartQuest,
+	guiConfirmLoreStartCoopQuest,
+	guiConfirmLoreStartQuestAfterActivatorDialog,
+	guiConfirmLoreStartCoopQuestAfterActivatorDialog,
+
+	// ----- integration
+	integrationDynmapMarkerSetName,
+	integrationHolographicDisplaysActivatorHologramStatusCount,
+	integrationHolographicDisplaysActivatorHologramNoStatusCount,
+	integrationHolographicDisplaysActivatorHologramStatusList,
+	integrationHolographicDisplaysActivatorHologramStatusListSeparator,
+	integrationHolographicDisplaysActivatorHologramNoStatusList,
+
+	// ----- scoreboard
+	messageScoreboardScrollingStart,
+	messageScoreboardScrollingStop,
+	messageScoreboardScrollingReachedTop,
+	messageScoreboardScrollingReachedBottom
+
+	;
+
+	private TextElement text = new TextElement();
+
+	TextQC() {
+	}
+
+	// ----- get
+	@Override
+	public String getId() {
+		return name();
+	}
+
+	@Override
+	public TextElement getText() {
+		return text;
+	}
+
+}

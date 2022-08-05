@@ -1,0 +1,53 @@
+package com.guillaumevdn.questcreator.lib.quest.call;
+
+/**
+ * @author GuillaumeVDN
+ */
+public enum QuestCallResultObject {
+
+	// ----- values
+	INVALID_SETTINGS,
+	INVALID_CALL_NOT_TIMER,
+	INVALID_CALL_NOT_EVENT,
+	INVALID_TIMER_TICKS,
+	INVALID_TIMER_THREAD,
+	INVALID_MUST_WAIT_AFTER_MATCH_FAIL,
+	INVALID_EVENT,
+	INVALID_EVENT_PLAYER,
+	INVALID_PLAYER_QUEST,
+	INVALID_PLAYER_INDIVIDUAL,
+	INVALID_PLAYER_ROLE,
+	NO_MATCH,
+	NO_MATCH_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	NO_MATCH_POSITION,
+	NO_MATCH_NEEDED_ITEMS,
+	NO_MATCH_PROGRESS_CHANCE,
+	PROGRESS_CONDITIONS_FAIL_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	NO_MATCH_PROGRESS_CONDITIONS,
+	MATCH_NOT_PROGRESSED_DYNAMIC,
+	MATCH_NOT_PROGRESSED_DYNAMIC_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	PROGRESS_CHANCE_FAIL_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	PROGRESSED_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	PROGRESSED(QuestCallResultType.AFFECTED),
+	PROGRESSED_DYNAMIC(QuestCallResultType.AFFECTED),
+	PROGRESSED_DYNAMIC_CANCELLED_EVENT(QuestCallResultType.AFFECTED),
+	COMPLETED_CANCELLED_EVENT(QuestCallResultType.COMPLETE),
+	COMPLETED(QuestCallResultType.COMPLETE),
+	;
+
+	private QuestCallResultType type;
+
+	QuestCallResultObject() {
+		this(QuestCallResultType.NONE);
+	}
+
+	QuestCallResultObject(QuestCallResultType type) {
+		this.type = type;
+	}
+
+	// ----- get
+	public QuestCallResultType getType() {
+		return type;
+	}
+
+}
