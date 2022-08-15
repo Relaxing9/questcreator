@@ -28,7 +28,6 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/spigot-1.17-original.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Dynmap-3.2-beta-2-spigot.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/GPS.jar" sourcepath="C:/Users/vande/AppData/Local/Temp/.org.sf.feeling.decompiler1644433268524/source/commons-lang3-3.9-sources.jar"/>
-	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-b163.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Shopkeepers-2.13.3.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/FastCraft-3.2.10.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOItems-6.6.1.jar"/>
@@ -46,5 +45,6 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOCore-1.9.4.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SuperiorSkyblock2-1.11.0-b728.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PinataParty-2.48.4_1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-3.8.1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

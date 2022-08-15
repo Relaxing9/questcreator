@@ -47,7 +47,7 @@ public class IntegrationInstanceWildStacker extends IntegrationInstanceQC {
 			if (!com.bgsoftware.wildstacker.utils.entity.EntityUtils.canBeBred(entity)) {
 				return;
 			}
-			if (!WildStackerPlugin.getPlugin().getSettings().smartBreeding) {
+			if (!WildStackerPlugin.getPlugin().getSettings().smartBreedingEnabled) {
 				return;
 			}
 			attemptBreed.computeIfAbsent(entity.getType(), __ -> new RWArrayList<>(5)).add(player);
