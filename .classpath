@@ -45,5 +45,6 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/NuVotifier_2.7.3.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOCore-1.9.4.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SuperiorSkyblock2-1.11.0-b728.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PinataParty-2.48.4_1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

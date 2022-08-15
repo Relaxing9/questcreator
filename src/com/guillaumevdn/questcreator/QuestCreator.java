@@ -95,6 +95,7 @@ import com.guillaumevdn.questcreator.integration.mythicmobs.v5.IntegrationInstan
 import com.guillaumevdn.questcreator.integration.nuvotifier.IntegrationInstanceNuVotifier;
 import com.guillaumevdn.questcreator.integration.parties.IntegrationInstanceParties;
 import com.guillaumevdn.questcreator.integration.phatloots.IntegrationInstancePhatLoots;
+import com.guillaumevdn.questcreator.integration.pinataparty.IntegrationInstancePinataParty;
 import com.guillaumevdn.questcreator.integration.placeholderapi.IntegrationInstancePlaceholderAPI;
 import com.guillaumevdn.questcreator.integration.quantumrpg.IntegrationInstanceQuantumRPG;
 import com.guillaumevdn.questcreator.integration.racesofthana.IntegrationInstanceRacesOfThana;
@@ -211,7 +212,8 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC> {
 		return super.createGsonBuilder()
 				.registerTypeAdapter(Quest.class, AdapterQuest.INSTANCE.getGsonAdapter())
 				.registerTypeAdapter(UserQC.class, AdapterUserQC.INSTANCE.getGsonAdapter())
-				.registerTypeAdapter(PlayerPlacedBlocksChunk.class, AdapterPlayerPlacedBlocksChunk.INSTANCE.getGsonAdapter());
+				.registerTypeAdapter(PlayerPlacedBlocksChunk.class, AdapterPlayerPlacedBlocksChunk.INSTANCE.getGsonAdapter())
+				;
 	}
 
 	// ----- base
@@ -313,6 +315,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC> {
 			"Votifier", IntegrationInstanceNuVotifier.class,
 			"Parties", IntegrationInstanceParties.class,
 			"PhatLoots", IntegrationInstancePhatLoots.class,
+			"PinataParty", IntegrationInstancePinataParty.class,
 			"PlaceholderAPI", IntegrationInstancePlaceholderAPI.class,
 			"QuantumRPG", IntegrationInstanceQuantumRPG.class,
 			"RacesOfThana", IntegrationInstanceRacesOfThana.class,

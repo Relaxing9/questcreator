@@ -128,7 +128,7 @@ public final class EventRegistry implements Listener {
 		PLAYER_DEATH.setPreProcessor((event, __) -> {
 			// delay progress because of a Citizens bug ; it's not a cancellable event so luckily don't even have to care about that
 			QuestCreator.inst().operateSyncLater(() -> {
-				if (!QuestCreator.inst().getIntegration("Citizens").isActivated() || System.currentTimeMillis() - IntegrationInstanceCitizens.lastNpcDeathEvent > 150L) {
+				if (!QuestCreator.inst().getIntegration("Citizens").isActivated() || System.currentTimeMillis() - IntegrationInstancePinataParty.lastNpcDeathEvent > 150L) {
 					// progress for the killer AND the guy who died
 					Player killer = event.getEntity().getKiller();
 					if (killer != null && !killer.equals(event.getEntity())) {
