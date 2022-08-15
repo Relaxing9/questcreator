@@ -101,7 +101,7 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		// parse settings
 		LocationsMode mode = getElement().parseElementAs("mode", LocationsMode.class, getInstance().getReplacer()).orElse(LocationsMode.SAME_ITEM_ON_ALL_LOCATIONS);
 		List<ElementModel> models = getElement().directParseNoCatchOrThrowParsingNull("quests", getInstance().getReplacer());
-
+		
 		// maybe shuffle quests
 		if (!orderQuests) {
 			models = CollectionUtils.asList(models);
