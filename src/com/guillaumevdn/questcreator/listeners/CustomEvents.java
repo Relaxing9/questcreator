@@ -194,7 +194,6 @@ public final class CustomEvents implements Listener {
 		}
 	}
 
-
 	// ----- wrapper for the vanilla enchant event
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)

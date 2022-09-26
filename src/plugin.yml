@@ -4,7 +4,7 @@ description: The most powerful questing plugin ever seen for Spigot
 author: GuillaumeVDN
 website: www.guillaumevdn.com
 # techy
-version: 6.43.0
+version: 6.43.1
 api-version: 1.13
 main: com.guillaumevdn.questcreator.QuestCreator
 depend: [GCore]
@@ -115,11 +115,6 @@ permissions:
               questcreator.command.journal.open:
                 default: true
           questcreator.command.journal.others:
-            default: op
-          # gps
-          questcreator.command.gps:
-            default: true
-          questcreator.command.gps.others:
             default: op
           # title
           questcreator.command.title:

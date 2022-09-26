@@ -17,7 +17,6 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/GangsPlus-2.10.0.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Denizen-1.1.4-b1712-REL.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/RacesOfThana-3.0.5.jar"/>
-	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/dungeonsxl-dist-0.18-SNAPSHOT-1063.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/VotingPlugin.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/Guilds-3.5.5.6-DEV.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/mcMMO_179.jar"/>
@@ -46,5 +45,7 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SuperiorSkyblock2-1.11.0-b728.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PinataParty-2.48.4_1.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-3.8.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/dungeonsxl-dist-0.18-SNAPSHOT-1149.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/bedrock-1.2.4.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
