@@ -166,7 +166,7 @@ default_user_settings:
 # Starting at what number of characters should the plugin start
 # cutting the objective name into multiple lines
 # It'll look for words instead of cutting instantly
-start_splitting_detailed_progression_name: 75
+start_splitting_detailed_progression_name: 100
 
 # Disallowed object commands
 # Deny some commands to be performed from quest objects (matching start)
@@ -258,6 +258,9 @@ offline_player_data_removal_task_ticks: 1200
 # -1 to disable
 player_player_blocks_cache_removal_minutes: 10080
 
+# What player placed blocks should be cached ? (empty = all)
+player_blocks_cache_filter: []
+
 # How often should the activators particles be calculated (in ticks)
 particles_update_recalculate_ticks: 50
 
@@ -293,6 +296,10 @@ gui_item_refresh_seconds_quest: 30
 
 # How often should the cooldown quest items be updated in an opened GUI (in seconds)
 gui_item_refresh_seconds_quest_cooldown: 1
+
+# How long should we wait to acquire progression lock on main/async threads for quests (in millis)
+progress_lock_max_wait_main_thread_millis: 15
+progress_lock_max_wait_async_thread_millis: 500
 
 # --------------------------------------------------
 # Scoreboard

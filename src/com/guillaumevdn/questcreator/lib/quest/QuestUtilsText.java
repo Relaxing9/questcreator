@@ -109,6 +109,9 @@ public final class QuestUtilsText {
 		boolean isDelegate = !branch.getObjectId().equals(object.getId());
 		ObjectProgression progression = isDelegate ? branch.getObjectProgression(object.getId()) : branch.createMergedProgression();
 
+		//Bukkit.getLogger().info("[debug WarnD] --- buildObjectProgression");
+		//Bukkit.getLogger().info("[debug WarnD] parsing object progression, mode " + mode + ", delegate " + isDelegate + ", prog " + progression);
+
 		// has objective detail
 		// - do NOT use quest to parse here, otherwise it'll overflow ; parse generic
 		List<String> objectiveDetail;
@@ -118,11 +121,15 @@ public final class QuestUtilsText {
 			objectiveDetail = object.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s)).orNull();
 		}
 		if (objectiveDetail != null) {
+			//Bukkit.getLogger().info("[debug WarnD] >>>>>");
+
 			List<String> lines = quest.cloneReplacer()
 					.replaceCustom("buildObjectiveDetailedProgression " + branch.getBranchId() + "/" + object.getId(), placeholder -> {
 						return parseObjectivePlaceholders(mode, placeholder.substring(1, placeholder.length() - 1), quest, branch, object, progression.createMergedPart(), true);
 					})
 					.parse(objectiveDetail);
+
+			//Bukkit.getLogger().info("[debug WarnD] <<<<< obj detail was " + objectiveDetail + ", parsed lines " + lines);
 
 			return StringUtils.splitLongText(lines, ConfigQC.startSplittingDetailedProgressionName);
 		}
@@ -181,6 +188,8 @@ public final class QuestUtilsText {
 				.replace("{name}", () -> name != null ? name : ConfigGCore.unknownPlaceholderResult)
 				.parseLines();
 
+		//Bukkit.getLogger().info("[debug WarnD] test is " + text + " / " + text.getCurrentLines() + ", lines " + lines);
+
 		return StringUtils.splitLongText(lines, ConfigQC.startSplittingDetailedProgressionName);
 	}
 
@@ -189,6 +198,10 @@ public final class QuestUtilsText {
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	public static Object parseObjectivePlaceholders(DetailedProgressionMode mode, String noBracketPlaceholder, Quest quest, boolean comeFromDetailedObjective) {
+
+		//Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 1");
+		//Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ", comeFromDetailedObjective " + comeFromDetailedObjective);
+
 		noBracketPlaceholder = noBracketPlaceholder.toLowerCase().trim();
 		if (!noBracketPlaceholder.startsWith("objective")) {  // make sure it's an accepted placeholder, but don't modify it here, it's parsed below
 			return null;
@@ -198,17 +211,22 @@ public final class QuestUtilsText {
 		Triple<Branch, ElementQuestObject, RWDoublePair> data;
 		int index = noBracketPlaceholder.indexOf(':');
 		if ((data = parseDataFromPlaceholderParams(mode, index == -1 ? "" : noBracketPlaceholder.substring(index), quest)) == null) {
+			//Bukkit.getLogger().info("[debug WarnD] got null data " + data + " but not found");
 			return ConfigGCore.unknownPlaceholderResult;
 		}
 		if (index != -1) {
 			noBracketPlaceholder = noBracketPlaceholder.substring(0, index);
 		}
+		//Bukkit.getLogger().info("[debug WarnD] got data " + data + ", noBracketPlaceholder " + noBracketPlaceholder);
 
 		// parse placeholder
 		return parseObjectivePlaceholders(mode, noBracketPlaceholder, quest, data.getA(), data.getB(), data.getC(), comeFromDetailedObjective);
 	}
 
 	public static Object parseObjectivePlaceholders(DetailedProgressionMode mode, String noBracketPlaceholder, Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, boolean comeFromDetailedObjective) {
+		//Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 2");
+		//Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ", comeFromDetailedObjective " + comeFromDetailedObjective + ", obj " + object + ", prog " + progression);
+
 		noBracketPlaceholder = noBracketPlaceholder.toLowerCase().trim();
 		if (!noBracketPlaceholder.startsWith("objective")) {
 			return null;
@@ -222,6 +240,8 @@ public final class QuestUtilsText {
 		if (!noBracketPlaceholder.isEmpty() && noBracketPlaceholder.charAt(0) == '_') {
 			noBracketPlaceholder = noBracketPlaceholder.substring(1);
 		}
+
+		//Bukkit.getLogger().info("[debug WarnD] before choice " + noBracketPlaceholder);
 
 		if (noBracketPlaceholder.toLowerCase().equals("progression_percentage")) {
 			return progression.getA() / progression.getB() * 100d;

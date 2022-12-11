@@ -9,11 +9,11 @@ import org.bukkit.block.Block;
 import org.bukkit.block.Furnace;
 
 import com.guillaumevdn.gcore.ConfigGCore;
-import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyed;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedJson;
 import com.guillaumevdn.gcore.lib.data.board.keyed.KeyedBoardLocal;
+import com.guillaumevdn.gcore.lib.data.sql.MySQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.Query;
 import com.guillaumevdn.gcore.lib.data.sql.SQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.SQLiteHandler;
@@ -37,7 +37,7 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- json
+	// 		 connectors
 	// ----------------------------------------------------------------------------------------------------
 
 	@Override
@@ -59,10 +59,6 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 			}
 		};
 	}
-
-	// ----------------------------------------------------------------------------------------------------
-	// ----- mysql
-	// ----------------------------------------------------------------------------------------------------
 
 	private ConnectorKeyed<Point, FurnaceData> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyed<Point, FurnaceData>(this) {
@@ -213,12 +209,12 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 
 	@Override
 	protected ConnectorKeyed<Point, FurnaceData> createConnectorMySQL() {
-		return createConnectorSQL(GCore.inst().getMySQLHandler());
+		return createConnectorSQL(new MySQLHandler(ConfigGCore.createMySQLConnector(getPlugin())));
 	}
 
 	@Override
 	protected ConnectorKeyed<Point, FurnaceData> createConnectorSQLite() {
-		return createConnectorSQL(new SQLiteHandler(QuestCreator.inst().getDataFile("data_v6/local_player_furnaces.sqlite.db")));
+		return createConnectorSQL(new SQLiteHandler(getPlugin(), QuestCreator.inst().getDataFile("data_v6/local_player_furnaces.sqlite.db")));
 	}
 
 }

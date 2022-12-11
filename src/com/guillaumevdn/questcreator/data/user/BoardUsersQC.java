@@ -12,7 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 
-import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.ConfigGCore;
 import com.guillaumevdn.gcore.lib.bukkit.BukkitThread;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.concurrency.RWHashMap;
@@ -20,6 +20,7 @@ import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyed;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedJson;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedSQL;
 import com.guillaumevdn.gcore.lib.data.board.keyed.KeyedBoardRemote;
+import com.guillaumevdn.gcore.lib.data.sql.MySQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.Query;
 import com.guillaumevdn.gcore.lib.data.sql.SQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.SQLiteHandler;
@@ -420,12 +421,12 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 
 	@Override
 	protected ConnectorKeyed<UUID, UserQC> createConnectorMySQL() {
-		return createConnectorSQL(GCore.inst().getMySQLHandler());
+		return createConnectorSQL(new MySQLHandler(ConfigGCore.createMySQLConnector(getPlugin())));
 	}
 
 	@Override
 	protected ConnectorKeyed<UUID, UserQC> createConnectorSQLite() {
-		return createConnectorSQL(new SQLiteHandler(QuestCreator.inst().getDataFile("data_v6/users.sqlite.db")));
+		return createConnectorSQL(new SQLiteHandler(getPlugin(), QuestCreator.inst().getDataFile("data_v6/users.sqlite.db")));
 	}
 
 }

@@ -12,13 +12,13 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 
 import com.guillaumevdn.gcore.ConfigGCore;
-import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.bukkit.BukkitThread;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyed;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedJson;
 import com.guillaumevdn.gcore.lib.data.board.keyed.KeyedBoardLocal;
+import com.guillaumevdn.gcore.lib.data.sql.MySQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.Query;
 import com.guillaumevdn.gcore.lib.data.sql.SQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.SQLiteHandler;
@@ -81,23 +81,27 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 	}
 
 	public void setPlacedByPlayer(String world, int x, int y, int z, Mat type) {
+		if (type == null) {
+			return;
+		}
 		if (ConfigQC.playerPlacedBlocksCacheRemovalMillis <= 0L) {
 			return;
 		}
-		if (type != null) {
-			QuestCreator.inst().operateAsync(() -> {  // don't block main thread
-				final ChunkPos key = ChunkPos.ofBlock(world, x, z);
-				final PlayerPlacedBlocksChunk blocks = computeValueIfAbsent(key, __ -> new PlayerPlacedBlocksChunk());
+		if (!ConfigQC.playerBlocksCacheFilter.isEmpty() && !ConfigQC.playerBlocksCacheFilter.contains(type)) {
+			return;
+		}
+		QuestCreator.inst().operateAsync(() -> {  // don't block main thread
+			final ChunkPos key = ChunkPos.ofBlock(world, x, z);
+			final PlayerPlacedBlocksChunk blocks = computeValueIfAbsent(key, __ -> new PlayerPlacedBlocksChunk());
 
-				blocks.setPlacedByPlayer(x, y, z, type, true);
-				addCachedToSave(key);
+			blocks.setPlacedByPlayer(x, y, z, type, true);
+			addCachedToSave(key);
 
-				/*fetchValue(BukkitThread.SYNC, key, found -> {
+			/*fetchValue(BukkitThread.SYNC, key, found -> {
 					found.setPlacedByPlayer(x, y, z, type, true);
 					addCachedToSave(key);
 				}, () -> new PlayerPlacedBlocksChunk(), false, true);*/
-			});
-		}
+		});
 	}
 
 	public void removePlacedByPlayer(Block block) {
@@ -370,12 +374,12 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 	@Override
 	protected ConnectorKeyed<ChunkPos, PlayerPlacedBlocksChunk> createConnectorMySQL() {
-		return createConnectorSQL(GCore.inst().getMySQLHandler());
+		return createConnectorSQL(new MySQLHandler(ConfigGCore.createMySQLConnector(getPlugin())));
 	}
 
 	@Override
 	protected ConnectorKeyed<ChunkPos, PlayerPlacedBlocksChunk> createConnectorSQLite() {
-		return createConnectorSQL(new SQLiteHandler(QuestCreator.inst().getDataFile("data_v6/local_player_blocks.sqlite.db")));
+		return createConnectorSQL(new SQLiteHandler(getPlugin(), QuestCreator.inst().getDataFile("data_v6/local_player_blocks.sqlite.db")));
 	}
 
 }

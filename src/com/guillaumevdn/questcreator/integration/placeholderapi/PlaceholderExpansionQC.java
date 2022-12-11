@@ -70,8 +70,7 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 	@Override
 	public String onPlaceholderRequest(Player player, String params) {
 		// other player
-		int last = params.lastIndexOf('_');
-		if (last != -1) {
+		for (int last = params.length(); (last = params.lastIndexOf('_', last - 1)) != -1; ) {
 			Player otherPlayer = Bukkit.getPlayer(params.substring(last + 1));
 			if (otherPlayer != null) {
 				return parse(otherPlayer, params.substring(0, last));
@@ -100,6 +99,18 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 			String value = BoardLocalQC.inst().getServerVariable(variable);
 			return value;
 		}
+		// global variable
+		if (params.startsWith("gvariable_formatted_")) {
+			final String variable = params.substring("gvariable_formatted_".length());
+			final String value = ConfigQC.globalVariables.getOrDefault(variable, ConfigQC.unknownGlobalVariableResult);
+			final Double valueNb = NumberUtils.doubleOrNull(value);
+			return valueNb != null ? StringUtils.formatNumber(valueNb) : value;
+		}
+		if (params.startsWith("gvariable_")) {
+			final String variable = params.substring("gvariable_".length());
+			final String value = ConfigQC.globalVariables.getOrDefault(variable, ConfigQC.unknownGlobalVariableResult);
+			return value;
+		}
 		// not loaded
 		UserQC user = UserQC.cachedOrNull(player);
 		if (user == null) {
@@ -117,7 +128,7 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 			} else {
 				questIndex = 0;
 			}
-			List<Quest> quests = user.getDisplaySortedCachedActiveQuestsNonSecret();
+			List<Quest> quests = user.getDisplaySortedCachedActiveQuests(); // user.getDisplaySortedCachedActiveQuestsNonSecret();
 			Quest quest = quests != null && questIndex < quests.size() ? quests.get(questIndex) : null;
 			if (quest != null) {
 				return parseQuest(player, user, quest.getModel(), params, replacer);

@@ -129,6 +129,10 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = false, priority = EventPriority.HIGHEST)
 	public void eventCustom(PlayerInteractEvent event) {
+		if (event.isCancelled() && !event.getAction().toString().contains("AIR")) {  // only ignore isCancelled when RIGHT_CLICK_AIR or LEFT_CLICK_AIR
+			return;
+		}
+
 		EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStateInteractEvent(event));
 		if (Mat.fromBlock(event.getClickedBlock()).orAir().getData().getDataName().equals("PUMPKIN") && Mat.fromItem(event.getItem()).orAir().getData().getDataName().equals("SHEARS")) {
 			QuestCreator.inst().operateAsync(() -> {

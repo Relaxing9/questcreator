@@ -164,10 +164,20 @@ public final class QuestUtilsProgress {
 	// ----------------------------------------------------------------------------------------------------
 
 	public static void progressAttemptTimer(AbstractQuest quest, long timerTicks, long elapsedTicks) {
+		// invalid thread ; retry later
+		// we can check this boolean here because it's an atomic ref, and it's better to check this before locking progress and then realising we're on the wrong thread
+		if (quest.nextProgressSync.get() && !Bukkit.isPrimaryThread()) {
+			return;
+		} else if (!quest.nextProgressSync.get() && Bukkit.isPrimaryThread()) {
+			return;
+		}
+
+		// correct thread ; lock
 		progressLock(quest, () -> {
-			Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
+			final Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
 
 			// invalid thread ; retry later
+			// double-check this here, just in case nextProgressSync was not in sync somehow outside of the lock (giga failsafe)
 			if (quest.nextProgressSync.get() && !Bukkit.isPrimaryThread()) {
 				return;
 			} else if (!quest.nextProgressSync.get() && Bukkit.isPrimaryThread()) {

@@ -44,8 +44,8 @@
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/MMOCore-1.9.4.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/SuperiorSkyblock2-1.11.0-b728.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/PinataParty-2.48.4_1.jar"/>
-	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-3.8.1.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/dungeonsxl-dist-0.18-SNAPSHOT-1149.jar"/>
 	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/bedrock-1.2.4.jar"/>
+	<classpathentry kind="lib" path="C:/Users/vande/Desktop/Dropbox/Development/Resources/Spigot jars/WildStacker-2022.6.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

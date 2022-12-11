@@ -3,16 +3,16 @@
 # 作者: GuillaumeVDN
 # 語言: 中文繁體
 # 翻譯: Kevin
-# Discord: ༄༊࿆さくらじま いོྂཾ࿐#9685
-# 如在翻譯上有任何疑慮歡迎私訊༄༊࿆さくらじま いོྂཾ࿐#9685
+# Discord: Krick#9685
+# 如在翻譯上有任何疑慮歡迎私訊 Krick#9685 或加入 https://discord.gg/V5Vw3KGzzq 聯絡我
 # 在插件上有任何疑慮請至 https://discord.com/invite/wSm9A8Y 尋求幫助
 # ===================
 # QuestCreator language files (zh_TW)
 # Author: GuillaumeVDN
 # Language: Chinese Traditional
 # Translation: Kevin
-# Discord: ༄༊࿆さくらじま いོྂཾ࿐#9685
-# If you have any doubts about translation, please send a private message ༄༊࿆さくらじま いོྂཾ࿐#9685
+# Discord: Krick#9685
+# If you have any doubts about translation, please send a private message Krick#9685 or join https://discord.gg/V5Vw3KGzzq
 # If you have any concerns about the plugin, please go to https://discord.com/invite/wSm9A8Y for help
 # ===================
 
@@ -186,6 +186,9 @@ descriptionModelOnlyLeaderParsing: |
 
 descriptionModelNotifyCoopPlayerLeave: |
   &7提醒其他玩家隊友離開了任務
+
+descriptionModelBypassMaxConcurrentQuestsPerPlayer: |
+  &7忽略此任務的全局最大並發任務每個玩家設置
 
 descriptionModelActivators: |
   &7該任務的激活器
@@ -478,12 +481,16 @@ descriptionObjectTypeGenericEntityObjectiveColors: |
   &7留空則允許所有顏色
 
 descriptionObjectTypeGenericEntityObjectiveHorseColors: |
-  &7允許馬的顏色
+  &7允許馬匹的顏色
   &7留空以允許任何顏色
 
 descriptionObjectTypeGenericEntityObjectiveHorseStyles: |
-  &7允許馬的樣式
+  &7允許馬匹的樣式
   &7留空以允許任何樣式
+
+descriptionObjectTypeGenericEntityObjectivePlayerPermission: |
+  &7目標實體玩家所需的權限
+  &7將其留空
 
 descriptionObjectTypeGenericEntityObjectiveGoal: |
   &7實體目標的所需目標
@@ -1267,11 +1274,17 @@ descriptionConditionGenericLogicLogicPlaceholder: |
   &r
   &7特定於該條件的佔位符: {placeholders}
 
+descriptionConditionGenericLogicOnlineGoal: |
+  &7匹配邏輯字符串所需的在線玩家數量
+
 descriptionConditionLogicMoneyCurrency: |
   &7檢測的貨幣
 
 descriptionConditionPermissionPermission: |
   &7取消
+
+descriptionConditionPermissionOnlineGoal: |
+  &7擁有此權限所需的在線玩家數量
 
 descriptionConditionPositionPosition: |
   &7位置

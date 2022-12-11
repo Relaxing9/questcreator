@@ -18,6 +18,7 @@ import com.guillaumevdn.gcore.lib.concurrency.RWArrayList;
 import com.guillaumevdn.gcore.lib.concurrency.RWHashMap;
 import com.guillaumevdn.gcore.lib.integration.Integration;
 import com.guillaumevdn.gcore.lib.object.ObjectUtils;
+import com.guillaumevdn.gcore.lib.reflection.ReflectionObject;
 import com.guillaumevdn.gcore.lib.tuple.Pair;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.integration.IntegrationInstanceQC;
@@ -41,8 +42,18 @@ public class IntegrationInstanceWildStacker extends IntegrationInstanceQC {
 				return;
 			}
 			Player player = event.getPlayer();
-			if (!WildStackerPlugin.getPlugin().getNMSAdapter().isAnimalFood(entity, player.getItemInHand())) {
-				return;
+			try {
+				if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSEntities").invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
+					return;
+				}
+			} catch (Throwable ignored) {
+				try {
+					if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSAdapter").invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
+						return;
+					}
+				} catch (Throwable error) {
+					QuestCreator.inst().getMainLogger().error("Invalid method for WildStacker", error);
+				}
 			}
 			if (!com.bgsoftware.wildstacker.utils.entity.EntityUtils.canBeBred(entity)) {
 				return;

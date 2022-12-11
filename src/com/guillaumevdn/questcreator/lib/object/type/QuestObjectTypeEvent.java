@@ -202,7 +202,7 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 
 		// save initial progression if dynamic, to eventually return MATCH_NOT_PROGRESSED_DYNAMIC if no progress was made
 		ElementDynamicProgressionList dynamic = allowDynamicProgression() ? object.getElementAs("dynamic_progression") : null;
-		final int initialDynamicProgression = dynamic != null && !dynamic.values().isEmpty() ? progression.toString().hashCode() : Integer.MAX_VALUE;
+		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance ? progression.toString().hashCode() : Integer.MAX_VALUE;
 
 		// progress
 		boolean cancelled = false;
@@ -261,9 +261,9 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 		QuestCallResultObject result;
 		if (progression.isComplete()) {
 			result = cancelled ? QuestCallResultObject.COMPLETED_CANCELLED_EVENT : QuestCallResultObject.COMPLETED;
-		} else if (initialDynamicProgression != Integer.MAX_VALUE) {
-			if (progression.toString().hashCode() == initialDynamicProgression) {
-				result = cancelled ? QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_CANCELLED_EVENT : QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC;
+		} else if (initialDynamicOrDistanceProgression != Integer.MAX_VALUE) {
+			if (progression.toString().hashCode() == initialDynamicOrDistanceProgression) {
+				result = cancelled ? QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE_CANCELLED_EVENT : QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE;
 			} else {
 				result = cancelled ? QuestCallResultObject.PROGRESSED_DYNAMIC_CANCELLED_EVENT : QuestCallResultObject.PROGRESSED_DYNAMIC;
 			}

@@ -19,6 +19,7 @@ import com.guillaumevdn.gcore.lib.collection.LowerCaseHashMap;
 import com.guillaumevdn.gcore.lib.collection.SortedHashMap;
 import com.guillaumevdn.gcore.lib.collection.SortedLowerCaseHashMap;
 import com.guillaumevdn.gcore.lib.compatibility.bossbar.BossbarColor;
+import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.exception.ConfigError;
 import com.guillaumevdn.gcore.lib.gui.struct.ClickCall.ClickType;
@@ -147,6 +148,11 @@ public class ConfigQC extends GPluginConfig {
 	public static int guiItemRefreshSecondsQuestCooldown;
 
 	public static long activatorsLocationsCacheRefreshMillis;
+
+	public static long progressLockMaxWaitMainThreadMillis;
+	public static long progressLockMaxWaitAsyncThreadMillis;
+
+	public static List<Mat> playerBlocksCacheFilter;
 
 	// ----- log
 	public static boolean individualPlayerLogger;
@@ -325,6 +331,10 @@ public class ConfigQC extends GPluginConfig {
 		guiItemRefreshSecondsQuest = baseConfig.readMandatoryInteger("gui_item_refresh_seconds_quest");
 		guiItemRefreshSecondsQuestCooldown = baseConfig.readMandatoryInteger("gui_item_refresh_seconds_quest_cooldown");
 		activatorsLocationsCacheRefreshMillis = baseConfig.readDurationMillis("activators_locations_cache_refresh_time", 30000L);
+		progressLockMaxWaitMainThreadMillis = baseConfig.readLong("progress_lock_max_wait_main_thread_millis", 15L);
+		progressLockMaxWaitAsyncThreadMillis = baseConfig.readLong("progress_lock_max_wait_async_thread_millis", 500L);
+
+		playerBlocksCacheFilter = baseConfig.readSerializedList("player_blocks_cache_filter", new ArrayList<>(), Mat.class);
 
 		// log
 		individualPlayerLogger = baseConfig.readMandatoryBoolean("individual_player_logger");

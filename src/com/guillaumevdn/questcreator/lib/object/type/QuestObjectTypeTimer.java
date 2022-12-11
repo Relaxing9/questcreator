@@ -163,7 +163,7 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 
 		// save initial progression if dynamic, to eventually return MATCH_NOT_PROGRESSED_DYNAMIC if no progress was made
 		ElementDynamicProgressionList dynamic = allowDynamicProgression() ? object.getElementAs("dynamic_progression") : null;
-		final int initialDynamicProgression = dynamic != null && !dynamic.values().isEmpty() ? progression.toString().hashCode() : Integer.MAX_VALUE;
+		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance ? progression.toString().hashCode() : Integer.MAX_VALUE;
 
 		// progress
 		performEffectsAndAlterProgression(object, call, progression, players, playersOnline);
@@ -214,9 +214,9 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		QuestCallResultObject result;
 		if (progression.isComplete()) {
 			result = QuestCallResultObject.COMPLETED;
-		} else if (initialDynamicProgression != Integer.MAX_VALUE) {
-			if (progression.toString().hashCode() == initialDynamicProgression) {
-				result = QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC;
+		} else if (initialDynamicOrDistanceProgression != Integer.MAX_VALUE) {
+			if (progression.toString().hashCode() == initialDynamicOrDistanceProgression) {
+				result = QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE;
 			} else {
 				result = QuestCallResultObject.PROGRESSED_DYNAMIC;
 			}
