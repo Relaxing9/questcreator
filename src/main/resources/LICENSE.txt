@@ -1,4 +1,4 @@
-COPYRIGHT 2015-2022 GUILLAUME 'GuillaumeVDN'/'PYRRH4' VANDENNEUCKER, ALL RIGHTS RESERVED.
+COPYRIGHT 2015-2023 GUILLAUME 'GuillaumeVDN' VANDENNEUCKER, ALL RIGHTS RESERVED.
 By using this software, you agree to the following.
 
 Permission is GRANTED to any person who BOUGHT a copy of this software, through spigotmc.org or through an exchange concluded with the authors or copyright holders, to use it.
