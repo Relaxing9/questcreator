@@ -14,19 +14,21 @@ import org.bukkit.inventory.ItemStack;
  */
 public class BlockStatePlaceEvent extends Event implements Cancellable {
 
-	private Cancellable event;
-	private Player player;
-	private BlockState blockState;
-	private ItemStack itemInHand;
+	private final Cancellable event;
+	private final Player player;
+	private final BlockState replacedBlockState;
+	private final BlockState blockState;
+	private final ItemStack itemInHand;
 
 	public BlockStatePlaceEvent(BlockPlaceEvent event) {
-		this(event, event.getPlayer(), event.getBlock().getState(), event.getItemInHand());
+		this(event, event.getPlayer(), event.getBlockReplacedState(), event.getBlock().getState(), event.getItemInHand());
 	}
 
-	public BlockStatePlaceEvent(Cancellable event, Player player, BlockState blockState, ItemStack itemInHand) {
+	public BlockStatePlaceEvent(Cancellable event, Player player, BlockState replacedBlockState, BlockState blockState, ItemStack itemInHand) {
 		super(!Bukkit.isPrimaryThread());
 		this.event = event;
 		this.player = player;
+		this.replacedBlockState = replacedBlockState;
 		this.blockState = blockState;
 		this.itemInHand = itemInHand;
 	}
@@ -38,6 +40,10 @@ public class BlockStatePlaceEvent extends Event implements Cancellable {
 
 	public BlockState getBlock() {
 		return blockState;
+	}
+
+	public BlockState getReplacedBlock() {
+		return replacedBlockState;
 	}
 
 	public ItemStack getItemInHand() {

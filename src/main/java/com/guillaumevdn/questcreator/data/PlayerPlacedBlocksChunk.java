@@ -30,15 +30,18 @@ public class PlayerPlacedBlocksChunk {
 			if (mapped == null || mapped.mat.equals(currentType)) {  // same type
 				return mapped;
 			}
-			String curr = currentType.getData().getDataName();
-			String map = mapped.mat.getData().getDataName();
-			if (curr.equals("KELP_PLANT") && map.equals("KELP")) {
+			String currentName = currentType.getData().getDataName();
+			String mappedName = mapped.mat.getData().getDataName();
+			if (currentName.equals("KELP_PLANT") && mappedName.equals("KELP")) {
 				return mapped;  // when you place kelp on the top of a kelp, it becomes a kelp plant itself
 			}
-			if (curr.contains("STRIPPED_") || curr.contains("CARVED_")) {
-				if (map.equals(curr.replace("STRIPPED_", "").replace("CARVED_", ""))) {
+			if (currentName.contains("STRIPPED_") || currentName.contains("CARVED_")) {
+				if (mappedName.equals(currentName.replace("STRIPPED_", "").replace("CARVED_", ""))) {
 					return mapped;  // tolerate stripped logs and carved pumpkins ; since checking for the STRIP object can be done asynchronously, we consider those as the same block temporarily to check if they were placed by players
 				}
+			}
+			if (currentName.equals("DIRT_PATH") && !mappedName.equals("DIRT_PATH")) {
+				return mapped;  // tolerate dirt path ; since checking for the MAKE PATH object can be done asynchronously, we consider those as the same block temporarily to check if they were placed by players
 			}
 			return null;  // remove if not the same type
 		}) != null;

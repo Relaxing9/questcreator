@@ -135,8 +135,9 @@ public final class CustomEvents implements Listener {
 
 		EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStateInteractEvent(event));
 		if (Mat.fromBlock(event.getClickedBlock()).orAir().getData().getDataName().equals("PUMPKIN") && Mat.fromItem(event.getItem()).orAir().getData().getDataName().equals("SHEARS")) {
+			final BlockState replacedState = event.getClickedBlock().getState();
 			QuestCreator.inst().operateAsync(() -> {
-				EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStatePlaceEvent(event, event.getPlayer(), event.getClickedBlock().getState(), event.getItem()));
+				EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStatePlaceEvent(event, event.getPlayer(), replacedState, event.getClickedBlock().getState(), event.getItem()));
 			});
 		}
 	}

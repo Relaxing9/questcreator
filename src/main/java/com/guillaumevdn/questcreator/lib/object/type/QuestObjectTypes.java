@@ -16,6 +16,7 @@ import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBloc
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksInteract;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksPlace;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksStrip;
+import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerMakePaths;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerSpawnerPlace;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerTreeGrow;
 import com.guillaumevdn.questcreator.lib.object.type.player.entity.TypePlayerEntitiesBreed;
@@ -146,8 +147,9 @@ public final class QuestObjectTypes extends TypableElementTypes<QuestObjectType>
 	public final TypePlayerBlocksInteract			PLAYER_BLOCKS_INTERACT			= register(new TypePlayerBlocksInteract("PLAYER_BLOCKS_INTERACT"));
 	public final TypePlayerBlocksPlace				PLAYER_BLOCKS_PLACE				= register(new TypePlayerBlocksPlace("PLAYER_BLOCKS_PLACE"));
 	public final TypePlayerBlocksStrip				PLAYER_BLOCKS_STRIP				= !Version.ATLEAST_1_13 ? null : register(new TypePlayerBlocksStrip("PLAYER_BLOCKS_STRIP"));
-	public final TypePlayerTreeGrow					PLAYER_TREE_GROW				= register(new TypePlayerTreeGrow("PLAYER_TREE_GROW"));
+	public final TypePlayerMakePaths				PLAYER_MAKE_PATHS				= !Version.ATLEAST_1_9 ? null : register(new TypePlayerMakePaths("PLAYER_MAKE_PATHS"));
 	public final TypePlayerSpawnerPlace				PLAYER_SPAWNER_PLACE			= register(new TypePlayerSpawnerPlace("PLAYER_SPAWNER_PLACE"));
+	public final TypePlayerTreeGrow					PLAYER_TREE_GROW				= register(new TypePlayerTreeGrow("PLAYER_TREE_GROW"));
 
 	// ----- player : entities
 	public final TypePlayerEntitiesBreed			PLAYER_ENTITIES_BREED			= !Version.ATLEAST_1_9 ? null : register(new TypePlayerEntitiesBreed("PLAYER_ENTITIES_BREED"));
