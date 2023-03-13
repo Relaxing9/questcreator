@@ -11,6 +11,7 @@ import com.guillaumevdn.questcreator.lib.object.type.player.TypePlayerRespawn;
 import com.guillaumevdn.questcreator.lib.object.type.player.TypePlayerWait;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlockFarm;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlockFrostWalk;
+import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksBoneMeal;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksBreak;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksIgnite;
 import com.guillaumevdn.questcreator.lib.object.type.player.block.TypePlayerBlocksInteract;
@@ -142,6 +143,7 @@ public final class QuestObjectTypes extends TypableElementTypes<QuestObjectType>
 	// ----- player : block
 	public final TypePlayerBlockFarm				PLAYER_BLOCK_FARM				= register(new TypePlayerBlockFarm("PLAYER_BLOCK_FARM"));
 	public final TypePlayerBlockFrostWalk			PLAYER_BLOCK_FROST_WALK			= !Version.ATLEAST_1_9 ? null : register(new TypePlayerBlockFrostWalk("PLAYER_BLOCK_FROST_WALK"));
+	public final TypePlayerBlocksBoneMeal			PLAYER_BLOCKS_BONE_MEAL			= register(new TypePlayerBlocksBoneMeal("PLAYER_BLOCKS_BONE_MEAL"));
 	public final TypePlayerBlocksBreak				PLAYER_BLOCKS_BREAK				= register(new TypePlayerBlocksBreak("PLAYER_BLOCKS_BREAK"));
 	public final TypePlayerBlocksIgnite				PLAYER_BLOCKS_IGNITE			= register(new TypePlayerBlocksIgnite("PLAYER_BLOCKS_IGNITE"));
 	public final TypePlayerBlocksInteract			PLAYER_BLOCKS_INTERACT			= register(new TypePlayerBlocksInteract("PLAYER_BLOCKS_INTERACT"));

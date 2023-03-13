@@ -7,6 +7,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * @author GuillaumeVDN
@@ -15,11 +16,13 @@ public class BlockStateInteractEvent extends Event implements Cancellable {
 
 	private PlayerInteractEvent event;
 	private BlockState blockState;
+	private final ItemStack itemInHand;
 
 	public BlockStateInteractEvent(PlayerInteractEvent event) {
 		super(!Bukkit.isPrimaryThread());
 		this.event = event;
 		this.blockState = event.getClickedBlock() == null ? null : event.getClickedBlock().getState();
+		this.itemInHand = event.getItem();
 	}
 
 	// ----- get
@@ -33,6 +36,10 @@ public class BlockStateInteractEvent extends Event implements Cancellable {
 
 	public Player getPlayer() {
 		return event.getPlayer();
+	}
+
+	public ItemStack getItemInHand() {
+		return itemInHand;
 	}
 
 	// ----- cancellable
