@@ -1,5 +1,6 @@
 package com.guillaumevdn.questcreator.lib.logging;
 
+import java.util.UUID;
 import java.util.function.Function;
 
 import org.bukkit.OfflinePlayer;
@@ -56,6 +57,8 @@ public enum LogType {
 		Quest quest = params.getMandatory(Quest.class);
 		return "pushing quest " + quest.getModelId() + " = " + quest.getUniqueId().toString();
 	}),
+	QUEST_QUERY_PUSH(LogLevel.INFO, params -> "pushing quest data ; uuid is " + params.getMandatory(UUID.class).toString() + " ; was part of query :\n" + params.getMandatory(String.class)),
+	QUEST_QUERY_FETCH(LogLevel.INFO, params -> "fetching quest data ; uuid is " + params.getMandatory(UUID.class).toString() + " ; was part of query :\n" + params.getMandatory(String.class)),
 	QUEST_FETCHED(LogLevel.INFO, params -> "fetched quest"),
 	QUEST_FUNCTIONAL_STARTED(LogLevel.INFO, params -> "started functional quest"),
 	QUEST_STARTED(LogLevel.INFO, params -> "started quest : cause " + params.getMandatory(Quest.class).getStartCause().name()),

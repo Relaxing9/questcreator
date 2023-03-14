@@ -306,6 +306,9 @@ public abstract class AbstractQuest implements Replacer {
 	public final Player getOnlineLeader() {
 		return Bukkit.getPlayer(getLeader());
 	}
+	public final OfflinePlayer getOfflineLeader() {
+		return Bukkit.getOfflinePlayer(getLeader());
+	}
 
 	// those are abstract so that they can be cached
 	public abstract List<UUID> getPlayers(QuestUserRole... roles);

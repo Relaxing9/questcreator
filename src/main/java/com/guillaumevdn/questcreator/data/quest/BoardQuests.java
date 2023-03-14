@@ -2,11 +2,13 @@ package com.guillaumevdn.questcreator.data.quest;
 
 import java.io.File;
 import java.io.FileReader;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 
 import com.guillaumevdn.gcore.ConfigGCore;
@@ -19,6 +21,7 @@ import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedJson;
 import com.guillaumevdn.gcore.lib.data.board.keyed.ConnectorKeyedSQL;
 import com.guillaumevdn.gcore.lib.data.board.keyed.KeyedBoardRemote;
 import com.guillaumevdn.gcore.lib.data.sql.MySQLHandler;
+import com.guillaumevdn.gcore.lib.data.sql.Query;
 import com.guillaumevdn.gcore.lib.data.sql.SQLHandler;
 import com.guillaumevdn.gcore.lib.data.sql.SQLiteHandler;
 import com.guillaumevdn.gcore.lib.file.FileUtils;
@@ -28,6 +31,8 @@ import com.guillaumevdn.questcreator.ConfigQC;
 import com.guillaumevdn.questcreator.QuestCreator;
 import com.guillaumevdn.questcreator.WorkerQC;
 import com.guillaumevdn.questcreator.data.BoardLocalQC;
+import com.guillaumevdn.questcreator.data.user.BoardUsersQC;
+import com.guillaumevdn.questcreator.data.user.UserQC;
 import com.guillaumevdn.questcreator.integration.bungeecord.BungeeHandler;
 import com.guillaumevdn.questcreator.lib.logging.LogType;
 import com.guillaumevdn.questcreator.lib.logging.LogUtils;
@@ -176,7 +181,7 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- json
+	// 		connectors
 	// ----------------------------------------------------------------------------------------------------
 
 	@Override
@@ -212,10 +217,6 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 		};
 	}
 
-	// ----------------------------------------------------------------------------------------------------
-	// ----- mysql
-	// ----------------------------------------------------------------------------------------------------
-
 	private ConnectorKeyedSQL<UUID, Quest> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyedSQL<UUID, Quest>(this, handler) {
 			@Override
@@ -241,6 +242,29 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 			@Override
 			protected void logPulled(UUID key, Quest value, String rawKey, String rawValue) {
 				getLogger().info("Read quest :\n" + rawKey + "\n" + rawValue);
+			}
+
+			@Override
+			protected void logPullQuery(Set<UUID> references, Query query) {
+				for (UUID reference : references) {
+					final UserQC user = BoardUsersQC.inst().streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
+					if (user != null)
+						LogUtils.log(LogType.QUEST_QUERY_FETCH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()), query.logToString(reference.toString()));
+				}
+			}
+
+			@Override
+			protected void logPush(Collection<? extends UUID> references, Query query) {
+				for (UUID reference : references) {
+					final Quest quest = getCachedValue(reference);
+					if (quest != null)
+						LogUtils.log(LogType.QUEST_QUERY_PUSH, reference, quest, quest.getOfflineLeader(), query.logToString(reference.toString()));
+					else {
+						final UserQC user = BoardUsersQC.inst().streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
+						if (user != null)
+							LogUtils.log(LogType.QUEST_QUERY_PUSH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()), query.logToString(reference.toString()));
+					}
+				}
 			}
 		};
 	}
