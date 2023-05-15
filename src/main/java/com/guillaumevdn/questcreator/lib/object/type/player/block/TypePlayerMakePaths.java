@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.entity.Player;
 
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
-import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
 import com.guillaumevdn.gcore.lib.element.struct.Need;
 import com.guillaumevdn.gcore.lib.location.position.PositionNeed;
@@ -27,8 +26,10 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public class TypePlayerMakePaths extends AbstractTypePlayerBlocks<BlockStatePlaceEvent> {
 
+	private static final Mat MAT_DIRTH_PATH = Mat.firstFromIdOrDataName("DIRT_PATH").orElse(null);  // 1.9+ so can't be in common mats
+
 	public TypePlayerMakePaths(String id) {
-		super(id, CommonMats.DIRT_PATH, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE, "getBlock");
+		super(id, MAT_DIRTH_PATH, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE, "getBlock");
 	}
 
 	@Override
@@ -44,7 +45,7 @@ public class TypePlayerMakePaths extends AbstractTypePlayerBlocks<BlockStatePlac
 	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event, Player eventPlayer) {
 
 		final Mat newMat = Mat.fromBlock(event.getBlock()).orAir();
-		if (!newMat.equals(CommonMats.DIRT_PATH)) {
+		if (!newMat.equals(MAT_DIRTH_PATH)) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found block " + newMat + " isn't a dirt path");
 			return false;
 		}

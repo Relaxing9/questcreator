@@ -22,8 +22,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 import com.guillaumevdn.questcreator.lib.quest.QuestUtilsProgress;
 import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 
-import su.nightexpress.ama.api.arena.game.event.ArenaGameEndEvent;
-import su.nightexpress.ama.arena.Arena;
+import su.nightexpress.ama.api.event.ArenaGameEndEvent;
+import su.nightexpress.ama.arena.impl.Arena;
 
 /**
  * @author GuillaumeVDN
@@ -33,6 +33,7 @@ public class TypePlayerAdvancedMobArenaArenaComplete extends QuestObjectTypeEven
 	public static final QuestObjectEvent<ArenaGameEndEvent> EVENT = EventRegistry.inst().register(ArenaGameEndEvent.class);
 
 	static {
+		
 		EVENT.setPreProcessor((event, __) -> {  // player is null here
 			for (AbstractQuest quest : WorkerQC.inst().copyQuestsToProcess(event, event.getArena().getPlayers().stream().map(pl -> pl.getPlayer()).collect(Collectors.toList()))) {
 				QuestUtilsProgress.progressAttemptQuest(quest, EVENT, event, quest.getOnlineLeader());

@@ -22,8 +22,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 import com.guillaumevdn.questcreator.lib.quest.QuestUtilsProgress;
 import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 
-import su.nightexpress.ama.api.arena.event.ArenaWaveStartEvent;
-import su.nightexpress.ama.arena.Arena;
+import su.nightexpress.ama.api.event.ArenaWaveStartEvent;
+import su.nightexpress.ama.arena.impl.Arena;
 
 /**
  * @author GuillaumeVDN

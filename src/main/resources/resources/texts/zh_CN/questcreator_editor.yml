@@ -1,4 +1,24 @@
-# -------------------- 编辑器 --------------------
+# ===================
+# QuestCreator 语言文件 (zh_CN)
+# 本翻译使用 QuestCreator 版本: 6.45.0
+# 作者: GuillaumeVDN
+# 语言: 中文简体
+# 翻译: Kevin
+# Discord: Krick#9685
+# 如在翻译上有任何疑虑欢迎私讯 Krick#9685
+# 在插件上有任何疑虑请至 https://discord.com/invite/wSm9A8Y 寻求帮助
+# ===================
+# QuestCreator language files (zh_CN)
+# This translation uses QuestCreator version: 6.45.0
+# Author: GuillaumeVDN
+# Language: Chinese
+# Translation: Kevin
+# Discord: Krick#9685
+# If you have any doubts about translation, please send a private message Krick#9685
+# If you have any concerns about the plugin, please go to https://discord.com/invite/wSm9A8Y for help
+# ===================
+
+# -------------------- 编辑器--------------------
 
 editorMainTitle: QuestCreator
 editorActivatorsTitle: 任务激活器
@@ -38,8 +58,8 @@ editorGlobalVariableElementLore: |
   {current}
   &7
   &7你可以在该值处使用占位符
-  &d左击 编辑
-  &dShift +右击 删除
+  &d左击编辑
+  &dShift +右击删除
 
 editorGroupsTitle: 任务组
 editorGroupsIconName: |
@@ -58,16 +78,16 @@ editorPoolsIconName: |
   &a任务池
 
 elementGlobalObject: |
-  &7本地goto：{goto}
-  &dShift +右击 编辑本地goto
+  &7本地goto: {goto}
+  &dShift +右击编辑本地goto
 
 elementBasicShopkeeperSelect: |
-  &dShift +右击 快捷选取
+  &dShift +右击快捷选取
 
 messageElementBasicImportShopkeeper: |
   &7与新的店长交互以导入，或输入&c{cancel}&7以取消。
 
-# -------------------- 任务模型 --------------------
+# -------------------- 任务模型--------------------
 
 descriptionModelDisplayName: |
   &7任务显示名
@@ -91,7 +111,7 @@ descriptionModelProgressNotifyScoreboard: |
   &7在计分板处显示当前任务进度
 
 descriptionModelDisplayPriority: |
-  &7将根据此优先度(计分板/标题/actionbar/……）显示任务模型，如果优先度相同则根据最后更新日期显示
+  &7将根据此优先度(计分板/标题/actionbar/……)显示任务模型，如果优先度相同则根据最后更新日期显示
   &7具有优先度的模型会先于没有优先度的模型显示
 
 descriptionModelDynmapMarker: |
@@ -106,6 +126,9 @@ descriptionModelStatusItems: |
 
 descriptionModelPermissionStartRestriction: |
   &7限制需要权限才能接受任务
+
+descriptionModelPermissionStartCommandRestriction: |
+  &7通过具有权限的指令限制此任务的开始
 
 descriptionModelConditionsStartRestriction: |
   &7限制需要特定条件才能接受任务
@@ -142,13 +165,13 @@ descriptionModelModelVariables: |
   &7激活每个任务时，每名玩家拥有各自独立的变量，这些变量会在任务结束后被丢弃
 
 descriptionModelMinPlayers: |
-  &7最小玩家数（包含队长）
+  &7最小玩家数(包含队长)
 
 descriptionModelMaxPlayers: |
-  &7最大玩家数（包含队长）
+  &7最大玩家数(包含队长)
 
 descriptionModelMinActivePlayers: |
-  &7所需最小活跃玩家数（在任务进行时）
+  &7所需最小活跃玩家数(在任务进行时)
   &7如果你想要允许多人任务里的玩家离开任务，那么该数字需要小于最大玩家数
 
 descriptionModelAllowLeaderStop: |
@@ -166,13 +189,16 @@ descriptionModelOnlyLeaderParsing: |
 descriptionModelNotifyCoopPlayerLeave: |
   &7提醒其他玩家队友离开了任务
 
+descriptionModelBypassMaxConcurrentQuestsPerPlayer: |
+  &7忽略此任务的全局最大并发任务每个玩家设置
+
 descriptionModelActivators: |
   &7该任务的激活器
 
 descriptionModelActivatorsDialog: |
-  &7在开始任务前用激活器添加特定对话（只有物理激活器有效：方块、NPC等）
+  &7在开始任务前用激活器添加特定对话(只有物理激活器有效: 方块、NPC等)
   &7玩家必须触发激活器才能看到消息
-  &7当玩家看到最后一条消息时会打开确认GUI以确认是否开始任务（如果相关选项关闭则直接开始任务）
+  &7当玩家看到最后一条消息时会打开确认GUI以确认是否开始任务(如果相关选项关闭则直接开始任务)
   &7如果激活拥有自定义GUI则该选项无效，打开激活器的任务GUI时也无效
 
 descriptionModelActivatorsDialogReset: |
@@ -191,7 +217,7 @@ descriptionModelEndObjectsForOfflinePlayers: |
 descriptionModelFunctionalAutoStart: |
   &7自动开始该功能性任务
 
-# -------------------- 任务冷却 --------------------
+# -------------------- 任务冷却--------------------
 
 descriptionQuestCooldownDuration: |
   &7冷却的持续时间
@@ -202,7 +228,7 @@ descriptionQuestCooldownEndTypes: |
 descriptionQuestCooldownApplyActorRestriction: |
   &7只对一些玩家应用该冷却
 
-# -------------------- 任务完成 --------------------
+# -------------------- 任务完成--------------------
 
 descriptionQuestCompletionMaxCompletions: |
   &7限制任务最大可完成次数
@@ -217,7 +243,7 @@ descriptionQuestCompletionNotifyCoop: |
   &7提醒组队玩家该任务已结束
   &7如果设置了该选项，多人玩家不会收到普通的完成任务提示
 
-# -------------------- 对话 --------------------
+# -------------------- 对话--------------------
 
 descriptionDialogAutoStartDistance: |
   &7自动向在范围内的玩家发送第一行对话
@@ -234,24 +260,27 @@ descriptionDialogResetNotify: |
 descriptionDialogResetGoto: |
   &7对话结束时执行特定的goto
 
-# -------------------- 任务目标 --------------------
+# -------------------- 任务目标--------------------
 
 descriptionQuestObjectType: |
   &7目标类型
 
 descriptionQuestObjectNameLong: |
   &7用于详细描述此任务目标的长名称
-  &7比如：'在主城附近破坏10块石头'
+  &7比如: '在主城附近破坏10块石头'
 
 descriptionQuestObjectNameShort: |
   &7简要概况任务目标的短名称
-  &7比如：'在主城附近破坏石头'
+  &7比如: '在主城附近破坏石头'
 
 descriptionQuestObjectObjectiveDetail: |
   &7该任务目标的自定义占位符{objective}
 
 descriptionQuestObjectObjectiveDetailVerbose: |
   &7该任务目标的GUI目标占位符的自定义值
+
+descriptionQuestObjectForceDisplayDetail: |
+  &7如果即使目标为 1 也应显示对象进度详细信息 (<current>/<goal>)。
 
 descriptionQuestObjectStartNotify: |
   &7提醒玩家已开始该目标
@@ -260,7 +289,7 @@ descriptionQuestObjectCompleteNotify: |
   &7提醒玩家已完成该目标
 
 descriptionQuestObjectCompleteNotifyParticleScript: |
-  &7任务目标完成时运行粒子脚本（需要设置&6位置&7）
+  &7任务目标完成时运行粒子脚本(需要设置&6位置&7)
 
 descriptionQuestObjectProgressNotify: |
   &7在目标取得进展时提醒玩家
@@ -269,13 +298,17 @@ descriptionQuestObjectUpdateNotify: |
   &7在一段时间后任务没有进展时提醒玩家
 
 descriptionQuestObjectUpdateNotifyParticleScript: |
-  &7在一段时间后任务目标没有进展时运行粒子脚本（需要设置&6位置&7）
+  &7在一段时间后任务目标没有进展时运行粒子脚本(需要设置&6位置&7)
+
+descriptionQuestObjectUpdateNotifyParticleScriptPosition: |
+  &7显示&6update_notify_particle_script&7的位置
+  &7否则将使用此对象的&6位置&7设置(如果存在)
 
 descriptionQuestObjectUpdateNotifyDelay: |
   &6update_notify|更新提醒&7的延迟
 
 descriptionQuestObjectExecutionChance: |
-  &7只有一定几率才有能开始该目标，或直接触发goto
+  &7只有一定机率才有能开始该目标，或直接触发goto
 
 descriptionQuestObjectExecutionChanceFailGoto: |
   &7如果进度率失败则触发特定goto
@@ -296,27 +329,39 @@ descriptionQuestObjectHideChat: |
 descriptionQuestObjectHidePlayers: |
   &7激活该目标使任务内外的玩家互相隐藏
 
+descriptionQuestObjectAddToHistory: |
+  &7将此对象添加到任务历史
+
 descriptionQuestObjectProgressActorRestriction: |
   &7限制特定玩家该目标的进度
 
 descriptionQuestObjectProgressConditions: |
   &7用于匹配任务进度的条件
 
+descriptionQuestObjectProgressConditionsFailGoto: |
+  &7当进度条件不匹配时转到调用
+
 descriptionQuestObjectProgressChance: |
-  &7有一定几率使目标取得进展
-  &7这会在所有剩余的匹配项过后检测（比如破坏特定位置的方块） 
+  &7有一定机率使目标取得进展
+  &7这会在所有剩余的匹配项过后检测(比如破坏特定位置的方块)
 
 descriptionQuestObjectProgressChanceFailGoto: |
   &7如果进度率不足则执行特定goto
 
+descriptionQuestObjectPositionFailGoto: |
+  &7在不尊重对象位置时执行某个 goto
+
+descriptionQuestObjectNoMatchFailGoto: |
+  &7当玩家触发正确的事件但没有找到匹配项时执行某个 goto(例如，如果他打破了一个块，但它是错误的)
+
 descriptionQuestObjectWaitAfterMatchFail: |
-  &7再次检查匹配项的冷却（目标设置、进度条件、所需物品等）
+  &7再次检查匹配项的冷却(目标设置、进度条件、所需物品等)
 
 descriptionQuestObjectGPS: |
   &7该目标的GPS设置
 
 descriptionQuestObjectGoto: |
-  &7在该任务目标完成后触发其它元素（目标、分支等）
+  &7在该任务目标完成后触发其它元素(目标、分支等)
 
 descriptionQuestObjectGotoStartBranches: |
   &7在该目标完成后开始其它分支
@@ -345,7 +390,7 @@ descriptionQuestObjectJournalEntryEndTypes: |
 
 descriptionQuestObjectPosition: |
   &7使目标取得进展的位置
-  &7如果这是一个服务器驱动的对象，则在这里进行操作；如果这是一个玩家驱动的对象，则在这里玩家必须进行操作。
+  &7如果这是一个服务器驱动的对象，则在这里进行操作;如果这是一个玩家驱动的对象，则在这里玩家必须进行操作。
 
 descriptionQuestObjectPositionStay: |
   &7强制玩家呆在指定位置
@@ -362,18 +407,40 @@ descriptionQuestObjectPositionStayFailGoto: |
 descriptionQuestObjectItemsNeeded: |
   &7要求玩家拥有特定物品才能推进任务目标的发展。
 
-# -------------------- 任务目标：事件 --------------------
+descriptionQuestObjectItemsNeededFailGoto: |
+  &7在需要的项目不被尊重时执行某个 goto
 
-descriptionQuestObjectProgressCancelEvent: |
-  &7当目标取得进展时取消事件(如果支持）
+descriptionQuestObjectInitialProgression: |
+  &7这个目标的初始进展
+
+descriptionQuestObjectItemsDynamicProgression: |
+  &7在进展时动态重新计算进展和/或目标
+  &7这应该谨慎使用，因为它完全覆盖了大多数对象的对像类型的行为
+
+descriptionQuestObjectItemsDynamicProgressionPartId: |
+  &7进度和/或目标将动态更新的部件标识符
+
+descriptionQuestObjectItemsDynamicProgressionCurrent: |
+  &7动态重新计算进度的公式
+
+descriptionQuestObjectItemsDynamicProgressionGoal: |
+  &7动态重新计算目标的公式
+
+# -------------------- 任务目标: 事件--------------------
+
+descriptionQuestObjectMatchFailCancelEvent: |
+  &7当玩家触发正确的事件但没有找到匹配项时取消事件(如果支持) (例如，如果他打破了一个块，但它是错误的)
 
 descriptionQuestObjectProgressChanceFailCancelEvent: |
-  &7当进度率失败时取消事件(如果支持）
+  &7当进度率失败时取消事件(如果支持)
 
 descriptionQuestObjectProgressConditionsFailCancelEvent: |
-  &7当进度条件失败时取消事件(如果支持）
+  &7当进度条件失败时取消事件(如果支持)
 
-# -------------------- 任务目标：类型 --------------------
+descriptionQuestObjectProgressCancelEvent: |
+  &7当目标取得进展时取消事件(如果支持)
+
+# -------------------- 任务目标: 类型--------------------
 
 descriptionObjectTypeGenericGoal: |
   &7任务的目标
@@ -389,7 +456,12 @@ descriptionObjectTypeGenericBlockObjectiveTypes: |
   &7留空则允许所有类型的方块
 
 descriptionObjectTypeGenericBlockObjectiveStates: |
-  &7所需的方块状态
+  &7需要的方块状态
+  &7留空以允许任何
+
+descriptionObjectTypeGenericBlockObjectiveStatesRequiredCount: |
+  &7应该尊重的区块状态数量
+  &7不要将此选项设置为要求列表中的所有内容
 
 descriptionObjectTypeGenericBlockObjectiveGoal: |
   &7该方块目标的所需目标
@@ -404,11 +476,23 @@ descriptionObjectTypeGenericEntityObjectiveTypes: |
 
 descriptionObjectTypeGenericEntityObjectiveNames: |
   &7允许的实体名
-  &7留空则允许所有名称(或无名）
+  &7留空则允许所有名称(或无名)
 
 descriptionObjectTypeGenericEntityObjectiveColors: |
   &7允许的实体颜色
   &7留空则允许所有颜色
+
+descriptionObjectTypeGenericEntityObjectiveHorseColors: |
+  &7允许马匹的颜色
+  &7留空以允许任何颜色
+
+descriptionObjectTypeGenericEntityObjectiveHorseStyles: |
+  &7允许马匹的样式
+  &7留空以允许任何样式
+
+descriptionObjectTypeGenericEntityObjectivePlayerPermission: |
+  &7目标实体玩家所需的权限
+  &7将其留空
 
 descriptionObjectTypeGenericEntityObjectiveGoal: |
   &7实体目标的所需目标
@@ -426,6 +510,10 @@ descriptionObjectTypeGenericItemObjectives: |
 descriptionObjectTypeGenericItemObjectiveItem: |
   &7允许的物品
   &7留空则允许所有物品
+
+descriptionObjectTypeGenericItemObjectiveItems: |
+  &7允许的物品
+  &7留空以允许任何物品
 
 descriptionObjectTypeGenericItemObjectiveCheck: |
   &7检查目标
@@ -481,7 +569,7 @@ descriptionObjectTypeLogicSwitchCases: |
 descriptionObjectTypeLogicSwitchElementGoto: |
   &7该元素的逻辑有效时应用的goto
 
-# -------------------- 任务目标：类型（玩家） --------------------
+# -------------------- 任务目标: 类型(玩家) --------------------
 
 descriptionObjectTypePlayerAchievementAwardAchievementType: |
   &7给予的成就类型
@@ -510,7 +598,7 @@ descriptionObjectTypePlayerChatStoreInVariable: |
 descriptionObjectTypePlayerWaitGoal: |
   &7等候时间
 
-# -------------------- 任务目标：类型（玩家方块） --------------------
+# -------------------- 任务目标: 类型(玩家方块) --------------------
 
 descriptionObjectTypePlayerBlocksBreakAllowPlayerBlocks: |
   &7玩家可放置的方块
@@ -519,7 +607,7 @@ descriptionObjectTypePlayerBlocksBreakAllowPlayerBlocksErrorMessage: |
   &6allow_player_blocks&7为false但玩家仍然尝试则显示该消息
 
 descriptionObjectTypePlayerBlocksIgniteAllowPlayerBlocks: |
-  &7允许的已被点燃的方块（包含玩家）
+  &7允许的已被点燃的方块(包含玩家)
 
 descriptionObjectTypePlayerBlocksIgniteAllowPlayerBlocksErrorMessage: |
   &6allow_player_blocks&7为false但玩家仍然尝试则显示该消息
@@ -540,7 +628,7 @@ descriptionObjectTypePlayerBlocksInteractAllowSameBlocksErrorMessage: |
   &6allow_same_blocks&7为false但玩家仍然尝试则显示该消息
 
 descriptionObjectTypePlayerBlocksStripAllowPlayerBlocks: |
-  &7允许玩家对被放置的方块去皮（包含玩家）
+  &7允许玩家对被放置的方块去皮(包含玩家)
 
 descriptionObjectTypePlayerBlocksStripAllowPlayerBlocksErrorMessage: |
   &6allow_player_blocks&7为false但玩家仍然尝试则显示该消息
@@ -548,7 +636,10 @@ descriptionObjectTypePlayerBlocksStripAllowPlayerBlocksErrorMessage: |
 descriptionObjectTypePlayerTreeGrowTreeType: |
   &7仅接受特定类型的树
 
-# -------------------- 任务目标：类型（玩家实体） --------------------
+descriptionObjectTypePlayerSpawnerPlaceTypes: |
+  &7只接受一些生成的实体类型
+
+# -------------------- 任务目标: 类型(玩家实体) --------------------
 
 descriptionObjectTypePlayerEntitiesCatchAllowSameEntities: |
   &7允许多次捕获同一实体
@@ -561,6 +652,9 @@ descriptionObjectTypePlayerEntitiesDamageAllowSameEntities: |
 
 descriptionObjectTypePlayerEntitiesDamageAllowSameEntitiesErrorMessage: |
   &7如果&6allow_same_entities&7为false但玩家仍然尝试则显示该消息
+
+descriptionObjectTypePlayerEntitiesDeathNearbyMaxDistance: |
+  &7与死亡暴徒的最大距离
 
 descriptionObjectTypePlayerEntitiesDismountAllowSameEntities: |
   &7允许多次取消骑乘同一实体
@@ -575,7 +669,7 @@ descriptionObjectTypePlayerEntitiesGetDamagedAllowSameEntitiesErrorMessage: |
   &6allow_same_entities&7为false但玩家仍然尝试则显示该消息
 
 descriptionObjectTypePlayerEntitiesInteractAllowSameEntities: |
-  &7允许the same entities to be clicked multiple times
+  &7允许多次点击相同的实体
 
 descriptionObjectTypePlayerEntitiesInteractAllowSameEntitiesErrorMessage: |
   &6allow_same_entities&7为false但玩家仍然尝试则显示该消息
@@ -586,10 +680,13 @@ descriptionObjectTypePlayerEntitiesMountAllowSameEntities: |
 descriptionObjectTypePlayerEntitiesMountAllowSameEntitiesErrorMessage: |
   &6allow_same_entities&7为false但玩家仍然尝试则显示该消息
 
-# -------------------- 任务目标：类型（玩家物品） --------------------
+# -------------------- 任务目标: 类型(玩家物品) --------------------
 
 descriptionObjectTypePlayerItemsContainerPutInventoryTypes: |
   &仅允许特定类型的背包
+
+descriptionObjectTypePlayerItemsContainerPutInventorySlots: |
+  &7只允许某些背包
 
 descriptionObjectTypePlayerItemsContainerTakeInventoryTypes: |
   &7仅允许特定类型的背包
@@ -600,7 +697,7 @@ descriptionObjectTypePlayerItemsTradeAllowSameVillagers: |
 descriptionObjectTypePlayerItemsTradeAllowSameVillagersErrorMessage: |
   &7如果&6allow_same_villagers&7为false但玩家仍然尝试则显示该消息
 
-# -------------------- 任务目标：类型（玩家移动） --------------------
+# -------------------- 任务目标: 类型(玩家移动) --------------------
 
 descriptionObjectTypePlayerPositionMatchDisplayDistance: |
   &7显示剩余距离
@@ -608,7 +705,7 @@ descriptionObjectTypePlayerPositionMatchDisplayDistance: |
 descriptionObjectTypePlayerVehicleDistanceVehicleType: |
   &7只接受特定类型的载具
 
-# -------------------- 任务目标：类型（玩家物理） --------------------
+# -------------------- 任务目标: 类型(玩家物理) --------------------
 
 descriptionObjectTypePlayerBucketFillBucketType: |
   &7只接受特定类型的桶
@@ -640,7 +737,7 @@ descriptionObjectTypePlayerVehicleEnterVehicleType: |
 descriptionObjectTypePlayerVehicleLeaveVehicleType: |
   &7仅接受特定类型的载具
 
-# -------------------- 任务目标：类型（服务器） --------------------
+# -------------------- 任务目标: 类型(服务器) --------------------
 
 descriptionObjectTypeServerAchievementAwardAchievementType: |
   &7给予的成就类型
@@ -662,7 +759,7 @@ descriptionObjectTypeServerCommandsPerformAsPlayer: |
   &7以玩家身份执行指令
   &7包含{player}占位符的指令会对所有人执行
 
-# -------------------- 任务目标：类型（服务器物品） --------------------
+# -------------------- 任务目标: 类型(服务器物品) --------------------
 
 descriptionObjectTypeServerItemsDropItems: |
   &7掉落的物品
@@ -683,7 +780,7 @@ descriptionObjectTypeServerItemsGiveCount: |
   &7如果该值大于列表大小，则会给予列表内的全部物品并重复给予
 
 descriptionObjectTypeServerItemsGiveLinkToQuest: |
-  &7链接物品到任务中（玩家无法丢弃该物品）
+  &7链接物品到任务中(玩家无法丢弃该物品)
 
 descriptionObjectTypeServerItemsModifyItems: |
   &7修改的物品
@@ -733,7 +830,7 @@ descriptionObjectTypeServerItemsTakeCount: |
   &7如果该值等于列表大小，则取走列表内的全部物品
   &7如果该值大于列表大小，则取走列表内的全部物品并会重复
 
-# -------------------- 任务目标：类型（服务器实体） --------------------
+# -------------------- 任务目标: 类型(服务器实体) --------------------
 
 descriptionObjectTypeServerEntitiesDamageEntitiesObjectives: |
   &7匹配的实体
@@ -750,10 +847,10 @@ descriptionObjectTypeServerEntitiesKillEntitiesObjectives: |
 
 descriptionObjectTypeServerEntitiesSpawnEntitiesObjectives: |
   &7生成的实体
-  &7如果有多项设置（类型、名称和颜色），则只会随机选取一项设置
+  &7如果有多项设置(类型、名称和颜色)，则只会随机选取一项设置
 
 descriptionObjectTypeServerEntitiesSpawnLinkToQuest: |
-  &7将生物链接到任务中（不在任务中的玩家无法与之交互）
+  &7将生物链接到任务中(不在任务中的玩家无法与之交互)
 
 descriptionObjectTypeServerEntitiesTeleportEntitiesObjectives: |
   &7匹配的实体
@@ -763,7 +860,7 @@ descriptionObjectTypeServerEntitiesTeleportEntitiesObjectives: |
 descriptionObjectTypeServerEntitiesTeleportTeleportPosition: |
   &7传送实体的位置
 
-# -------------------- 任务目标：类型（服务器物理） --------------------
+# -------------------- 任务目标: 类型(服务器物理) --------------------
 
 descriptionObjectTypeServerBlocksPlaceBlockType: |
   &7放置的方块类型
@@ -772,7 +869,7 @@ descriptionObjectTypeServerBlocksPlaceBlockStates: |
   &7设置的方块状态
 
 descriptionObjectTypeServerExplosionsCreatePower: |
-  &7爆炸强度（2=TNT）
+  &7爆炸强度(2=TNT)
 
 descriptionObjectTypeServerExplosionsCreateCount: |
   &7爆炸当量
@@ -782,6 +879,9 @@ descriptionObjectTypeServerFireworksLaunchEffects: |
 
 descriptionObjectTypeServerFireworksLaunchCount: |
   &7烟花火箭数量
+
+descriptionObjectTypeServerFireworksDamage: |
+  &7切换对实体的烟火伤害
 
 descriptionObjectTypeServerLightningStrikeDamage: |
   &7雷击实体
@@ -810,13 +910,13 @@ descriptionObjectTypeServerPlayerEffectsRemoveCount: |
   &7如果该值等于列表大小，则移除列表内的全部效果
   &7如果该值大于列表大小，则移除列表内的全部效果并会重复
 
-# -------------------- 任务目标：类型（服务器逻辑） --------------------
+# -------------------- 任务目标: 类型(服务器逻辑) --------------------
 
 descriptionObjectTypeGenericServerLogicValueFormula: |
   &7计算新值的公式
   &7比如，&6{value} + 10&7，&6{value} ^ 2 &或只填写一个固定值
-  &7使用{value}占位符来获得当前数值（如果当前数值不是数字，则会使用0这个值）
-  &7如果这不是公式（只填写数值），或是无法得出结果的公式，则会设置为raw值
+  &7使用{value}占位符来获得当前数值(如果当前数值不是数字，则会使用0这个值)
+  &7如果这不是公式(只填写数值)，或是无法得出结果的公式，则会设置为raw值
 
 descriptionObjectTypeServerLogicModelVariableVariable: |
   &7模型变量名
@@ -833,7 +933,7 @@ descriptionObjectTypeServerLogicPointsCategory: |
 descriptionObjectTypeServerLogicVariableVariable: |
   &7变量名
 
-# -------------------- 任务目标：类型（关联）--------------------
+# -------------------- 任务目标: 类型(关联)--------------------
 
 descriptionIntegrationAdvancedMobArenaArena: |
   &7AdvancedMobArena竞技场
@@ -843,6 +943,12 @@ descriptionIntegrationAdvancedMobArenaWaveNumber: |
 
 descriptionIntegrationCitizensNPC: |
   &7Citizens NPC
+
+descriptionIntegrationCitizensNPCNames: |
+  &7Citizens NPC 名称
+
+descriptionIntegrationCitizensClickTypes: |
+  &7NPC 接受的点击类型
 
 descriptionIntegrationCitizensNPCs: |
   &7Citizens NPCs
@@ -956,15 +1062,28 @@ descriptionIntegrationMMOCoreCombatMode: |
 descriptionIntegrationMythicMobsObjectives: |
   &7怪物目标
 
-descriptionIntegrationMythicMobsObjectiveMob: |
+descriptionIntegrationMythicMobsObjectiveMobs: |
   &7允许的怪物
   &7留空则允许所有怪物
+
+descriptionIntegrationMythicMobsObjectiveFactions: |
+  &7允许的派系
+  &7留空以允许任何派系
+
+descriptionIntegrationMythicMobsObjectiveLevelMin: |
+  &7怪物必须达到的最低等级
+
+descriptionIntegrationMythicMobsObjectiveLevelMax: |
+  &7怪物必须达到的最高等级
 
 descriptionIntegrationMythicMobsObjectiveGoal: |
   &7MythicMobs怪物目标
 
+descriptionIntegrationMythicMobsObjectiveDeathInRadius: |
+  &7The maximum distance from the player
+
 descriptionIntegrationMythicMobsSpawnLinkToQuest: |
-  &7链接怪物到任务中（不在任务中的玩家无法与之交互）
+  &7链接怪物到任务中(不在任务中的玩家无法与之交互)
 
 descriptionIntegrationMythicMobsSignal: |
   &7发送的信号
@@ -980,7 +1099,7 @@ descriptionIntegrationBossObjectiveGoal: |
   &7boss目标
 
 descriptionIntegrationBossSpawnLinkToQuest: |
-  &7链接怪物到任务中（不在任务中的玩家无法与之交互）
+  &7链接怪物到任务中(不在任务中的玩家无法与之交互)
 
 descriptionIntegrationQuantumRPGClass: |
   &7QuantumRPG职业
@@ -1015,7 +1134,7 @@ descriptionIntegrationTokenEnchantEnchant: |
 descriptionIntegrationTokenEnchantEnchantLevel: |
   &7TokenEnchant附魔等级
 
-# -------------------- 分支：聊天 --------------------
+# -------------------- 分支: 聊天--------------------
 
 descriptionDivergenceChatText: |
   &7该分支的文本
@@ -1035,7 +1154,7 @@ descriptionDivergenceChatConditions: |
 descriptionDivergenceChatGoto: |
   &7选择该选项时应用的goto
 
-# -------------------- 分支：GUI --------------------
+# -------------------- 分支: GUI --------------------
 
 descriptionDivergenceGUISlot: |
   &7该选项的栏位
@@ -1058,7 +1177,7 @@ descriptionDivergenceGUIConditions: |
 descriptionDivergenceGUIGoto: |
   &7选择该选项时应用的goto
 
-# -------------------- 分支：目标 --------------------
+# -------------------- 分支: 目标--------------------
 
 descriptionDivergenceObjectsObject: |
   &7该选项的目标
@@ -1069,7 +1188,7 @@ descriptionDivergenceObjectsConditions: |
 descriptionDivergenceObjectsGoto: |
   &7选择该选项时应用的goto
 
-# -------------------- 任务分支 --------------------
+# -------------------- 任务分支--------------------
 
 descriptionBranchType: |
   &7分支类型
@@ -1083,12 +1202,12 @@ descriptionBranchStartsAt: |
 descriptionBranchStartsDirectly: |
   &7直接在任务开始时开始该分支
 
-# -------------------- 任务分支：名称 --------------------
+# -------------------- 任务分支: 名称--------------------
 
 descriptionBranchDisplayName: |
   &7分支显示名
 
-# -------------------- 任务组 --------------------
+# -------------------- 任务组--------------------
 
 descriptionGroupQuests: |
   &7该组的任务模型
@@ -1099,7 +1218,13 @@ descriptionGroupMaxConcurrent: |
 descriptionGroupExecutionOrder: |
   &7强制按顺序执行该组任务
 
-# -------------------- 条件 --------------------
+descriptionGroupConditionsStartRestriction: |
+  &7有条件限制本组任务的开始
+
+descriptionGroupRewards: |
+  &7本组完成后给予奖励
+
+# -------------------- 条件--------------------
 
 descriptionConditionsConditions: |
   &7检测的条件列表
@@ -1112,10 +1237,13 @@ descriptionConditionsNoMatchAmount: |
   &7无需匹配的最少条件数
   &7如果该值大于可用条件数，则使用该值
 
+descriptionConditionsAllPlayersMustMatchSame: |
+  &7如果所有玩家必须匹配完全相同的条件，则为True (如果您自定义了 &6match_amount &7 或 &6no_match_amount&7，则很有用)
+
 descriptionConditionsErrorMessage: |
   &7没有匹配条件时显示的消息
 
-# -------------------- 条件：普通选项 --------------------
+# -------------------- 条件: 普通选项--------------------
 
 descriptionConditionType: |
   &7条件类型
@@ -1137,22 +1265,28 @@ descriptionConditionItemsItems: |
 
 descriptionConditionGenericLogicLogic: |
   &7要解析的逻辑字符串
-  &7你可以用比较符号（=, ！=, <, <=, >, >=），比如&6{placeholder} * 4 >= 10 * 20 &7or &6{placeholder} = my_value
+  &7你可以用比较符号(=, ！=, <, <=, >, >=)，比如&6{placeholder} * 4 >= 10 * 20 &7or &6{placeholder} = my_value
   &7你可以结合多个比较类型，比如&610 <= {placeholder} <= 100
-  &7你可以使用'in'运算符（|in|），比如&6{placeholder} |in| value1 | value2 | value3
-  &7你可以使用'and'运算符（&&），比如&6{placeholder} > 50 && {placeholder} < 100
-  &7你可以使用'or'运算符（||），比如&6{placeholder} <= 50 || {placeholder} >= 100
+  &7你可以使用'in'运算符(|in|)，比如&6{placeholder} |in| value1 | value2 | value3
+  &7你可以使用'and'运算符(&&)，比如&6{placeholder} > 50 && {placeholder} < 100
+  &7你可以使用'or'运算符(||)，比如&6{placeholder} <= 50 || {placeholder} >= 100
   &7你可以用[]融合条件，比如&6[{placeholder} >= 10 || {placeholder}] && [{variable:test2} < 10 || {variable:test2} > 50]
 
 descriptionConditionGenericLogicLogicPlaceholder: |
   &r
-  &7特定于该条件的占位符：{placeholders}
+  &7特定于该条件的占位符: {placeholders}
+
+descriptionConditionGenericLogicOnlineGoal: |
+  &7匹配逻辑字符串所需的在线玩家数量
 
 descriptionConditionLogicMoneyCurrency: |
   &7检测的货币
 
 descriptionConditionPermissionPermission: |
   &7取消
+
+descriptionConditionPermissionOnlineGoal: |
+  &7拥有此权限所需的在线玩家数量
 
 descriptionConditionPositionPosition: |
   &7位置
@@ -1179,33 +1313,39 @@ descriptionConditionDayTimeStart: |
   &7开始天数
 
 descriptionConditionDayTimeEnd: |
-  &7结束天数（可以过几天后开始）
+  &7结束天数(可以过几天后开始)
 
 descriptionConditionWeekTimeStart: |
   &7开始周数
 
 descriptionConditionWeekTimeEnd: |
-  &7结束周数（可以过几周后开始）
+  &7结束周数(可以过几周后开始)
 
 descriptionConditionMonthTimeStart: |
   &7开始月数
 
 descriptionConditionMonthTimeEnd: |
-  &7结束月数（可以过几个月后开始）
+  &7结束月数(可以过几个月后开始)
 
 descriptionConditionYearTimeStart: |
   &7开始年份
 
 descriptionConditionYearTimeEnd: |
-  &7结束年份（可以过几年后开始）
+  &7结束年份(可以过几年后开始)
 
-# -------------------- 条件 --------------------
+# -------------------- 条件--------------------
 
 descriptionConditionActorRestriction: |
   &7限制只对特定玩家检测条件
 
 descriptionConditionMustTake: |
-  &7检测后使用的条件（如果支持）
+  &7检测后使用的条件(如果支持)
+
+descriptionConditionGroupCompletedGroup: |
+  &7要检查的任务组
+
+descriptionConditionGroupCompletedAmount: |
+  &7需要完成的数量
 
 descriptionConditionQuestCompletedModel: |
   &7检测的任务模型
@@ -1246,7 +1386,7 @@ descriptionConditionQuestCompletedObjectInTime: |
 descriptionConditionQuestCompletedObjectAmount: |
   &7所需完成数
 
-# -------------------- 任务池 --------------------
+# -------------------- 任务池--------------------
 
 descriptionPoolDisplayName: |
   &7任务池显示名
@@ -1259,40 +1399,41 @@ descriptionPoolOrder: |
 
 descriptionPoolAmount: |
   &7在每个时间范围内该任务池中给予任务券的任务或任务组数
-  &7首先，任务将被处理；每获得一个任务券的任务数将减少1
-  &7然后，任务组将被处理；每个至少有一个获得任务券的组的数量将减少1
+  &7首先，任务将被处理;每获得一个任务券的任务数将减少1
+  &7然后，任务组将被处理;每个至少有一个获得任务券的组的数量将减少1
 
 descriptionPoolAmountTolerance: |
-  &7从任务的数量中减去（或不减去）已激活的任务数量
+  &7从任务的数量中减去(或不减去)已激活的任务数量
 
 descriptionPoolQuests: |
-  &7该池内可给予任务券的任务及其设置
+  &7該池內可給予任務券的任務及其設置
 
 descriptionPoolQuestsGroups: |
-  &7该池内可给予任务券的任务组及其设置
+  &7該池內可給予任務券的任務組及其設置
 
 descriptionPoolQuestProcessConditions: |
-  ＆7如果不匹配这些条件，则防止处理该任务
+  &7如果不匹配这些条件，则防止处理该任务
 
 descriptionPoolQuestPreResetTokens: |
-  &7即使未选择该任务，该任务的券（如果有）是否应该被重置为0
+  &7即使未选择该任务，该任务的券(如果有)是否应该被重置为0
 
 descriptionPoolQuestPreStop: |
-  &7即使未选择任务，是否停止该任务（如果激活）
+  &7即使未选择任务，是否停止该任务(如果激活)
 
 descriptionPoolQuestPreResetHistory: |
-  &7即使未选择任务，是否也要重置该任务（如果有）的历史
+  &7即使未选择任务，是否也要重置该任务(如果有)的历史
 
 descriptionPoolQuestSelectedResetTokens: |
-  &7如果选择了任务，是否应该先将该任务的券（如果有）重置为0，然后再给新的任务券
+  &7如果选择了任务，是否应该先将该任务的券(如果有)重置为0，然后再给新的任务券
+
 descriptionPoolQuestSelectedStop: |
-  &7如果选择了任务，是否应该停止该任务（如果激活），然后再给新的任务券。
+  &7如果选择了任务，是否应该停止该任务(如果激活)，然后再给新的任务券。
 
 descriptionPoolQuestSelectedResetHistory: |
-  &7如果选择了任务，是否应该先重置该任务的历史（如果有），然后再给新的任务券
+  &7如果选择了任务，是否应该先重置该任务的历史(如果有)，然后再给新的任务券
 
 descriptionPoolQuestRefundTokenOnEndTypes: |
-  &7退还任务券时使用什么结束类型（如果消耗）
+  &7退还任务券时使用什么结束类型(如果消耗)
 
 descriptionPoolQuestMinTokens: |
   &7给予该任务的最少券数
@@ -1307,25 +1448,25 @@ descriptionPoolQuestGroupAmount: |
   &7如果选择任务，则给予任务券的任务数
 
 descriptionPoolQuestGroupPreResetTokens: |
-  &7即使没有选择任务，该组内的所有任务（如果有）的任务券是否应该重置为0
+  &7即使没有选择任务，该组内的所有任务(如果有)的任务券是否应该重置为0
 
 descriptionPoolQuestGroupPreStop: |
-  &7即使没有选择任务，是否停止该组内的所有任务（如果激活）
+  &7即使没有选择任务，是否停止该组内的所有任务(如果激活)
 
 descriptionPoolQuestGroupPreResetHistory: |
-  &7即使没有选择任务，是否也重置该组内的所有任务（如果有）的历史
+  &7即使没有选择任务，是否也重置该组内的所有任务(如果有)的历史
 
 descriptionPoolQuestGroupSelectedResetTokens: |
-  &7如果选择了任务，是否先将该组内的全部任务券（如果有）重置为0，再给予新的任务券
+  &7如果选择了任务，是否先将该组内的全部任务券(如果有)重置为0，再给予新的任务券
 
 descriptionPoolQuestGroupSelectedStop: |
-  &7如果选择了任务，是否先停止该组内的全部任务（如果激活），再给予新的任务券
+  &7如果选择了任务，是否先停止该组内的全部任务(如果激活)，再给予新的任务券
 
 descriptionPoolQuestGroupSelectedResetHistory: |
   &7如果选择了任务，是否先清空该组内的全部任务历史，再给予新的任务券
 
 descriptionPoolQuestGroupRefundTokenOnEndTypes: |
-  &7退还任务券时使用的结束类型（如果消耗）
+  &7退还任务券时使用的结束类型(如果消耗)
 
 descriptionPoolQuestGroupMinTokens: |
   &7给予该组任务的最少券数
@@ -1336,17 +1477,19 @@ descriptionPoolQuestGroupMaxTokens: |
 descriptionPoolRewards: |
   &7完成任务池时给予的奖励
 
-descriptionPoolRewardObjectObject: |
-  &7对完成任务池的玩家执行的目标
-  &7只执行拥有瞬间效果的目标
+# -------------------- Rewards --------------------
 
-descriptionPoolRewardObjectMinStreak: |
-  &7该池内的最少连续完成任务数
+descriptionRewardObjectObject: |
+  &7为完成池/组的玩家执行的对象
+  &7只执行具有即时效果的对象
 
-descriptionPoolRewardObjectMaxStreak: |
-  &7该池内的最多连续完成任务数，如果当前连续完成数大于该值则不会执行目标
+descriptionRewardObjectMinStreak: |
+  &7对象执行所需的此池/组的最小连胜
 
-# -------------------- 激活器 --------------------
+descriptionRewardObjectMaxStreak: |
+  &7此池/组的最大连胜，如果当前连胜高于此，则不会执行对象
+
+# -------------------- 激活器--------------------
 
 descriptionActivatorType: |
   &7激活器类型
@@ -1359,7 +1502,7 @@ descriptionActivatorParticlesLocation: |
 
 descriptionActivatorHolograms: |
   &7不同任务状态时HolographicDisplays的全息显示
-  &7占位符：{status_count:STATUS}，{status_list:STATUS}
+  &7占位符: {status_count:STATUS}，{status_list:STATUS}
 
 descriptionActivatorHologramLocation: |
   &7调整全息显示的位置
@@ -1376,14 +1519,17 @@ descriptionActivatorInteractionClicks: |
 descriptionActivatorSneakClickCancel: |
   &7潜行点击以取消任务
 
+descriptionActivatorSendErrorsOnInteract: |
+  &7在与 NPC 交互时显示任务开始错误(如果有)
+
 descriptionActivatorGuiShowStatus: |
-  &7允许在该激活器的GUI内使用的任务状态（如果不是自定义GUI）
+  &7允许在该激活器的GUI内使用的任务状态(如果不是自定义GUI)
 
 descriptionActivatorGuiName: |
-  &7该激活器GUI名称（如果不是自定义GUI）
+  &7该激活器GUI名称(如果不是自定义GUI)
 
 descriptionActivatorGuiType: |
-  &7该激活器GUI类型（如果不是自定义GUI）
+  &7该激活器GUI类型(如果不是自定义GUI)
 
 descriptionActivatorPositionsInteract: |
   &7匹配的位置
@@ -1394,7 +1540,7 @@ descriptionActivatorEntitiesEntityTypes: |
 
 descriptionActivatorEntitiesEntityNames: |
   &7允许的实体名称
-  &7留空则允许所有名称（或无名）
+  &7留空则允许所有名称(或无名)
 
 descriptionActivatorEntitiesEntityColors: |
   &7允许的实体颜色
@@ -1414,9 +1560,33 @@ descriptionActivatorPositionDelay: |
 descriptionGuiShowStatus: |
   &7该GUI内允许的任务状态
 
+descriptionGuiOrderQuests: |
+  &7按列表顺序排列任务，或随机显示
+
+descriptionGuiSortQuestsByStatus: |
+  &7根据任务状态(可用、进行中、...)对任务进行排序
+
+descriptionGuiOverrideClickTypeInfo: |
+  &7覆盖此GUI的信息点击类型
+
+descriptionGuiOverrideClickTypeStart: |
+  &7要覆盖此GUI的开始点击类型
+
+descriptionGuiOverrideClickTypeStartCoop: |
+  &7覆盖此GUI的合作开始点击类型
+
+descriptionGuiOverrideClickTypeStop: |
+  &7覆盖此GUI的停止点击类型
+
+descriptionGuiOverrideClickTypeLeave: |
+  &7覆盖此GUI的离开点击类型
+
 descriptionGuiItemQuestsQuests: |
   &7该物品显示的任务
   &7会根据任务状态显示
+
+descriptionGuiItemQuestsMode: |
+  &7确定是否应在所有位置上显示相同的任务，或者应在可用位置上显示列表中的不同任务
 
 descriptionGuiItemGUIGUI: |
   &7该物品链接的GUI
@@ -1427,7 +1597,16 @@ descriptionGuiItemGUIPointsRankingCategory: |
 descriptionGuiItemPointsRankingCategory: |
   &7点数类别
 
-# -------------------- 检查点 --------------------
+descriptionGuiItemToggleSettingSetting: |
+  &7要切换的设置
+
+descriptionGuiItemToggleSettingIconOn: |
+  &7开启设置时显示的图标
+
+descriptionGuiItemToggleSettingIconOff: |
+  &7关闭设置时显示的图标
+
+# -------------------- 检查点--------------------
 
 descriptionCheckpointSaveLocation: |
   &7保存玩家位置
@@ -1468,10 +1647,10 @@ descriptionCheckpointRestoreNotify: |
 descriptionCheckpointRestoreObjects: |
   &7回到该检查点时执行的目标
 
-# -------------------- 状态 --------------------
+# -------------------- 状态--------------------
 
 descriptionStateDisplayName: |
-  &7该状态的显示名（只在执行state指令时使用）
+  &7该状态的显示名(只在执行state指令时使用)
 
 descriptionStateQuests: |
   &7各种任务信息

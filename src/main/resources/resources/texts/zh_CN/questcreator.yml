@@ -1,8 +1,29 @@
+# ===================
+# QuestCreator 语言文件 (zh_CN)
+# 本翻译使用 QuestCreator 版本: 6.45.0
+# 作者: GuillaumeVDN
+# 语言: 中文简体
+# 翻译: Kevin
+# Discord: Krick#9685
+# 如在翻译上有任何疑虑欢迎私讯 Krick#9685
+# 在插件上有任何疑虑请至 https://discord.com/invite/wSm9A8Y 寻求帮助
+# ===================
+# QuestCreator language files (zh_CN)
+# This translation uses QuestCreator version: 6.45.0
+# Author: GuillaumeVDN
+# Language: Chinese
+# Translation: Kevin
+# Discord: Krick#9685
+# If you have any doubts about translation, please send a private message Krick#9685
+# If you have any concerns about the plugin, please go to https://discord.com/invite/wSm9A8Y for help
+# ===================
+
 # -------------------- 指令 --------------------
 
 commandParameterUsageModel: 任务
 commandParameterUsageBranch: 分支
 commandParameterUsageObject: 目标
+commandParameterUsagePartId: 进度部分 ID
 commandParameterUsageGUI: GUI
 commandParameterUsagePool: 任务池
 commandParameterUsageState: 任务状态
@@ -17,12 +38,14 @@ commandDescriptionQuestcreatorCompletebranch: 将当前分支目标标记为已�
 commandDescriptionQuestcreatorCoop: 管理多人任务
 commandDescriptionQuestcreatorGoto: 更新任务
 commandDescriptionQuestcreatorGPS: 开关任务GPS
+commandDescriptionQuestcreatorIncreaseProgress: 增加任务的进度
 commandDescriptionQuestcreatorEdit: 在游戏内编辑
 commandDescriptionQuestcreatorJournal: 管理任务日志
 commandDescriptionQuestcreatorList: 列出全部任务
 commandDescriptionQuestcreatorLogspam: 开关调试记录
 commandDescriptionQuestcreatorPoints: 管理任务点数
 commandDescriptionQuestcreatorMenu: 打开特定菜单
+commandDescriptionQuestcreatorModelVariable: manage variables for a quest
 commandDescriptionQuestcreatorPerformglobalbranch: 从全局分支中执行目标
 commandDescriptionQuestcreatorPerformglobalobject: 执行一个全局目标
 commandDescriptionQuestcreatorProgress: 查看任务进度
@@ -33,8 +56,10 @@ commandDescriptionQuestcreatorState: 设置任务状态
 commandDescriptionQuestcreatorReset: 重置任务
 commandDescriptionQuestcreatorResetpool: 重置任务池
 commandDescriptionQuestcreatorScoreboard: 开关任务计分板
+commandDescriptionQuestcreatorServerVariable: 管理伺服器变量
 commandDescriptionQuestcreatorSetpooltokens: 设置任务券
 commandDescriptionQuestcreatorTitle: 开关任务标题
+commandDescriptionQuestcreatorUser: 查看有关用户的一些数据
 commandDescriptionQuestcreatorVariable: 管理变量
 
 messageCommandInvalidModel: |
@@ -47,7 +72,7 @@ messageCommandInvalidQuestObject: |
   &7任务目标 &c{value}&7的参数&c{argument}&7无效。
 
 messageCommandQuestcreatorBungeePlayerIsntOffline: |
-  &7那名玩家似乎连接到了其它服务器。请先加入该服务器。
+  &7那名玩家似乎连接到了其它伺服器。请先加入该伺服器。
 
 messageCommandQuestcreatorActionbarToggleOn: |
   &7你的任务actionbar已&a开启&7。
@@ -62,19 +87,19 @@ messageCommandQuestcreatorBossbarToggleOff: |
   &7你的任务bossbar已&c关闭&7。
 
 messageCommandQuestcreatorCoopNotInvited: |
-  &7你没有任何待接受的组队邀请。开始多人任务时你会看到更多多人选项！
+  &7你没有任何待接受的组队邀请。开始多人任务时你会看到更多多人选项!
 
 messageCommandQuestcreatorCoopLeaveEmpty: |
   &7没有可以离开的任务。
 
 messageCommandQuestcreatorCoopLeaveCouldnt: |
-  &7无法离开任务：&c{quest}&7。
+  &7无法离开任务:&c{quest}&7。
 
 messageCommandQuestcreatorCoopLeaveLeft: |
-  &7你离开了任务：&a{quest}&7。
+  &7你离开了任务:&a{quest}&7。
 
 messageCommandQuestcreatorComplete: |
-  &7你的任务已被标记为已完成&a{amount}次&7：&a{quest}&7。
+  &7你的任务已被标记为已完成&a{amount}次&7:&a{quest}&7。
 
 messageCommandQuestcreatorCompleteBranch: |
   &7完成任务&a{quest}的分支&a{branch}&7里的当前目标&7。
@@ -83,7 +108,7 @@ messageCommandQuestcreatorCompleteBranchNoQuest: |
   &7该任务未激活。
 
 messageCommandQuestcreatorGoto: |
-  &7已变更你的任务：&a{quest}&7。
+  &7已变更你的任务:&a{quest}&7。
 
 messageCommandQuestcreatorGotoNoQuest: |
   &7该任务未激活。
@@ -93,6 +118,12 @@ messageCommandQuestcreatorGPSToggleOn: |
 
 messageCommandQuestcreatorGPSToggleOff: |
   &7你的任务GPS已&c关闭&7。
+
+messageCommandQuestcreatorIncreaseProgressNotFound: |
+  &7没有发现任何进展。
+
+messageCommandQuestcreatorIncreaseProgressIncreased: |
+  &7现在进度是&a{progression}&7。
 
 messageCommandQuestcreatorJournalToggleOn: |
   &7你的任务日志已&a开启&7。
@@ -104,7 +135,7 @@ messageCommandQuestcreatorListEmpty: |
   &7没有任务。
 
 messageCommandQuestcreatorListHeader: |
-  &2任务：
+  &2任务:
 
 messageCommandQuestcreatorListElement: |
   &7- {id} : {name}
@@ -114,6 +145,9 @@ messageCommandQuestcreatorLogspamToggleOn: |
 
 messageCommandQuestcreatorLogspamToggleOff: |
   &c{player}&7的记录已&c关闭&7。
+
+messageCommandQuestcreatorModelVariableNoQuest: |
+  &7此任务未激活。
 
 messageCommandQuestcreatorRunglobalbranchUnknown: |
   &7未知全局分支&c{branch}&7。
@@ -131,13 +165,13 @@ messageCommandQuestcreatorProgressEmpty: |
   &7没有已激活的任务。
 
 messageCommandQuestcreatorProgressOnlineElement: |
-  &7&m          &r &7{id}：{name} &7&m          &r
-  &7队长：&a{leader}
-  &7队员：&a{coop}
-  &7开始原因：&a{start_cause}
-  &7时间：&a{uptime}
-  &7路径：&a{path}
-  &7检查点：&a{checkpoint}
+  &7&m          &r &7{id}:{name} &7&m          &r
+  &7队长:&a{leader}
+  &7队员:&a{coop}
+  &7开始原因:&a{start_cause}
+  &7时间:&a{uptime}
+  &7路径:&a{path}
+  &7检查点:&a{checkpoint}
   {branches}
 
 messageCommandQuestcreatorProgressOnlineElementBranch: |
@@ -145,19 +179,19 @@ messageCommandQuestcreatorProgressOnlineElementBranch: |
   {progression}
 
 messageCommandQuestcreatorProgressOnlineElementProgression: |
-  &7  > &a{object}&7/&a{part} &7： &a{progression}&7/&a{goal}
+  &7  > &a{object}&7/&a{part} &7: &a{progression}&7/&a{goal}
 
 messageCommandQuestcreatorQueueNone: |
   &7你不在任务队列中。
 
 messageCommandQuestcreatorQueueActive: |
-  &7你在该任务队列中：&e{quest} &7（玩家：&e{players}&7）。
-  &7位置：&e{position}&7/&e{max}
+  &7你在该任务队列中:&e{quest} &7(玩家:&e{players}&7)。
+  &7位置:&e{position}&7/&e{max}
 
 messageCommandQuestcreatorQueueActiveError: |
-  &7你在该任务队列中：&e{quest} &7（玩家：&e{players}&7）。
+  &7你在该任务队列中:&e{quest} &7(玩家:&e{players}&7)。
   &7位置 : &e{position}&7/&e{max}
-  &c请在到达位置1前修复该问题：{error}
+  &c请在到达位置1前修复该问题:{error}
 
 messageCommandQuestcreatorResetEmpty: |
   &7没有可重置的任务。
@@ -168,8 +202,11 @@ messageCommandQuestcreatorReset: |
 messageCommandQuestcreatorResetpoolEmpty: |
   &7没有可重置的任务池。
 
+messageCommandQuestcreatorResetpoolReprocessed: |
+  &7重新处理的任务池: &a{pools}&7。
+
 messageCommandQuestcreatorResetpool: |
-  &7你的任务池已重置：&a{pool}&7。
+  &7你的任务池已重置:&a{pool}&7。
 
 messageCommandQuestcreatorScoreboardToggleOn: |
   &7你的任务计分板已&a开启&7。
@@ -177,17 +214,23 @@ messageCommandQuestcreatorScoreboardToggleOn: |
 messageCommandQuestcreatorScoreboardToggleOff: |
   &7你的任务计分板已&c关闭&7。
 
+messageCommandQuestcreatorServerVariable: |
+  &7伺服器变量&a{variable}&7具有值&a{value}&7。
+
+messageCommandQuestcreatorServerVariableOperate: |
+  &7伺服器变量&a{variable}&7被设置为&a{value}&7。
+
 messageCommandQuestcreatorSetpooltokens: |
   &7你现在拥有&a{amount}&7个任务&a{quest}的任务券&7。
 
 messageCommandQuestcreatorStartCouldnt: |
-  &7无法开始任务：&c{quest}&7。
+  &7无法开始任务:&c{quest}&7。
 
 messageCommandQuestcreatorStartEmpty: |
   &7没有可开始的任务。
 
 messageCommandQuestcreatorStarted: |
-  &7已开始任务：&a{quest}&7。
+  &7已开始任务:&a{quest}&7。
 
 messageCommandQuestcreatorState: |
   &7设置任务状态为&a{state}&7。
@@ -196,16 +239,26 @@ messageCommandQuestcreatorStopEmpty: |
   &7没有可以停止的任务。
 
 messageCommandQuestcreatorStopCouldnt: |
-  &7无法停止任务：&c{quest}&7。
+  &7无法停止任务:&c{quest}&7。
 
 messageCommandQuestcreatorStopped: |
-  &7已停止你的任务：&a{quest}&7。
+  &7已停止你的任务:&a{quest}&7。
 
 messageCommandQuestcreatorTitleToggleOn: |
   &7你的任务标题已&a开启&7。
 
 messageCommandQuestcreatorTitleToggleOff: |
   &7你的任务标题已&c关闭&7。
+
+messageCommandQuestcreatorUser: |
+  &7&m          &r &7{player} &7&m          &r
+  &7任务池代币 : &a{pool_tokens}
+  &7进行中的任务 : &a{active_quests}
+  &7完成的任务 :
+  {completed_quests}
+
+messageCommandQuestcreatorUserCompletedQuestElement: |
+  &7- &a{quest} &7: &a{counts}
 
 messageCommandQuestcreatorVariable: |
   &7你的变量&a{variable}&7的值为&a{value}&7。
@@ -221,7 +274,7 @@ messageQuestCancelInactive: |
 # -------------------- 多人 --------------------
 
 messageCoopCreateLeader: |
-  &7你创建了一个多人任务队伍：&a{quest}&7。 [1/{max}]
+  &7你创建了一个多人任务队伍:&a{quest}&7。 [1/{max}]
 
 messageCoopCreateAlreadyCoop: |
   &c{player}&7已经加入了一个队伍。
@@ -236,7 +289,7 @@ messageCoopInviteAlreadyThereLeader: |
   &a{player}&7已在你的队伍中或已发送邀请。
 
 messageCoopInvited: |
-  &a{leader}&7邀请你加入多人任务：&a{quest}&7。输入 /quest 多人接受邀请
+  &a{leader}&7邀请你加入多人任务:&a{quest}&7。输入 /quest 多人接受邀请
 
 messageCoopInvitedLeader: |
   &7你邀请了&a{player}&7加入你的队伍。
@@ -248,10 +301,10 @@ messageCoopNotInvitedLeader: |
   &c{player}&7尝试加入你的队伍，但他没有受到你的邀请。
 
 messageCoopJoin: |
-  &7你加入了&a{leader}&7的队伍：&a{quest}&7。 [{current}/{max}]
+  &7你加入了&a{leader}&7的队伍:&a{quest}&7。 [{current}/{max}]
 
 messageCoopJoinOthers: |
-  &a{player}&7加入了队伍：&a{quest}&7。 [{current}/{max}]
+  &a{player}&7加入了队伍:&a{quest}&7。 [{current}/{max}]
 
 messageCoopLeave: |
   &7你离开了&c{leader}&7的队伍。
@@ -260,10 +313,10 @@ messageCoopLeaveOthers: |
   &c{player}&7离开了队伍。 [{current}/{max}]
 
 messageCoopDisband: |
-  &7你解散了队伍：&c{quest}&7。
+  &7你解散了队伍:&c{quest}&7。
 
 messageCoopDisbandOthers: |
-  &c{leader}&7解散了队伍：&c{quest}&7。
+  &c{leader}&7解散了队伍:&c{quest}&7。
 
 messageCoopKickNotInLeader: |
   &c{player}&7不在你的队伍中且未受到邀请。
@@ -272,7 +325,7 @@ messageCoopKickInviteLeader: |
   &7已取消发给&c{player}&7的邀请。
 
 messageCoopKick: |
-  &7你被踢出了&c{leader}&7的队伍：&c{quest}&7。
+  &7你被踢出了&c{leader}&7的队伍:&c{quest}&7。
 
 messageCoopKickOthers: |
   &c{player}&7被踢出了队伍。 [{current}/{max}]
@@ -286,16 +339,16 @@ messageQueueCreateCantMultiple: |
   &7你不能同时加入多个任务的队列中。
 
 messageQueueCouldntStartPosition: |
-  &c无法开始任务&c{quest}&7。 你被添加到了队列中，你的位置是 &c{position}&7/&c{max}&7。
+  &c无法开始任务&c{quest}&7。你被添加到了队列中，你的位置是 &c{position}&7/&c{max}&7。
 
 messageQueuePosition: |
   &7你在任务&a{quest}队列中的位置是 &a{position}&7/&a{max}&7。
 
 messageQueueStarted: |
-  &7排队结束：&a{quest}&7。正在开始任务。
+  &7排队结束:&a{quest}&7。正在开始任务。
 
 messageQueueLeave: |
-  &7你离开了任务队列：&c{quest}&7。
+  &7你离开了任务队列:&c{quest}&7。
 
 # -------------------- Preconditions --------------------
 
@@ -303,7 +356,7 @@ messagePreconditionsError: |
   &c{error}
 
 textPreconditionsErrorInvalidModelErrors: |
-  &7无效的任务模型：
+  &7无效的任务模型:
   &c{errors}
 
 textPreconditionsErrorAloneUserNotLoader: |
@@ -384,15 +437,17 @@ textPreconditionsErrorCoopPlayerDisallowedWorld: |
 textPreconditionsErrorStartConditionsDontMatch: |
   &7开始条件无效。
 
-# -------------------- 详细进度（冗杂内容） --------------------
+textPreconditionsErrorGroupStartConditionsDontMatch: |
+  &7组启动条件无效。
 
-textDetailedProgressionObjectivePlaceholder: '&2{objective_name} &7(&b{objective_progression}&7/&b{objective_goal}&7 - &b{objective_progression_percentage}&7)'
+# -------------------- 详细进度(冗杂内容) --------------------
 
 textDetailedProgressionBranch: '&2&l{name}'
 textDetailedProgressionBranchNoName: []
 
 textDetailedProgressionObject: '&a> &7{name} &7(&a{progression}&7/&a{goal}&7)'
 textDetailedProgressionObjectDistance: '&a> &7{name} &7(&a{distance}m&7)'
+textDetailedProgressionObjectTime: '&a> &7{name} &7(&a{time}&7)'
 textDetailedProgressionObjectNoDetail: '&2> &7{name}'
 textDetailedProgressionObjectNoName: []
 
@@ -403,18 +458,21 @@ textDetailedProgressionObjectDelegate: '&a- &7{name} &7(&a{progression}&7/&a{goa
 textDetailedProgressionObjectDelegateCompleted: '&7&m- {name} &7({progression}/{goal}&7)'
 textDetailedProgressionObjectDelegateDistance: '&a- &7{name} &7(&a{distance}m&7)'
 textDetailedProgressionObjectDelegateDistanceCompleted: '&7&m- {name} &7({distance}m&7)'
+textDetailedProgressionObjectDelegateTime: '&a- &7{name} &7(&a{time}&7)'
+textDetailedProgressionObjectDelegateTimeCompleted: '&7&m- {name} &7({time}&7)'
 textDetailedProgressionObjectDelegateNoDetail: '&a- &7{name}'
 textDetailedProgressionObjectDelegateNoDetailCompleted: '&7&m- {name}&7'
 textDetailedProgressionObjectDelegateNoName: []
 textDetailedProgressionObjectDelegateNoNameCompleted: []
 
-# -------------------- 详细进度 （计分板） --------------------
+# -------------------- 详细进度 (计分板) --------------------
 
 textDetailedProgressionScoreboardBranch: '&2&l{name}'
 textDetailedProgressionScoreboardBranchNoName: []
 
 textDetailedProgressionScoreboardObject: '&a> &7{name} &7(&a{progression}&7/&a{goal}&7)'
 textDetailedProgressionScoreboardObjectDistance: '&a> &7{name} &7(&a{distance}m&7)'
+textDetailedProgressionScoreboardObjectTime: '&a> &7{name} &7(&a{time}&7)'
 textDetailedProgressionScoreboardObjectNoDetail: '&2> &7{name}'
 textDetailedProgressionScoreboardObjectNoName: []
 
@@ -425,18 +483,21 @@ textDetailedProgressionScoreboardObjectDelegate: '&a- &7{name} &7(&a{progression
 textDetailedProgressionScoreboardObjectDelegateCompleted: '&7&m- {name} &7({progression}/{goal}&7)'
 textDetailedProgressionScoreboardObjectDelegateDistance: '&a- &7{name} &7(&a{distance}m&7)'
 textDetailedProgressionScoreboardObjectDelegateDistanceCompleted: '&7&m- {name} &7({distance}m&7)'
+textDetailedProgressionScoreboardObjectDelegateTime: '&a- &7{name} &7(&a{time}&7)'
+textDetailedProgressionScoreboardObjectDelegateTimeCompleted: '&7&m- {name} &7({time}&7)'
 textDetailedProgressionScoreboardObjectDelegateNoDetail: '&a- &7{name}'
 textDetailedProgressionScoreboardObjectDelegateNoDetailCompleted: '&7&m- {name}&7'
 textDetailedProgressionScoreboardObjectDelegateNoName: []
 textDetailedProgressionScoreboardObjectDelegateNoNameCompleted: []
 
-# -------------------- 详细进度（PlaceholderAPI）--------------------
+# -------------------- 详细进度(PlaceholderAPI)--------------------
 
-textDetailedProgressionPlaceholderAPIObject: '&a> &7{name} &7(&a{progression}&7/&a{goal}&7)'
-textDetailedProgressionPlaceholderAPIObjectDistance: '&a> &7{name} &7(&a{distance}m&7)'
+textDetailedProgressionPlaceholderAPIObject: '&7{name} &7(&a{progression}&7/&a{goal}&7)'
+textDetailedProgressionPlaceholderAPIObjectDistance: '&7{name} &7(&a{distance}m&7)'
+textDetailedProgressionPlaceholderAPIObjectTime: '&7{name} &7(&a{time}&7)'
 
-textDetailedProgressionPlaceholderAPIObjectNoDetail: '&2> &7{name}'
-textDetailedProgressionPlaceholderAPIObjectNoName: ''
+textDetailedProgressionPlaceholderAPIObjectNoDetail: '&7{name}'
+textDetailedProgressionPlaceholderAPIObjectNoName: '&7/'
 
 # -------------------- 日志 --------------------
 
@@ -474,7 +535,7 @@ textScoreboardOneQuestContent: |
 
 textScoreboardOneQuestContentNone: |
   &r
-  &7没有进行中的任务！
+  &7没有进行中的任务!
   &r
   &dguillaumevdn.com
 
@@ -482,7 +543,7 @@ textScoreboardMultipleQuestTitle: |
   &7&m    &r &d&l任务 &7&m    &r
 
 textScoreboardMultipleQuestContent: |
-  {任务}
+  {quests}
   &r
   &e&ohttp://guillaumevdn.com
 
@@ -494,7 +555,7 @@ textScoreboardMultipleQuestContentQuest: |
 
 textScoreboardMultipleQuestContentNone: |
   &r
-  &7没有进行中的任务！
+  &7没有进行中的任务!
   &r
   &e&ohttp://guillaumevdn.com
 
@@ -565,26 +626,29 @@ guiQuestCooldownPool: |
   &7新任务将在&a{time}&7后出现。
 
 guiQuestCompleted: |
-  &7完成日期：&a{date}&7。
+  &7完成日期:&a{date}&7。
 
 guiConfirmLoreStopQuest: |
-  &7点击这里以&c停止任务&7：
+  &7点击这里以&c停止任务&7:
   &c{quest}
 
 guiConfirmLoreLeaveCoopQuest: |
-  &7点击这里以&c离开多人任务&7：
+  &7点击这里以&c离开多人任务&7:
   &c{quest}
 
 guiConfirmLoreStartQuest: |
-  &7点击这里以&a开始任务&7：
+  &7点击这里以&a开始任务&7:
   &a{quest}
 
 guiConfirmLoreStartCoopQuest: |
-  &7点击这里以&a组队开始任务&7：
+  &7点击这里以&a组队开始任务&7:
   &a{quest}
 
 guiConfirmLoreStartQuestAfterActivatorDialog: |
-  &7点击这里以&a开始任务&7：
+  &7任务: &a{quest}
+
+guiConfirmLoreStartCoopQuestAfterActivatorDialog: |
+  &7点击这里&a在合作模式&7中开始此任务:
   &a{quest}
 
 # -------------------- 关联 --------------------
