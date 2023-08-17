@@ -60,7 +60,7 @@ public final class QuestUtilsFlow {
 	// ----- goto
 	public static Pair<Boolean, Branch> applyGoto(AbstractQuest quest, Branch fromBranch, Event fromEvent, Goto goto_, UUID individual, QuestStopCause overrideStopCause) {
 		LogUtils.log(LogType.GOTO, quest, goto_);
-		WorkerQC.inst().logSpam(quest, fromEvent, Bukkit.getPlayer(individual), () -> "Applying goto " + goto_ + " (override stop cause " + overrideStopCause + ", coming from branch " + (fromBranch != null ? fromBranch.getBranchId() : "/") + ")");
+		WorkerQC.inst().logSpam(quest, fromEvent, individual != null ? Bukkit.getPlayer(individual) : null, () -> "Applying goto " + goto_ + " (override stop cause " + overrideStopCause + ", coming from branch " + (fromBranch != null ? fromBranch.getBranchId() : "/") + ")");
 
 		Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
 		// no type
