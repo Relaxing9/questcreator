@@ -1,67 +1,61 @@
 package com.guillaumevdn.questcreator.integration.advancedmobarena.object;
 
-import java.util.stream.Collectors;
-
-import org.bukkit.entity.Player;
-
 import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
 import com.guillaumevdn.gcore.lib.element.struct.Need;
 import com.guillaumevdn.gcore.lib.location.position.PositionNeed;
 import com.guillaumevdn.questcreator.TextEditorQC;
 import com.guillaumevdn.questcreator.WorkerQC;
 import com.guillaumevdn.questcreator.integration.advancedmobarena.element.ElementAdvancedMobArenaArena;
-import com.guillaumevdn.questcreator.lib.object.AllowDynamicProgression;
-import com.guillaumevdn.questcreator.lib.object.AllowItemsNeeded;
-import com.guillaumevdn.questcreator.lib.object.AllowProgressConditions;
-import com.guillaumevdn.questcreator.lib.object.EventRegistry;
-import com.guillaumevdn.questcreator.lib.object.ObjectProgression;
-import com.guillaumevdn.questcreator.lib.object.QuestObjectEvent;
+import com.guillaumevdn.questcreator.lib.object.*;
 import com.guillaumevdn.questcreator.lib.object.element.AbstractElementQuestObject;
 import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCustom;
 import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 import com.guillaumevdn.questcreator.lib.quest.QuestUtilsProgress;
 import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
+import org.bukkit.entity.Player;
+import su.nightexpress.ama.api.arena.game.event.ArenaGameEndEvent;
+import su.nightexpress.ama.arena.Arena;
 
-import su.nightexpress.ama.api.event.ArenaGameEndEvent;
-import su.nightexpress.ama.arena.impl.Arena;
+import java.util.stream.Collectors;
 
 /**
  * @author GuillaumeVDN
  */
-public class TypePlayerAdvancedMobArenaArenaComplete extends QuestObjectTypeEventGoalCustom<ArenaGameEndEvent> {
+public class TypePlayerAdvancedMobArenaArenaComplete extends QuestObjectTypeEventGoalCustom<ArenaGameEndEvent>
+{
 
-	public static final QuestObjectEvent<ArenaGameEndEvent> EVENT = EventRegistry.inst().register(ArenaGameEndEvent.class);
+    public static final QuestObjectEvent<ArenaGameEndEvent> EVENT = EventRegistry.inst().register(ArenaGameEndEvent.class);
 
-	static {
-		
-		EVENT.setPreProcessor((event, __) -> {  // player is null here
-			for (AbstractQuest quest : WorkerQC.inst().copyQuestsToProcess(event, event.getArena().getPlayers().stream().map(pl -> pl.getPlayer()).collect(Collectors.toList()))) {
-				QuestUtilsProgress.progressAttemptQuest(quest, EVENT, event, quest.getOnlineLeader());
-			}
-			return false; // don't progress quests automatically
-		});
-	}
+    static {
 
-	public TypePlayerAdvancedMobArenaArenaComplete(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EVENT);
-	}
+        EVENT.setPreProcessor((event, __) -> {  // player is null here
+            for (AbstractQuest quest : WorkerQC.inst().copyQuestsToProcess(event, event.getArena().getPlayers().stream().map(pl -> pl.getPlayer()).collect(Collectors.toList()))) {
+                QuestUtilsProgress.progressAttemptQuest(quest, EVENT, event, quest.getOnlineLeader());
+            }
+            return false; // don't progress quests automatically
+        });
+    }
 
-	// ----- elements
-	@Override
-	protected void doFillSettingsElements(AbstractElementQuestObject object) {
-		super.doFillSettingsElements(object);
-		object.add(new ElementAdvancedMobArenaArena(object, "arena", Need.optional(), TextEditorQC.descriptionIntegrationAdvancedMobArenaArena));
-	}
+    public TypePlayerAdvancedMobArenaArenaComplete(String id) {
+        super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EVENT);
+    }
 
-	// ----- call
-	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ArenaGameEndEvent event, Player eventPlayer) {
-		Arena arena = object.directParseOrNull("arena", call);
-		if (arena != null && !event.getArena().getId().equals(arena.getId())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected arena " + arena.getId() + " but found " + event.getArena().getId());
-			return false;
-		}
-		return true;
-	}
+    // ----- elements
+    @Override
+    protected void doFillSettingsElements(AbstractElementQuestObject object) {
+        super.doFillSettingsElements(object);
+        object.add(new ElementAdvancedMobArenaArena(object, "arena", Need.optional(), TextEditorQC.descriptionIntegrationAdvancedMobArenaArena));
+    }
+
+    // ----- call
+    @Override
+    protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ArenaGameEndEvent event, Player eventPlayer) {
+        Arena arena = object.directParseOrNull("arena", call);
+        if (arena != null && !event.getArena().getId().equals(arena.getId())) {
+            WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected arena " + arena.getId() + " but found " + event.getArena().getId());
+            return false;
+        }
+        return true;
+    }
 
 }

@@ -7,25 +7,25 @@ import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePla
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaArenaStart;
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaWaveComplete;
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaWaveStart;
-
 import su.nightexpress.ama.AMA;
-import su.nightexpress.ama.arena.impl.Arena;
+import su.nightexpress.ama.api.arena.IArena;
 
 /**
  * @author GuillaumeVDN
  */
-public class IntegrationInstanceAdvancedMobArena extends IntegrationInstanceQC {
+public class IntegrationInstanceAdvancedMobArena extends IntegrationInstanceQC
+{
 
-	public IntegrationInstanceAdvancedMobArena(Integration integration) {
-		super(integration);
+    public IntegrationInstanceAdvancedMobArena(Integration integration) {
+        super(integration);
 
-		final AMA ama = PluginUtils.getPluginC("AdvancedMobArena");
-		registerSerializer(Arena.class, a -> a.getId(), string -> ama.getArenaManager().getArenaById(string));
+        final AMA ama = PluginUtils.getPluginC("AdvancedMobArena");
+        registerSerializer(IArena.class, a -> a.getId(), string -> ama.getArenaManager().getArenaById(string));
 
-		registerObjectType("PLAYER_ADVANCEDMOBARENA_ARENA_START", TypePlayerAdvancedMobArenaArenaStart.class);
-		registerObjectType("PLAYER_ADVANCEDMOBARENA_ARENA_COMPLETE", TypePlayerAdvancedMobArenaArenaComplete.class);
-		registerObjectType("PLAYER_ADVANCEDMOBARENA_WAVE_START", TypePlayerAdvancedMobArenaWaveStart.class);
-		registerObjectType("PLAYER_ADVANCEDMOBARENA_WAVE_COMPLETE", TypePlayerAdvancedMobArenaWaveComplete.class);
-	}
+        registerObjectType("PLAYER_ADVANCEDMOBARENA_ARENA_START", TypePlayerAdvancedMobArenaArenaStart.class);
+        registerObjectType("PLAYER_ADVANCEDMOBARENA_ARENA_COMPLETE", TypePlayerAdvancedMobArenaArenaComplete.class);
+        registerObjectType("PLAYER_ADVANCEDMOBARENA_WAVE_START", TypePlayerAdvancedMobArenaWaveStart.class);
+        registerObjectType("PLAYER_ADVANCEDMOBARENA_WAVE_COMPLETE", TypePlayerAdvancedMobArenaWaveComplete.class);
+    }
 
 }
