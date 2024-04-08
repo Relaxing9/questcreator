@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     compileOnly(project(":gcore"))
-    compileOnly("org.spigotmc:spigot-api:1.20.2-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT")
     compileOnly("net.citizensnpcs:citizens-main:2.0.30-SNAPSHOT") { exclude(group = "*", module = "*") }
     compileOnly("me.clip:placeholderapi:2.11.3")
     compileOnly(files("lib/NexEngine.jar"))
