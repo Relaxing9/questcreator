@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     compileOnly(project(":gcore"))
-    compileOnly("org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.20.5-R0.1-SNAPSHOT")
     compileOnly("net.citizensnpcs:citizens-main:2.0.30-SNAPSHOT") { exclude(group = "*", module = "*") }
     compileOnly("me.clip:placeholderapi:2.11.3")
     compileOnly(files("lib/NexEngine.jar"))
@@ -31,14 +31,12 @@ dependencies {
     compileOnly(files("lib/AutoSell-1.9.0.jar"))
     compileOnly(files("lib/DreamFish-4.4.6.jar"))
     compileOnly(files("lib/AgarthaLib.jar"))
-    compileOnly(files("lib/Citizens-2.0.24.jar"))
     compileOnly(files("lib/FeatherBoard-4.11.1.jar"))
     compileOnly(files("lib/Heroes.jar"))
     compileOnly(files("lib/JobsReborn_4.9.5.jar"))
     compileOnly(files("lib/Magic-7.9.11.jar"))
     compileOnly(files("lib/PhatLoots_4.2.3.jar"))
     compileOnly(files("lib/PhatLoots-5.0.0.jar"))
-    compileOnly(files("lib/PlaceholderAPI-2.10.9.jar"))
     compileOnly(files("lib/HolographicDisplays116.jar"))
     compileOnly(files("lib/GangsPlus-2.10.0.jar"))
     compileOnly(files("lib/Denizen-1.1.4-b1712-REL.jar"))
@@ -92,7 +90,7 @@ tasks.register("copyFiles") {
     doLast {
         copy {
             from("$buildDir/libs/QuestCreator.jar")
-            into("/home/guillaumevdn/Projects/plugins-servers/spigot-1.20.4/plugins")
+            into("/home/guillaumevdn/Projects/plugins-server-1.20.6/plugins")
         }
     }
 }

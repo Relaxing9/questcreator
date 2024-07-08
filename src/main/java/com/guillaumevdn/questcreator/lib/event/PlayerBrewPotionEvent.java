@@ -9,7 +9,6 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.inventory.BrewEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.Potion;
 
 /**
  * @author GuillaumeVDN
@@ -21,7 +20,6 @@ public class PlayerBrewPotionEvent extends Event {
 	private BrewingStand stand;
 	private int slot;
 	private ItemStack brew;
-	private Potion brewPotion;
 
 	public PlayerBrewPotionEvent(BrewEvent event, UUID player, BrewingStand stand, int slot, ItemStack brew) {
 		super(!Bukkit.isPrimaryThread());
@@ -30,11 +28,6 @@ public class PlayerBrewPotionEvent extends Event {
 		this.stand = stand;
 		this.slot = slot;
 		this.brew = brew;
-		try {
-			this.brewPotion = Potion.fromItemStack(brew);
-		} catch (IllegalArgumentException ignored) {  // not a potion, happens somehow
-			this.brewPotion = null;
-		}
 	}
 
 	// ----- get
@@ -60,10 +53,6 @@ public class PlayerBrewPotionEvent extends Event {
 
 	public ItemStack getBrew() {
 		return brew;
-	}
-
-	public Potion getBrewPotion() {
-		return brewPotion;
 	}
 
 	// ----- handlers

@@ -12,6 +12,7 @@ import org.bukkit.inventory.meta.FireworkMeta;
 import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
 import com.guillaumevdn.gcore.lib.concurrency.RWArrayList;
 import com.guillaumevdn.gcore.lib.element.struct.Need;
+import com.guillaumevdn.gcore.lib.entity.EntityUtils;
 import com.guillaumevdn.gcore.lib.location.position.Position;
 import com.guillaumevdn.gcore.lib.location.position.PositionNeed;
 import com.guillaumevdn.gcore.lib.string.placeholder.Replacer;
@@ -54,7 +55,7 @@ public class TypeServerFireworksLaunch extends QuestObjectTypeTimerAction {
 				object.directParseAndIfPresentDo("effects", "count", "damage", replacer, (List<FireworkEffect> effects, Integer count, Boolean damage) -> {
 					for (int i = 0; i < count; ++i) {
 						Location loc = position.findRandom();
-						Firework firework = (Firework) loc.getWorld().spawnEntity(loc, EntityType.FIREWORK);
+						Firework firework = (Firework) loc.getWorld().spawnEntity(loc, EntityUtils.ENTITY_TYPE_FIREWORK_ROCKET);
 						FireworkMeta meta = firework.getFireworkMeta();
 						meta.addEffects(effects);
 						firework.setFireworkMeta(meta);

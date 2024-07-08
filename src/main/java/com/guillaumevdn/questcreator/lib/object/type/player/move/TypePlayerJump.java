@@ -42,7 +42,7 @@ public class TypePlayerJump extends QuestObjectTypeEventGoalCustom<PlayerMoveEve
 		// has jump boost and is insufficient
 		try {
 			for (PotionEffect effect : eventPlayer.getActivePotionEffects()) {
-				if (effect.getType().equals(PotionEffectType.JUMP)) {
+				if (effect.getType().getName().contains("JUMP")) {
 					double canJump = BASE_HEIGHT + (effect.getAmplifier() + 1) * PER_BOOST_HEIGHT;
 					if (event.getTo().getY() - event.getFrom().getY() < canJump) {
 						return false;

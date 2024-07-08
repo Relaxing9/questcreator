@@ -60,6 +60,7 @@ import com.guillaumevdn.gcore.lib.compatibility.Version;
 import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat.OptionalMat;
+import com.guillaumevdn.gcore.lib.entity.EntityUtils;
 import com.guillaumevdn.gcore.lib.gui.InventoryState;
 import com.guillaumevdn.gcore.lib.gui.PlayerInventoryState;
 import com.guillaumevdn.gcore.lib.item.ItemUtils;
@@ -475,7 +476,7 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
 	public void event(EntityDamageByEntityEvent event) {
-		if (event.getDamager().getType().equals(EntityType.FIREWORK) && !QuestObjectTypes.inst().SERVER_FIREWORKS_LAUNCH.damageFireworks.contains(event.getDamager())) {
+		if (event.getDamager().getType().equals(EntityUtils.ENTITY_TYPE_FIREWORK_ROCKET) && !QuestObjectTypes.inst().SERVER_FIREWORKS_LAUNCH.damageFireworks.contains(event.getDamager())) {
 			event.setCancelled(true);
 			event.setDamage(0d);
 		}
@@ -560,7 +561,7 @@ public final class CustomEvents implements Listener {
 				if (mat.getData().getDataName().endsWith("_SPAWN_EGG")) {
 					spawnedType = ObjectUtils.safeValueOf(mat.getData().getDataName().substring(0, "_SPAWN_EGG".length() - 3), EntityType.class);
 				} else if (mat.getData().getDataName().equals("END_CRYSTAL")) {
-					spawnedType = EntityType.ENDER_CRYSTAL;
+					spawnedType = EntityUtils.ENTITY_TYPE_END_CRYSTAL;
 				} else if (mat.getData().getDataName().equals("PAINTING")) {
 					spawnedType = EntityType.PAINTING;
 				}
