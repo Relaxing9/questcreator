@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     compileOnly(project(":gcore"))
-    compileOnly("org.spigotmc:spigot-api:1.20.5-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
     compileOnly("net.citizensnpcs:citizens-main:2.0.30-SNAPSHOT") { exclude(group = "*", module = "*") }
     compileOnly("me.clip:placeholderapi:2.11.3")
     compileOnly(files("lib/NexEngine.jar"))
@@ -90,7 +90,7 @@ tasks.register("copyFiles") {
     doLast {
         copy {
             from("$buildDir/libs/QuestCreator.jar")
-            into("/home/guillaumevdn/Projects/plugins-server-1.20.6/plugins")
+            into("/home/guillaumevdn/Projects/plugins-server-1.21/plugins")
         }
     }
 }
