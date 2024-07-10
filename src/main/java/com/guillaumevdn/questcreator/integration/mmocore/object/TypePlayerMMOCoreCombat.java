@@ -39,10 +39,12 @@ public class TypePlayerMMOCoreCombat extends QuestObjectTypeEventGoalCustom<Play
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCombatEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCombatEvent event,
+			Player eventPlayer) {
 		Boolean enters = object.directParseOrNull("combat", call);
 		if (enters != null && enters != event.entersCombat()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected entering combat mode " + enters + " but found " + event.entersCombat());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected entering combat mode " + enters + " but found " + event.entersCombat());
 			return false;
 		}
 		return true;

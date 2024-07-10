@@ -34,7 +34,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerItemsDrop extends QuestObjectTypeTimerAction {
 
 	public TypeServerItemsDrop(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.APPLE, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -47,7 +48,8 @@ public class TypeServerItemsDrop extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("position", call, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.directParseAndIfPresentDo("items", call, (List<ItemStack> items) -> {
@@ -62,7 +64,8 @@ public class TypeServerItemsDrop extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.directParseAndIfPresentDo("items", replacer, (List<ItemStack> items) -> {

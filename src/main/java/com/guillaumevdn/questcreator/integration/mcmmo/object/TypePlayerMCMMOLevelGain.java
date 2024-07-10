@@ -40,17 +40,20 @@ public class TypePlayerMCMMOLevelGain extends QuestObjectTypeEventGoalCustom<McM
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, McMMOPlayerLevelUpEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, McMMOPlayerLevelUpEvent event,
+			Player eventPlayer) {
 		SkillType skill = object.directParseOrNull("skill", call);
 		if (skill != null && !skill.equals(event.getSkill())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected skill " + skill.getName() + " but found " + event.getSkill().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected skill " + skill.getName() + " but found " + event.getSkill().getName());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, McMMOPlayerLevelUpEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			McMMOPlayerLevelUpEvent event, Player eventPlayer) {
 		progression.alterDefault((double) event.getLevelsGained());
 	}
 

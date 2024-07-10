@@ -47,7 +47,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 
 	private QuestObjectEvent<T> event;
 
-	public QuestObjectTypeEvent(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event) {
+	public QuestObjectTypeEvent(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions);
 		this.event = event;
 	}
@@ -74,20 +75,21 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 			object.addBoolean("progress_cancel_event", Need.optional(false), TextEditorQC.descriptionQuestObjectProgressCancelEvent);
 			object.addBoolean("progress_chance_fail_cancel_event", Need.optional(false), TextEditorQC.descriptionQuestObjectProgressChanceFailCancelEvent);
 			if (allowProgressConditions()) {
-				object.addBoolean("progress_conditions_fail_cancel_event", Need.optional(false), TextEditorQC.descriptionQuestObjectProgressConditionsFailCancelEvent);
+				object.addBoolean("progress_conditions_fail_cancel_event", Need.optional(false),
+						TextEditorQC.descriptionQuestObjectProgressConditionsFailCancelEvent);
 			}
 		}
 		doFillSettingsElements(object);
-		/*// make it so type-specific elements will be on the next row
-		LowerCaseArrayList previousIds = CollectionUtils.asLowercaseList(object.keys());
-		doFillSettingsElements(object);
-		String firstExtra = CollectionUtils.findNew(previousIds, CollectionUtils.asLowercaseList(object.keys())).stream().findFirst().orElse(null);
-		if (firstExtra != null) {
-			object.getStartRowSlots().add(firstExtra);
-		}*/
+		/*
+		 * // make it so type-specific elements will be on the next row LowerCaseArrayList previousIds =
+		 * CollectionUtils.asLowercaseList(object.keys()); doFillSettingsElements(object); String firstExtra =
+		 * CollectionUtils.findNew(previousIds,
+		 * CollectionUtils.asLowercaseList(object.keys())).stream().findFirst().orElse(null); if (firstExtra != null) {
+		 * object.getStartRowSlots().add(firstExtra); }
+		 */
 	}
 
-	public boolean hasOneCancelEvent(AbstractElementQuestObject object) {  // used to see if we should progress this object synchronously
+	public boolean hasOneCancelEvent(AbstractElementQuestObject object) { // used to see if we should progress this object synchronously
 		if (!event.isCancellable()) {
 			return false;
 		}
@@ -121,7 +123,9 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 			return Pair.of(QuestCallResultObject.INVALID_EVENT_PLAYER, null);
 		}
 		if (!call.getQuest().isPlayer(call.getEventPlayer())) {
-			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> invalid player ; player is " + call.getEventPlayer().getName() + " and quest players are " + call.getQuest().getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList()));
+			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+					() -> ">>>> invalid player ; player is " + call.getEventPlayer().getName() + " and quest players are "
+							+ call.getQuest().getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList()));
 			return Pair.of(QuestCallResultObject.INVALID_PLAYER_QUEST, null);
 		}
 
@@ -161,7 +165,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 
 		// no matching needed items
 		ElementItemsNeeded itemsNeeded = allowItemsNeeded() ? object.getElementAs("items_needed") : null;
-		if (itemsNeeded != null && !itemsNeeded.match(call, call, CollectionUtils.asList(call.getEventPlayer().getUniqueId()), CollectionUtils.asList(call.getEventPlayer()))) {
+		if (itemsNeeded != null
+				&& !itemsNeeded.match(call, call, CollectionUtils.asList(call.getEventPlayer().getUniqueId()), CollectionUtils.asList(call.getEventPlayer()))) {
 			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> no match needed items");
 			return Pair.of(QuestCallResultObject.NO_MATCH_NEEDED_ITEMS, object.directParseOrNull("items_needed_fail_goto", call));
 		}
@@ -176,7 +181,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 				// error goto
 				Goto errorGoto = object.directParseOrNull("progress_conditions_fail_goto", call);
 				// cancel event maybe
-				if (ObjectUtils.instanceOf(call.getEvent(), Cancellable.class) && object.directParseOrElse("progress_conditions_fail_cancel_event", call, false)) {
+				if (ObjectUtils.instanceOf(call.getEvent(), Cancellable.class)
+						&& object.directParseOrElse("progress_conditions_fail_cancel_event", call, false)) {
 					((Cancellable) call.getEvent()).setCancelled(true);
 					return Pair.of(QuestCallResultObject.PROGRESS_CONDITIONS_FAIL_CANCELLED_EVENT, errorGoto);
 				}
@@ -202,7 +208,9 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 
 		// save initial progression if dynamic, to eventually return MATCH_NOT_PROGRESSED_DYNAMIC if no progress was made
 		ElementDynamicProgressionList dynamic = allowDynamicProgression() ? object.getElementAs("dynamic_progression") : null;
-		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance ? progression.toString().hashCode() : Integer.MAX_VALUE;
+		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance
+				? progression.toString().hashCode()
+				: Integer.MAX_VALUE;
 
 		// progress
 		boolean cancelled = false;
@@ -221,14 +229,16 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 				String partId = dyn.getPartId().parse(call).orNull();
 				RWDoublePair part = partId == null ? null : progression.getPart(partId);
 				if (part == null) {
-					QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", did not find a progression part with id " + partId);
+					QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString()
+							+ " in quest " + call.getQuest().getModelId() + ", did not find a progression part with id " + partId);
 				} else {
 					String formulaCurrent = dyn.getCurrent().parse(call).orNull();
 					if (formulaCurrent != null) {
 						try {
 							part.setA(NumberUtils.calculateExpression(formulaCurrent));
 						} catch (CalculationError exception) {
-							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
+							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object "
+									+ call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
 						}
 					}
 					String formulaGoal = dyn.getGoal().parse(call).orNull();
@@ -236,7 +246,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 						try {
 							part.setB(NumberUtils.calculateExpression(formulaGoal));
 						} catch (CalculationError exception) {
-							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
+							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object "
+									+ call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
 						}
 					}
 				}
@@ -263,7 +274,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 			result = cancelled ? QuestCallResultObject.COMPLETED_CANCELLED_EVENT : QuestCallResultObject.COMPLETED;
 		} else if (initialDynamicOrDistanceProgression != Integer.MAX_VALUE) {
 			if (progression.toString().hashCode() == initialDynamicOrDistanceProgression) {
-				result = cancelled ? QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE_CANCELLED_EVENT : QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE;
+				result = cancelled ? QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE_CANCELLED_EVENT
+						: QuestCallResultObject.MATCH_NOT_PROGRESSED_DYNAMIC_OR_DISTANCE;
 			} else {
 				result = cancelled ? QuestCallResultObject.PROGRESSED_DYNAMIC_CANCELLED_EVENT : QuestCallResultObject.PROGRESSED_DYNAMIC;
 			}
@@ -285,7 +297,7 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 		if (position != null && !getPositionNeed().equals(PositionNeed.FORBIDDEN)) {
 			// find location for match
 			Location locationForMatch = null;
-			if (call.getEvent() == null) {  // might be the case if using position_stay
+			if (call.getEvent() == null) { // might be the case if using position_stay
 				Player pl = call.getQuest().getParser();
 				if (pl != null) {
 					locationForMatch = pl.getLocation();
@@ -306,7 +318,8 @@ public abstract class QuestObjectTypeEvent<T extends Event> extends QuestObjectT
 		return eventPlayer == null ? null : eventPlayer.getLocation();
 	}
 
-	protected abstract void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer);
+	protected abstract void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			T event, Player eventPlayer);
 
 	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, T event, Player eventPlayer) {
 		return null;

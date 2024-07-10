@@ -24,7 +24,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerVehicleEnter extends QuestObjectTypeEventGoalCustom<VehicleEnterEvent> {
 
 	public TypePlayerVehicleEnter(String id) {
-		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().VEHICLE_ENTER);
+		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().VEHICLE_ENTER);
 	}
 
 	// ----- elements
@@ -36,10 +37,12 @@ public class TypePlayerVehicleEnter extends QuestObjectTypeEventGoalCustom<Vehic
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, VehicleEnterEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, VehicleEnterEvent event,
+			Player eventPlayer) {
 		VehicleType vehicleType = object.directParseOrNull("vehicle_type", call);
 		if (vehicleType != null && !vehicleType.equals(VehicleType.fromEntity(event.getVehicle()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected vehicle type " + vehicleType + " but found " + VehicleType.fromEntity(event.getVehicle()));
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected vehicle type " + vehicleType + " but found " + VehicleType.fromEntity(event.getVehicle()));
 			return false;
 		}
 		return true;

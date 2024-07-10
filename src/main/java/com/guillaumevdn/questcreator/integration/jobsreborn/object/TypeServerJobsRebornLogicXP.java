@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerJobsRebornLogicXP extends QuestObjectTypeTimerAction {
 
 	public TypeServerJobsRebornLogicXP(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -46,19 +47,21 @@ public class TypeServerJobsRebornLogicXP extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("job", replacer, (Job job) -> {
 			object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 				players.forEach(player -> {
 					JobProgression prog = Jobs.getPlayerManager().getJobsPlayer(player).getJobProgression(job);
-					if (prog == null) {  // "not following job" ? #1705
+					if (prog == null) { // "not following job" ? #1705
 						return;
 					}
 					double current = prog.getExperience();
 					String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 					try {
 						double newValue = NumberUtils.round(NumberUtils.calculateExpression(parsedFormula), 3);
-						WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+						WorkerQC.inst().logSpam(fromQuest, null, null,
+								() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 						prog.setExperience(newValue > 0d ? newValue : 0d);
 					} catch (CalculationError exception) {
 						QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());

@@ -41,7 +41,8 @@ public class ConditionTypePermissionOnline extends ConditionType {
 				}
 			}
 			int remainingF = remaining;
-			WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting at least " + goal + " players with permission " + permission.getName() + ", " + remainingF + " remaining");
+			WorkerQC.inst().logSpam(fromQuest, null, player,
+					() -> ">>>> expecting at least " + goal + " players with permission " + permission.getName() + ", " + remainingF + " remaining");
 			return remaining <= 0;
 		}).orElse(false);
 	}

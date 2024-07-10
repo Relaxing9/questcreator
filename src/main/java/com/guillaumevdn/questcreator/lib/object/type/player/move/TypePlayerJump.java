@@ -3,7 +3,6 @@ package com.guillaumevdn.questcreator.lib.object.type.player.move;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import com.guillaumevdn.gcore.lib.compatibility.Version;
 import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
@@ -23,7 +22,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerJump extends QuestObjectTypeEventGoalCustom<PlayerMoveEvent> {
 
 	public TypePlayerJump(String id) {
-		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_MOVE);
+		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_MOVE);
 	}
 
 	// ----- call
@@ -31,7 +31,8 @@ public class TypePlayerJump extends QuestObjectTypeEventGoalCustom<PlayerMoveEve
 	private static final double PER_BOOST_HEIGHT = BASE_HEIGHT / 2d;
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event,
+			Player eventPlayer) {
 		if (eventPlayer.isOnGround() || eventPlayer.isFlying() || (Version.ATLEAST_1_9 && eventPlayer.isGliding())) {
 			return false;
 		}
@@ -49,7 +50,8 @@ public class TypePlayerJump extends QuestObjectTypeEventGoalCustom<PlayerMoveEve
 					}
 				}
 			}
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) {
+		}
 
 		// done
 		return true;

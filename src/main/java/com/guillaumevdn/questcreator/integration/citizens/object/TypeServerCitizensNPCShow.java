@@ -29,7 +29,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypeServerCitizensNPCShow extends QuestObjectTypeTimerAction {
 
 	public TypeServerCitizensNPCShow(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -41,7 +42,8 @@ public class TypeServerCitizensNPCShow extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("npc", replacer, (NPC npc) -> {
 			if (!npc.isSpawned() && PluginUtils.isPluginEnabled("Citizens") && npc.getStoredLocation() != null) {
 				npc.spawn(npc.getStoredLocation(), SpawnReason.PLUGIN);

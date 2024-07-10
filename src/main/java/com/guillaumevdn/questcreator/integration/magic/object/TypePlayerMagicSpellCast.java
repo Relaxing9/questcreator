@@ -45,17 +45,20 @@ public class TypePlayerMagicSpellCast extends QuestObjectTypeEventGoalCustom<Cas
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, CastEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, CastEvent event,
+			Player eventPlayer) {
 
 		final SpellTemplate spell = object.directParseOrNull("spell", call);
 		if (spell != null && !spell.getKey().equals(event.getSpell().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected spell " + spell.getKey() + " but found " + event.getSpell().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected spell " + spell.getKey() + " but found " + event.getSpell().getKey());
 			return false;
 		}
 
 		final List<SpellTemplate> spells = object.parseElementAsList("spells", SpellTemplate.class, call).orNull();
 		if (spells != null && !spells.stream().anyMatch(s -> s.getKey().equals(event.getSpell().getKey()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of spells " + spells.stream().map(s -> s.getKey()).collect(Collectors.toList()) + " but found " + event.getSpell().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of spells "
+					+ spells.stream().map(s -> s.getKey()).collect(Collectors.toList()) + " but found " + event.getSpell().getKey());
 			return false;
 		}
 

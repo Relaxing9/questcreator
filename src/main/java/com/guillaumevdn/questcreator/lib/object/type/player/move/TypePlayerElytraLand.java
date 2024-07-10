@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerElytraLand extends QuestObjectTypeEventGoalCustom<EntityToggleGlideEvent> {
 
 	public TypePlayerElytraLand(String id) {
-		super(id, CommonMats.ELYTRA, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_TOGGLE_GLIDE);
+		super(id, CommonMats.ELYTRA, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_TOGGLE_GLIDE);
 	}
 
 	// ----- elements
@@ -31,7 +32,8 @@ public class TypePlayerElytraLand extends QuestObjectTypeEventGoalCustom<EntityT
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityToggleGlideEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityToggleGlideEvent event,
+			Player eventPlayer) {
 		return !event.isGliding() && !eventPlayer.isFlying() && eventPlayer.isOnGround();
 	}
 

@@ -37,7 +37,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypeServerCitizensNPCNavigate extends QuestObjectTypeTimerAction {
 
 	public TypeServerCitizensNPCNavigate(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC, ConfigQC.questTimerSyncTaskTicks);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC, ConfigQC.questTimerSyncTaskTicks);
 	}
 
 	// ----- elements
@@ -48,7 +49,8 @@ public class TypeServerCitizensNPCNavigate extends QuestObjectTypeTimerAction {
 		object.addBoolean("wait_for_completion", Need.optional(true), TextEditorQC.descriptionIntegrationCitizensNavigateWaitForCompletion);
 		object.addDouble("wait_for_player_radius", Need.optional(20d), 0d, TextEditorQC.descriptionIntegrationCitizensNavigateWaitForPlayerRadius);
 		object.addNotify("wait_for_player_notify", Need.optional(), TextEditorQC.descriptionIntegrationCitizensNavigateWaitForPlayerNotify);
-		object.addDuration("wait_for_player_notify_delay", Need.optional(), null, null, TextEditorQC.descriptionIntegrationCitizensNavigateWaitForPlayerNotifyDelay);
+		object.addDuration("wait_for_player_notify_delay", Need.optional(), null, null,
+				TextEditorQC.descriptionIntegrationCitizensNavigateWaitForPlayerNotifyDelay);
 	}
 
 	// ----- call
@@ -56,7 +58,8 @@ public class TypeServerCitizensNPCNavigate extends QuestObjectTypeTimerAction {
 	public RWWeakHashMap<MoveToGoal, Object> notWaiting = new RWWeakHashMap<>(5, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		// is started
 		NavigatingCitizensNPC active = waitingForCompletion.get(progression);
 		if (active != null) {
@@ -74,7 +77,8 @@ public class TypeServerCitizensNPCNavigate extends QuestObjectTypeTimerAction {
 			return;
 		}
 		// attempt start
-		active = new NavigatingCitizensNPC(npc, position, object.directParseOrElse("wait_for_player_radius", call, 0d), object.getElementAs("wait_for_player_notify"), object.directParseOrElse("wait_for_player_notify_delay", call, null));
+		active = new NavigatingCitizensNPC(npc, position, object.directParseOrElse("wait_for_player_radius", call, 0d),
+				object.getElementAs("wait_for_player_notify"), object.directParseOrElse("wait_for_player_notify_delay", call, null));
 		if (!active.attemptStart(playersOnline, call)) {
 			progression.completeDefault();
 			WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> couldn't start navigation");
@@ -90,7 +94,8 @@ public class TypeServerCitizensNPCNavigate extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.directParseAndIfPresentDo("npc", replacer, (NPC npc) -> {

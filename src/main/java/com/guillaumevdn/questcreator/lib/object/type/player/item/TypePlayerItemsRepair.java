@@ -19,7 +19,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerItemsRepair extends AbstractTypePlayerItems<PlayerRepairItemEvent> {
 
 	public TypePlayerItemsRepair(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_REPAIR_ITEM, false, "getRepairedItem");
+		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_REPAIR_ITEM, false, "getRepairedItem");
 	}
 
 	// ----- call

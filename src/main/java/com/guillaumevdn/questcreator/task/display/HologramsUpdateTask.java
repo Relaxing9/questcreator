@@ -41,7 +41,8 @@ public class HologramsUpdateTask implements ThrowableRunnable {
 							placeholder = placeholder.toLowerCase();
 							// status count
 							if (placeholder.startsWith("{status_count:")) {
-								QuestStatus questStatus = ObjectUtils.safeValueOf(placeholder.substring("{status_count:".length(), placeholder.length() - 1).toUpperCase(), QuestStatus.class);
+								QuestStatus questStatus = ObjectUtils.safeValueOf(
+										placeholder.substring("{status_count:".length(), placeholder.length() - 1).toUpperCase(), QuestStatus.class);
 								if (questStatus != null) {
 									int count = status.countStatus(questStatus);
 									if (count > 0) {
@@ -52,13 +53,17 @@ public class HologramsUpdateTask implements ThrowableRunnable {
 							}
 							// status list
 							if (placeholder.startsWith("{status_list:")) {
-								QuestStatus questStatus = ObjectUtils.safeValueOf(placeholder.substring("{status_list:".length(), placeholder.length() - 1).toUpperCase(), QuestStatus.class);
+								QuestStatus questStatus = ObjectUtils.safeValueOf(
+										placeholder.substring("{status_list:".length(), placeholder.length() - 1).toUpperCase(), QuestStatus.class);
 								if (questStatus != null) {
 									List<ElementModel> statusModels = status.getModelsWithStatus(questStatus);
 									if (!statusModels.isEmpty()) {
 										return TextQC.integrationHolographicDisplaysActivatorHologramStatusList
-												.replace("{list}", () -> StringUtils.toTextString(TextQC.integrationHolographicDisplaysActivatorHologramStatusListSeparator.parseLine(),
-														statusModels.stream().map(model -> model.getDisplayName().parse(replacer).orElse(model.getId()))))
+												.replace("{list}",
+														() -> StringUtils.toTextString(
+																TextQC.integrationHolographicDisplaysActivatorHologramStatusListSeparator.parseLine(),
+																statusModels.stream()
+																		.map(model -> model.getDisplayName().parse(replacer).orElse(model.getId()))))
 												.parseLine();
 									}
 								}
@@ -68,7 +73,8 @@ public class HologramsUpdateTask implements ThrowableRunnable {
 							return null;
 						});
 						// create hologram at each location
-						locations.values().forEach(location -> hologram.create(location, CollectionUtils.asList(player), replacer, ConfigQC.hologramsRecalculateTicks));
+						locations.values()
+								.forEach(location -> hologram.create(location, CollectionUtils.asList(player), replacer, ConfigQC.hologramsRecalculateTicks));
 					}
 				});
 			}

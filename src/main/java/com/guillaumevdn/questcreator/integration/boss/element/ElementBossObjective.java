@@ -32,7 +32,8 @@ public class ElementBossObjective extends ContainerElement {
 
 	public ElementBossObjective(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
-		initialProgression = !allowInitialProgression ? null : addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
+		initialProgression = !allowInitialProgression ? null
+				: addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
 	}
 
 	// ----- get
@@ -61,7 +62,8 @@ public class ElementBossObjective extends ContainerElement {
 	public Entity spawn(Location location, Replacer replacer) {
 		Boss type = CollectionUtils.random(getBosses().parse(replacer).orEmptyList());
 		if (type != null) {
-			String command = "boss spawn " + location.getWorld().getName() + " " + location.getX() + " " + location.getY() + " " + location.getZ() + " " + type.getName();
+			String command = "boss spawn " + location.getWorld().getName() + " " + location.getX() + " " + location.getY() + " " + location.getZ() + " "
+					+ type.getName();
 			QuestCreator.inst().getMainLogger().info("Spawning boss : '" + command + "'");
 			try {
 				Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
@@ -81,7 +83,8 @@ public class ElementBossObjective extends ContainerElement {
 	@Override
 	public List<String> editorCurrentValue() {
 		List<String> names = bosses.parseGeneric().orEmptyList().stream().map(Boss::getName).collect(Collectors.toList());
-		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + (names.isEmpty() ? "/" : StringUtils.toTextString(", ", names)));
+		return CollectionUtils
+				.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + (names.isEmpty() ? "/" : StringUtils.toTextString(", ", names)));
 	}
 
 }

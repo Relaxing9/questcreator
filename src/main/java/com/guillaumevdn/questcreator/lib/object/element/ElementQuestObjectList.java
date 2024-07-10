@@ -40,7 +40,7 @@ import com.guillaumevdn.questcreator.lib.serialization.SerializerQC;
  */
 public class ElementQuestObjectList extends AbstractMapElement<String, QuestObjectNode> {
 
-	private final boolean allowCompactNestedWrite;  // for instance, rewards objects, don't care about their IDs
+	private final boolean allowCompactNestedWrite; // for instance, rewards objects, don't care about their IDs
 
 	public ElementQuestObjectList(boolean allowCompactNestedWrite, Element parent, String id, Need need, Text editorDescription) {
 		super(String.class, parent, id, need, editorDescription);
@@ -113,21 +113,24 @@ public class ElementQuestObjectList extends AbstractMapElement<String, QuestObje
 
 	@Override
 	protected void doWrite() throws Throwable {
-		final boolean existed = readContains(); //getSuperElement().getConfiguration().getBackingYML().getSectionNode(getConfigurationPath()) != null;  // do not override existing section types ; make it a compact nested map only if it wasn't written before
+		final boolean existed = readContains(); // getSuperElement().getConfiguration().getBackingYML().getSectionNode(getConfigurationPath()) != null; // do
+												// not override existing section types ; make it a compact nested map only if it wasn't written before
 
 		getSuperElement().getConfiguration().write(getConfigurationPath(), null);
 		if (!isEmpty()) {
 			SectionNode node = null;
-			if (!existed && allowCompactNestedWrite) {  
+			if (!existed && allowCompactNestedWrite) {
 				node = getSuperElement().getConfiguration().getBackingYML().mkdirs(getConfigurationPath(), SectionNodeType.COMPACT_NESTED_MAP);
-				node.setSingleValue("_____TO_BE_REMOVED_____", "value", null);  // when we call element.write() below, it sets the path to null ; thus, it clears the parent section, anihilating our hopes that it'll be a compact nested map
+				node.setSingleValue("_____TO_BE_REMOVED_____", "value", null); // when we call element.write() below, it sets the path to null ; thus, it clears
+																				// the parent section, anihilating our hopes that it'll be a compact nested map
 			}
 			for (QuestObjectNode element : values()) {
 				element.getActualValue().write();
 				if (element.getType().equals(NodeType.GLOBAL)) {
 					Goto localGoto = element.getLocalGoto().parseGeneric().orNull();
 					if (element.getLocalGoto().getRawValue() != null) {
-						getSuperElement().getConfiguration().write(getConfigurationPath() + "." + element.getKey(), "global@" + element.getGlobalId() + " goto: " + SerializerQC.GOTO.serialize(localGoto));
+						getSuperElement().getConfiguration().write(getConfigurationPath() + "." + element.getKey(),
+								"global@" + element.getGlobalId() + " goto: " + SerializerQC.GOTO.serialize(localGoto));
 					} else {
 						getSuperElement().getConfiguration().write(getConfigurationPath() + "." + element.getKey(), "global@" + element.getGlobalId());
 					}
@@ -158,12 +161,16 @@ public class ElementQuestObjectList extends AbstractMapElement<String, QuestObje
 		if (isEmpty()) {
 			return null;
 		}
-		return values().stream().map(object -> TextEditorGeneric.elementListElement.replace("{element}", () -> object.getId() + " : " + object.getActualValue().getType().getId()).parseLine()).collect(Collectors.toList());
+		return values().stream()
+				.map(object -> TextEditorGeneric.elementListElement
+						.replace("{element}", () -> object.getId() + " : " + object.getActualValue().getType().getId()).parseLine())
+				.collect(Collectors.toList());
 	}
 
 	@Override
 	public EditorGUI editorGUI(ClickCall fromCall) {
 		EditorGUI editor = new EditorGUI(this, fromCall) {
+
 			@Override
 			protected boolean doFill() {
 				// values
@@ -178,7 +185,8 @@ public class ElementQuestObjectList extends AbstractMapElement<String, QuestObje
 					lore.addAll(TextEditorGeneric.controlDelete.parseLines());
 					if (node.getType().equals(NodeType.GLOBAL)) {
 						Goto localGoto = node.getLocalGoto().parseGeneric().orNull();
-						lore.addAll(TextEditorQC.elementGlobalObject.replace("{goto}", () -> localGoto == null ? "/" : SerializerQC.GOTO.serialize(localGoto)).parseLines());
+						lore.addAll(TextEditorQC.elementGlobalObject.replace("{goto}", () -> localGoto == null ? "/" : SerializerQC.GOTO.serialize(localGoto))
+								.parseLines());
 					}
 					meta.setLore(lore);
 					icon.setItemMeta(meta);
@@ -193,21 +201,22 @@ public class ElementQuestObjectList extends AbstractMapElement<String, QuestObje
 						// right-click : edit local goto
 						else if (call.getType().equals(ClickType.SHIFT_RIGHT)) {
 							if (node.getType().equals(NodeType.GLOBAL)) {
-								WorkerGCore.inst().awaitChatWithSuggestedValue(call.getClicker(), TextEditorGeneric.messageElementBasicEditSuggestCurrent, node.getLocalGoto().getRawValueLine(0), value -> {
-									if (StringUtils.hasPlaceholders(value)) {
-										node.getLocalGoto().setValue(CollectionUtils.asList(value));
-										call.getGUI().setRegularItem(buildEditorItem(call.getPageIndex(), call.getSlot()));
-										getSuperElement().onEditorChange(ElementQuestObjectList.this);
-									} else {
-										Goto parsed = SerializerQC.GOTO.deserialize(value);
-										if (parsed != null) {
-											node.getLocalGoto().setValue(CollectionUtils.asList(value));
-											call.getGUI().setRegularItem(buildEditorItem(call.getPageIndex(), call.getSlot()));
-											getSuperElement().onEditorChange(ElementQuestObjectList.this);
-										}
-										call.reopenGUI();
-									}
-								}, () -> call.reopenGUI());
+								WorkerGCore.inst().awaitChatWithSuggestedValue(call.getClicker(), TextEditorGeneric.messageElementBasicEditSuggestCurrent,
+										node.getLocalGoto().getRawValueLine(0), value -> {
+											if (StringUtils.hasPlaceholders(value)) {
+												node.getLocalGoto().setValue(CollectionUtils.asList(value));
+												call.getGUI().setRegularItem(buildEditorItem(call.getPageIndex(), call.getSlot()));
+												getSuperElement().onEditorChange(ElementQuestObjectList.this);
+											} else {
+												Goto parsed = SerializerQC.GOTO.deserialize(value);
+												if (parsed != null) {
+													node.getLocalGoto().setValue(CollectionUtils.asList(value));
+													call.getGUI().setRegularItem(buildEditorItem(call.getPageIndex(), call.getSlot()));
+													getSuperElement().onEditorChange(ElementQuestObjectList.this);
+												}
+												call.reopenGUI();
+											}
+										}, () -> call.reopenGUI());
 							}
 						}
 						// other
@@ -217,50 +226,55 @@ public class ElementQuestObjectList extends AbstractMapElement<String, QuestObje
 					}));
 				}
 				// create items
-				setPersistentItem(new GUIItem("new_global_element", 51, ItemUtils.createItem(CommonMats.BLAZE_ROD, TextEditorGeneric.controlAddGlobalElementName.parseLine(), null), call -> {
-					// left-click : create
-					if (call.getType().equals(ClickType.LEFT)) {
-						LinkedHashMap<String, Mat> remaining = new LinkedHashMap<>();
-						ConfigQC.globalQuestObjects.getIcons().entrySet().stream().sorted((a, b) -> a.getValue().compareTo(b.getValue())).forEach(entry -> {
-							if (!keys().contains(entry.getKey())) {
-								remaining.put(entry.getKey(), entry.getValue());
+				setPersistentItem(new GUIItem("new_global_element", 51,
+						ItemUtils.createItem(CommonMats.BLAZE_ROD, TextEditorGeneric.controlAddGlobalElementName.parseLine(), null), call -> {
+							// left-click : create
+							if (call.getType().equals(ClickType.LEFT)) {
+								LinkedHashMap<String, Mat> remaining = new LinkedHashMap<>();
+								ConfigQC.globalQuestObjects.getIcons().entrySet().stream().sorted((a, b) -> a.getValue().compareTo(b.getValue()))
+										.forEach(entry -> {
+											if (!keys().contains(entry.getKey())) {
+												remaining.put(entry.getKey(), entry.getValue());
+											}
+										});
+								EnumSelectorGUI.openSelector(call.getClicker(), false, getKeySerializer(), () -> remaining, key -> {
+									add(key, key, new ElementGoto(ElementQuestObjectList.this /* need a parent for the super element */, "goto",
+											Need.optional(), null));
+									getSuperElement().onEditorChange(ElementQuestObjectList.this);
+									// reopen GUI (that refreshes it since it's an editor GUI)
+									call.reopenGUI();
+								}, () -> call.reopenGUI());
 							}
-						});
-						EnumSelectorGUI.openSelector(call.getClicker(), false, getKeySerializer(), () -> remaining, key -> {
-							add(key, key, new ElementGoto(ElementQuestObjectList.this /* need a parent for the super element */, "goto", Need.optional(), null));
-							getSuperElement().onEditorChange(ElementQuestObjectList.this);
-							// reopen GUI (that refreshes it since it's an editor GUI)
-							call.reopenGUI();
-						}, () -> call.reopenGUI());
-					}
-				}));
-				setPersistentItem(new GUIItem("new_element", 50, ItemUtils.createItem(CommonMats.BLAZE_ROD, TextEditorGeneric.controlAddElementName.parseLine(), TextEditorGeneric.controlAddElementWithQuick.parseLines()), call -> {
-					// left-click : quickly create with a generated id
-					if (call.getType().equals(ClickType.LEFT)) {
-						// generate numeric id
-						int i = 0;
-						String key;
-						do {
-							key = StringUtils.alphabeticCountFor(++i);
-						} while (getElement(key).isPresent());
-						// create element
-						createAndAddLocalElement(key);
-						getSuperElement().onEditorChange(ElementQuestObjectList.this);
-						// reopen GUI (that refreshes it since it's an editor GUI)
-						call.reopenGUI();
-					}
-					// right-click : manually enter id
-					else if (call.getType().equals(ClickType.RIGHT)) {
-						editorAskKeyAndCreateAndAddLocalElement(call, (elementId, element) -> {
-							getSuperElement().onEditorChange(ElementQuestObjectList.this);
-							// reopen GUI (that refreshes it since it's an editor GUI)
-							call.reopenGUI();
-						}, () -> call.reopenGUI());
-					}
-				}));
+						}));
+				setPersistentItem(new GUIItem("new_element", 50, ItemUtils.createItem(CommonMats.BLAZE_ROD, TextEditorGeneric.controlAddElementName.parseLine(),
+						TextEditorGeneric.controlAddElementWithQuick.parseLines()), call -> {
+							// left-click : quickly create with a generated id
+							if (call.getType().equals(ClickType.LEFT)) {
+								// generate numeric id
+								int i = 0;
+								String key;
+								do {
+									key = StringUtils.alphabeticCountFor(++i);
+								} while (getElement(key).isPresent());
+								// create element
+								createAndAddLocalElement(key);
+								getSuperElement().onEditorChange(ElementQuestObjectList.this);
+								// reopen GUI (that refreshes it since it's an editor GUI)
+								call.reopenGUI();
+							}
+							// right-click : manually enter id
+							else if (call.getType().equals(ClickType.RIGHT)) {
+								editorAskKeyAndCreateAndAddLocalElement(call, (elementId, element) -> {
+									getSuperElement().onEditorChange(ElementQuestObjectList.this);
+									// reopen GUI (that refreshes it since it's an editor GUI)
+									call.reopenGUI();
+								}, () -> call.reopenGUI());
+							}
+						}));
 				// done
 				return super.doFill();
 			}
+
 		};
 		return editor;
 	}

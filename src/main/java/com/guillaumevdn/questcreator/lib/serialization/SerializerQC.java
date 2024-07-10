@@ -42,17 +42,23 @@ public final class SerializerQC {
 	public static final Serializer<ElementActivator> ACTIVATOR = Serializer.ofContainer(ElementActivator.class, () -> ConfigQC.activators);
 	public static final Serializer<ElementGroup> GROUP = Serializer.ofContainer(ElementGroup.class, () -> ConfigQC.groups);
 	public static final Serializer<ElementGUIQC> GUI = Serializer.ofContainer(ElementGUIQC.class, () -> ConfigQC.guis);
-	public static final Serializer<PointsCategory> POINTS_CATEGORY = Serializer.of(PointsCategory.class, value -> value.getId(), string -> ConfigQC.pointsCategories.get(string));
+	public static final Serializer<PointsCategory> POINTS_CATEGORY = Serializer.of(PointsCategory.class, value -> value.getId(),
+			string -> ConfigQC.pointsCategories.get(string));
 
 	// ----- data
-	public static final Serializer<QuestPathObject> QUEST_PATH_OBJECT = Serializer.of(QuestPathObject.class, value -> value.toString(), string -> QuestPathObject.fromString(string));
+	public static final Serializer<QuestPathObject> QUEST_PATH_OBJECT = Serializer.of(QuestPathObject.class, value -> value.toString(),
+			string -> QuestPathObject.fromString(string));
 
 	// ----- linear
-	public static final LinearSerializer<ActorRestrictionType, ActorRestriction> ACTOR_RESTRICTION = Serializer.ofLinear(Serializer.ofEnum(ActorRestrictionType.class), ActorRestriction.class, (type, params) -> new ActorRestriction(type, params));
-	public static final LinearSerializer<GotoType, Goto> GOTO = Serializer.ofLinear(Serializer.ofEnum(GotoType.class), Goto.class, (type, params) -> new Goto(type, params));
-	public static final LinearSerializer<ServerActionType, ServerAction> SERVER_ACTION = Serializer.ofLinear(Serializer.ofEnum(ServerActionType.class), ServerAction.class, (type, params) -> new ServerAction(type, params));
+	public static final LinearSerializer<ActorRestrictionType, ActorRestriction> ACTOR_RESTRICTION = Serializer
+			.ofLinear(Serializer.ofEnum(ActorRestrictionType.class), ActorRestriction.class, (type, params) -> new ActorRestriction(type, params));
+	public static final LinearSerializer<GotoType, Goto> GOTO = Serializer.ofLinear(Serializer.ofEnum(GotoType.class), Goto.class,
+			(type, params) -> new Goto(type, params));
+	public static final LinearSerializer<ServerActionType, ServerAction> SERVER_ACTION = Serializer.ofLinear(Serializer.ofEnum(ServerActionType.class),
+			ServerAction.class, (type, params) -> new ServerAction(type, params));
 
 	// ----- init
-	public static void init() {}
+	public static void init() {
+	}
 
 }

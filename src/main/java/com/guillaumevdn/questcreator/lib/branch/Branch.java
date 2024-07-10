@@ -47,10 +47,13 @@ public final class Branch implements Cloneable {
 	private final RWLowerCaseHashMap<UUID> randomPlayerCache;
 
 	public Branch(String branchId, UUID individual) {
-		this(branchId, null, individual, false, -1, -1, System.currentTimeMillis(), new RWLowerCaseLinkedHashMap<>(5, 1f), new RWLowerCaseHashMap<>(5, 1f), new RWLowerCaseHashMap<>(5, 1f));
+		this(branchId, null, individual, false, -1, -1, System.currentTimeMillis(), new RWLowerCaseLinkedHashMap<>(5, 1f), new RWLowerCaseHashMap<>(5, 1f),
+				new RWLowerCaseHashMap<>(5, 1f));
 	}
 
-	public Branch(String branchId, String objectId, UUID individual, boolean hideChat, int waitTicks, int timeLimitTicks, long lastObjectProgression, RWLowerCaseLinkedHashMap<DivergenceState> divergeChoices, RWLowerCaseHashMap<ObjectProgression> objectProgression, RWLowerCaseHashMap<UUID> randomPlayerCache) {
+	public Branch(String branchId, String objectId, UUID individual, boolean hideChat, int waitTicks, int timeLimitTicks, long lastObjectProgression,
+			RWLowerCaseLinkedHashMap<DivergenceState> divergeChoices, RWLowerCaseHashMap<ObjectProgression> objectProgression,
+			RWLowerCaseHashMap<UUID> randomPlayerCache) {
 		this.branchId = branchId;
 		this.objectId = AtomicRef.of(objectId);
 		this.individual = individual;
@@ -87,7 +90,8 @@ public final class Branch implements Cloneable {
 		if (delegate != null) {
 			// is delegate but shouldn't be in a functional quest
 			if (delegate != null && quest instanceof FunctionalQuest) {
-				QuestCreator.inst().getMainLogger().error("object of type " + mainObject.getType() + " isn't allowed in functional quests but is present in model " + quest.getModelId());
+				QuestCreator.inst().getMainLogger()
+						.error("object of type " + mainObject.getType() + " isn't allowed in functional quests but is present in model " + quest.getModelId());
 				quest.removeBranch(this);
 				return null;
 			}
@@ -204,7 +208,8 @@ public final class Branch implements Cloneable {
 		Branch clone = new Branch(branchId, individual);
 		clone.objectId.set(objectId.get());
 		clone.waitTicks.set(waitTicks.get());
-		clone.timeLimitTicks.set(timeLimitTicks.get());;
+		clone.timeLimitTicks.set(timeLimitTicks.get());
+		;
 		clone.divergeChoices.putAll(divergeChoices);
 		objectProgression.forEach((id, prog) -> clone.objectProgression.put(id, prog.clone()));
 		randomPlayerCache.forEach((id, uuid) -> clone.randomPlayerCache.put(id, uuid));

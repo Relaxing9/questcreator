@@ -19,18 +19,19 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerItemsConsume extends AbstractTypePlayerItems<PlayerItemConsumeEvent> {
 
 	public TypePlayerItemsConsume(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_ITEM_CONSUME, true, "getItem");
+		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_ITEM_CONSUME, true, "getItem");
 	}
 
 	// ----- call
 	@Override
 	protected Integer forceAmount(PlayerItemConsumeEvent event) {
-		return 1;  // we can only consume one item at the same time
+		return 1; // we can only consume one item at the same time
 	}
 
 	@Override
 	protected void takeItemLater(ItemStack item, int amount, PlayerItemConsumeEvent event, Player eventPlayer) {
-		if (event.isCancelled()) {  // if not consumed, take it
+		if (event.isCancelled()) { // if not consumed, take it
 			ItemUtils.take(eventPlayer, item, amount, ItemCheck.ExactSame, true);
 		}
 	}

@@ -58,71 +58,67 @@ public class RankingGUIInstance extends ActiveExtraElementGUI {
 		WrapperInteger pageWrapper = WrapperInteger.of(0);
 		WrapperInteger slotWrapper = WrapperInteger.of(-1);
 
-		List<Integer> takenSlots = getElement().getContents().stream()
-				.filter(item -> item.getPersistent().parse(getReplacer()).orElse(false))
-				.flatMap(item -> item.parseLocations(getReplacer()).stream().map(loc -> loc.getB()))
-				.collect(Collectors.toList());
-		List<Integer> freeSlots = NumberUtils.rangeStream(0, getType().getRegularItemSlotsEnd())
-				.filter(slot -> !takenSlots.contains(slot))
-				.sorted()
+		List<Integer> takenSlots = getElement().getContents().stream().filter(item -> item.getPersistent().parse(getReplacer()).orElse(false))
+				.flatMap(item -> item.parseLocations(getReplacer()).stream().map(loc -> loc.getB())).collect(Collectors.toList());
+		List<Integer> freeSlots = NumberUtils.rangeStream(0, getType().getRegularItemSlotsEnd()).filter(slot -> !takenSlots.contains(slot)).sorted()
 				.collect(Collectors.toList());
 
 		if (!freeSlots.isEmpty()) {
-			stats.entrySet().stream()
-			.map(entry -> Pair.of(Bukkit.getOfflinePlayer(entry.getKey()), entry.getValue()))
-			.filter(pair -> pair.getA() != null && pair.getB() > 0d)
-			.sorted((a, b) -> -a.getB().compareTo(b.getB()))
-			.collect(Collectors.toList())
-			.forEach(pair -> {
-				int rank = rankWrapper.alter(1);
+			stats.entrySet().stream().map(entry -> Pair.of(Bukkit.getOfflinePlayer(entry.getKey()), entry.getValue()))
+					.filter(pair -> pair.getA() != null && pair.getB() > 0d).sorted((a, b) -> -a.getB().compareTo(b.getB())).collect(Collectors.toList())
+					.forEach(pair -> {
+						int rank = rankWrapper.alter(1);
 
-				// calculate position
-				for (;;) {
-					slotWrapper.alter(1);
+						// calculate position
+						for (;;) {
+							slotWrapper.alter(1);
 
-					if (slotWrapper.get() > 44) {
-						slotWrapper.set(0);
-						pageWrapper.alter(1);
-						break;
-					}
-
-					if (freeSlots.contains(slotWrapper.get())) {
-						break;
-					}
-				}
-
-				int page = pageWrapper.get();
-				int slot = slotWrapper.get();
-
-				// build name/lore
-				Replacer replacer = Replacer
-						.of("{points}", () -> pair.getB())
-						.with("{plural}", () -> StringUtils.pluralize((int) Math.floor(pair.getB())))
-						.with("{player}", () -> pair.getA().getName() == null ? "Some dude" : pair.getA().getName())
-						.with("{rank}", () -> rank)
-						.with("{category}", () -> category.getName())
-						;
-
-				String name = ConfigQC.guiRanking.getItemRankedName().directParseOrNull(replacer);
-				List<String> lore = ConfigQC.guiRanking.getItemRankedLore().directParseOrNull(replacer);
-				Set<String> placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedName().parseGeneric().orNull()), StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedLore().parseGeneric().orNull()));
-
-				// build player head
-				more.add(new ItemHolder("player_" + pair.getA().getUniqueId()) {
-					@Override
-					public ActiveItemHolder newActive(ActiveGUI instance) {
-						return new ActiveItemHolder(instance, this) {
-							@Override
-							protected void buildItems(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
-								WorkerGCore.inst().buildPlayerHead(pair.getA(), name, lore, headItem -> {
-									GUIItem item = new GUIItem(getId(), CollectionUtils.asList(IntegerPair.of(page, slot)), headItem);
-									callback.accept(CollectionUtils.asList(item), placeholders, null);
-								});
+							if (slotWrapper.get() > 44) {
+								slotWrapper.set(0);
+								pageWrapper.alter(1);
+								break;
 							}
-						};
-					}
-				});
-			});
+
+							if (freeSlots.contains(slotWrapper.get())) {
+								break;
+							}
+						}
+
+						int page = pageWrapper.get();
+						int slot = slotWrapper.get();
+
+						// build name/lore
+						Replacer replacer = Replacer.of("{points}", () -> pair.getB())
+								.with("{plural}", () -> StringUtils.pluralize((int) Math.floor(pair.getB())))
+								.with("{player}", () -> pair.getA().getName() == null ? "Some dude" : pair.getA().getName()).with("{rank}", () -> rank)
+								.with("{category}", () -> category.getName());
+
+						String name = ConfigQC.guiRanking.getItemRankedName().directParseOrNull(replacer);
+						List<String> lore = ConfigQC.guiRanking.getItemRankedLore().directParseOrNull(replacer);
+						Set<String> placeholders = CollectionUtils.asSetMultiple(String.class,
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedName().parseGeneric().orNull()),
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedLore().parseGeneric().orNull()));
+
+						// build player head
+						more.add(new ItemHolder("player_" + pair.getA().getUniqueId()) {
+
+							@Override
+							public ActiveItemHolder newActive(ActiveGUI instance) {
+								return new ActiveItemHolder(instance, this) {
+
+									@Override
+									protected void buildItems(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
+										WorkerGCore.inst().buildPlayerHead(pair.getA(), name, lore, headItem -> {
+											GUIItem item = new GUIItem(getId(), CollectionUtils.asList(IntegerPair.of(page, slot)), headItem);
+											callback.accept(CollectionUtils.asList(item), placeholders, null);
+										});
+									}
+
+								};
+							}
+
+						});
+					});
 		}
 
 		return more;

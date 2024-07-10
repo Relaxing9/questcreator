@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 
 	public TypeServerItemsGive(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.APPLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -47,7 +48,8 @@ public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("items", call, (List<ItemStack> items) -> {
 			Integer count = object.directParseOrElse("count", call, null);
 			Boolean linkToQuest = object.directParseOrElse("link_to_quest", call, false);
@@ -57,7 +59,8 @@ public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("items", replacer, (List<ItemStack> items) -> {
 			Integer count = object.directParseOrElse("count", replacer, null);
 			give(players, items, count, null, null);
@@ -67,7 +70,8 @@ public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 	private void give(List<Player> players, List<ItemStack> items, Integer count, AbstractQuest questLink, Replacer replacer) {
 		if (count == null || count == items.size()) {
 			players.forEach(player -> {
-				items.forEach(item -> ItemUtils.give(player, QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)), false));
+				items.forEach(item -> ItemUtils.give(player,
+						QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)), false));
 				player.updateInventory();
 			});
 		} else if (count != null && count < items.size()) {
@@ -76,7 +80,8 @@ public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 				int c = count + 1;
 				while (!plItems.isEmpty() && --c > 0) {
 					ItemStack item = plItems.remove(NumberUtils.random(0, plItems.size() - 1));
-					ItemUtils.give(player, QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)), false);
+					ItemUtils.give(player, QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)),
+							false);
 				}
 				player.updateInventory();
 			});
@@ -85,7 +90,8 @@ public class TypeServerItemsGive extends QuestObjectTypeTimerAction {
 				int c = count + 1;
 				while (--c > 0) {
 					ItemStack item = CollectionUtils.random(items);
-					ItemUtils.give(player, QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)), false);
+					ItemUtils.give(player, QuestUtils.linkItemToQuest(questLink /* no null check needed */, replacer == null ? item : replacer.parse(item)),
+							false);
 				}
 				player.updateInventory();
 			});

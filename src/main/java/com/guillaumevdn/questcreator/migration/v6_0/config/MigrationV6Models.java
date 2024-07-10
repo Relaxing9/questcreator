@@ -18,16 +18,9 @@ import com.guillaumevdn.questcreator.lib.quest.QuestStatus;
  */
 public final class MigrationV6Models {
 
-	private static final Map<String, String> FAIL_ACTION_MATCH = CollectionUtils.asMap(
-			"PLAYER_BLOCK_PLACE", "fail_block_place",
-			"PLAYER_BLOCK_BREAK", "fail_block_break",
-			"PLAYER_CHAT", "fail_chat",
-			"PLAYER_COMMAND", "fail_commands",
-			"PLAYER_DISCONNECT", "fail_die",
-			"PLAYER_DIE", "fail_disconnect",
-			"PLAYER_ITEM_PICKUP", "fail_item_pickup",
-			"PLAYER_ITEM_DROP", "fail_item_drop"
-			);
+	private static final Map<String, String> FAIL_ACTION_MATCH = CollectionUtils.asMap("PLAYER_BLOCK_PLACE", "fail_block_place", "PLAYER_BLOCK_BREAK",
+			"fail_block_break", "PLAYER_CHAT", "fail_chat", "PLAYER_COMMAND", "fail_commands", "PLAYER_DISCONNECT", "fail_die", "PLAYER_DIE", "fail_disconnect",
+			"PLAYER_ITEM_PICKUP", "fail_item_pickup", "PLAYER_ITEM_DROP", "fail_item_drop");
 
 	static void migrateModel(MigrationV6Config migration, YMLMigrationReading src, YMLMigrationWriting target) throws Throwable {
 		// display

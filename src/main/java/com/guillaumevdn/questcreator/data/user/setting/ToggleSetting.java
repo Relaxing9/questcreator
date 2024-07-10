@@ -27,8 +27,7 @@ public enum ToggleSetting {
 				JournalUtils.remove(player);
 			}
 		}
-	}),
-	GPS(UserQC::isGPSToggle, (user, player) -> {
+	}), GPS(UserQC::isGPSToggle, (user, player) -> {
 		user.setGPSToggle(!user.isGPSToggle());
 		if (player != null) {
 			if (!user.isGPSToggle()) {
@@ -36,35 +35,34 @@ public enum ToggleSetting {
 				gps.stopGPS(player);
 			}
 		}
-	}),
-	ACTIONBAR(UserQC::isActionbarToggle, (user, player) -> {
+	}), ACTIONBAR(UserQC::isActionbarToggle, (user, player) -> {
 		user.setActionbarToggle(!user.isActionbarToggle());
 		if (player != null) {
-			QuestUtilsFlow.stopLastProgressActionbar(player);  // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams the command or so)
+			QuestUtilsFlow.stopLastProgressActionbar(player); // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams
+																// the command or so)
 			if (user.isActionbarToggle()) {
 				QuestUtilsFlow.sendActionbarLoop(player, null);
 			}
 		}
-	}),
-	BOSSBAR(UserQC::isBossbarToggle, (user, player) -> {
+	}), BOSSBAR(UserQC::isBossbarToggle, (user, player) -> {
 		user.setBossbarToggle(!user.isBossbarToggle());
 		if (player != null) {
-			QuestUtilsFlow.stopLastProgressBossbar(player);  // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams the command or so)
+			QuestUtilsFlow.stopLastProgressBossbar(player); // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams the
+															// command or so)
 			if (user.isBossbarToggle()) {
 				QuestUtilsFlow.sendBossbarLoop(player, null);
 			}
 		}
-	}),
-	TITLE(UserQC::isTitleToggle, (user, player) -> {
+	}), TITLE(UserQC::isTitleToggle, (user, player) -> {
 		user.setTitleToggle(!user.isTitleToggle());
 		if (player != null) {
-			QuestUtilsFlow.stopLastProgressTitle(player);  // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams the command or so)
+			QuestUtilsFlow.stopLastProgressTitle(player); // stop it even if it's toggled on because otherwise it wouldn't show up instantly (if he spams the
+															// command or so)
 			if (user.isTitleToggle()) {
 				QuestUtilsFlow.sendTitleLoop(player, null);
 			}
 		}
-	}),
-	SCOREBOARD(UserQC::isScoreboardToggle, (user, player) -> {
+	}), SCOREBOARD(UserQC::isScoreboardToggle, (user, player) -> {
 		user.setScoreboardToggle(!user.isScoreboardToggle());
 		if (player != null) {
 			if (user.isScoreboardToggle()) {
@@ -73,8 +71,7 @@ public enum ToggleSetting {
 				WorkerQC.inst().getScoreboardManager().stop(player);
 			}
 		}
-	}),
-	;
+	}),;
 
 	private Predicate<UserQC> isToggled;
 	private BiConsumer<UserQC, Player> toggler;

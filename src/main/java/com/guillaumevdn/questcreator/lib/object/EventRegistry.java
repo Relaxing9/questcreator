@@ -71,12 +71,15 @@ import com.guillaumevdn.questcreator.lib.object.type.special.diverge.gui.PlayerD
 public final class EventRegistry implements Listener {
 
 	private static EventRegistry instance;
-	public static EventRegistry inst() { return instance; }
+
+	public static EventRegistry inst() {
+		return instance;
+	}
 
 	public EventRegistry() {
 		instance = this;
 		// register special events
-		Class eventClass = ObjectUtils.safeClass("org.bukkit.event.player.PlayerAchievementAwardedEvent");  // <1.12 I believe ?
+		Class eventClass = ObjectUtils.safeClass("org.bukkit.event.player.PlayerAchievementAwardedEvent"); // <1.12 I believe ?
 		if (eventClass != null) {
 			PLAYER_ACHIEVEMENT_AWARDED = register(eventClass, "getPlayer");
 		}
@@ -117,35 +120,28 @@ public final class EventRegistry implements Listener {
 	public final QuestObjectEvent STRUCTURE_GROW = register(StructureGrowEvent.class, "getPlayer");
 	public final QuestObjectEvent PROJECTILE_HIT = register(ProjectileHitEvent.class, "getEntity", "getShooter");
 
-	public final QuestObjectEvent ENTITY_BREED = !Version.ATLEAST_1_9 ? null : register(org.bukkit.event.entity.EntityBreedEvent.class, PluginUtils.getPlugin("WildStacker") != null ? EventPriority.LOWEST : EventPriority.HIGHEST, "getBreeder");
+	public final QuestObjectEvent ENTITY_BREED = !Version.ATLEAST_1_9 ? null
+			: register(org.bukkit.event.entity.EntityBreedEvent.class,
+					PluginUtils.getPlugin("WildStacker") != null ? EventPriority.LOWEST : EventPriority.HIGHEST, "getBreeder");
 	public final QuestObjectEvent ENTITY_DISMOUNT = register(EntityDismountEvent.class, "getEntity");
 	public final QuestObjectEvent ENTITY_DAMAGE = register(EntityDamageEvent.class, "getEntity");
 	public final QuestObjectEvent PLAYER_DAMAGE_ENTITY_EVENT = register(PlayerDamageEntityEvent.class, "getDamager");
 	public final QuestObjectEvent ENTITY_DAMAGE_PLAYER_EVENT = register(EntityDamagePlayerEvent.class, "getDamaged");
 	public final QuestObjectEvent PLAYER_KILL_ENTITY_EVENT = register(PlayerKillEntityEvent.class, "getPlayer");
 	public final QuestObjectEvent ENTITY_DEATH_NEARBY = register(EntityDeathNearPlayerEvent.class, "getPlayer");
-	public final QuestObjectEvent PLAYER_DEATH = register(PlayerDeathEvent.class, "getEntity"); /*{
-		PLAYER_DEATH.setPreProcessor((event, __) -> {
-			// delay progress because of a Citizens bug ; it's not a cancellable event so luckily don't even have to care about that
-			QuestCreator.inst().operateSyncLater(() -> {
-				if (!QuestCreator.inst().getIntegration("Citizens").isActivated() || System.currentTimeMillis() - IntegrationInstancePinataParty.lastNpcDeathEvent > 150L) {
-					// progress for the killer AND the guy who died
-					Player killer = event.getEntity().getKiller();
-					if (killer != null && !killer.equals(event.getEntity())) {
-						WorkerQC.inst().copyQuestsToProcess(event, killer.getUniqueId()).forEach(quest -> {
-							QuestUtilsProgress.progressAttemptQuest(quest, ENTITY_DEATH, event, killer);
-						});
-					}
-					ObjectUtils.ifCanBeCasted(event.getEntity(), Player.class, dead -> {
-						WorkerQC.inst().copyQuestsToProcess(event, dead.getUniqueId()).forEach(quest -> {
-							QuestUtilsProgress.progressAttemptQuest(quest, ENTITY_DEATH, event, dead);
-						});
-					});
-				}
-			}, null, 2);
-			return false; // don't progress quests automatically
-		});
-	}*/
+	public final QuestObjectEvent PLAYER_DEATH = register(PlayerDeathEvent.class,
+			"getEntity"); /*
+							 * { PLAYER_DEATH.setPreProcessor((event, __) -> { // delay progress because of a Citizens bug ; it's not a cancellable
+							 * event so luckily don't even have to care about that QuestCreator.inst().operateSyncLater(() -> { if
+							 * (!QuestCreator.inst().getIntegration("Citizens").isActivated() || System.currentTimeMillis() -
+							 * IntegrationInstancePinataParty.lastNpcDeathEvent > 150L) { // progress for the killer AND the guy who died Player
+							 * killer = event.getEntity().getKiller(); if (killer != null && !killer.equals(event.getEntity())) {
+							 * WorkerQC.inst().copyQuestsToProcess(event, killer.getUniqueId()).forEach(quest -> {
+							 * QuestUtilsProgress.progressAttemptQuest(quest, ENTITY_DEATH, event, killer); }); }
+							 * ObjectUtils.ifCanBeCasted(event.getEntity(), Player.class, dead -> { WorkerQC.inst().copyQuestsToProcess(event,
+							 * dead.getUniqueId()).forEach(quest -> { QuestUtilsProgress.progressAttemptQuest(quest, ENTITY_DEATH, event, dead); });
+							 * }); } }, null, 2); return false; // don't progress quests automatically }); }
+							 */
 	public final QuestObjectEvent HORSE_JUMP = register(HorseJumpEvent.class, "getEntity", "getPassenger");
 	public final QuestObjectEvent ENTITY_MOUNT = register(EntityMountEvent.class, "getEntity");
 	public final QuestObjectEvent ENTITY_PORTAL_EXIT = register(EntityPortalExitEvent.class, "getEntity");
@@ -153,13 +149,14 @@ public final class EventRegistry implements Listener {
 	public final QuestObjectEvent ENTITY_REGAIN_HEALTH = register(EntityRegainHealthEvent.class, "getEntity");
 	public final QuestObjectEvent ENTITY_TAME = register(EntityTameEvent.class, "getOwner");
 	public final QuestObjectEvent TURTLES_BREED = register(TurtlesBreedEvent.class, "getBreeder");
-	public final QuestObjectEvent ENTITY_TOGGLE_GLIDE = !Version.ATLEAST_1_9 ? null : register(org.bukkit.event.entity.EntityToggleGlideEvent.class, "getEntity");
+	public final QuestObjectEvent ENTITY_TOGGLE_GLIDE = !Version.ATLEAST_1_9 ? null
+			: register(org.bukkit.event.entity.EntityToggleGlideEvent.class, "getEntity");
 
 	public QuestObjectEvent PLAYER_ACHIEVEMENT_AWARDED = null;
 	public final QuestObjectEvent PLAYER_BED_LEAVE = register(PlayerBedLeaveEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_BED_ENTER = register(PlayerBedEnterEvent.class, "getPlayer");
-	public final QuestObjectEvent PLAYER_BREW_POTIONS = register(PlayerBrewPotionEvent.class, "getPlayerOnline");  // ignore offline, would be way too annoying
-	public final QuestObjectEvent PLAYER_MELT_ITEMS = register(PlayerSmeltItemsEvent.class, "getPlayerOnline");  // ignore offline, would be way too annoying
+	public final QuestObjectEvent PLAYER_BREW_POTIONS = register(PlayerBrewPotionEvent.class, "getPlayerOnline"); // ignore offline, would be way too annoying
+	public final QuestObjectEvent PLAYER_MELT_ITEMS = register(PlayerSmeltItemsEvent.class, "getPlayerOnline"); // ignore offline, would be way too annoying
 	public final QuestObjectEvent PLAYER_BUCKET_FILL = register(PlayerBucketFillEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_CHAT = register(PlayerChatEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_CRAFTED_ITEMS = register(PlayerCraftedItemsEvent.class, "getPlayer");
@@ -174,14 +171,16 @@ public final class EventRegistry implements Listener {
 	public final QuestObjectEvent PLAYER_INTERACT_ENTITY = register(PlayerInteractEntityEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_ITEM_CONSUME = register(PlayerItemConsumeEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_ITEM_THROW = register(PlayerItemThrowEvent.class, "getPlayer");
-	public final QuestObjectEvent PLAYER_JOIN = register(PlayerJoinEvent.class, "getPlayer"); {
-		PLAYER_JOIN.setPreProcessor((event, player) -> false);  // processed manually
+	public final QuestObjectEvent PLAYER_JOIN = register(PlayerJoinEvent.class, "getPlayer");
+	{
+		PLAYER_JOIN.setPreProcessor((event, player) -> false); // processed manually
 	}
 	public final QuestObjectEvent PLAYER_MANIPULATED_CONTAINER = register(PlayerManipulatedContainerEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_MOVE = register(PlayerMoveEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_PICKUP_ITEM = register(PlayerPickupItemEvent.class, "getPlayer");
-	public final QuestObjectEvent PLAYER_QUIT = register(PlayerQuitEvent.class, "getPlayer"); {
-		PLAYER_QUIT.setPreProcessor((event, player) -> false);  // processed manually
+	public final QuestObjectEvent PLAYER_QUIT = register(PlayerQuitEvent.class, "getPlayer");
+	{
+		PLAYER_QUIT.setPreProcessor((event, player) -> false); // processed manually
 	};
 	public final QuestObjectEvent PLAYER_REPAIR_ITEM = register(PlayerRepairItemEvent.class, "getPlayer");
 	public final QuestObjectEvent PLAYER_RESPAWN = register(PlayerRespawnEvent.class, "getPlayer");

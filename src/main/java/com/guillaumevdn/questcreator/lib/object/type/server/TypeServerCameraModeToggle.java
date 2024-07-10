@@ -28,7 +28,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerCameraModeToggle extends QuestObjectTypeTimerAction {
 
 	public TypeServerCameraModeToggle(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -40,7 +41,8 @@ public class TypeServerCameraModeToggle extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("toggle", call, (Boolean toggle) -> {
 			QuestUtilsFlow.setCameraMode(call.getQuest(), toggle);
 		});
@@ -48,7 +50,8 @@ public class TypeServerCameraModeToggle extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		if (fromQuest != null) {
 			object.directParseAndIfPresentDo("toggle", replacer, (Boolean toggle) -> {
 				QuestUtilsFlow.setCameraMode(fromQuest, toggle);

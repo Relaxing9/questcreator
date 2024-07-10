@@ -24,7 +24,8 @@ public class ElementMagicMob extends ElementAbstractEnum<EntityData> {
 
 	@Override
 	public List<EntityData> getValues() {
-		return CollectionUtils.asList(IntegrationInstanceMagic.controller.getMobKeys().stream().map(key -> IntegrationInstanceMagic.controller.getMob(key)).collect(Collectors.toList()));
+		return CollectionUtils.asList(IntegrationInstanceMagic.controller.getMobKeys().stream().map(key -> IntegrationInstanceMagic.controller.getMob(key))
+				.collect(Collectors.toList()));
 	}
 
 	@Override

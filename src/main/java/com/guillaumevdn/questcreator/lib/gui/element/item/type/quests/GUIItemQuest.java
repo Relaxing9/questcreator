@@ -34,7 +34,8 @@ public class GUIItemQuest extends GUIItem {
 		this.status = status;
 	}
 
-	public GUIItemQuest(ElementModel model, QuestStatus status, String id, ItemStack item, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks, Consumer<ClickCall> clickPerformer) {
+	public GUIItemQuest(ElementModel model, QuestStatus status, String id, ItemStack item, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks,
+			Consumer<ClickCall> clickPerformer) {
 		super(id, item, clickSound, overrideClicks, clickPerformer);
 		this.model = model;
 		this.status = status;
@@ -46,13 +47,15 @@ public class GUIItemQuest extends GUIItem {
 		this.status = status;
 	}
 
-	public GUIItemQuest(ElementModel model, QuestStatus status, String id, List<IntegerPair> preferredLocations, ItemStack item, Consumer<ClickCall> clickPerformer) {
+	public GUIItemQuest(ElementModel model, QuestStatus status, String id, List<IntegerPair> preferredLocations, ItemStack item,
+			Consumer<ClickCall> clickPerformer) {
 		super(id, preferredLocations, item, clickPerformer);
 		this.model = model;
 		this.status = status;
 	}
 
-	public GUIItemQuest(ElementModel model, QuestStatus status, String id, List<IntegerPair> preferredLocations, ItemStack item, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks, Consumer<ClickCall> clickPerformer) {
+	public GUIItemQuest(ElementModel model, QuestStatus status, String id, List<IntegerPair> preferredLocations, ItemStack item, Sound clickSound,
+			Map<ClickType, Consumer<ClickCall>> overrideClicks, Consumer<ClickCall> clickPerformer) {
 		super(id, preferredLocations, item, clickSound, overrideClicks, clickPerformer);
 		this.model = model;
 		this.status = status;

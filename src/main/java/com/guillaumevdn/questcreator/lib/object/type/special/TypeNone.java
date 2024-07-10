@@ -26,11 +26,13 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public final class TypeNone extends QuestObjectTypeTimerGoalDefault {
 
 	public TypeNone(String id) {
-		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC);
+		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC);
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		// no matching position
 		ElementPosition pos = object.getElementAs("position");
 		Position position = pos == null ? null : pos.parse(call).orNull();

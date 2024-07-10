@@ -22,7 +22,9 @@ public class EditorMainGUI extends EditorGUI {
 		for (Editor editor : Editor.values()) {
 			setPersistentItem(new GUIItem("editor_" + editor.name(), editor.getSlot(), editor.getIcon(), call -> editor.open(call)));
 		}
-		setPersistentItem(new GUIItem("editor_global_variables", 41, ItemUtils.createItem(CommonMats.REDSTONE, TextEditorQC.editorGlobalVariablesIconName.parseLine(), null), call -> new EditorGlobalVariablesGUI(call).openFor(call.getClicker(), call)));
+		setPersistentItem(new GUIItem("editor_global_variables", 41,
+				ItemUtils.createItem(CommonMats.REDSTONE, TextEditorQC.editorGlobalVariablesIconName.parseLine(), null),
+				call -> new EditorGlobalVariablesGUI(call).openFor(call.getClicker(), call)));
 		return true;
 	}
 

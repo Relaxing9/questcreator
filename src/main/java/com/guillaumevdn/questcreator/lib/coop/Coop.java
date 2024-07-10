@@ -74,7 +74,8 @@ public class Coop implements Replacer {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (obj == this) return true;
+		if (obj == this)
+			return true;
 		Coop other = ObjectUtils.castOrNull(obj, Coop.class);
 		return other != null && other.uuid.equals(uuid);
 	}

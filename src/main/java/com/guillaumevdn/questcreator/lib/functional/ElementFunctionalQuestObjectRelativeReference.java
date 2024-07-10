@@ -18,7 +18,8 @@ public class ElementFunctionalQuestObjectRelativeReference extends ElementAbstra
 
 	private final ElementFunctionalQuestObjectList listRef;
 
-	public ElementFunctionalQuestObjectRelativeReference(Element parent, ElementFunctionalQuestObjectList listRef, String id, Need need, Text editorDescription) {
+	public ElementFunctionalQuestObjectRelativeReference(Element parent, ElementFunctionalQuestObjectList listRef, String id, Need need,
+			Text editorDescription) {
 		super(Serializer.of(ElementFunctionalQuestObject.class, object -> object.getId(), string -> {
 			return listRef.getValue(string).orNull();
 		}, false), false, parent, id, need, editorDescription);

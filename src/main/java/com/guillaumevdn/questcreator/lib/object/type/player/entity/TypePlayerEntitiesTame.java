@@ -15,7 +15,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerEntitiesTame extends AbstractTypePlayerEntities<EntityTameEvent> {
 
 	public TypePlayerEntitiesTame(String id) {
-		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_TAME, "getEntity");
+		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_TAME, "getEntity");
 	}
 
 }

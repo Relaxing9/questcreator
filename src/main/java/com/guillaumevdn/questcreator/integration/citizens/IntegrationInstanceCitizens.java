@@ -73,7 +73,7 @@ public class IntegrationInstanceCitizens extends IntegrationInstanceQC {
 	// ----- event
 	private boolean clickProgressActivators(NPCBothClickEvent event, PhysicalClickType clickType) {
 		LowerCaseHashMap<ElementActivator> activators = ConfigQC.activatorsByType.get(ACTIVATOR);
-		if (activators != null) {  // happens sometimes ? most likely when not loaded yet ?
+		if (activators != null) { // happens sometimes ? most likely when not loaded yet ?
 			for (ElementActivator activator : activators.values()) {
 				if (!activator.getLoadErrors().isEmpty()) {
 					continue;
@@ -113,7 +113,8 @@ public class IntegrationInstanceCitizens extends IntegrationInstanceQC {
 		}
 
 		// navigate object
-		TypeServerCitizensNPCNavigate typeNavigate = ObjectUtils.castOrNull(QuestObjectTypes.inst().safeValueOf("SERVER_CITIZENS_NPC_NAVIGATE"), TypeServerCitizensNPCNavigate.class);
+		TypeServerCitizensNPCNavigate typeNavigate = ObjectUtils.castOrNull(QuestObjectTypes.inst().safeValueOf("SERVER_CITIZENS_NPC_NAVIGATE"),
+				TypeServerCitizensNPCNavigate.class);
 		if (typeNavigate != null) {
 			typeNavigate.waitingForCompletion.forEach((progression, active) -> active.stopGoal());
 			typeNavigate.waitingForCompletion.clear();

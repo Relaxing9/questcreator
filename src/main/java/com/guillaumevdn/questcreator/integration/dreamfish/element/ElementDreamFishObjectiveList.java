@@ -13,7 +13,7 @@ import com.guillaumevdn.gcore.lib.string.Text;
 public class ElementDreamFishObjectiveList extends ListElement<ElementDreamFishObjective> {
 
 	private boolean allowInitialProgression;
-	
+
 	public ElementDreamFishObjectiveList(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(true, parent, id, need, editorDescription);
 		this.allowInitialProgression = allowInitialProgression;

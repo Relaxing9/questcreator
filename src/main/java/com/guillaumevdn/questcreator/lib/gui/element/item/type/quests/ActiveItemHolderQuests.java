@@ -73,9 +73,9 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 	private ClickType clickTypeStop;
 	private ClickType clickTypeLeave;
 
-	public ActiveItemHolderQuests(ActiveGUI instance, ItemHolder holder, ElementGUIItem element,
-			List<QuestStatus> allowStatus, boolean orderQuests, boolean sortQuestsByStatus, boolean closeGUIAfterStartingQuest,
-			ClickType clickTypeInfo, ClickType clickTypeStart, ClickType clickTypeStartCoop, ClickType clickTypeStop, ClickType clickTypeLeave) {
+	public ActiveItemHolderQuests(ActiveGUI instance, ItemHolder holder, ElementGUIItem element, List<QuestStatus> allowStatus, boolean orderQuests,
+			boolean sortQuestsByStatus, boolean closeGUIAfterStartingQuest, ClickType clickTypeInfo, ClickType clickTypeStart, ClickType clickTypeStartCoop,
+			ClickType clickTypeStop, ClickType clickTypeLeave) {
 		super(instance, holder, element);
 		this.allowStatus = allowStatus;
 		this.orderQuests = orderQuests;
@@ -90,7 +90,8 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 
 	// ----- build
 	@Override
-	protected void buildItems(List<IntegerPair> locations, ItemStack itemIcon, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks, TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
+	protected void buildItems(List<IntegerPair> locations, ItemStack itemIcon, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks,
+			TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
 		// user not loaded
 		Player player = getInstance().getReplacer().getReplacerData().getPlayer();
 		UserQC user = player == null ? null : UserQC.cachedOrNull(player);
@@ -99,9 +100,10 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		}
 
 		// parse settings
-		LocationsMode mode = getElement().parseElementAs("mode", LocationsMode.class, getInstance().getReplacer()).orElse(LocationsMode.SAME_ITEM_ON_ALL_LOCATIONS);
+		LocationsMode mode = getElement().parseElementAs("mode", LocationsMode.class, getInstance().getReplacer())
+				.orElse(LocationsMode.SAME_ITEM_ON_ALL_LOCATIONS);
 		List<ElementModel> models = getElement().directParseNoCatchOrThrowParsingNull("quests", getInstance().getReplacer());
-		
+
 		// maybe shuffle quests
 		if (!orderQuests) {
 			models = CollectionUtils.asList(models);
@@ -124,7 +126,8 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		WrapperInteger lowestDelay = WrapperInteger.of(ConfigQC.guiItemRefreshSecondsQuest * 20);
 
 		ParsingThrowableBiFunction<ElementModel, QuestStatus, Boolean> process = (model, status) -> {
-			Triple<GUIItemQuest, Set<String>, Integer> item = buildQuestItem(getHolder().getId() + "_" + model.getId(), model, status, EMPTY_LOCATIONS, clickSound, overrideClicks, itemIcon, user);
+			Triple<GUIItemQuest, Set<String>, Integer> item = buildQuestItem(getHolder().getId() + "_" + model.getId(), model, status, EMPTY_LOCATIONS,
+					clickSound, overrideClicks, itemIcon, user);
 			if (item != null) {
 				// add item
 				result.add(item.getA());
@@ -145,9 +148,10 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 			// look for available quests first, and keep the calculation of other statuses for later if we don't have enough
 			for (ElementModel model : models) {
 				QuestStatus status = user.getQuestStatus(model, player, getInstance().getReplacer());
-				if (allowStatus.contains(status)) {  // ensure it can be shown in this GUI
+				if (allowStatus.contains(status)) { // ensure it can be shown in this GUI
 					if (status.equals(QuestStatus.AVAILABLE)) {
-						if (process.apply(model, status)) break;  // done
+						if (process.apply(model, status))
+							break; // done
 					} else {
 						awaiting.add(Pair.of(model, status));
 					}
@@ -158,7 +162,8 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 			if (result.size() < count) {
 				awaiting.sort((a, b) -> a.getB().ordinal() - b.getB().ordinal());
 				for (Pair<ElementModel, QuestStatus> other : awaiting) {
-					if (process.apply(other.getA(), other.getB())) break;  // done
+					if (process.apply(other.getA(), other.getB()))
+						break; // done
 				}
 			}
 		}
@@ -166,8 +171,9 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		else {
 			for (ElementModel model : models) {
 				QuestStatus status = user.getQuestStatus(model, player, getInstance().getReplacer());
-				if (allowStatus.contains(status)) {  // ensure it can be shown in this GUI
-					if (process.apply(model, status)) break;  // done
+				if (allowStatus.contains(status)) { // ensure it can be shown in this GUI
+					if (process.apply(model, status))
+						break; // done
 				}
 			}
 		}
@@ -180,7 +186,8 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		} else if (mode.equals(LocationsMode.ONE_ITEM_PER_LOCATION)) {
 			List<IntegerPair> remaining = CollectionUtils.asList(locations);
 			for (GUIItemQuest item : result) {
-				item.setPreferredLocations(CollectionUtils.asList(remaining.remove(0)));  // won't be empty at this point, because we fixed the count related to the configured locations length
+				item.setPreferredLocations(CollectionUtils.asList(remaining.remove(0))); // won't be empty at this point, because we fixed the count related to
+																							// the configured locations length
 			}
 		}
 
@@ -188,7 +195,8 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		callback.accept(result, placeholders, lowestDelay.get());
 	}
 
-	private Triple<GUIItemQuest, Set<String>, Integer> buildQuestItem(String itemId, ElementModel model, QuestStatus modelStatus, List<IntegerPair> locations, Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks, ItemStack defaultItemIcon, UserQC user) throws ParsingError {
+	private Triple<GUIItemQuest, Set<String>, Integer> buildQuestItem(String itemId, ElementModel model, QuestStatus modelStatus, List<IntegerPair> locations,
+			Sound clickSound, Map<ClickType, Consumer<ClickCall>> overrideClicks, ItemStack defaultItemIcon, UserQC user) throws ParsingError {
 
 		Player player = user.getPlayer();
 		if (player == null) {
@@ -202,14 +210,14 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		if (specificStatusItem.isPresent()) {
 			itemIcon = specificStatusItem.orNull().parse(Replacer.GENERIC).orNull();
 			if (itemIcon == null) {
-				return null;  // parsing error
+				return null; // parsing error
 			}
 		}
 
 		if (itemIcon == null && model.getAllStatusItem().readContains()) {
 			itemIcon = model.getAllStatusItem().parse(Replacer.GENERIC).orNull();
 			if (itemIcon == null) {
-				return null;  // parsing error
+				return null; // parsing error
 			}
 		}
 
@@ -241,26 +249,26 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 					int count = user.getQuestHistory().countElements(model.getId(), CollectionUtils.asList(QuestEndType.SUCCESS));
 					if (count != 0) {
 						int max = model.getCompletion().getMaxCompletions().parse(soloParty).orElse(-1);
-						return (max <= 1 ? TextQC.guiQuestCompletionCount : TextQC.guiQuestCompletionCountGoal).replace("{count}", () -> count).replace("{plural}", () -> StringUtils.pluralize(count)).replace("{max}", () -> max).parseLines();
+						return (max <= 1 ? TextQC.guiQuestCompletionCount : TextQC.guiQuestCompletionCountGoal).replace("{count}", () -> count)
+								.replace("{plural}", () -> StringUtils.pluralize(count)).replace("{max}", () -> max).parseLines();
 					}
 					return "";
-				})
-				.with("{last_completion}", () -> {
+				}).with("{last_completion}", () -> {
 					QuestHistoryElement last = user.getQuestHistory().getLatestElement(model.getId(), CollectionUtils.asList(QuestEndType.SUCCESS));
 					return last == null ? "" : TextQC.guiQuestCompleted.replace("{date}", () -> ConfigGCore.formatDate(last.getEnded())).parseLines();
-				})
-				.with("{cooldown}", () -> {
+				}).with("{cooldown}", () -> {
 					Long cooldownEnd = user.getCooldownEnd(model, player, soloParty);
 					if (cooldownEnd != null) {
 						if (user.getQuestPools().getTokens(model, player) == 0) {
-							return TextQC.guiQuestCooldownPool.replace("{time}", () -> StringUtils.formatDurationMillis(cooldownEnd - System.currentTimeMillis())).parseLines();
+							return TextQC.guiQuestCooldownPool
+									.replace("{time}", () -> StringUtils.formatDurationMillis(cooldownEnd - System.currentTimeMillis())).parseLines();
 						} else {
-							return TextQC.guiQuestCooldown.replace("{time}", () -> StringUtils.formatDurationMillis(cooldownEnd - System.currentTimeMillis())).parseLines();
+							return TextQC.guiQuestCooldown.replace("{time}", () -> StringUtils.formatDurationMillis(cooldownEnd - System.currentTimeMillis()))
+									.parseLines();
 						}
 					}
 					return "";
-				})
-				.with("{detailed_progression}", () -> {
+				}).with("{detailed_progression}", () -> {
 					if (activeQuest == null) {
 						return "";
 					}
@@ -269,8 +277,7 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 						return "";
 					}
 					return TextQC.guiQuestDetailedProgression.replace("{detailed_progression}", () -> detailedProgression).parseLines();
-				})
-				.with("{detailed_errors}", () -> {
+				}).with("{detailed_errors}", () -> {
 					if (!modelStatus.equals(QuestStatus.UNAVAILABLE)) {
 						return "";
 					}
@@ -278,15 +285,18 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 						PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, model, soloParty);
 						return result.isValid() ? "" /* #1649 */ : StringUtils.splitLongText(result.buildErrors(), 75);
 					}).parseLines();
-				})
-				;
+				});
 
 		// -------------------- progress
 
 		if (modelStatus.equals(QuestStatus.PROGRESS)) {
 
-			boolean canStop = !ClickType.NONE.equals(clickTypeStop) && activeQuest.getLeader().equals(player.getUniqueId()) && PermissionQC.inst().questcreatorGuiStop.has(player) && PermissionQC.inst().questcreatorQuestStop.has(player) && activeQuest.getModel().getAllowLeaderStop().parse(activeQuest).orElse(false);
-			boolean canLeave = !ClickType.NONE.equals(clickTypeLeave) && !activeQuest.getLeader().equals(player.getUniqueId()) && PermissionQC.inst().questcreatorQuestLeave.has(player) && activeQuest.getPlayers().size() > activeQuest.getModel().getMinActivePlayers().parse(activeQuest).orElse(activeQuest.getPlayers().size());
+			boolean canStop = !ClickType.NONE.equals(clickTypeStop) && activeQuest.getLeader().equals(player.getUniqueId())
+					&& PermissionQC.inst().questcreatorGuiStop.has(player) && PermissionQC.inst().questcreatorQuestStop.has(player)
+					&& activeQuest.getModel().getAllowLeaderStop().parse(activeQuest).orElse(false);
+			boolean canLeave = !ClickType.NONE.equals(clickTypeLeave) && !activeQuest.getLeader().equals(player.getUniqueId())
+					&& PermissionQC.inst().questcreatorQuestLeave.has(player) && activeQuest.getPlayers().size() > activeQuest.getModel().getMinActivePlayers()
+							.parse(activeQuest).orElse(activeQuest.getPlayers().size());
 
 			// replace quest placeholders
 			replacer.with(activeQuest);
@@ -297,14 +307,20 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 					return "";
 				}
 				return TextQC.guiQuestCoopPlayers
-						.replace("{players}", () -> activeQuest.getPlayers().stream().filter(pl -> !pl.equals(activeQuest.getLeader())).map(pl -> Bukkit.getOfflinePlayer(pl).getName()).collect(Collectors.toList()))
-						.replace("{leader}", () -> player.getUniqueId().equals(activeQuest.getLeader()) ? TextQC.guiQuestCoopLeader.parseLine() : TextQC.guiQuestCoopNotLeader.replace("{leader}", () -> Bukkit.getOfflinePlayer(activeQuest.getLeader()).getName()).parseLine())
+						.replace("{players}", () -> activeQuest.getPlayers().stream().filter(pl -> !pl.equals(activeQuest.getLeader()))
+								.map(pl -> Bukkit.getOfflinePlayer(pl).getName()).collect(Collectors.toList()))
+						.replace("{leader}",
+								() -> player.getUniqueId().equals(activeQuest.getLeader()) ? TextQC.guiQuestCoopLeader.parseLine()
+										: TextQC.guiQuestCoopNotLeader.replace("{leader}", () -> Bukkit.getOfflinePlayer(activeQuest.getLeader()).getName())
+												.parseLine())
 						.parseLines();
 			});
 
 			// replace controls
-			if (canStop) controls.addAll(TextQC.guiQuestControlsStop.parseLines());
-			if (canLeave) controls.addAll(TextQC.guiQuestControlsLeave.parseLines());
+			if (canStop)
+				controls.addAll(TextQC.guiQuestControlsStop.parseLines());
+			if (canLeave)
+				controls.addAll(TextQC.guiQuestControlsLeave.parseLines());
 
 			// set performer
 			performer = call -> {
@@ -314,19 +330,22 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 				// stop click
 				else if (canStop && call.getType().equals(clickTypeStop)) {
 					Runnable goBack = () -> call.getGUI().refillAndOpenFor(call.getClicker(), call);
-					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStopQuest, player, TextQC.guiConfirmLoreStopQuest, Replacer.of("{quest}", () -> model.getDisplayName().parse(activeQuest)), () -> {
-						QuestUtilsFlowStop.attemptStop(activeQuest, QuestStopCause.GUI);
-						goBack.run();
-					}, goBack);
+					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStopQuest, player, TextQC.guiConfirmLoreStopQuest,
+							Replacer.of("{quest}", () -> model.getDisplayName().parse(activeQuest)), () -> {
+								QuestUtilsFlowStop.attemptStop(activeQuest, QuestStopCause.GUI);
+								goBack.run();
+							}, goBack);
 				}
 				// leave click
 				else if (canLeave && call.getType().equals(clickTypeLeave)) {
 					Runnable goBack = () -> call.getGUI().refillAndOpenFor(call.getClicker(), call);
-					if (activeQuest.getPlayers().size() > activeQuest.getModel().getMinActivePlayers().parse(activeQuest).orElse(activeQuest.getPlayers().size())) { // just recheck the players here
-						ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmLeaveCoopQuest, player, TextQC.guiConfirmLoreLeaveCoopQuest, Replacer.of("{quest}", () -> model.getDisplayName().parse(activeQuest)), () -> {
-							QuestUtilsFlowStop.attemptLeave(activeQuest, player.getUniqueId());
-							goBack.run();
-						}, goBack);
+					if (activeQuest.getPlayers().size() > activeQuest.getModel().getMinActivePlayers().parse(activeQuest)
+							.orElse(activeQuest.getPlayers().size())) { // just recheck the players here
+						ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmLeaveCoopQuest, player, TextQC.guiConfirmLoreLeaveCoopQuest,
+								Replacer.of("{quest}", () -> model.getDisplayName().parse(activeQuest)), () -> {
+									QuestUtilsFlowStop.attemptLeave(activeQuest, player.getUniqueId());
+									goBack.run();
+								}, goBack);
 					}
 				}
 			};
@@ -338,8 +357,10 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 
 			// replace controls
 			if (PermissionQC.inst().questcreatorGuiStart.has(player)) {
-				if (!ClickType.NONE.equals(clickTypeStart) && QuestUtilsFlowStart.canStartSolo(player, model)) controls.addAll(TextQC.guiQuestControlsStart.parseLines());
-				if (!ClickType.NONE.equals(clickTypeStartCoop) && QuestUtilsFlowStart.canStartCoop(player, model)) controls.addAll(TextQC.guiQuestControlsStartCoop.parseLines());
+				if (!ClickType.NONE.equals(clickTypeStart) && QuestUtilsFlowStart.canStartSolo(player, model))
+					controls.addAll(TextQC.guiQuestControlsStart.parseLines());
+				if (!ClickType.NONE.equals(clickTypeStartCoop) && QuestUtilsFlowStart.canStartCoop(player, model))
+					controls.addAll(TextQC.guiQuestControlsStartCoop.parseLines());
 			}
 
 			// set performer
@@ -354,14 +375,16 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 						return;
 					}
 					Runnable goBack = () -> call.getGUI().refillAndOpenFor(call.getClicker(), call);
-					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStartQuest, player, TextQC.guiConfirmLoreStartQuest, Replacer.of("{quest}", () -> model.getDisplayName().parse(replacer)), () -> {
-						boolean started = QuestUtilsFlowStart.attemptStartOrNotifyErrors(model, soloParty, PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, QuestStartCause.GUI);
-						if (started && closeGUIAfterStartingQuest) {
-							player.closeInventory();
-						} else {
-							goBack.run();
-						}
-					}, goBack);
+					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStartQuest, player, TextQC.guiConfirmLoreStartQuest,
+							Replacer.of("{quest}", () -> model.getDisplayName().parse(replacer)), () -> {
+								boolean started = QuestUtilsFlowStart.attemptStartOrNotifyErrors(model, soloParty,
+										PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, QuestStartCause.GUI);
+								if (started && closeGUIAfterStartingQuest) {
+									player.closeInventory();
+								} else {
+									goBack.run();
+								}
+							}, goBack);
 				}
 				// coop start click
 				else if (model.getMaxPlayers().parse(replacer).orElse(1) > 1 && call.getType().equals(clickTypeStartCoop)) {
@@ -369,12 +392,14 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 						return;
 					}
 					Runnable goBack = () -> call.getGUI().refillAndOpenFor(call.getClicker(), call);
-					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStartCoopQuest, player, TextQC.guiConfirmLoreStartCoopQuest, Replacer.of("{quest}", () -> model.getDisplayName().parse(replacer)), () -> {
-						boolean started = QuestUtilsFlowStart.attemptInitCoopOrNotifyErrors(model, PartyUtils.getPartyOrSolo(player), QuestStartCause.GUI);
-						if (!started) {
-							goBack.run();  // reopen GUI if couldn't start (no coop GUI will open then)
-						}
-					}, goBack);
+					ConfirmGUI.performOrConfirm(QuestCreator.inst(), ConfigQC.guiConfirmStartCoopQuest, player, TextQC.guiConfirmLoreStartCoopQuest,
+							Replacer.of("{quest}", () -> model.getDisplayName().parse(replacer)), () -> {
+								boolean started = QuestUtilsFlowStart.attemptInitCoopOrNotifyErrors(model, PartyUtils.getPartyOrSolo(player),
+										QuestStartCause.GUI);
+								if (!started) {
+									goBack.run(); // reopen GUI if couldn't start (no coop GUI will open then)
+								}
+							}, goBack);
 				}
 			};
 		}
@@ -420,7 +445,7 @@ public class ActiveItemHolderQuests extends ActiveItemHolderElementGUIItem {
 		// --------------------
 
 		else {
-			throw new IllegalStateException("invalid status " + modelStatus);  // never happening :inspepector:
+			throw new IllegalStateException("invalid status " + modelStatus); // never happening :inspepector:
 		}
 
 		// done

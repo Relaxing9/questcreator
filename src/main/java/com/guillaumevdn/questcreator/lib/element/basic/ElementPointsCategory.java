@@ -23,6 +23,7 @@ public class ElementPointsCategory extends ElementFakeEnum<PointsCategory> {
 	}
 
 	private static RWWeakHashMap<Object, List<PointsCategory>> cache = new RWWeakHashMap<>(1, 1f);
+
 	@Override
 	protected List<PointsCategory> cacheOrBuild() {
 		return cachedOrBuild(cache, () -> ConfigQC.pointsCategories.values().stream().sorted(Comparator.comparing(e -> e.getId())));

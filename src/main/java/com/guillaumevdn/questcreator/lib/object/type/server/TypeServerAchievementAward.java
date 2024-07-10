@@ -29,19 +29,22 @@ public class TypeServerAchievementAward extends QuestObjectTypeTimerAction {
 	private static final Class classAchievement = ObjectUtils.safeClass("org.bukkit.Achievement");
 
 	public TypeServerAchievementAward(String id) {
-		super(id, CommonMats.BOOK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.BOOK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
 	@Override
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
-		object.add(new ElementDirectEnum(classAchievement, object, "achievement_type", Need.optional(), TextEditorQC.descriptionObjectTypeServerAchievementAwardAchievementType));
+		object.add(new ElementDirectEnum(classAchievement, object, "achievement_type", Need.optional(),
+				TextEditorQC.descriptionObjectTypeServerAchievementAwardAchievementType));
 	}
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("achievement_type", replacer, achievementType -> {
 			try {
 				for (Player player : players) {

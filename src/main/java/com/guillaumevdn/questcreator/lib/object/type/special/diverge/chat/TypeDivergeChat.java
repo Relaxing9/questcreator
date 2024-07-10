@@ -45,7 +45,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDivergeQuestChatEvent> {
 
 	public TypeDivergeChat(String id) {
-		super(id, CommonMats.PAPER, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_DIVERGE_QUEST_CHAT);
+		super(id, CommonMats.PAPER, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_DIVERGE_QUEST_CHAT);
 	}
 
 	// ----- elements
@@ -57,28 +58,32 @@ public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDiver
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestChatEvent event, Player eventPlayer) {
-		/*if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
-			QuestCreator.inst().getMainLogger().error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
-			progression.completeDefault();
-			return false;
-		}*/
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestChatEvent event,
+			Player eventPlayer) {
+		/*
+		 * if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
+		 * QuestCreator.inst().getMainLogger().error("object of type " + getId() +
+		 * " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
+		 * progression.completeDefault(); return false; }
+		 */
 
 		if (!event.getQuest().equals(call.getQuest())) {
 			return false;
 		}
 		DivergenceState state = call.getBranch().getDivergeChoices().get(event.getDivergence().getId());
 		if (state == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of divergence choice " + call.getBranch().getDivergeChoices().copyKeys() + " but found " + event.getDivergence().getId());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of divergence choice "
+					+ call.getBranch().getDivergeChoices().copyKeys() + " but found " + event.getDivergence().getId());
 			return false;
 		}
-		/*if (state.equals(DivergenceState.CHAT_UNAVAILABLE)) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> divergence state is " + state);
-			return false;
-		}*/
+		/*
+		 * if (state.equals(DivergenceState.CHAT_UNAVAILABLE)) { WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, ()
+		 * -> ">>>> divergence state is " + state); return false; }
+		 */
 		ConditionsCheckResult result = event.getDivergence().getConditions().match(eventPlayer, call.getQuest(), call, true);
 		if (!result.isValid()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> conditions don't match : " + result.getAtFault() + ", " + result.getErrors());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> conditions don't match : " + result.getAtFault() + ", " + result.getErrors());
 			result.getErrors().forEach(text -> text.send(eventPlayer));
 			return false;
 		}
@@ -86,7 +91,8 @@ public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDiver
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestChatEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerDivergeQuestChatEvent event, Player eventPlayer) {
 		event.getDivergence().getConditions().takeIfNeededAndSupported(eventPlayer, call.getQuest(), call);
 		progression.completeDefault();
 	}
@@ -98,7 +104,9 @@ public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDiver
 
 	@Override
 	public String getCompletionExtra(ElementQuestObject object, QuestCall call) {
-		PlayerDivergeQuestChatEvent event = ObjectUtils.castOrNull(((QuestCallBranchProgress) call).getEvent(), PlayerDivergeQuestChatEvent.class);  // sometimes null ; #1814
+		PlayerDivergeQuestChatEvent event = ObjectUtils.castOrNull(((QuestCallBranchProgress) call).getEvent(), PlayerDivergeQuestChatEvent.class); // sometimes
+																																					// null ;
+																																					// #1814
 		return event == null ? null : event.getDivergence().getId();
 	}
 
@@ -150,11 +158,14 @@ public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDiver
 			// send text
 			List<String> lines = text.parseLines(quest);
 			if (lines.size() == 1) {
-				lines = StringUtils.splitLongText(lines, 60, part -> TextQC.textDivergeLineSplit.parseLine() + part);;
+				lines = StringUtils.splitLongText(lines, 60, part -> TextQC.textDivergeLineSplit.parseLine() + part);
+				;
 			}
 			for (String part : lines) {
 				for (Player player : players) {
-					String hover = objectElement.actorMatch(player.getUniqueId(), quest) ? (state.equals(DivergenceState.CHAT_UNAVAILABLE) ? textCantSelectUnavailable : textSelect) : textCantSelect;
+					String hover = objectElement.actorMatch(player.getUniqueId(), quest)
+							? (state.equals(DivergenceState.CHAT_UNAVAILABLE) ? textCantSelectUnavailable : textSelect)
+							: textCantSelect;
 					String command = player.equals(quest.getOnlineLeader()) ? "/qc div " + id + " " + divergence.getId() : null;
 					sendClickable(player, part, hover, command);
 				}
@@ -164,17 +175,18 @@ public class TypeDivergeChat extends QuestObjectTypeEventGoalDefault<PlayerDiver
 	}
 
 	public int countCompletions(AbstractElementQuestObject objectElement, ElementDivergenceChat divergence, Branch branch, AbstractQuest quest) {
-		UserQC user =  UserQC.cachedOrNull(quest.getLeader());
+		UserQC user = UserQC.cachedOrNull(quest.getLeader());
 		FunctionalQuest functional = ObjectUtils.castOrNull(quest, FunctionalQuest.class);
 
 		return functional != null ? user.getFunctionalQuestCompletions(quest.getModelId())
-				: (int) (quest.getPath().getFollowedPath().streamResult(s -> s
-						.filter(data -> data.getBranchId().equalsIgnoreCase(branch.getBranchId()))
-						.filter(data -> data.getObjectId().equalsIgnoreCase(objectElement.getId()))
-						.filter(data -> divergence.getId().equals(data.getExtraData()))
-						.count())
-						+ (user == null ? 0 : user.getQuestHistory().getElements(quest.getModelId(), null, -1L).stream().filter(element -> element.containsFollowedPath(branch.getBranchId(), objectElement.getId(), divergence.getId())).count()))
-				;
+				: (int) (quest.getPath().getFollowedPath()
+						.streamResult(s -> s.filter(data -> data.getBranchId().equalsIgnoreCase(branch.getBranchId()))
+								.filter(data -> data.getObjectId().equalsIgnoreCase(objectElement.getId()))
+								.filter(data -> divergence.getId().equals(data.getExtraData())).count())
+						+ (user == null ? 0
+								: user.getQuestHistory().getElements(quest.getModelId(), null, -1L).stream()
+										.filter(element -> element.containsFollowedPath(branch.getBranchId(), objectElement.getId(), divergence.getId()))
+										.count()));
 	}
 
 	private void sendClickable(Player player, String text, String hover, String command) {

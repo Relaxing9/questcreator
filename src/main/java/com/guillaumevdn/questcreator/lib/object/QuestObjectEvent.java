@@ -37,7 +37,7 @@ public final class QuestObjectEvent<E extends Event> {
 	private boolean cancellable;
 	private List<String> getPlayerMethods;
 	private Function<E, Player> getPlayerOverride = null;
-	private BiFunction<E, Player, Boolean> preProcessor;  // returns true if quest progression should be checked
+	private BiFunction<E, Player, Boolean> preProcessor; // returns true if quest progression should be checked
 	private TriConsumer<E, Player, Boolean> postProcessor = null;
 	private boolean postProcessorNeedsSync = false;
 
@@ -76,7 +76,7 @@ public final class QuestObjectEvent<E extends Event> {
 			for (String method : methods) {
 				obj = obj.invokeMethod(method);
 				if (obj.justGet() == null) {
-					break;  // #2809, if null then the event data is whack, just ignore it
+					break; // #2809, if null then the event data is whack, just ignore it
 				}
 			}
 		} catch (Throwable exception) {
@@ -109,17 +109,19 @@ public final class QuestObjectEvent<E extends Event> {
 		listener = new Listener() {
 		};
 		Bukkit.getPluginManager().registerEvent(eventClass, listener, priority, new EventExecutor() {
+
 			@Override
 			public void execute(Listener listener, Event evt) throws EventException {
 				if (QuestCreator.inst().isReloading()) {
 					return;
 				}
 				E event = ObjectUtils.castOrNull(evt, eventClass);
-				if (event == null) {  // might happen (events subclasses or something)
+				if (event == null) { // might happen (events subclasses or something)
 					return;
 				}
 				onEvent(event);
 			}
+
 		}, QuestCreator.inst(), true /* ignoreCancelled */);
 	}
 
@@ -132,7 +134,8 @@ public final class QuestObjectEvent<E extends Event> {
 
 		if (preProcessor != null && !preProcessor.apply(event, player)) {
 			WorkerQC.inst().logSpam(null, event, player, () -> "Triggered event was discarded by preprocessor");
-			if (finallyDo != null) finallyDo.run();
+			if (finallyDo != null)
+				finallyDo.run();
 			return;
 		}
 
@@ -142,7 +145,8 @@ public final class QuestObjectEvent<E extends Event> {
 	public void onEventAfterPreprocessor(E event, Player p, Runnable callback) {
 		final Player player = p != null ? p : getPlayer(event);
 		if (player == null) {
-			if (callback != null) callback.run();
+			if (callback != null)
+				callback.run();
 			return;
 		}
 		WorkerQC.inst().logSpam(null, event, player, () -> "-- Triggered event");
@@ -153,8 +157,10 @@ public final class QuestObjectEvent<E extends Event> {
 		// no quests
 		if (quests.isEmpty()) {
 			WorkerQC.inst().logSpam(null, event, player, () -> "-- No quests to process but post-processor");
-			if (postProcessor != null) postProcessor.accept(event, player, false);
-			if (callback != null) callback.run();
+			if (postProcessor != null)
+				postProcessor.accept(event, player, false);
+			if (callback != null)
+				callback.run();
 			return;
 		}
 
@@ -165,8 +171,10 @@ public final class QuestObjectEvent<E extends Event> {
 		if (postProcessorNeedsSync || async.isEmpty()) {
 			WorkerQC.inst().logSpam(null, event, player, () -> "-- Progressing on current thread (" + (Bukkit.isPrimaryThread() ? "main thread" : "?") + ")");
 			boolean progressed = batchProcess(event, player, quests, null, callback, true);
-			if (postProcessor != null) postProcessor.accept(event, player, progressed);
-			if (callback != null) callback.run();
+			if (postProcessor != null)
+				postProcessor.accept(event, player, progressed);
+			if (callback != null)
+				callback.run();
 		}
 		// full async (with sync errors fallback)
 		else if (sync.isEmpty()) {
@@ -175,7 +183,8 @@ public final class QuestObjectEvent<E extends Event> {
 				batchProcessAsyncWithFallback(event, player, quests, callback, false);
 			});
 		}
-		// there are both sync and async quests ; process all sync directly, then async and callbacks (with sync errors fallback)
+		// there are both sync and async quests ; process all sync directly, then async and callbacks (with sync errors
+		// fallback)
 		else {
 			WorkerQC.inst().logSpam(null, event, player, () -> "-- Progressing synchronously");
 			boolean progressedSync = batchProcess(event, player, sync, null, callback, true);
@@ -200,7 +209,8 @@ public final class QuestObjectEvent<E extends Event> {
 	private boolean batchProcess(E event, Player player, Set<AbstractQuest> quests, Set<AbstractQuest> fallbackSync, Runnable callback, boolean isSync) {
 		boolean progressed = false;
 		for (AbstractQuest quest : quests) {
-			WorkerQC.inst().logSpam(quest, event, player, () -> "-- Processing quest with event, " + (isSync ? "on current thread (" + (Bukkit.isPrimaryThread() ? "main thread" : "?") + ")" : "asynchronously"));
+			WorkerQC.inst().logSpam(quest, event, player, () -> "-- Processing quest with event, "
+					+ (isSync ? "on current thread (" + (Bukkit.isPrimaryThread() ? "main thread" : "?") + ")" : "asynchronously"));
 			BooleanPair result = QuestUtilsProgress.progressAttemptQuest(quest, QuestObjectEvent.this, event, player);
 			if ((result == QuestUtilsProgress.ERROR_SYNC || result == QuestUtilsProgress.ERROR_LOCK) && fallbackSync != null) {
 				fallbackSync.add(quest);

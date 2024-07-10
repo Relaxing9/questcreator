@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBedEnter extends QuestObjectTypeEventGoalCustom<PlayerBedEnterEvent> {
 
 	public TypePlayerBedEnter(String id) {
-		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_BED_ENTER);
+		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_BED_ENTER);
 	}
 
 	// ----- match

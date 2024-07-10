@@ -19,7 +19,7 @@ public class PlayerSpawnedEntityEvent extends Event {
 		this.player = player;
 		this.entity = entity;
 	}
-	
+
 	public Player getPlayer() {
 		return player;
 	}

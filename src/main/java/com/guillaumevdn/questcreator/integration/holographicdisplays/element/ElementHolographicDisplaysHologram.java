@@ -35,7 +35,8 @@ public class ElementHolographicDisplaysHologram extends ContainerElement {
 
 	public ElementHolographicDisplaysHologram(Element parent, String id, Need need, boolean allowExpiration, Text editorDescription) {
 		super(parent, id, need, editorDescription);
-		this.expiration = !allowExpiration ? null : addDuration("expiration", Need.optional(), 10, TimeUnit.MINUTE, TextEditorQC.descriptionIntegrationHolographicDisplaysExpiration);
+		this.expiration = !allowExpiration ? null
+				: addDuration("expiration", Need.optional(), 10, TimeUnit.MINUTE, TextEditorQC.descriptionIntegrationHolographicDisplaysExpiration);
 	}
 
 	// ----- get
@@ -55,9 +56,12 @@ public class ElementHolographicDisplaysHologram extends ContainerElement {
 	public void create(Location location, List<Player> players, Replacer replacer, Integer customExpirationTicks) {
 		lines.directParseAndIfPresentDo(replacer, lines -> {
 			ItemStack item = getItem().parse(replacer).orNull();
-			Integer expirationTicks = customExpirationTicks != null ? customExpirationTicks : (getExpiration() == null ? null : getExpiration().parse(replacer).ifPresentMap(millis -> (int) (millis / 50L)).orNull());
-			IntegrationInstanceHolographicDisplays integration = (IntegrationInstanceHolographicDisplays) QuestCreator.inst().getIntegration("HolographicDisplays").getInstance();
-			integration.setHologram("questcreator_" + UUID.randomUUID(), location, players, replacer != null ? replacer.parse(lines) : lines, item, expirationTicks);
+			Integer expirationTicks = customExpirationTicks != null ? customExpirationTicks
+					: (getExpiration() == null ? null : getExpiration().parse(replacer).ifPresentMap(millis -> (int) (millis / 50L)).orNull());
+			IntegrationInstanceHolographicDisplays integration = (IntegrationInstanceHolographicDisplays) QuestCreator.inst()
+					.getIntegration("HolographicDisplays").getInstance();
+			integration.setHologram("questcreator_" + UUID.randomUUID(), location, players, replacer != null ? replacer.parse(lines) : lines, item,
+					expirationTicks);
 		});
 	}
 

@@ -5,8 +5,6 @@ package com.guillaumevdn.questcreator.lib.checkpoint;
  */
 public enum CheckpointRestoreType {
 
-	GLOBAL,
-	INDIVIDUAL,
-	NONE;
+	GLOBAL, INDIVIDUAL, NONE;
 
 }

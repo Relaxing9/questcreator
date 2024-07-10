@@ -104,13 +104,16 @@ public final class MigrationV6_32 extends MigrationNextMinor {
 
 	@SuppressWarnings("unused")
 	private static class Wrapper {
+
 		private Map<UUID, List<ItemStack>> respawnGive;
 		private Set<UUID> spawnerSpawnedEntities;
-		private Map<UUID, UUID> linkedQuestEntitiesMap;  // just 'spawnerSpawnedEntities' was the set version, which we will not convert
+		private Map<UUID, UUID> linkedQuestEntitiesMap; // just 'spawnerSpawnedEntities' was the set version, which we will not convert
 		private Map<String, String> serverVariables;
 
-		private Map<String, Map<Integer, Map<Integer, Set<Integer>>>> playerPlacedBlocks = null;  // old version, convert
-		private Map<String, Map<Integer, Map<Integer, Map<Integer, String>>>> playerPlacedBlocksMap = null;  // just 'playerPlacedBlocks' was the set version ; old version, convert as well
+		private Map<String, Map<Integer, Map<Integer, Set<Integer>>>> playerPlacedBlocks = null; // old version, convert
+		private Map<String, Map<Integer, Map<Integer, Map<Integer, String>>>> playerPlacedBlocksMap = null; // just 'playerPlacedBlocks' was the set version ;
+																											// old version, convert as well
+
 	}
 
 }

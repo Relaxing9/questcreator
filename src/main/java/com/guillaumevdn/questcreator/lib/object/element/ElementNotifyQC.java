@@ -42,7 +42,8 @@ public class ElementNotifyQC extends ElementNotify {
 		sendBossbar(getMatching(quest, branch, object), replacer, noAutoProgressForceProgress);
 	}
 
-	public void sendBossbar(AbstractQuest quest, Branch branch, AbstractElementQuestObject object, Replacer replacer, Long forceDurationMillis, Double noAutoProgressForceProgress) {
+	public void sendBossbar(AbstractQuest quest, Branch branch, AbstractElementQuestObject object, Replacer replacer, Long forceDurationMillis,
+			Double noAutoProgressForceProgress) {
 		sendBossbar(getMatching(quest, branch, object), replacer, forceDurationMillis, noAutoProgressForceProgress, null);
 	}
 
@@ -50,7 +51,8 @@ public class ElementNotifyQC extends ElementNotify {
 		sendTitle(getMatching(quest, branch, object), replacer);
 	}
 
-	public void sendTitle(AbstractQuest quest, Branch branch, AbstractElementQuestObject object, Replacer replacer, Integer forceFadeInTicks, Integer forceDurationTicks, Integer forceFadeOutTicks) {
+	public void sendTitle(AbstractQuest quest, Branch branch, AbstractElementQuestObject object, Replacer replacer, Integer forceFadeInTicks,
+			Integer forceDurationTicks, Integer forceFadeOutTicks) {
 		sendTitle(getMatching(quest, branch, object), replacer, forceFadeInTicks, forceDurationTicks, forceFadeOutTicks);
 	}
 

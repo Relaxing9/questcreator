@@ -56,7 +56,8 @@ public final class ObjectProgression implements Cloneable {
 			return pair;
 		}
 		// reset and create default
-		// can happen when we change the type of an object while saved ; this is planned to just avoid console spamming and errors, but the object will most likely either be skipped or stuck because of invalid progression
+		// can happen when we change the type of an object while saved ; this is planned to just avoid console spamming and
+		// errors, but the object will most likely either be skipped or stuck because of invalid progression
 		parts.clear();
 		setDefault(0d, 1d);
 		throw new Error("didn't find default part, most likely due to object configuration change ; reset to default 0/1 ; object might loop !");
@@ -64,7 +65,8 @@ public final class ObjectProgression implements Cloneable {
 
 	public RWDoublePair getPart(String id) {
 		RWDoublePair part = parts.get(id);
-		if (part == null && id.equalsIgnoreCase("a")) {  // if part 'a' is unknown, attempt to convert it from the default one if present ; might happen after data conversion (for BLOCKS objects for instance who previously had no part but just default)
+		if (part == null && id.equalsIgnoreCase("a")) { // if part 'a' is unknown, attempt to convert it from the default one if present ; might happen after
+														// data conversion (for BLOCKS objects for instance who previously had no part but just default)
 			RWDoublePair def = parts.get("default");
 			if (def != null) {
 				parts.put("a", def);
@@ -76,7 +78,8 @@ public final class ObjectProgression implements Cloneable {
 	}
 
 	public RWDoublePair createMergedPart() {
-		return RWDoublePair.of(parts.streamResultValues(s -> s.mapToDouble(RWDoublePair::getA).sum()), parts.streamResultValues(s -> s.mapToDouble(RWDoublePair::getB).sum()));
+		return RWDoublePair.of(parts.streamResultValues(s -> s.mapToDouble(RWDoublePair::getA).sum()),
+				parts.streamResultValues(s -> s.mapToDouble(RWDoublePair::getB).sum()));
 	}
 
 	public boolean isComplete() {

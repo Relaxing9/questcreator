@@ -19,7 +19,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public abstract class QuestObjectTypeEventGoalDefault<T extends Event> extends QuestObjectTypeEvent<T> {
 
-	public QuestObjectTypeEventGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event) {
+	public QuestObjectTypeEventGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, event);
 	}
 
@@ -30,7 +31,8 @@ public abstract class QuestObjectTypeEventGoalDefault<T extends Event> extends Q
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event,
+			Player eventPlayer) {
 		progression.completeDefault();
 	}
 

@@ -36,14 +36,11 @@ public final class MigrationV6Pools {
 		if (type != null) {
 			if (type.equals("DAILY")) {
 				target.write(n + ".type", "DAILY");
-			}
-			else if (type.equals("WEEKLY")) {
+			} else if (type.equals("WEEKLY")) {
 				target.write(n + ".type", "WEEKLY");
-			}
-			else if (type.equals("MONTHLY")) {
+			} else if (type.equals("MONTHLY")) {
 				target.write(n + ".type", "MONTHLY");
-			}
-			else if (type.equals("DAY_OF_WEEK")) {
+			} else if (type.equals("DAY_OF_WEEK")) {
 				target.write(n + ".type", "WEEKLY");
 				target.write(n + ".start.day_of_week", src.readString(o + ".start_day", null));
 				target.write(n + ".start.hour", 0);

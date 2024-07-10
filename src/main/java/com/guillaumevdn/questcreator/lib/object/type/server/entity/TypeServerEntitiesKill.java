@@ -36,22 +36,26 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerEntitiesKill extends QuestObjectTypeTimerAction {
 
 	public TypeServerEntitiesKill(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
 	@Override
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
-		object.add(new ElementEntityObjectiveList(object, "goals", false, Need.required(), TextEditorQC.descriptionObjectTypeServerEntitiesKillEntitiesObjectives));
+		object.add(new ElementEntityObjectiveList(object, "goals", false, Need.required(),
+				TextEditorQC.descriptionObjectTypeServerEntitiesKillEntitiesObjectives));
 	}
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("position", call, (Position position) -> {
 			World world = position.getWorld();
-			if (world == null && !players.isEmpty()) playersOnline.get(0).getWorld();
+			if (world == null && !players.isEmpty())
+				playersOnline.get(0).getWorld();
 			if (world != null) {
 				kill(position, object.getElementAs("goals"), world, call);
 			} else {
@@ -62,10 +66,12 @@ public class TypeServerEntitiesKill extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			World world = position.getWorld();
-			if (world == null && !players.isEmpty()) players.get(0).getWorld();
+			if (world == null && !players.isEmpty())
+				players.get(0).getWorld();
 			if (world != null) {
 				kill(position, object.getElementAs("goals"), world, replacer);
 			} else {

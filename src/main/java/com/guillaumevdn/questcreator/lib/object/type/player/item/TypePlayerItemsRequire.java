@@ -29,7 +29,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsRequire extends QuestObjectTypeEvent<PlayerInventoryChangedQuestEvent> {
 
 	public TypePlayerItemsRequire(String id) {
-		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_INVENTORY_CHANGED);
+		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_INVENTORY_CHANGED);
 	}
 
 	// ----- elements/goals
@@ -43,7 +44,7 @@ public class TypePlayerItemsRequire extends QuestObjectTypeEvent<PlayerInventory
 		ObjectProgression progression = new ObjectProgression(new HashMap<>());
 		ElementItemsNeeded items = object.getElementAs("items");
 		if (items.getItems().isEmpty()) {
-			progression.setDefault(1d, 1d);  // skip object if no items are configured
+			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
 			items.getItems().values().forEach(item -> progression.setPart(item.getId(), 0d, (double) item.getGoal().parse(quest).orElse(0)));
 		}
@@ -52,7 +53,8 @@ public class TypePlayerItemsRequire extends QuestObjectTypeEvent<PlayerInventory
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInventoryChangedQuestEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerInventoryChangedQuestEvent event, Player eventPlayer) {
 		List<Player> plList = CollectionUtils.asList(eventPlayer);
 		// all good according to the items_needed settings ?
 		ElementItemsNeeded items = object.getElementAs("items");
@@ -61,7 +63,8 @@ public class TypePlayerItemsRequire extends QuestObjectTypeEvent<PlayerInventory
 			progression.completeAll();
 			items.takeIfNeeded(progression, call, plList);
 		}
-		// not all good ; update progression for each of the required items ; that's just for display purposes (maybe we'll have more than required by the items_needed settings, but we don't care)
+		// not all good ; update progression for each of the required items ; that's just for display purposes (maybe we'll have
+		// more than required by the items_needed settings, but we don't care)
 		else {
 			Map<String, Integer> matches = CollectionUtils.remapKeys(items.lastMatches(progression, eventPlayer), ItemMatch::getId);
 			progression.iterateParts((id, part) -> {

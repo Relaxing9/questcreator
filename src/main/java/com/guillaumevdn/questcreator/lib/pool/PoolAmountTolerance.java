@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.lib.pool;
  */
 public enum PoolAmountTolerance {
 
-	DONT_COUNT_STARTED,
-	COUNT_STARTED;
+	DONT_COUNT_STARTED, COUNT_STARTED;
 
 }

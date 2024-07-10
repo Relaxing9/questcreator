@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.integration.gps.object;
  */
 public enum GPSMode {
 
-	COMPASS,
-	GPS;
+	COMPASS, GPS;
 
 }

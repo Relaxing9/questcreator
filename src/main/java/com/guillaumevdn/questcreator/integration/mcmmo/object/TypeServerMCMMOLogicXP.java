@@ -32,7 +32,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerMCMMOLogicXP extends QuestObjectTypeTimerAction {
 
 	public TypeServerMCMMOLogicXP(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -45,7 +46,8 @@ public class TypeServerMCMMOLogicXP extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("skill", replacer, (SkillType skill) -> {
 			object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 				players.forEach(player -> {
@@ -54,7 +56,8 @@ public class TypeServerMCMMOLogicXP extends QuestObjectTypeTimerAction {
 					try {
 						double newValue = NumberUtils.round(NumberUtils.calculateExpression(parsedFormula), 3);
 						ExperienceAPI.setXP(player, skill.name(), (int) newValue);
-						WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+						WorkerQC.inst().logSpam(fromQuest, null, null,
+								() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					} catch (CalculationError exception) {
 						QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());
 					}

@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerWait extends QuestObjectTypeTimer implements ObjectTypeTime {
 
 	public TypePlayerWait(String id) {
-		super(id, CommonMats.MINECART, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.MINECART, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements/goals
@@ -52,13 +53,15 @@ public class TypePlayerWait extends QuestObjectTypeTimer implements ObjectTypeTi
 	}
 
 	@Override
-	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return (long) (progression.getB() - progression.getA());
 	}
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		progression.alterDefault((double) call.getElapsedTicks());
 	}
 

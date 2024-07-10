@@ -22,12 +22,17 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public abstract class QuestObjectTypeTimerGoalDefault extends QuestObjectTypeTimer {
 
-	public QuestObjectTypeTimerGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread) {
+	public QuestObjectTypeTimerGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread);
 	}
 
-	public QuestObjectTypeTimerGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread, long ticksModulo) {
-		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread, ticksModulo);
+	public QuestObjectTypeTimerGoalDefault(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread, long ticksModulo) {
+		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread,
+				ticksModulo);
 	}
 
 	// ----- goals
@@ -37,7 +42,8 @@ public abstract class QuestObjectTypeTimerGoalDefault extends QuestObjectTypeTim
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		progression.completeDefault();
 	}
 

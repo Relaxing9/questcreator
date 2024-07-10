@@ -51,16 +51,21 @@ public class TypePlayerMythicMobsMobsDeathNearby extends QuestObjectTypeEvent<My
 		if (items.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
-			items.values().forEach(item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
+			items.values().forEach(
+					item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	private RWWeakHashMap<MythicMobDeathNearPlayerEvent, ElementMythicMobsObjective> matchingMobs = new RWWeakHashMap<>(1, 1f);  // kind of dirty, but this avoids the need of re-checking which mob matches when performing effects
+	private RWWeakHashMap<MythicMobDeathNearPlayerEvent, ElementMythicMobsObjective> matchingMobs = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this
+																																// avoids the need of
+																																// re-checking which mob matches
+																																// when performing effects
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathNearPlayerEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathNearPlayerEvent event,
+			Player eventPlayer) {
 		// too far away
 		double distance = object.directParseOrElse("max_distance", call, 16d);
 		double dist = eventPlayer.getLocation().distance(event.getDeathEvent().getMob().getEntity().getBukkitEntity().getLocation());
@@ -72,7 +77,8 @@ public class TypePlayerMythicMobsMobsDeathNearby extends QuestObjectTypeEvent<My
 		ElementMythicMobsObjectiveList mobs = object.getElementAs("goals");
 		ElementMythicMobsObjective match = mobs.values().stream().filter(mob -> mob.match(event.getDeathEvent().getMob(), call)).findFirst().orElse(null);
 		if (match == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching mob found for " + event.getDeathEvent().getMob().getType().getInternalName() + " (" + event.getDeathEvent().getMob().getType().getDisplayName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching mob found for "
+					+ event.getDeathEvent().getMob().getType().getInternalName() + " (" + event.getDeathEvent().getMob().getType().getDisplayName() + ")");
 			return false;
 		}
 		// done
@@ -81,12 +87,15 @@ public class TypePlayerMythicMobsMobsDeathNearby extends QuestObjectTypeEvent<My
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathNearPlayerEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			MythicMobDeathNearPlayerEvent event, Player eventPlayer) {
 		ElementMythicMobsObjective matching = matchingMobs.remove(event);
 		if (matching != null) {
 			progression.alterPart(matching.getId(), 1d);
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching mob for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error(
+					"Found null matching mob for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(),
+					new Error());
 		}
 	}
 

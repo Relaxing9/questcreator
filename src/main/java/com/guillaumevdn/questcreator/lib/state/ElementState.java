@@ -27,11 +27,14 @@ public class ElementState extends ContainerElement implements SuperElement {
 
 	private ElementString displayName = addString("display_name", Need.optional(), TextEditorQC.descriptionStateDisplayName);
 	private ElementQuestStateList quests = add(new ElementQuestStateList(this, "quests", Need.required(), TextEditorQC.descriptionStateQuests));
-	private ElementModelReferenceList stopQuests = add(new ElementModelReferenceList(this, "stop_quests", Need.optional(), TextEditorQC.descriptionStateStopQuests));
+	private ElementModelReferenceList stopQuests = add(
+			new ElementModelReferenceList(this, "stop_quests", Need.optional(), TextEditorQC.descriptionStateStopQuests));
 	private ElementStringMap userVariables = addStringMap("user_variables", Need.optional(), TextEditorQC.descriptionStateUserVariables);
 	private ElementPosition position = addPosition("position", Need.optional(), TextEditorQC.descriptionStatePosition);
-	private ElementQuestObjectList preStateObjects = add(new ElementQuestObjectList(true, this, "pre_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePreStateObjects));
-	private ElementQuestObjectList postStateObjects = add(new ElementQuestObjectList(true, this, "post_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePostStateObjects));
+	private ElementQuestObjectList preStateObjects = add(
+			new ElementQuestObjectList(true, this, "pre_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePreStateObjects));
+	private ElementQuestObjectList postStateObjects = add(
+			new ElementQuestObjectList(true, this, "post_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePostStateObjects));
 
 	public ElementState(File file, String id) {
 		super(null, id, Need.optional(), null);
@@ -43,13 +46,43 @@ public class ElementState extends ContainerElement implements SuperElement {
 	private List<String> loadErrors = new ArrayList<>();
 	private YMLConfiguration config = null;
 
-	@Override public GPlugin getPlugin() { return QuestCreator.inst(); }
-	@Override public File getOwnFile() { return file; }
-	@Override public List<String> getLoadErrors() { return Collections.unmodifiableList(loadErrors); }
-	@Override public YMLConfiguration getConfiguration() { if (config == null) { reloadConfiguration(); } return config; }
-	@Override public String getConfigurationPath() { return ""; }
-	@Override public void addLoadError(String error) { loadErrors.add(error); }
-	@Override public void reloadConfiguration() { this.config = new YMLConfiguration(getPlugin(), file); }
+	@Override
+	public GPlugin getPlugin() {
+		return QuestCreator.inst();
+	}
+
+	@Override
+	public File getOwnFile() {
+		return file;
+	}
+
+	@Override
+	public List<String> getLoadErrors() {
+		return Collections.unmodifiableList(loadErrors);
+	}
+
+	@Override
+	public YMLConfiguration getConfiguration() {
+		if (config == null) {
+			reloadConfiguration();
+		}
+		return config;
+	}
+
+	@Override
+	public String getConfigurationPath() {
+		return "";
+	}
+
+	@Override
+	public void addLoadError(String error) {
+		loadErrors.add(error);
+	}
+
+	@Override
+	public void reloadConfiguration() {
+		this.config = new YMLConfiguration(getPlugin(), file);
+	}
 
 	// ----- get
 	public ElementString getDisplayName() {

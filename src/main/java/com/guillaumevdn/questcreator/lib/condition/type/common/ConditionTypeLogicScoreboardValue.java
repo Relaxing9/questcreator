@@ -37,14 +37,16 @@ public class ConditionTypeLogicScoreboardValue extends ConditionType {
 	// ----- match
 	@Override
 	public boolean match(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
-		return condition.directParseAndIfPresentMap("logic", "objective_name", "score_name", replacer, (String logic, String objectiveName, String scoreName) -> {
-			Scoreboard scoreboard = player.getScoreboard();
-			Objective objective = scoreboard == null ? null : scoreboard.getObjective(objectiveName);
-			Score score = objective == null ? null : objective.getScore(scoreName);
-			if (score == null || !score.isScoreSet()) return false;
-			WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "', value is " + score.getScore());
-			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{value}", () -> score.getScore()));
-		}).orElse(false);
+		return condition
+				.directParseAndIfPresentMap("logic", "objective_name", "score_name", replacer, (String logic, String objectiveName, String scoreName) -> {
+					Scoreboard scoreboard = player.getScoreboard();
+					Objective objective = scoreboard == null ? null : scoreboard.getObjective(objectiveName);
+					Score score = objective == null ? null : objective.getScore(scoreName);
+					if (score == null || !score.isScoreSet())
+						return false;
+					WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "', value is " + score.getScore());
+					return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{value}", () -> score.getScore()));
+				}).orElse(false);
 	}
 
 	// ----- take

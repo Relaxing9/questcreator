@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.lib.object;
  */
 public enum AllowDynamicProgression {
 
-	YES,
-	NO
+	YES, NO
 
 }

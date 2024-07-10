@@ -30,10 +30,12 @@ public class ActiveQuestsGUIInstance extends ActiveExtraElementGUI {
 
 		user.getDisplaySortedCachedActiveQuests().forEach(quest -> {
 			more.add(new ItemHolder("quest_" + quest.getModelId()) {
+
 				@Override
 				public ActiveItemHolder newActive(ActiveGUI instance) {
 					return TypeQuests.newActiveFrom(instance, quest.getModel(), this);
 				}
+
 			});
 		});
 

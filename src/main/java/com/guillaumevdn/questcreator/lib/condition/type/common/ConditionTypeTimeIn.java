@@ -27,7 +27,7 @@ public abstract class ConditionTypeTimeIn<T extends TimeIn> extends ConditionTyp
 			ZonedDateTime now = ZonedDateTime.now();
 			ZonedDateTime startTime = start.getCurrent();
 			ZonedDateTime endTime = end.getCurrent();
-			if (endTime.isBefore(startTime)) {  // going across the period
+			if (endTime.isBefore(startTime)) { // going across the period
 				endTime = end.getDelta(1);
 			}
 			return now.isAfter(startTime) && now.isBefore(endTime);

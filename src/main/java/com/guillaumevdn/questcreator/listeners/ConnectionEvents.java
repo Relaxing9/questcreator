@@ -31,7 +31,8 @@ public class ConnectionEvents implements Listener {
 		// init board
 		BoardUsersQC.inst().pullElementOrCreate(event);
 
-		// load statistics (it's a remote board, and some things such as PlaceholderAPI will only use the local cache to avoid doing async)
+		// load statistics (it's a remote board, and some things such as PlaceholderAPI will only use the local cache to avoid
+		// doing async)
 		for (Statistic stat : Statistic.values()) {
 			BoardStatistics.inst().fetchValue(stat, player.getUniqueId(), null, null, true, true);
 		}
@@ -68,7 +69,8 @@ public class ConnectionEvents implements Listener {
 
 			// then dispose data (async obviously... #1762)
 			QuestCreator.inst().operateAsync(() -> {
-				BoardUsersQC.inst().disposeCacheElement(BukkitThread.ASYNC, player.getUniqueId(), null);  // this also sets bungeecord quests to be disposed later if leader reconnects somewhere else
+				BoardUsersQC.inst().disposeCacheElement(BukkitThread.ASYNC, player.getUniqueId(), null); // this also sets bungeecord quests to be disposed
+																											// later if leader reconnects somewhere else
 				LogUtils.log(LogType.USER_DISCONNECTED, player);
 
 				BungeeHandler.ifPresentDo(bungee -> {

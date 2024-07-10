@@ -34,8 +34,11 @@ public class ConditionTypeHeroesLogic extends ConditionType {
 	protected void doFillTypeSpecificElements(ElementCondition condition) {
 		super.doFillTypeSpecificElements(condition);
 		condition.add(new ElementHeroClass(condition, "class", Need.optional(), TextEditorQC.descriptionIntegrationHeroesClass));
-		condition.add(new ElementHeroSkill(condition, "skill", Need.optional(), TextEditorQC.descriptionIntegrationHeroesSkill)); // FIXME : those fields aren't documented in doc :PepeHands:
-		condition.add(new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{hero_level}", "{class_id}", "{class_xp}", "{class_level}", "{skill_level}")));
+		condition.add(new ElementHeroSkill(condition, "skill", Need.optional(), TextEditorQC.descriptionIntegrationHeroesSkill)); // FIXME : those fields aren't
+																																	// documented in doc
+																																	// :PepeHands:
+		condition.add(new ElementString(condition, "logic", Need.required(),
+				ConditionTypeLogic.buildLogicDescription("{hero_level}", "{class_id}", "{class_xp}", "{class_level}", "{skill_level}")));
 	}
 
 	// ----- match
@@ -52,17 +55,13 @@ public class ConditionTypeHeroesLogic extends ConditionType {
 			int classLevel = heroClass != null && !heroClass.equals(hero.getHeroClass()) ? 0 : hero.getLevel(heroClass);
 			int skillLevel = skill == null || !hero.canUseSkill(skill) ? 0 : hero.getSkillLevel(skill);
 
-			WorkerQC.inst().logSpam(null, null, player, () -> ">>>> expecting logic '" + logic + "'"
-					+ ", class " + (heroClass == null ? "null" : heroClass.getName()) + "', skill " + (skill == null ? "null" : skill.getName())
-					+ ", heroLevel " + heroLevel + ", classId " + classId + ", classXp " + classXp + ", classLevel " + classLevel + ", skillLevel " + skillLevel);
+			WorkerQC.inst().logSpam(null, null, player,
+					() -> ">>>> expecting logic '" + logic + "'" + ", class " + (heroClass == null ? "null" : heroClass.getName()) + "', skill "
+							+ (skill == null ? "null" : skill.getName()) + ", heroLevel " + heroLevel + ", classId " + classId + ", classXp " + classXp
+							+ ", classLevel " + classLevel + ", skillLevel " + skillLevel);
 
-			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false)
-					.with("{hero_level}", () -> heroLevel)
-					.with("{class_id}", () -> classId)
-					.with("{class_xp}", () -> classXp)
-					.with("{class_level}", () -> classLevel)
-					.with("{skill_level}", () -> skillLevel)
-					);
+			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{hero_level}", () -> heroLevel).with("{class_id}", () -> classId)
+					.with("{class_xp}", () -> classXp).with("{class_level}", () -> classLevel).with("{skill_level}", () -> skillLevel));
 		}).orElse(false);
 	}
 

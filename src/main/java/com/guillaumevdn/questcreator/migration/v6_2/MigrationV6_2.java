@@ -19,16 +19,18 @@ public final class MigrationV6_2 extends MigrationNextMinor {
 	@Override
 	protected void doMigrate() throws Throwable {
 		// migrate conditions (every file in QC)
-		attemptDirectYMLFilesOperation("fixing items 'amount' to 'goal' in conditions", "file", BackupBehavior.RESTORE, getPluginFolder(), config -> fixConditions(config, ""));
+		attemptDirectYMLFilesOperation("fixing items 'amount' to 'goal' in conditions", "file", BackupBehavior.RESTORE, getPluginFolder(),
+				config -> fixConditions(config, ""));
 
 		// migrate models
-		attemptDirectYMLFilesOperation("fixing items 'amount' to 'goal' in quest models", "model", BackupBehavior.RESTORE, new File(getPluginFolder() + "/quest_models"), config -> {
-			for (String branchId : config.readKeysForSection("branches")) {
-				for (String objectId : config.readKeysForSection("branches." + branchId + ".objects")) {
-					fixAmountToGoal(config, "branches." + branchId + ".objects." + objectId + ".items_needed.items");
-				}
-			}
-		});
+		attemptDirectYMLFilesOperation("fixing items 'amount' to 'goal' in quest models", "model", BackupBehavior.RESTORE,
+				new File(getPluginFolder() + "/quest_models"), config -> {
+					for (String branchId : config.readKeysForSection("branches")) {
+						for (String objectId : config.readKeysForSection("branches." + branchId + ".objects")) {
+							fixAmountToGoal(config, "branches." + branchId + ".objects." + objectId + ".items_needed.items");
+						}
+					}
+				});
 	}
 
 	private void fixConditions(YMLConfiguration config, String sectionPath) {
@@ -49,7 +51,8 @@ public final class MigrationV6_2 extends MigrationNextMinor {
 			String amount = config.readString(objPath + ".amount", null);
 			if (amount != null) {
 				if (config.contains(objPath + ".goal")) {
-					error("Couldn't fix item match numbers at path " + objPath + " in file " + config.getLogFilePath() + " because there's both 'amount' and 'goal' ; please fix it manually, there should only be a 'goal' setting");
+					error("Couldn't fix item match numbers at path " + objPath + " in file " + config.getLogFilePath()
+							+ " because there's both 'amount' and 'goal' ; please fix it manually, there should only be a 'goal' setting");
 				} else {
 					config.write(objPath + ".goal", amount);
 					config.write(objPath + ".amount", null);

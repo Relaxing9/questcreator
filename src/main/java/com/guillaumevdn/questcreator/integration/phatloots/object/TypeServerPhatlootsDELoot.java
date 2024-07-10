@@ -31,12 +31,14 @@ import de.articdive.phatloots.PhatLootsAPI;
 public class TypeServerPhatlootsDELoot extends QuestObjectTypeTimerAction {
 
 	public TypeServerPhatlootsDELoot(String id) {
-		super(id, CommonMats.CHEST, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.CHEST, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		if (!playersOnline.isEmpty()) {
 			object.directParseAndIfPresentDo("position", call, (Position position) -> {
 				if (position.canFindRandom()) {
@@ -50,7 +52,8 @@ public class TypeServerPhatlootsDELoot extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		if (!players.isEmpty()) {
 			object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 				if (position.canFindRandom()) {

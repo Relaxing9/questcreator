@@ -7,14 +7,14 @@ import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePla
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaArenaStart;
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaWaveComplete;
 import com.guillaumevdn.questcreator.integration.advancedmobarena.object.TypePlayerAdvancedMobArenaWaveStart;
+
 import su.nightexpress.ama.AMA;
 import su.nightexpress.ama.api.arena.IArena;
 
 /**
  * @author GuillaumeVDN
  */
-public class IntegrationInstanceAdvancedMobArena extends IntegrationInstanceQC
-{
+public class IntegrationInstanceAdvancedMobArena extends IntegrationInstanceQC {
 
     public IntegrationInstanceAdvancedMobArena(Integration integration) {
         super(integration);

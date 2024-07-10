@@ -39,7 +39,8 @@ public class DialogAutoStartTask implements ThrowableRunnable {
 						// too far away to consider a dialog
 						Replacer replacer = Replacer.justPlayer(player);
 						Map<Object, Location> locs = physical.getKeyedLocations(activator, replacer);
-						if (locs == null || locs.isEmpty() || !locs.values().stream().anyMatch(loc -> loc.getWorld().equals(player.getWorld()) && loc.distance(player.getLocation()) <= 32d)) {
+						if (locs == null || locs.isEmpty() || !locs.values().stream()
+								.anyMatch(loc -> loc.getWorld().equals(player.getWorld()) && loc.distance(player.getLocation()) <= 32d)) {
 							return;
 						}
 						// no model, or no dialog
@@ -53,7 +54,8 @@ public class DialogAutoStartTask implements ThrowableRunnable {
 							return;
 						}
 						// too far from NPC for this particular dialog
-						if (!locs.values().stream().anyMatch(loc -> loc.getWorld().equals(player.getWorld()) && loc.distance(player.getLocation()) <= autoStartDistance)) {
+						if (!locs.values().stream()
+								.anyMatch(loc -> loc.getWorld().equals(player.getWorld()) && loc.distance(player.getLocation()) <= autoStartDistance)) {
 							return;
 						}
 						// start dialog

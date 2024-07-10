@@ -38,7 +38,8 @@ import io.lumine.xikage.mythicmobs.mobs.ActiveMob;
 public class TypeServerMythicMobsMobsSignal extends QuestObjectTypeTimerAction {
 
 	public TypeServerMythicMobsMobsSignal(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -51,10 +52,12 @@ public class TypeServerMythicMobsMobsSignal extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("position", call, (Position position) -> {
 			World world = position.getWorld();
-			if (world == null && !players.isEmpty()) playersOnline.get(0).getWorld();
+			if (world == null && !players.isEmpty())
+				playersOnline.get(0).getWorld();
 			if (world != null) {
 				object.directParseAndIfPresentDo("signal", call, (String signal) -> {
 					signal(position, signal, object.getElementAs("goals"), world, call);
@@ -67,10 +70,12 @@ public class TypeServerMythicMobsMobsSignal extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			World world = position.getWorld();
-			if (world == null && !players.isEmpty()) players.get(0).getWorld();
+			if (world == null && !players.isEmpty())
+				players.get(0).getWorld();
 			if (world != null) {
 				object.directParseAndIfPresentDo("signal", replacer, (String signal) -> {
 					signal(position, signal, object.getElementAs("goals"), world, replacer);

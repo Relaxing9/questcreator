@@ -1,5 +1,13 @@
 package com.guillaumevdn.questcreator;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+
 import com.guillaumevdn.gcore.lib.GPlugin;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.collection.LowerCaseHashMap;
@@ -19,7 +27,38 @@ import com.guillaumevdn.gcore.lib.string.placeholder.PlaceholderReplacer;
 import com.guillaumevdn.gcore.lib.string.placeholder.Replacer;
 import com.guillaumevdn.gcore.lib.tuple.Triple;
 import com.guillaumevdn.gcore.libs.com.google.gson.GsonBuilder;
-import com.guillaumevdn.questcreator.command.*;
+import com.guillaumevdn.questcreator.command.QuestcreatorActionbar;
+import com.guillaumevdn.questcreator.command.QuestcreatorBossbar;
+import com.guillaumevdn.questcreator.command.QuestcreatorComplete;
+import com.guillaumevdn.questcreator.command.QuestcreatorCompletebranch;
+import com.guillaumevdn.questcreator.command.QuestcreatorCoop;
+import com.guillaumevdn.questcreator.command.QuestcreatorDiverge;
+import com.guillaumevdn.questcreator.command.QuestcreatorEdit;
+import com.guillaumevdn.questcreator.command.QuestcreatorGPS;
+import com.guillaumevdn.questcreator.command.QuestcreatorGoto;
+import com.guillaumevdn.questcreator.command.QuestcreatorIncreaseProgress;
+import com.guillaumevdn.questcreator.command.QuestcreatorJournal;
+import com.guillaumevdn.questcreator.command.QuestcreatorList;
+import com.guillaumevdn.questcreator.command.QuestcreatorLogspam;
+import com.guillaumevdn.questcreator.command.QuestcreatorMenu;
+import com.guillaumevdn.questcreator.command.QuestcreatorModelVariable;
+import com.guillaumevdn.questcreator.command.QuestcreatorPerformglobalbranch;
+import com.guillaumevdn.questcreator.command.QuestcreatorPerformglobalobject;
+import com.guillaumevdn.questcreator.command.QuestcreatorPoints;
+import com.guillaumevdn.questcreator.command.QuestcreatorProgress;
+import com.guillaumevdn.questcreator.command.QuestcreatorPrompt;
+import com.guillaumevdn.questcreator.command.QuestcreatorQueue;
+import com.guillaumevdn.questcreator.command.QuestcreatorReset;
+import com.guillaumevdn.questcreator.command.QuestcreatorResetpool;
+import com.guillaumevdn.questcreator.command.QuestcreatorScoreboard;
+import com.guillaumevdn.questcreator.command.QuestcreatorServerVariable;
+import com.guillaumevdn.questcreator.command.QuestcreatorSetpooltokens;
+import com.guillaumevdn.questcreator.command.QuestcreatorStart;
+import com.guillaumevdn.questcreator.command.QuestcreatorState;
+import com.guillaumevdn.questcreator.command.QuestcreatorStop;
+import com.guillaumevdn.questcreator.command.QuestcreatorTitle;
+import com.guillaumevdn.questcreator.command.QuestcreatorUser;
+import com.guillaumevdn.questcreator.command.QuestcreatorVariable;
 import com.guillaumevdn.questcreator.data.BoardLocalPlayerBlocksQC;
 import com.guillaumevdn.questcreator.data.BoardLocalQC;
 import com.guillaumevdn.questcreator.data.PlayerPlacedBlocksChunk;
@@ -85,7 +124,13 @@ import com.guillaumevdn.questcreator.lib.serialization.adapter.AdapterPlayerPlac
 import com.guillaumevdn.questcreator.lib.serialization.adapter.AdapterQuest;
 import com.guillaumevdn.questcreator.lib.serialization.adapter.AdapterUserQC;
 import com.guillaumevdn.questcreator.lib.statistic.StatisticsQC;
-import com.guillaumevdn.questcreator.listeners.*;
+import com.guillaumevdn.questcreator.listeners.ChunkEvents;
+import com.guillaumevdn.questcreator.listeners.ConnectionEvents;
+import com.guillaumevdn.questcreator.listeners.CustomEvents;
+import com.guillaumevdn.questcreator.listeners.CustomEvents19;
+import com.guillaumevdn.questcreator.listeners.EntityEvents;
+import com.guillaumevdn.questcreator.listeners.ItemEvents;
+import com.guillaumevdn.questcreator.listeners.PlayerEvents;
 import com.guillaumevdn.questcreator.migration.v6_0.config.MigrationV6Config;
 import com.guillaumevdn.questcreator.migration.v6_0.data.MigrationV6Data;
 import com.guillaumevdn.questcreator.migration.v6_11.MigrationV6_11;
@@ -105,26 +150,28 @@ import com.guillaumevdn.questcreator.task.activator.DialogAutoStartTask;
 import com.guillaumevdn.questcreator.task.activator.DialogResetTask;
 import com.guillaumevdn.questcreator.task.activator.QuestAutoStartTask;
 import com.guillaumevdn.questcreator.task.activator.QuestQueueStartTask;
-import com.guillaumevdn.questcreator.task.data.*;
-import com.guillaumevdn.questcreator.task.display.*;
+import com.guillaumevdn.questcreator.task.data.InactiveQuestCancelTask;
+import com.guillaumevdn.questcreator.task.data.LocalBoardChunksLoadingTask;
+import com.guillaumevdn.questcreator.task.data.LocalBoardChunksUnloadingTask;
+import com.guillaumevdn.questcreator.task.data.LocalBoardCleanEntitiesTask;
+import com.guillaumevdn.questcreator.task.data.OfflinePlayerDataRemovalTask;
+import com.guillaumevdn.questcreator.task.data.OfflineUserActionsProcessor;
+import com.guillaumevdn.questcreator.task.data.RankingGUIRefresh;
+import com.guillaumevdn.questcreator.task.display.HologramsUpdateTask;
+import com.guillaumevdn.questcreator.task.display.ParticlesUpdateTask;
+import com.guillaumevdn.questcreator.task.display.ProgressNotifyLoopActionbarTask;
+import com.guillaumevdn.questcreator.task.display.ProgressNotifyLoopBossbarTask;
+import com.guillaumevdn.questcreator.task.display.ProgressNotifyLoopTitleTask;
 import com.guillaumevdn.questcreator.task.event.InventoryChangedTask;
 import com.guillaumevdn.questcreator.task.quest.CameraModeTask;
 import com.guillaumevdn.questcreator.task.quest.GPSUpdateTask;
 import com.guillaumevdn.questcreator.task.quest.PoolsProcessTask;
 import com.guillaumevdn.questcreator.task.quest.QuestTimerTask;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * @author GuillaumeVDN
  */
-public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
-{
+public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC> {
 
     private static QuestCreator instance;
 
@@ -133,22 +180,9 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
     }
 
     public QuestCreator() {
-        super(38734, "questcreator", "qc", ConfigQC.class, PermissionQC.class, "data_v6",
-            MigrationV6Config.class, MigrationV6Data.class,
-            MigrationV6_2.class,
-            MigrationV6_3.class,
-            MigrationV6_4.class,
-            MigrationV6_5.class,
-            MigrationV6_6.class,
-            MigrationV6_7.class,
-            MigrationV6_9.class,
-            MigrationV6_11.class,
-            MigrationV6_12.class,
-            MigrationV6_14.class,
-            MigrationV6_21.class,
-            MigrationV6_24.class,
-            MigrationV6_32.class
-        );
+        super(38734, "questcreator", "qc", ConfigQC.class, PermissionQC.class, "data_v6", MigrationV6Config.class, MigrationV6Data.class, MigrationV6_2.class,
+                MigrationV6_3.class, MigrationV6_4.class, MigrationV6_5.class, MigrationV6_6.class, MigrationV6_7.class, MigrationV6_9.class,
+                MigrationV6_11.class, MigrationV6_12.class, MigrationV6_14.class, MigrationV6_21.class, MigrationV6_24.class, MigrationV6_32.class);
         instance = this;
     }
 
@@ -164,11 +198,9 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
 
     @Override
     public GsonBuilder createGsonBuilder() {
-        return super.createGsonBuilder()
-            .registerTypeAdapter(Quest.class, AdapterQuest.INSTANCE.getGsonAdapter())
-            .registerTypeAdapter(UserQC.class, AdapterUserQC.INSTANCE.getGsonAdapter())
-            .registerTypeAdapter(PlayerPlacedBlocksChunk.class, AdapterPlayerPlacedBlocksChunk.INSTANCE.getGsonAdapter())
-            ;
+        return super.createGsonBuilder().registerTypeAdapter(Quest.class, AdapterQuest.INSTANCE.getGsonAdapter())
+                .registerTypeAdapter(UserQC.class, AdapterUserQC.INSTANCE.getGsonAdapter())
+                .registerTypeAdapter(PlayerPlacedBlocksChunk.class, AdapterPlayerPlacedBlocksChunk.INSTANCE.getGsonAdapter());
     }
 
     // ----- base
@@ -231,7 +263,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
     @Override
     protected void registerTypes() {
         SerializerQC.init();
-        eventRegistry = new EventRegistry();  // initialize events before objects because they're needed
+        eventRegistry = new EventRegistry(); // initialize events before objects because they're needed
         GUIItemTypesQC.init();
         conditionTypes = new ConditionTypes();
         questObjectTypes = new QuestObjectTypes();
@@ -248,39 +280,19 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         registerTextFile(new TextFile<>(QuestCreator.inst(), "questcreator_editor.yml", TextEditorQC.class));
     }
 
-    private static final Map<String, Class<? extends IntegrationInstanceQC>> INTEGRATIONS = CollectionUtils.asUnmodifiableMap(
-        "AdvancedMobArena", IntegrationInstanceAdvancedMobArena.class,
-        "AdvancedSpawners", IntegrationInstanceAdvancedSpawners.class,
-        "AutoSell", IntegrationInstanceAutoSell.class,
-        "Boss", IntegrationInstanceBoss.class,
-        "Citizens", IntegrationInstanceCitizens.class,
-        "DreamFish", IntegrationInstanceDreamFish.class,
-        "DungeonsXL", IntegrationInstanceDungeonsXL.class,
-        "dynmap", IntegrationInstanceDynmap.class,
-        "FeatherBoard", IntegrationInstanceFeatherBoard.class,
-        "GangsPlus", IntegrationInstanceGangsPlus.class,
-        "GPS", IntegrationInstanceGPS.class,
-        "Guilds", IntegrationInstanceGuilds.class,
-        "Heroes", IntegrationInstanceHeroes.class,
-        "HolographicDisplays", IntegrationInstanceHolographicDisplays.class,
-        "Jobs", IntegrationInstanceJobsReborn.class,
-        "Magic", IntegrationInstanceMagic.class,
-        "MMOCore", IntegrationInstanceMMOCore.class,
-        "MMOItems", IntegrationInstanceMMOItems.class,
-        "Votifier", IntegrationInstanceNuVotifier.class,
-        "Parties", IntegrationInstanceParties.class,
-        "PhatLoots", IntegrationInstancePhatLoots.class,
-        "PinataParty", IntegrationInstancePinataParty.class,
-        "PlaceholderAPI", IntegrationInstancePlaceholderAPI.class,
-//			"QuantumRPG", IntegrationInstanceQuantumRPG.class,
-        "RacesOfThana", IntegrationInstanceRacesOfThana.class,
-        "Shopkeepers", IntegrationInstanceShopkeepers.class,
-        "SkillAPI", IntegrationInstanceSkillAPI.class,
-        "SuperiorSkyblock2", IntegrationInstanceSuperiorSkyblock2.class,
-        "TokenEnchant", IntegrationInstanceTokenEnchant.class,
-        "VotingPlugin", IntegrationInstanceVotingPlugin.class,
-        "WildStacker", IntegrationInstanceWildStacker.class
-    );
+    private static final Map<String, Class<? extends IntegrationInstanceQC>> INTEGRATIONS = CollectionUtils.asUnmodifiableMap("AdvancedMobArena",
+            IntegrationInstanceAdvancedMobArena.class, "AdvancedSpawners", IntegrationInstanceAdvancedSpawners.class, "AutoSell",
+            IntegrationInstanceAutoSell.class, "Boss", IntegrationInstanceBoss.class, "Citizens", IntegrationInstanceCitizens.class, "DreamFish",
+            IntegrationInstanceDreamFish.class, "DungeonsXL", IntegrationInstanceDungeonsXL.class, "dynmap", IntegrationInstanceDynmap.class, "FeatherBoard",
+            IntegrationInstanceFeatherBoard.class, "GangsPlus", IntegrationInstanceGangsPlus.class, "GPS", IntegrationInstanceGPS.class, "Guilds",
+            IntegrationInstanceGuilds.class, "Heroes", IntegrationInstanceHeroes.class, "HolographicDisplays", IntegrationInstanceHolographicDisplays.class,
+            "Jobs", IntegrationInstanceJobsReborn.class, "Magic", IntegrationInstanceMagic.class, "MMOCore", IntegrationInstanceMMOCore.class, "MMOItems",
+            IntegrationInstanceMMOItems.class, "Votifier", IntegrationInstanceNuVotifier.class, "Parties", IntegrationInstanceParties.class, "PhatLoots",
+            IntegrationInstancePhatLoots.class, "PinataParty", IntegrationInstancePinataParty.class, "PlaceholderAPI", IntegrationInstancePlaceholderAPI.class,
+            // "QuantumRPG", IntegrationInstanceQuantumRPG.class,
+            "RacesOfThana", IntegrationInstanceRacesOfThana.class, "Shopkeepers", IntegrationInstanceShopkeepers.class, "SkillAPI",
+            IntegrationInstanceSkillAPI.class, "SuperiorSkyblock2", IntegrationInstanceSuperiorSkyblock2.class, "TokenEnchant",
+            IntegrationInstanceTokenEnchant.class, "VotingPlugin", IntegrationInstanceVotingPlugin.class, "WildStacker", IntegrationInstanceWildStacker.class);
 
     @Override
     protected void registerAndEnableIntegrations() {
@@ -294,7 +306,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         });
 
         try {
-            Class.forName("com.gmail.nossr50.datatypes.skills.PrimarySkillType");  // new class
+            Class.forName("com.gmail.nossr50.datatypes.skills.PrimarySkillType"); // new class
             QuestCreator.inst().registerAndEnableIntegration(new IntegrationQC<>("mcMMO", IntegrationInstanceMCMMOOverhaul.class));
         } catch (Throwable ignored) {
             QuestCreator.inst().registerAndEnableIntegration(new IntegrationQC<>("mcMMO", IntegrationInstanceMCMMO.class));
@@ -318,8 +330,8 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
 
     @Override
     protected Subcommand buildMainCommandBase() {
-        return new Subcommand(true, PermissionQC.inst().questcreatorCommandDirectmenu, TextQC.commandDescriptionQuestcreator, CollectionUtils.asList("base"))
-        {
+        return new Subcommand(true, PermissionQC.inst().questcreatorCommandDirectmenu, TextQC.commandDescriptionQuestcreator, CollectionUtils.asList("base")) {
+
             @Override
             public void perform(CommandCall call) {
                 ElementGUIQC gui = ConfigQC.guis.getElement(ConfigQC.mainGUI).orNull();
@@ -330,6 +342,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
                     getMainCommand().showHelp(call.getSender());
                 }
             }
+
         };
     }
 
@@ -366,33 +379,38 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         registerLogger(bungeeLogger = new Logger(this, "bungee", ConfigQC.bungeeLoggerConsole, ConfigQC.bungeeLoggerFile));
 
         // register placeholder containers
-        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_variables", 901, true, CollectionUtils.asList("§7QC variables : §8{variable:VARIABLE}"), (placeholderContent, player) -> {
-            if (placeholderContent.toLowerCase().startsWith("variable:")) {
-                UserQC user = UserQC.cachedOrNull(player);
-                return user == null ? null : user.getVariable(placeholderContent.substring("variable:".length()));
-            }
-            return null;  // no match
-        }));
-        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_servervariables", 902, false, CollectionUtils.asList("§7QC server variables : §8{svariable:VARIABLE}"), (placeholderContent, player) -> {
-            if (placeholderContent.toLowerCase().startsWith("svariable:")) {
-                String variable = placeholderContent.substring("svariable:".length());
-                return BoardLocalQC.inst().hasServerVariable(variable) ? BoardLocalQC.inst().getServerVariable(variable) : ConfigQC.unknownGlobalVariableResult;
-            }
-            return null;  // no match
-        }));
-        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_globalvariables", 903, false, CollectionUtils.asList("§7QC global variables : §8{gvariable:VARIABLE}"), (placeholderContent, player) -> {
-            if (placeholderContent.toLowerCase().startsWith("gvariable:")) {
-                return ConfigQC.globalVariables.getOrDefault(placeholderContent.substring("gvariable:".length()), ConfigQC.unknownGlobalVariableResult);
-            }
-            return null;  // no match
-        }));
-        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_pointscategories", 904, false, CollectionUtils.asList("§7QC points categories : §8{pointscategory:CATEGORY_ID}"), (placeholderContent, player) -> {
-            if (placeholderContent.toLowerCase().startsWith("pointscategory:")) {
-                PointsCategory category = ConfigQC.pointsCategories.get(placeholderContent.substring("pointscategory:".length()));
-                return category == null || category.getName() == null ? ConfigQC.unknownGlobalVariableResult : category.getName();
-            }
-            return null;  // no match
-        }));
+        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_variables", 901, true,
+                CollectionUtils.asList("§7QC variables : §8{variable:VARIABLE}"), (placeholderContent, player) -> {
+                    if (placeholderContent.toLowerCase().startsWith("variable:")) {
+                        UserQC user = UserQC.cachedOrNull(player);
+                        return user == null ? null : user.getVariable(placeholderContent.substring("variable:".length()));
+                    }
+                    return null; // no match
+                }));
+        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_servervariables", 902, false,
+                CollectionUtils.asList("§7QC server variables : §8{svariable:VARIABLE}"), (placeholderContent, player) -> {
+                    if (placeholderContent.toLowerCase().startsWith("svariable:")) {
+                        String variable = placeholderContent.substring("svariable:".length());
+                        return BoardLocalQC.inst().hasServerVariable(variable) ? BoardLocalQC.inst().getServerVariable(variable)
+                                : ConfigQC.unknownGlobalVariableResult;
+                    }
+                    return null; // no match
+                }));
+        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_globalvariables", 903, false,
+                CollectionUtils.asList("§7QC global variables : §8{gvariable:VARIABLE}"), (placeholderContent, player) -> {
+                    if (placeholderContent.toLowerCase().startsWith("gvariable:")) {
+                        return ConfigQC.globalVariables.getOrDefault(placeholderContent.substring("gvariable:".length()), ConfigQC.unknownGlobalVariableResult);
+                    }
+                    return null; // no match
+                }));
+        PlaceholderReplacer.register(new PlaceholderReplacer("questcreator_pointscategories", 904, false,
+                CollectionUtils.asList("§7QC points categories : §8{pointscategory:CATEGORY_ID}"), (placeholderContent, player) -> {
+                    if (placeholderContent.toLowerCase().startsWith("pointscategory:")) {
+                        PointsCategory category = ConfigQC.pointsCategories.get(placeholderContent.substring("pointscategory:".length()));
+                        return category == null || category.getName() == null ? ConfigQC.unknownGlobalVariableResult : category.getName();
+                    }
+                    return null; // no match
+                }));
 
         // questcreator command
         // ----- admin
@@ -410,7 +428,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         getMainCommand().setSubcommand(new QuestcreatorUser());
         /* servervariable */
         getMainCommand().setSubcommand(new QuestcreatorServerVariable());
-        /* test */  //getMainCommand().setSubcommand(new Test());
+        /* test */ // getMainCommand().setSubcommand(new Test());
 
         // ----- user data/manipulation
         /* progress */
@@ -454,9 +472,11 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         /* journal */
         getMainCommand().setSubcommand(new QuestcreatorJournal());
         /* scoreboard */
-        if (!worker.getScoreboardManager().getMode().equals(ScoreboardMode.NONE)) getMainCommand().setSubcommand(new QuestcreatorScoreboard());
+        if (!worker.getScoreboardManager().getMode().equals(ScoreboardMode.NONE))
+            getMainCommand().setSubcommand(new QuestcreatorScoreboard());
         /* gps */
-        if (getIntegration("GPS").isActivated()) getMainCommand().setSubcommand(new QuestcreatorGPS());
+        if (getIntegration("GPS").isActivated())
+            getMainCommand().setSubcommand(new QuestcreatorGPS());
         /* title */
         getMainCommand().setSubcommand(new QuestcreatorTitle());
 
@@ -480,7 +500,7 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
         return wereElementsLoaded;
     }
 
-    void postElementsLoading() {  // called from ConfigQC
+    void postElementsLoading() { // called from ConfigQC
         try {
             // register dynmap markers now that quests are loaded
             Integration<IntegrationInstanceDynmap> dynmap = getIntegration("dynmap");
@@ -515,11 +535,15 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
             registerTask("dialog_auto_start", true, 20, new DialogAutoStartTask());
             registerTask("local_board_chunks_loading", true, 20, new LocalBoardChunksLoadingTask());
             registerTask("local_board_chunks_unloading", true, 20 * 30, new LocalBoardChunksUnloadingTask());
-            registerTask("local_board_clean_entities", false /* must be sync to access a chunk's entities ; so bigger delay */, 20 * 60 * 60, new LocalBoardCleanEntitiesTask());
+            registerTask("local_board_clean_entities", false /* must be sync to access a chunk's entities ; so bigger delay */, 20 * 60 * 60,
+                    new LocalBoardCleanEntitiesTask());
             registerTask("offline_user_actions_processor", true, 5, new OfflineUserActionsProcessor());
-            if (ConfigQC.progressNotifyLoopActionbar) registerTask("progress_notify_loop_actionbar", false, ConfigQC.progressNotifyActionbarLoopTicks, new ProgressNotifyLoopActionbarTask());
-            if (ConfigQC.progressNotifyLoopBossbar) registerTask("progress_notify_loop_bossbar", false, ConfigQC.progressNotifyBossbarLoopTicks, new ProgressNotifyLoopBossbarTask());
-            if (ConfigQC.progressNotifyLoopTitle) registerTask("progress_notify_loop_title", false, ConfigQC.progressNotifyTitleLoopTicks, new ProgressNotifyLoopTitleTask());
+            if (ConfigQC.progressNotifyLoopActionbar)
+                registerTask("progress_notify_loop_actionbar", false, ConfigQC.progressNotifyActionbarLoopTicks, new ProgressNotifyLoopActionbarTask());
+            if (ConfigQC.progressNotifyLoopBossbar)
+                registerTask("progress_notify_loop_bossbar", false, ConfigQC.progressNotifyBossbarLoopTicks, new ProgressNotifyLoopBossbarTask());
+            if (ConfigQC.progressNotifyLoopTitle)
+                registerTask("progress_notify_loop_title", false, ConfigQC.progressNotifyTitleLoopTicks, new ProgressNotifyLoopTitleTask());
 
             // register listeners
             registerListener("connection", new ConnectionEvents());
@@ -546,7 +570,8 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC>
             reloadingQueue = new LowerCaseHashMap(worker.copyQueuedModels().size(), 1f);
             worker.copyQueuedModels().forEach(modelId -> {
                 RWArrayList<QueuedQuest> queue = worker.getQuestQueue(modelId);
-                reloadingQueue.put(modelId, queue.streamResult(s -> s.map(quest -> Triple.of(quest.getParty(), quest.getStartCause(), quest.getFailCount())).collect(Collectors.toList())));
+                reloadingQueue.put(modelId, queue.streamResult(
+                        s -> s.map(quest -> Triple.of(quest.getParty(), quest.getStartCause(), quest.getFailCount())).collect(Collectors.toList())));
             });
         }
         // event registry

@@ -23,7 +23,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerEntitiesDeathNearby extends AbstractTypePlayerEntities<EntityDeathNearPlayerEvent> {
 
 	public TypePlayerEntitiesDeathNearby(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_DEATH_NEARBY, "getEntity");
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_DEATH_NEARBY, "getEntity");
 	}
 
 	@Override
@@ -33,7 +34,8 @@ public class TypePlayerEntitiesDeathNearby extends AbstractTypePlayerEntities<En
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDeathNearPlayerEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDeathNearPlayerEvent event,
+			Player eventPlayer) {
 		// too far away
 		double distance = object.directParseOrElse("max_distance", call, 16d);
 		double dist = eventPlayer.getLocation().distance(event.getDeathEvent().getEntity().getLocation());
@@ -45,7 +47,8 @@ public class TypePlayerEntitiesDeathNearby extends AbstractTypePlayerEntities<En
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDeathNearPlayerEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			EntityDeathNearPlayerEvent event, Player eventPlayer) {
 		progressMatchingEntity(object, call, progression, event, eventPlayer, 1);
 	}
 

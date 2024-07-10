@@ -31,7 +31,8 @@ public class ElementGroup extends ContainerElement implements SuperElement {
 	private ElementModelReferenceList quests = add(new ElementModelReferenceList(this, "models", Need.required(), TextEditorQC.descriptionGroupQuests));
 	private ElementInteger maxConcurrent = addInteger("max_concurrent", Need.optional(1), 0, TextEditorQC.descriptionGroupMaxConcurrent);
 	private ElementBoolean executionOrder = addBoolean("execution_order", Need.optional(true), TextEditorQC.descriptionGroupExecutionOrder);
-	private ElementConditions conditionsStartRestriction = add(new ElementConditions(this, "conditions_start_restriction", Need.optional(), TextEditorQC.descriptionGroupConditionsStartRestriction));
+	private ElementConditions conditionsStartRestriction = add(
+			new ElementConditions(this, "conditions_start_restriction", Need.optional(), TextEditorQC.descriptionGroupConditionsStartRestriction));
 	private ElementRewardObjectList rewards = add(new ElementRewardObjectList(this, "rewards", false, Need.optional(), TextEditorQC.descriptionGroupRewards));
 
 	public ElementGroup(File file, String id) {
@@ -44,13 +45,43 @@ public class ElementGroup extends ContainerElement implements SuperElement {
 	private List<String> loadErrors = new ArrayList<>();
 	private YMLConfiguration config = null;
 
-	@Override public GPlugin getPlugin() { return QuestCreator.inst(); }
-	@Override public File getOwnFile() { return file; }
-	@Override public List<String> getLoadErrors() { return Collections.unmodifiableList(loadErrors); }
-	@Override public YMLConfiguration getConfiguration() { if (config == null) { reloadConfiguration(); } return config; }
-	@Override public String getConfigurationPath() { return ""; }
-	@Override public void addLoadError(String error) { loadErrors.add(error); }
-	@Override public void reloadConfiguration() { this.config = new YMLConfiguration(getPlugin(), file); }
+	@Override
+	public GPlugin getPlugin() {
+		return QuestCreator.inst();
+	}
+
+	@Override
+	public File getOwnFile() {
+		return file;
+	}
+
+	@Override
+	public List<String> getLoadErrors() {
+		return Collections.unmodifiableList(loadErrors);
+	}
+
+	@Override
+	public YMLConfiguration getConfiguration() {
+		if (config == null) {
+			reloadConfiguration();
+		}
+		return config;
+	}
+
+	@Override
+	public String getConfigurationPath() {
+		return "";
+	}
+
+	@Override
+	public void addLoadError(String error) {
+		loadErrors.add(error);
+	}
+
+	@Override
+	public void reloadConfiguration() {
+		this.config = new YMLConfiguration(getPlugin(), file);
+	}
 
 	// ----- get
 	public ElementModelReferenceList getQuests() {

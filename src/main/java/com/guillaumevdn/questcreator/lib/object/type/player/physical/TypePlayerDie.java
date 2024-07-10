@@ -16,7 +16,8 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 public class TypePlayerDie extends QuestObjectTypeEventGoalCustom<EntityDeathEvent> {
 
 	public TypePlayerDie(String id) {
-		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_DEATH);
+		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_DEATH);
 	}
 
 }

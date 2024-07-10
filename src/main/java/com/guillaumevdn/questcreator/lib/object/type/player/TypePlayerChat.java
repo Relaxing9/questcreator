@@ -31,7 +31,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerChat extends QuestObjectTypeEventGoalCustom<PlayerChatEvent> {
 
 	public TypePlayerChat(String id) {
-		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_CHAT);
+		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_CHAT);
 	}
 
 	// ----- elements
@@ -49,11 +50,13 @@ public class TypePlayerChat extends QuestObjectTypeEventGoalCustom<PlayerChatEve
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerChatEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerChatEvent event,
+			Player eventPlayer) {
 		// whitelist
 		List<String> whitelist = object.parseElementAsList("whitelist", String.class, call).orEmptyList();
 		if (!whitelist.isEmpty() && !whitelist.stream().anyMatch(message -> matchExact(event, message))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of whitelisted " + whitelist + " but found '" + event.getMessage() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of whitelisted " + whitelist + " but found '" + event.getMessage() + "'");
 			return error(object, call, eventPlayer);
 		}
 
@@ -70,8 +73,10 @@ public class TypePlayerChat extends QuestObjectTypeEventGoalCustom<PlayerChatEve
 		// min/max length
 		int minLength = object.directParseOrElse("min_length", call, 0);
 		int maxLength = object.directParseOrElse("max_length", call, 0);
-		if ((minLength > 0 && msg.length() < minLength) || (maxLength > 0 && msg.length() > maxLength)) { // use the length of "msg" here so we don't count format codes in the length
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected length between " + minLength + " and " + maxLength + " but found " + msg.length());
+		if ((minLength > 0 && msg.length() < minLength) || (maxLength > 0 && msg.length() > maxLength)) { // use the length of "msg" here so we don't count
+																											// format codes in the length
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected length between " + minLength + " and " + maxLength + " but found " + msg.length());
 			return error(object, call, eventPlayer);
 		}
 
@@ -80,7 +85,8 @@ public class TypePlayerChat extends QuestObjectTypeEventGoalCustom<PlayerChatEve
 		if (regex != null) {
 			try {
 				if (!Pattern.compile(regex).matcher(event.getMessage()).find()) {
-					WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> message '" + event.getMessage() + "' doesn't match regex '" + regex + "'");
+					WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+							() -> ">>>> message '" + event.getMessage() + "' doesn't match regex '" + regex + "'");
 					return false;
 				}
 			} catch (PatternSyntaxException exception) {
@@ -115,7 +121,8 @@ public class TypePlayerChat extends QuestObjectTypeEventGoalCustom<PlayerChatEve
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerChatEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerChatEvent event, Player eventPlayer) {
 		// store result in variable
 		object.directParseAndIfPresentDo("store_in_variable", call, (String variable) -> {
 			String value = event.getMessage();

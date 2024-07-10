@@ -30,7 +30,8 @@ import net.Indyuce.mmocore.api.player.profess.SavedClassInformation;
 public class TypeServerMMOCoreClassChange extends QuestObjectTypeTimerAction {
 
 	public TypeServerMMOCoreClassChange(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -42,12 +43,14 @@ public class TypeServerMMOCoreClassChange extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("class", replacer, (PlayerClass playerClass) -> {
 			players.forEach(player -> {
 				PlayerData data = PlayerData.get(player);
 				SavedClassInformation classInfo = data.getClassInfo(playerClass);
-				if (classInfo == null) classInfo = new SavedClassInformation(1, 0, 0, 0, 0);
+				if (classInfo == null)
+					classInfo = new SavedClassInformation(1, 0, 0, 0, 0);
 				classInfo.load(playerClass, data);
 				while (data.hasSkillBound(0)) { // clear skill binds since loading of class info does not do that for some reason (thx zemoz)
 					data.unbindSkill(0);

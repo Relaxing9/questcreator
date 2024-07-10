@@ -20,7 +20,8 @@ public class ElementObjectGPS extends ContainerElement {
 
 	private ElementBoolean enabled = addBoolean("enabled", Need.optional(ConfigQC.gpsEnableDefault), TextEditorQC.descriptionIntegrationGPSObjectEnabled);
 	private ElementGPSMode mode = add(new ElementGPSMode(this, "mode", Need.optional(GPSMode.GPS), TextEditorQC.descriptionIntegrationGPSObjectMode));
-	private ElementGPSPoint customPoint = add(new ElementGPSPoint(this, "custom_point", Need.optional(), TextEditorQC.descriptionIntegrationGPSObjectCustomPoint));
+	private ElementGPSPoint customPoint = add(
+			new ElementGPSPoint(this, "custom_point", Need.optional(), TextEditorQC.descriptionIntegrationGPSObjectCustomPoint));
 
 	public ElementObjectGPS(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);

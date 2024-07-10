@@ -31,29 +31,31 @@ public final class MigrationV6_11 extends MigrationNextMinor {
 			}
 		});
 		// migrate bosses
-		attemptDirectYMLFilesOperation("renaming boss settings for PLAYER_BOSS_KILL/SERVER_BOSS_SPAWN in quest models", "model", BackupBehavior.RESTORE, new File(getPluginFolder() + "/quest_models"), config -> {
-			for (String branchId : config.readKeysForSection("branches")) {
-				for (String objectId : config.readKeysForSection("branches." + branchId + ".objects")) {
-					String path = "branches." + branchId + ".objects." + objectId;
-					// boss for PLAYER_BOSS_KILL and SERVER_BOSS_SPAWN
-					String type = config.readString(path + ".type", "no");
-					if (type.equalsIgnoreCase("PLAYER_BOSS_KILL") || type.equalsIgnoreCase("SERVER_BOSS_SPAWN")) {
-						for (String objective : config.readKeysForSection("bosses")) {
-							String subPath = path + ".bosses." + objective;
-							List<String> boss = config.readStringList(subPath + ".boss", null);
-							if (boss != null) {
-								config.write(subPath + ".bosses", boss);
-								config.write(subPath + ".boss", null);
-								countMod();
-								log("> Renamed setting " + subPath + ".boss to " + subPath + ".bosses");
+		attemptDirectYMLFilesOperation("renaming boss settings for PLAYER_BOSS_KILL/SERVER_BOSS_SPAWN in quest models", "model", BackupBehavior.RESTORE,
+				new File(getPluginFolder() + "/quest_models"), config -> {
+					for (String branchId : config.readKeysForSection("branches")) {
+						for (String objectId : config.readKeysForSection("branches." + branchId + ".objects")) {
+							String path = "branches." + branchId + ".objects." + objectId;
+							// boss for PLAYER_BOSS_KILL and SERVER_BOSS_SPAWN
+							String type = config.readString(path + ".type", "no");
+							if (type.equalsIgnoreCase("PLAYER_BOSS_KILL") || type.equalsIgnoreCase("SERVER_BOSS_SPAWN")) {
+								for (String objective : config.readKeysForSection("bosses")) {
+									String subPath = path + ".bosses." + objective;
+									List<String> boss = config.readStringList(subPath + ".boss", null);
+									if (boss != null) {
+										config.write(subPath + ".bosses", boss);
+										config.write(subPath + ".boss", null);
+										countMod();
+										log("> Renamed setting " + subPath + ".boss to " + subPath + ".bosses");
+									}
+								}
 							}
 						}
 					}
-				}
-			}
-		});
+				});
 		// migrate position type WORLDS (every file in QC)
-		attemptDirectYMLFilesOperation("renaming position type WORLD to WORLDS", "file", BackupBehavior.RESTORE, getPluginFolder(), config -> fixPositions(config, ""), "questcreator.yml", "questcreator_editor.yml");  // ignore texts
+		attemptDirectYMLFilesOperation("renaming position type WORLD to WORLDS", "file", BackupBehavior.RESTORE, getPluginFolder(),
+				config -> fixPositions(config, ""), "questcreator.yml", "questcreator_editor.yml"); // ignore texts
 	}
 
 	private void fixPositions(YMLConfiguration config, String sectionPath) {

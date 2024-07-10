@@ -38,7 +38,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerVehicleDistance extends QuestObjectTypeTimerGoalCustom implements ObjectTypeDistance {
 
 	public TypePlayerVehicleDistance(String id) {
-		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.RAIL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements
@@ -54,7 +55,8 @@ public class TypePlayerVehicleDistance extends QuestObjectTypeTimerGoalCustom im
 	}
 
 	@Override
-	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return progression.getB() - progression.getA();
 	}
 
@@ -62,7 +64,8 @@ public class TypePlayerVehicleDistance extends QuestObjectTypeTimerGoalCustom im
 	public RWWeakHashMap<ObjectProgression, WeakHashMap<Player, Location>> lastLocations = new RWWeakHashMap<>(2, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		Position position = object.directParseOrNull("position", call);
 		VehicleType vehicleType = object.directParseOrNull("vehicle_type", call);
 		WeakHashMap<Player, Location> locs = lastLocations.computeIfAbsent(progression, __ -> new WeakHashMap<>());

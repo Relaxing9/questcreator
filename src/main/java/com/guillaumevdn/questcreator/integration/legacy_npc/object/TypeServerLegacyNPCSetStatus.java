@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerLegacyNPCSetStatus extends QuestObjectTypeTimerAction {
 
 	public TypeServerLegacyNPCSetStatus(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -41,12 +42,14 @@ public class TypeServerLegacyNPCSetStatus extends QuestObjectTypeTimerAction {
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
 		object.addInteger("npc", Need.required(), 1, new TextElement(CollectionUtils.asList("§7The NPC id")));
-		object.add(new ElementDirectEnumList<>(NPCStatus.class, object, "status", Need.required(), new TextElement(CollectionUtils.asList("§7The new NPC status"))));
+		object.add(new ElementDirectEnumList<>(NPCStatus.class, object, "status", Need.required(),
+				new TextElement(CollectionUtils.asList("§7The new NPC status"))));
 	}
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("npc", replacer, (Integer npcId) -> {
 			ElementNPC config = NPCManager.inst().getNpcConfig(npcId);
 			if (config == null) {

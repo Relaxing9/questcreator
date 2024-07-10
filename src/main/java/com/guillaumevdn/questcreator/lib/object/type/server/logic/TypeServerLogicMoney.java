@@ -36,7 +36,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerLogicMoney extends QuestObjectTypeTimerAction {
 
 	public TypeServerLogicMoney(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -49,7 +50,8 @@ public class TypeServerLogicMoney extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("value_formula", "currency", call, (String formula, Currency currency) -> {
 			logic(players.stream().map(uuid -> Bukkit.getOfflinePlayer(uuid)).collect(Collectors.toList()), formula, currency, call.getQuest(), call);
 		});
@@ -57,7 +59,8 @@ public class TypeServerLogicMoney extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", "currency", replacer, (String formula, Currency currency) -> {
 			logic(players, formula, currency, fromQuest, replacer);
 		});
@@ -69,7 +72,8 @@ public class TypeServerLogicMoney extends QuestObjectTypeTimerAction {
 			String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 			try {
 				double newValue = NumberUtils.round(NumberUtils.calculateExpression(parsedFormula), 3);
-				WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+				WorkerQC.inst().logSpam(fromQuest, null, null,
+						() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 				currency.set(player, newValue);
 			} catch (CalculationError exception) {
 				QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());

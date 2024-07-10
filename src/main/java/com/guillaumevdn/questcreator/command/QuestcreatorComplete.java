@@ -34,7 +34,8 @@ import com.guillaumevdn.questcreator.lib.quest.QuestStopCause;
 public final class QuestcreatorComplete extends AbstractUserManipulationCommand {
 
 	private ArgumentModel argumentModel = addArgument(new ArgumentModel(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageModel));
-	private ArgumentInteger argumentAmount = addArgumentInteger(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageOperation, TabCompleteMode._1_2_5_10);
+	private ArgumentInteger argumentAmount = addArgumentInteger(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageOperation,
+			TabCompleteMode._1_2_5_10);
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorComplete() {
@@ -58,12 +59,14 @@ public final class QuestcreatorComplete extends AbstractUserManipulationCommand 
 		// add entry
 		long now = System.currentTimeMillis();
 		for (int i = 0; i < amount; ++i) {
-			user.getQuestHistory().addElement(user, new QuestHistoryElement(model.getId(), CollectionUtils.asList(target.getUniqueId()), followedPath, now, now, 0L, QuestStartCause.COMMAND, QuestStopCause.COMMAND, QuestEndType.SUCCESS));
+			user.getQuestHistory().addElement(user, new QuestHistoryElement(model.getId(), CollectionUtils.asList(target.getUniqueId()), followedPath, now, now,
+					0L, QuestStartCause.COMMAND, QuestStopCause.COMMAND, QuestEndType.SUCCESS));
 		}
 
 		// notify
 		int compl = user.getQuestHistory().countElements(model.getId(), CollectionUtils.asList(QuestEndType.SUCCESS));
-		TextQC.messageCommandQuestcreatorComplete.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).replace("{amount}", () -> compl).replace("{plural}", () -> StringUtils.pluralize(compl)).send(target, call.getSender(), silent);
+		TextQC.messageCommandQuestcreatorComplete.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+				.replace("{amount}", () -> compl).replace("{plural}", () -> StringUtils.pluralize(compl)).send(target, call.getSender(), silent);
 	}
 
 }

@@ -13,8 +13,8 @@ public final class BranchTypes extends TypableElementTypes<BranchType> {
 	}
 
 	// ----- types
-	public final BranchTypeNone 	NONE 	= register(new BranchTypeNone("NONE"));
-	public final BranchTypeSecret 	SECRET 	= register(new BranchTypeSecret("SECRET"));
+	public final BranchTypeNone NONE = register(new BranchTypeNone("NONE"));
+	public final BranchTypeSecret SECRET = register(new BranchTypeSecret("SECRET"));
 
 	// ----- values
 	public static BranchTypes inst() {

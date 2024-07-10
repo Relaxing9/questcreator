@@ -30,7 +30,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypeServerDenizenAction extends QuestObjectTypeTimerAction {
 
 	public TypeServerDenizenAction(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -43,11 +44,13 @@ public class TypeServerDenizenAction extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("npc", replacer, (NPC npc) -> {
 			object.directParseAndIfPresentDo("action", replacer, (String action) -> {
 				players.forEach(player -> {
-					WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>> performing action " + action + " for npc " + npc.getId() + " (" + npc.getName() + ")");
+					WorkerQC.inst().logSpam(fromQuest, null, player,
+							() -> ">>> performing action " + action + " for npc " + npc.getId() + " (" + npc.getName() + ")");
 					DenizenAPI.getDenizenNPC(null).action(action, new PlayerTag(player));
 				});
 			});

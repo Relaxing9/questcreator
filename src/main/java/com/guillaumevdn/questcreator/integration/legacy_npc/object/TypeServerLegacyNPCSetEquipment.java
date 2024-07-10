@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerLegacyNPCSetEquipment extends QuestObjectTypeTimerAction {
 
 	public TypeServerLegacyNPCSetEquipment(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -51,7 +52,8 @@ public class TypeServerLegacyNPCSetEquipment extends QuestObjectTypeTimerAction 
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("npc", replacer, (Integer npcId) -> {
 			ElementNPC config = NPCManager.inst().getNpcConfig(npcId);
 			if (config == null) {

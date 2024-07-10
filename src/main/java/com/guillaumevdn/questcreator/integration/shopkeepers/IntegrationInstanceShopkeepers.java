@@ -68,8 +68,10 @@ public class IntegrationInstanceShopkeepers extends IntegrationInstanceQC implem
 		// cancel current
 		Pair<Consumer<String>, Runnable> currentChat = WorkerGCore.inst().consumeAwaitingChat(player);
 		Pair<Consumer<Shopkeeper>, Runnable> currentShopkeeper = awaitingShopkeepers.remove(player.getUniqueId());
-		if (currentChat != null && currentChat.getB() != null) currentChat.getB().run();
-		if (currentShopkeeper != null && currentShopkeeper.getB() != null) currentShopkeeper.getB().run();
+		if (currentChat != null && currentChat.getB() != null)
+			currentChat.getB().run();
+		if (currentShopkeeper != null && currentShopkeeper.getB() != null)
+			currentShopkeeper.getB().run();
 		// ask
 		if (message != null) {
 			message.replace("{cancel}", () -> TextGeneric.textCancel.parseLine()).send(player);

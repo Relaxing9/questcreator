@@ -35,7 +35,8 @@ public abstract class AbstractTypePlayerBlocks<T extends Event> extends QuestObj
 
 	private final String getBlockStateMethod;
 
-	public AbstractTypePlayerBlocks(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event, String getBlockStateMethod) {
+	public AbstractTypePlayerBlocks(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> event, String getBlockStateMethod) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, event);
 		this.getBlockStateMethod = getBlockStateMethod;
 	}
@@ -61,13 +62,15 @@ public abstract class AbstractTypePlayerBlocks<T extends Event> extends QuestObj
 		if (blocks.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no blocks are configured
 		} else {
-			blocks.values().forEach(block -> progression.setPart(block.getId(), block.getInitialProgression().parse(quest).orElse(0d), block.getGoal().parse(quest).orElse(0d)));
+			blocks.values().forEach(block -> progression.setPart(block.getId(), block.getInitialProgression().parse(quest).orElse(0d),
+					block.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	private RWWeakHashMap<T, ElementBlockObjective> matchingBlocks = new RWWeakHashMap<>(1, 1f);  // kind of dirty, but this avoids the need of re-checking which entity matches when performing effects
+	private RWWeakHashMap<T, ElementBlockObjective> matchingBlocks = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need of re-checking which
+																									// entity matches when performing effects
 
 	@Override
 	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
@@ -79,9 +82,13 @@ public abstract class AbstractTypePlayerBlocks<T extends Event> extends QuestObj
 
 		// find matching block
 		ElementBlockObjectiveList blocks = object.getElementAs("goals");
-		ElementBlockObjective matchingBlock = blocks.values().stream().filter(b -> !progression.isComplete(b.getId())).filter(b -> b.match(eventBlock, call)).findFirst().orElse(null);
+		ElementBlockObjective matchingBlock = blocks.values().stream().filter(b -> !progression.isComplete(b.getId())).filter(b -> b.match(eventBlock, call))
+				.findFirst().orElse(null);
 		if (matchingBlock == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching block found for " + Mat.fromBlock(eventBlock).orAir() + ", expected one of " + blocks.values().stream().flatMap(obj -> obj.getTypes().parseGeneric().orEmptyList().stream()).collect(Collectors.toList()));
+			WorkerQC.inst()
+					.logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching block found for " + Mat.fromBlock(eventBlock).orAir()
+							+ ", expected one of "
+							+ blocks.values().stream().flatMap(obj -> obj.getTypes().parseGeneric().orEmptyList().stream()).collect(Collectors.toList()));
 			return false;
 		}
 
@@ -96,12 +103,14 @@ public abstract class AbstractTypePlayerBlocks<T extends Event> extends QuestObj
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event,
+			Player eventPlayer) {
 		ElementBlockObjective matchingBlock = matchingBlocks.remove(event);
 		if (matchingBlock != null) {
 			progression.alterPart(matchingBlock.getId(), 1d);
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching block for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching block for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

@@ -75,8 +75,9 @@ public class QueuedQuest implements Replacer {
 
 	public void remindPosition(Text text) {
 		int position = WorkerQC.inst().getQueuedQuestPosition(this);
-		int max = WorkerQC.inst().getQueuedQuestSize(model.getId());	
-		text.replace("{quest}", () -> model.getDisplayName().parse(this)).replace("{position}", () -> position).replace("{max}", () -> max).send(party.getAllPlayers());
+		int max = WorkerQC.inst().getQueuedQuestSize(model.getId());
+		text.replace("{quest}", () -> model.getDisplayName().parse(this)).replace("{position}", () -> position).replace("{max}", () -> max)
+				.send(party.getAllPlayers());
 		party.getAllPlayers().forEach(pl -> LogUtils.log(LogType.USER_QUEST_QUEUE_POSITION, pl, model, position, max));
 	}
 
@@ -88,7 +89,8 @@ public class QueuedQuest implements Replacer {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) return true;
+		if (this == obj)
+			return true;
 		QueuedQuest other = ObjectUtils.castOrNull(obj, QueuedQuest.class);
 		return other != null && model.equals(other.model) && Objects.deepEquals(party, other.party);
 	}

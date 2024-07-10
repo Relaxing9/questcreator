@@ -25,7 +25,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBucketFill extends QuestObjectTypeEventGoalCustom<PlayerBucketFillEvent> {
 
 	public TypePlayerBucketFill(String id) {
-		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_BUCKET_FILL);
+		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_BUCKET_FILL);
 	}
 
 	// ----- elements
@@ -37,7 +38,8 @@ public class TypePlayerBucketFill extends QuestObjectTypeEventGoalCustom<PlayerB
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerBucketFillEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerBucketFillEvent event,
+			Player eventPlayer) {
 		BucketType eventType = event.getItemStack().getType().toString().contains("MILK") ? BucketType.MILK : BucketType.fromBlock(event.getBlock());
 		BucketType bucketType = object.directParseOrNull("bucket_type", call);
 		if (bucketType != null && !bucketType.equals(eventType)) {

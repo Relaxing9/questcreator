@@ -20,7 +20,9 @@ public class InactiveQuestCancelTask implements ThrowableRunnable {
 			BoardQuests.inst().iterateCache((__, quest) -> {
 				if (quest.getState().isRunning()) {
 					if (System.currentTimeMillis() - quest.getLastUpdate() >= ConfigQC.inactiveQuestCancelMillis) {
-						TextQC.messageQuestCancelInactive.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull()).replace("{time}", () -> StringUtils.formatDurationMillis(System.currentTimeMillis() - quest.getLastUpdate())).send(quest.getOnlinePlayers());
+						TextQC.messageQuestCancelInactive.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull())
+								.replace("{time}", () -> StringUtils.formatDurationMillis(System.currentTimeMillis() - quest.getLastUpdate()))
+								.send(quest.getOnlinePlayers());
 						QuestUtilsFlowStop.stopQuest(quest, QuestStopCause.INACTIVE_CANCEL, QuestEndType.CANCEL, null);
 					}
 				}

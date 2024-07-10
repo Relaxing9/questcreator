@@ -78,12 +78,8 @@ public final class QuestUtilsPreconditions {
 		// max player quests
 		if (context.checkPlayerMaxQuests() && !model.getBypassMaxConcurrentQuestsPerPlayer().directParseOrElse(party, false)) {
 			for (Player player : party.getAllPlayers()) {
-				if (!ConfigQC.canHaveMaxConcurrentQuests(player,
-						(int) (users.get(player)
-								.getCachedActiveQuests()
-								.stream()
-								.filter(q -> !q.getModel().getBypassMaxConcurrentQuestsPerPlayer().directParseOrElse(party, false))
-								.count() + 1))) {
+				if (!ConfigQC.canHaveMaxConcurrentQuests(player, (int) (users.get(player).getCachedActiveQuests().stream()
+						.filter(q -> !q.getModel().getBypassMaxConcurrentQuestsPerPlayer().directParseOrElse(party, false)).count() + 1))) {
 					return PreconditionsCheckResult.of(context, model, party, Result.PLAYER_TOO_MANY_QUESTS, player);
 				}
 			}

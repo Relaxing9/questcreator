@@ -40,7 +40,8 @@ import com.guillaumevdn.questcreator.lib.statistic.StatisticsQC;
 public class TypeServerLogicPoints extends QuestObjectTypeTimerAction {
 
 	public TypeServerLogicPoints(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.ASYNC);
 	}
 
 	// ----- elements
@@ -53,7 +54,8 @@ public class TypeServerLogicPoints extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("value_formula", "category", call, (String formula, PointsCategory category) -> {
 			logic(players, formula, category, call.getQuest(), call);
 		});
@@ -61,14 +63,16 @@ public class TypeServerLogicPoints extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", "category", replacer, (String formula, PointsCategory category) -> {
 			logic(players.stream().map(Player::getUniqueId).collect(Collectors.toList()), formula, category, fromQuest, replacer);
 		});
 	}
 
 	private void logic(List<UUID> players, String formula, PointsCategory category, AbstractQuest fromQuest, Replacer replacer) {
-		QuestCreator.inst().operateAsync(() -> {  // operate async, so stat lock will be effective since we'll already be in an async thread so everything will be done instantly
+		QuestCreator.inst().operateAsync(() -> { // operate async, so stat lock will be effective since we'll already be in an async thread so everything will
+													// be done instantly
 			Statistic stat = StatisticsQC.points(category);
 			players.forEach(player -> {
 				stat.lock(player, () -> {
@@ -82,8 +86,10 @@ public class TypeServerLogicPoints extends QuestObjectTypeTimerAction {
 		String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(value).toPlainString()).parse(formula);
 		try {
 			double newValue = NumberUtils.round(NumberUtils.calculateExpression(parsedFormula), 3);
-			WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + value + ", new value is " + newValue);
-			LogUtils.log(LogType.OBJECT_SERVER_LOGIC_POINTS, player, fromQuest, "parsed formula is '" + parsedFormula + "', current value is " + value + ", new value is " + newValue);
+			WorkerQC.inst().logSpam(fromQuest, null, null,
+					() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + value + ", new value is " + newValue);
+			LogUtils.log(LogType.OBJECT_SERVER_LOGIC_POINTS, player, fromQuest,
+					"parsed formula is '" + parsedFormula + "', current value is " + value + ", new value is " + newValue);
 			BoardStatistics.inst().putValue(stat, player, newValue, null, true);
 		} catch (CalculationError exception) {
 			QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());

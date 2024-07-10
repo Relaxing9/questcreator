@@ -41,7 +41,10 @@ public final class QuestcreatorReset extends AbstractUserManipulationCommand {
 			if (user.getQuestHistory().isEmpty()) {
 				TextQC.messageCommandQuestcreatorResetEmpty.send(call);
 			} else {
-				user.getQuestHistory().getModels().forEach(m -> TextQC.messageCommandQuestcreatorReset.replace("{quest}", () -> m.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).send(target, call.getSender(), silent));
+				user.getQuestHistory().getModels()
+						.forEach(m -> TextQC.messageCommandQuestcreatorReset
+								.replace("{quest}", () -> m.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+								.send(target, call.getSender(), silent));
 				user.getQuestHistory().clear(user);
 			}
 		}
@@ -50,7 +53,8 @@ public final class QuestcreatorReset extends AbstractUserManipulationCommand {
 			// no model
 			if (model == null) {
 				if (call.getSenderPlayer() != null && !user.getQuestHistory().getModels().isEmpty()) {
-					ModelSelectGUI.open(user.getQuestHistory().getModels(), call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()), m -> resetModel(user, m, target, call, silent), () -> TextQC.messageCommandQuestcreatorResetEmpty.send(call));
+					ModelSelectGUI.open(user.getQuestHistory().getModels(), call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()),
+							m -> resetModel(user, m, target, call, silent), () -> TextQC.messageCommandQuestcreatorResetEmpty.send(call));
 				} else {
 					TextQC.messageCommandQuestcreatorResetEmpty.send(call);
 				}
@@ -68,7 +72,8 @@ public final class QuestcreatorReset extends AbstractUserManipulationCommand {
 			if (online != null) {
 				JournalUtils.attemptGive(online);
 			}
-			TextQC.messageCommandQuestcreatorReset.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorReset.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+					.send(target, call.getSender(), silent);
 		} else {
 			TextQC.messageCommandQuestcreatorResetEmpty.send(call);
 		}

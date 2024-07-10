@@ -33,7 +33,7 @@ import com.guillaumevdn.questcreator.lib.object.type.special.TypeGroup;
 public final class QuestUtilsText {
 
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
-	//		BRANCHES
+	// BRANCHES
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	public static List<String> buildBranchesProgression(DetailedProgressionMode mode, boolean admin, Quest quest) {
@@ -65,22 +65,26 @@ public final class QuestUtilsText {
 				// header
 				List<String> objectiveDetail;
 				if (mode.useVerboseObjectiveDetail()) {
-					objectiveDetail = branchObject.getObjectiveDetailVerbose().parse(Replacer.GENERIC.silenceMathErrors(true)).orElseOptional(branchObject.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s))).orNull();
+					objectiveDetail = branchObject.getObjectiveDetailVerbose().parse(Replacer.GENERIC.silenceMathErrors(true)).orElseOptional(
+							branchObject.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s)))
+							.orNull();
 				} else {
-					objectiveDetail = branchObject.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s)).orNull();
+					objectiveDetail = branchObject.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true))
+							.ifPresentMap(s -> CollectionUtils.asList(s)).orNull();
 				}
 				if (objectiveDetail != null) {
 					result.addAll(quest.cloneReplacer()
 							.replaceCustom("buildObjectiveDetailedProgression " + branch.getBranchId() + "/" + branchObject.getId(), placeholder -> {
-								return parseObjectivePlaceholders(mode, placeholder.substring(1, placeholder.length() - 1), quest, branch, branchObject, branch.createMergedProgression().createMergedPart(), true);
-							})
-							.parse(objectiveDetail));
+								return parseObjectivePlaceholders(mode, placeholder.substring(1, placeholder.length() - 1), quest, branch, branchObject,
+										branch.createMergedProgression().createMergedPart(), true);
+							}).parse(objectiveDetail));
 				} else {
 					String branchObjectName = branchObject.parseName(mode.useVerboseNames(), quest).orElse(admin ? branchObject.getId() : null);
 					if (branchObjectName == null) {
 						result.addAll(mode.getTextObjectDelegateHeaderNoName().parseLines());
 					} else {
-						result.addAll(mode.getTextObjectDelegateHeader().replace("{name}", () -> branchObjectName != null ? branchObjectName : branch.getObjectId()).parseLines());
+						result.addAll(mode.getTextObjectDelegateHeader()
+								.replace("{name}", () -> branchObjectName != null ? branchObjectName : branch.getObjectId()).parseLines());
 					}
 				}
 
@@ -102,34 +106,37 @@ public final class QuestUtilsText {
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
-	//		OBJECTS
+	// OBJECTS
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	public static List<String> buildObjectProgression(DetailedProgressionMode mode, boolean admin, Quest quest, Branch branch, ElementQuestObject object) {
 		boolean isDelegate = !branch.getObjectId().equals(object.getId());
 		ObjectProgression progression = isDelegate ? branch.getObjectProgression(object.getId()) : branch.createMergedProgression();
 
-		//Bukkit.getLogger().info("[debug WarnD] --- buildObjectProgression");
-		//Bukkit.getLogger().info("[debug WarnD] parsing object progression, mode " + mode + ", delegate " + isDelegate + ", prog " + progression);
+		// Bukkit.getLogger().info("[debug WarnD] --- buildObjectProgression");
+		// Bukkit.getLogger().info("[debug WarnD] parsing object progression, mode " + mode + ", delegate " + isDelegate + ",
+		// prog " + progression);
 
 		// has objective detail
 		// - do NOT use quest to parse here, otherwise it'll overflow ; parse generic
 		List<String> objectiveDetail;
 		if (mode.useVerboseObjectiveDetail()) {
-			objectiveDetail = object.getObjectiveDetailVerbose().parse(Replacer.GENERIC.silenceMathErrors(true)).orElseOptional(object.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s))).orNull();
+			objectiveDetail = object.getObjectiveDetailVerbose().parse(Replacer.GENERIC.silenceMathErrors(true))
+					.orElseOptional(object.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s)))
+					.orNull();
 		} else {
 			objectiveDetail = object.getObjectiveDetail().parse(Replacer.GENERIC.silenceMathErrors(true)).ifPresentMap(s -> CollectionUtils.asList(s)).orNull();
 		}
 		if (objectiveDetail != null) {
-			//Bukkit.getLogger().info("[debug WarnD] >>>>>");
+			// Bukkit.getLogger().info("[debug WarnD] >>>>>");
 
 			List<String> lines = quest.cloneReplacer()
 					.replaceCustom("buildObjectiveDetailedProgression " + branch.getBranchId() + "/" + object.getId(), placeholder -> {
-						return parseObjectivePlaceholders(mode, placeholder.substring(1, placeholder.length() - 1), quest, branch, object, progression.createMergedPart(), true);
-					})
-					.parse(objectiveDetail);
+						return parseObjectivePlaceholders(mode, placeholder.substring(1, placeholder.length() - 1), quest, branch, object,
+								progression.createMergedPart(), true);
+					}).parse(objectiveDetail);
 
-			//Bukkit.getLogger().info("[debug WarnD] <<<<< obj detail was " + objectiveDetail + ", parsed lines " + lines);
+			// Bukkit.getLogger().info("[debug WarnD] <<<<< obj detail was " + objectiveDetail + ", parsed lines " + lines);
 
 			return StringUtils.splitLongText(lines, ConfigQC.startSplittingDetailedProgressionName);
 		}
@@ -138,37 +145,45 @@ public final class QuestUtilsText {
 		String name = object.parseName(mode.useVerboseNames(), quest).orNull();
 
 		Text text;
-		double distance = -1d;  // not null otherwise it bugs in string replacer
-		long time = -1L;  // not null otherwise it bugs in string replacer
+		double distance = -1d; // not null otherwise it bugs in string replacer
+		long time = -1L; // not null otherwise it bugs in string replacer
 
 		// no name
 		if (name == null && !admin) {
-			text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoNameCompleted() : mode.getTextObjectDelegateNoName()) : mode.getTextObjectNoName();
+			text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoNameCompleted() : mode.getTextObjectDelegateNoName())
+					: mode.getTextObjectNoName();
 		}
-		// no detail (before anything else : isNoDetail is used by other special types to indicate that progression shouldn't be displayed)
+		// no detail (before anything else : isNoDetail is used by other special types to indicate that progression shouldn't be
+		// displayed)
 		else if (object.getType().isNoDetail(branch, object, quest)) {
-			text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail()) : mode.getTextObjectNoDetail();
+			text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail())
+					: mode.getTextObjectNoDetail();
 		}
 		// distance
 		else if (ObjectUtils.instanceOf(object.getType(), ObjectTypeDistance.class)) {
 			List<UUID> players = object.getMatchingActors(quest, branch);
-			Double d = ((ObjectTypeDistance) object.getType()).getRemainingDistance(quest, branch, object, progression.createMergedPart(), players, PlayerUtils.getOnline(players));
+			Double d = ((ObjectTypeDistance) object.getType()).getRemainingDistance(quest, branch, object, progression.createMergedPart(), players,
+					PlayerUtils.getOnline(players));
 			distance = d != null ? d : -1d;
 			if (distance > 0d) {
-				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateDistance() : mode.getTextObjectDelegateDistance()) : mode.getTextObjectDistance();
-			} else {  // if distance is not present, use the no detail text
-				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail()) : mode.getTextObjectNoDetail();
+				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateDistance() : mode.getTextObjectDelegateDistance())
+						: mode.getTextObjectDistance();
+			} else { // if distance is not present, use the no detail text
+				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail())
+						: mode.getTextObjectNoDetail();
 			}
 		}
 		// time
 		else if (ObjectUtils.instanceOf(object.getType(), ObjectTypeTime.class)) {
 			List<UUID> players = object.getMatchingActors(quest, branch);
-			Long t = ((ObjectTypeTime) object.getType()).getRemainingTimeTicks(quest, branch, object, progression.createMergedPart(), players, PlayerUtils.getOnline(players));
+			Long t = ((ObjectTypeTime) object.getType()).getRemainingTimeTicks(quest, branch, object, progression.createMergedPart(), players,
+					PlayerUtils.getOnline(players));
 			time = t != null ? t : -1L;
 			if (time > 0d) {
 				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateTime() : mode.getTextObjectDelegateTime()) : mode.getTextObjectTime();
-			} else {  // if time is not present, use the no detail text
-				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail()) : mode.getTextObjectNoDetail();
+			} else { // if time is not present, use the no detail text
+				text = isDelegate ? (progression.isComplete() ? mode.getTextObjectDelegateNoDetail() : mode.getTextObjectDelegateNoDetail())
+						: mode.getTextObjectNoDetail();
 			}
 		}
 		// other
@@ -179,31 +194,28 @@ public final class QuestUtilsText {
 		// parse
 		final double distanceF = distance;
 		final long timeF = time;
-		List<String> lines = text
-				.replace("{distance}", () -> distanceF)
-				.replace("{time}", () -> StringUtils.formatDurationTicks(timeF, false))
-				.replace("{progression}", () -> progression.getCurrentTotal())
-				.replace("{goal}", () -> progression.getGoalTotal())
+		List<String> lines = text.replace("{distance}", () -> distanceF).replace("{time}", () -> StringUtils.formatDurationTicks(timeF, false))
+				.replace("{progression}", () -> progression.getCurrentTotal()).replace("{goal}", () -> progression.getGoalTotal())
 				.replace("{progression_percentage}", () -> progression.getTotalRatio() * 100d)
-				.replace("{name}", () -> name != null ? name : ConfigGCore.unknownPlaceholderResult)
-				.parseLines();
+				.replace("{name}", () -> name != null ? name : ConfigGCore.unknownPlaceholderResult).parseLines();
 
-		//Bukkit.getLogger().info("[debug WarnD] test is " + text + " / " + text.getCurrentLines() + ", lines " + lines);
+		// Bukkit.getLogger().info("[debug WarnD] test is " + text + " / " + text.getCurrentLines() + ", lines " + lines);
 
 		return StringUtils.splitLongText(lines, ConfigQC.startSplittingDetailedProgressionName);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
-	//		PLACEHOLDERS
+	// PLACEHOLDERS
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	public static Object parseObjectivePlaceholders(DetailedProgressionMode mode, String noBracketPlaceholder, Quest quest, boolean comeFromDetailedObjective) {
 
-		//Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 1");
-		//Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ", comeFromDetailedObjective " + comeFromDetailedObjective);
+		// Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 1");
+		// Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ",
+		// comeFromDetailedObjective " + comeFromDetailedObjective);
 
 		noBracketPlaceholder = noBracketPlaceholder.toLowerCase().trim();
-		if (!noBracketPlaceholder.startsWith("objective")) {  // make sure it's an accepted placeholder, but don't modify it here, it's parsed below
+		if (!noBracketPlaceholder.startsWith("objective")) { // make sure it's an accepted placeholder, but don't modify it here, it's parsed below
 			return null;
 		}
 
@@ -211,27 +223,29 @@ public final class QuestUtilsText {
 		Triple<Branch, ElementQuestObject, RWDoublePair> data;
 		int index = noBracketPlaceholder.indexOf(':');
 		if ((data = parseDataFromPlaceholderParams(mode, index == -1 ? "" : noBracketPlaceholder.substring(index), quest)) == null) {
-			//Bukkit.getLogger().info("[debug WarnD] got null data " + data + " but not found");
+			// Bukkit.getLogger().info("[debug WarnD] got null data " + data + " but not found");
 			return ConfigGCore.unknownPlaceholderResult;
 		}
 		if (index != -1) {
 			noBracketPlaceholder = noBracketPlaceholder.substring(0, index);
 		}
-		//Bukkit.getLogger().info("[debug WarnD] got data " + data + ", noBracketPlaceholder " + noBracketPlaceholder);
+		// Bukkit.getLogger().info("[debug WarnD] got data " + data + ", noBracketPlaceholder " + noBracketPlaceholder);
 
 		// parse placeholder
 		return parseObjectivePlaceholders(mode, noBracketPlaceholder, quest, data.getA(), data.getB(), data.getC(), comeFromDetailedObjective);
 	}
 
-	public static Object parseObjectivePlaceholders(DetailedProgressionMode mode, String noBracketPlaceholder, Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, boolean comeFromDetailedObjective) {
-		//Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 2");
-		//Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ", comeFromDetailedObjective " + comeFromDetailedObjective + ", obj " + object + ", prog " + progression);
+	public static Object parseObjectivePlaceholders(DetailedProgressionMode mode, String noBracketPlaceholder, Quest quest, Branch branch,
+			ElementQuestObject object, RWDoublePair progression, boolean comeFromDetailedObjective) {
+		// Bukkit.getLogger().info("[debug WarnD] --- parseObjectivePlaceholders 2");
+		// Bukkit.getLogger().info("[debug WarnD] must parse " + noBracketPlaceholder + ", mode " + mode + ",
+		// comeFromDetailedObjective " + comeFromDetailedObjective + ", obj " + object + ", prog " + progression);
 
 		noBracketPlaceholder = noBracketPlaceholder.toLowerCase().trim();
 		if (!noBracketPlaceholder.startsWith("objective")) {
 			return null;
 		}
-		if (noBracketPlaceholder.contains(":")) {  // if the placeholder contains ":", it means we want to manually select which data to take, so do that
+		if (noBracketPlaceholder.contains(":")) { // if the placeholder contains ":", it means we want to manually select which data to take, so do that
 			return parseObjectivePlaceholders(mode, noBracketPlaceholder, quest, comeFromDetailedObjective);
 		}
 
@@ -241,7 +255,7 @@ public final class QuestUtilsText {
 			noBracketPlaceholder = noBracketPlaceholder.substring(1);
 		}
 
-		//Bukkit.getLogger().info("[debug WarnD] before choice " + noBracketPlaceholder);
+		// Bukkit.getLogger().info("[debug WarnD] before choice " + noBracketPlaceholder);
 
 		if (noBracketPlaceholder.toLowerCase().equals("progression_percentage")) {
 			return progression.getA() / progression.getB() * 100d;
@@ -257,7 +271,7 @@ public final class QuestUtilsText {
 			return dist == null ? -1 : dist.getRemainingTimeTicks(quest, branch, object, progression, quest.getPlayers(), quest.getOnlinePlayers());
 		} else if (noBracketPlaceholder.toLowerCase().equals("name")) {
 			return object.parseName(mode.useVerboseNames(), quest).orNull();
-		} else {  // just objective
+		} else { // just objective
 			if (comeFromDetailedObjective) {
 				return "&r[can't use {&fobje&rctiv&fe} here]";
 			}
@@ -265,7 +279,8 @@ public final class QuestUtilsText {
 		}
 	}
 
-	private static Triple<Branch, ElementQuestObject, RWDoublePair> parseDataFromPlaceholderParams(DetailedProgressionMode mode, String rawParams, Quest quest) {  // [:branchId][:objectId][:partId]
+	private static Triple<Branch, ElementQuestObject, RWDoublePair> parseDataFromPlaceholderParams(DetailedProgressionMode mode, String rawParams,
+			Quest quest) { // [:branchId][:objectId][:partId]
 		// find params
 		if (!rawParams.isEmpty() && rawParams.charAt(0) == ':') {
 			rawParams = rawParams.substring(1);
@@ -280,10 +295,10 @@ public final class QuestUtilsText {
 		Branch b = getParam(params, param -> quest.getBranch(param)).orNull();
 		if (b == null) {
 			if (params.size() == 3) {
-				return null;  // incorrect branch ; don't display anything to avoid confusion
+				return null; // incorrect branch ; don't display anything to avoid confusion
 			}
 			if ((b = quest.getBranches(true, false).stream().findFirst().orElse(null)) == null) {
-				return null;  // couldn't find a branch at all
+				return null; // couldn't find a branch at all
 			}
 		}
 		Branch branch = b;
@@ -292,9 +307,10 @@ public final class QuestUtilsText {
 		// - at this point, we have at most two params
 		String objectId = getParam(params, param -> branch.getObjectProgression(param) == null ? null : param).orNull();
 		if (objectId == null && params.size() == 2) {
-			return null;  // incorrect object ; don't display anything to avoid confusion
+			return null; // incorrect object ; don't display anything to avoid confusion
 		}
-		ElementQuestObject object = objectId == null ? (ElementQuestObject) branch.getObject(quest) : quest.getModelBranchObject(branch.getBranchId(), objectId).getActualValue();
+		ElementQuestObject object = objectId == null ? (ElementQuestObject) branch.getObject(quest)
+				: quest.getModelBranchObject(branch.getBranchId(), objectId).getActualValue();
 
 		// find progression to use
 		// - at this point, we have at most 1 param
@@ -302,7 +318,7 @@ public final class QuestUtilsText {
 		RWDoublePair part = getParam(params, param -> progression.getPart(param)).orNull();
 		if (part == null) {
 			if (params.size() == 1) {
-				return null;  // incorrect part ; don't display merged to avoid confusion
+				return null; // incorrect part ; don't display merged to avoid confusion
 			}
 			part = progression.createMergedPart();
 		}

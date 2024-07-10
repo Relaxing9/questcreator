@@ -31,7 +31,8 @@ import io.lumine.xikage.mythicmobs.api.bukkit.events.MythicMobDeathEvent;
 public class TypePlayerMythicMobsMobsKill extends QuestObjectTypeEvent<MythicMobDeathEvent> {
 
 	public TypePlayerMythicMobsMobsKill(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, IntegrationInstanceMythicMobsV4.EVENT_MOB_DEATH);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				IntegrationInstanceMythicMobsV4.EVENT_MOB_DEATH);
 	}
 
 	// ----- elements/goals
@@ -47,21 +48,26 @@ public class TypePlayerMythicMobsMobsKill extends QuestObjectTypeEvent<MythicMob
 		if (items.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
-			items.values().forEach(item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
+			items.values().forEach(
+					item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	private RWWeakHashMap<MythicMobDeathEvent, ElementMythicMobsObjective> matchingMobs = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need of re-checking which mob matches when performing effects
+	private RWWeakHashMap<MythicMobDeathEvent, ElementMythicMobsObjective> matchingMobs = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need
+																														// of re-checking which mob matches when
+																														// performing effects
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathEvent event,
+			Player eventPlayer) {
 		// find matching mob
 		ElementMythicMobsObjectiveList mobs = object.getElementAs("goals");
 		ElementMythicMobsObjective match = mobs.values().stream().filter(mob -> mob.match(event.getMob(), call)).findFirst().orElse(null);
 		if (match == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching mob found for " + event.getMob().getType().getInternalName() + " (" + event.getMob().getType().getDisplayName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching mob found for " + event.getMob().getType().getInternalName()
+					+ " (" + event.getMob().getType().getDisplayName() + ")");
 			return false;
 		}
 		// done
@@ -70,12 +76,15 @@ public class TypePlayerMythicMobsMobsKill extends QuestObjectTypeEvent<MythicMob
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MythicMobDeathEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			MythicMobDeathEvent event, Player eventPlayer) {
 		ElementMythicMobsObjective matching = matchingMobs.remove(event);
 		if (matching != null) {
 			progression.alterPart(matching.getId(), 1d);
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching mob for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error(
+					"Found null matching mob for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(),
+					new Error());
 		}
 	}
 

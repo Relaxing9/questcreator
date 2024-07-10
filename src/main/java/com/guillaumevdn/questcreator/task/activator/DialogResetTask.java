@@ -79,7 +79,8 @@ public class DialogResetTask implements ThrowableRunnable {
 		}
 		// apply goto on next attempt
 		if (dialog.getQuest() != null && dialog.getResetGoto() != null && !dialog.getResetGoto().getType().equals(GotoType.NONE)) {
-			QuestUtilsFlow.applyGoto(dialog.getQuest(), dialog.getBranch(), null, dialog.getResetGoto(), dialog.getBranch().getIndividual(), QuestStopCause.DIALOG_RESET);
+			QuestUtilsFlow.applyGoto(dialog.getQuest(), dialog.getBranch(), null, dialog.getResetGoto(), dialog.getBranch().getIndividual(),
+					QuestStopCause.DIALOG_RESET);
 		}
 		// eventually cancel more stuff
 		return false;

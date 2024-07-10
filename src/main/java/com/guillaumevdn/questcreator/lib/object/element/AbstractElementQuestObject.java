@@ -56,15 +56,25 @@ public abstract class AbstractElementQuestObject extends TypableContainerElement
 
 	// ----- get
 	public abstract ElementDuration getStartDelay();
+
 	public abstract ElementTimeLimitGoto getTimeLimit();
+
 	public abstract ElementChancePercentage getExecutionChance();
+
 	public abstract ElementGoto getExecutionChanceFailGoto();
+
 	public abstract ElementCheckpoint getCheckpoint();
+
 	public abstract ElementChancePercentage getProgressChance();
+
 	public abstract ElementGoto getProgressChanceFailGoto();
+
 	public abstract ElementGoto getGoto();
+
 	public abstract ElementNotifyQC getStartNotify();
+
 	public abstract ElementNotifyQC getCompleteNotify();
+
 	public abstract ElementBoolean getAddToHistory();
 
 	// ----- actors
@@ -136,7 +146,8 @@ public abstract class AbstractElementQuestObject extends TypableContainerElement
 	}
 
 	// ----- instant effects
-	public final void attemptToPerformInstantEffects(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest, QuestHistoryElement fromHistory, QuestEndType endType, ElementPool pool) {
+	public final void attemptToPerformInstantEffects(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest,
+			QuestHistoryElement fromHistory, QuestEndType endType, ElementPool pool) {
 		// invalid object type
 		QuestObjectTypeTimer timer = ObjectUtils.castOrNull(getType(), QuestObjectTypeTimer.class);
 		if (timer == null) {
@@ -158,9 +169,11 @@ public abstract class AbstractElementQuestObject extends TypableContainerElement
 						// check progress conditions to see if we should actually perform it
 						ElementConditions progressConditions = timer.allowProgressConditions() ? getElementAs("progress_conditions") : null;
 						if (progressConditions != null) {
-							ConditionsCheckResult result = progressConditions.match(filtered, fromQuest, fromQuest != null ? fromQuest : Replacer.justPlayer(filtered.get(0)), false);
+							ConditionsCheckResult result = progressConditions.match(filtered, fromQuest,
+									fromQuest != null ? fromQuest : Replacer.justPlayer(filtered.get(0)), false);
 							if (!result.isValid()) {
-								WorkerQC.inst().logSpam(fromQuest, null, null, () -> "> no match progress conditions for instant object " + getId() + " (" + getType() + ")");
+								WorkerQC.inst().logSpam(fromQuest, null, null,
+										() -> "> no match progress conditions for instant object " + getId() + " (" + getType() + ")");
 								return;
 							}
 						}
@@ -180,10 +193,12 @@ public abstract class AbstractElementQuestObject extends TypableContainerElement
 		}
 	}
 
-	protected void performInstantEffectsBefore(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest, QuestEndType endType, ElementPool pool) {
+	protected void performInstantEffectsBefore(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest,
+			QuestEndType endType, ElementPool pool) {
 	}
 
-	protected void performInstantEffectsAfter(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest, QuestEndType endType, ElementPool pool) {
+	protected void performInstantEffectsAfter(List<Player> players, Replacer replacer, AbstractElementModel model, AbstractQuest fromQuest,
+			QuestEndType endType, ElementPool pool) {
 	}
 
 }

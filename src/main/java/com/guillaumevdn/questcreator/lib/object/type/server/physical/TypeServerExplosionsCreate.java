@@ -40,7 +40,8 @@ public class TypeServerExplosionsCreate extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.directParseAndIfPresentDo("power", "count", replacer, (Float power, Integer count) -> {

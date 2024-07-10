@@ -33,7 +33,8 @@ public final class QueueUtils {
 			PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_MUST_START_FROM_QUEUE, model, quest.getParty());
 			if (result.getResult().equals(PreconditionsCheckResult.Result.VALID)) {
 				// invalid preconditions : add to end of queue
-				boolean start = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, model, quest.getParty()).getResult().equals(PreconditionsCheckResult.Result.VALID);
+				boolean start = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, model, quest.getParty()).getResult()
+						.equals(PreconditionsCheckResult.Result.VALID);
 				if (!start) {
 					WorkerQC.inst().queueQuest(quest);
 					quest.remindPosition(TextQC.messageQueueCouldntStartPosition);
@@ -44,7 +45,8 @@ public final class QueueUtils {
 					TextQC.messageQueueStarted.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull()).send(quest.getParty());
 					QuestUtilsFlowStart.doStartQuest(model, quest.getParty(), quest.getStartCause());
 				}
-				// check the next one (maybe we were put further in the queue because couldn't start, or who knows, maybe multiple queued quests can start for some reason)
+				// check the next one (maybe we were put further in the queue because couldn't start, or who knows, maybe multiple
+				// queued quests can start for some reason)
 				// - also, don't reattempt if we couldn't start (put later in queue) and if there's only one quest in queue
 				if ((start || WorkerQC.inst().countQueue(model) > 1) && !attemptStart(model)) {
 					// notify places changes if next one couldn't be started (so the message isn't spammed)

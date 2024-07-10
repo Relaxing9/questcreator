@@ -40,10 +40,12 @@ public class TypePlayerSkillAPISkillCast extends QuestObjectTypeEventGoalCustom<
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCastSkillEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCastSkillEvent event,
+			Player eventPlayer) {
 		Skill skill = object.directParseOrNull("skill", call);
 		if (skill != null && !skill.getName().equals(event.getSkill().getData().getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected skill " + skill.getName() + " but found " + event.getSkill().getData().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected skill " + skill.getName() + " but found " + event.getSkill().getData().getName());
 			return false;
 		}
 		return true;

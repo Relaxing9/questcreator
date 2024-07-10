@@ -16,7 +16,8 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 public class TypePlayerHorseJump extends QuestObjectTypeEventGoalCustom<HorseJumpEvent> {
 
 	public TypePlayerHorseJump(String id) {
-		super(id, CommonMats.SADDLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().HORSE_JUMP);
+		super(id, CommonMats.SADDLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().HORSE_JUMP);
 	}
 
 }

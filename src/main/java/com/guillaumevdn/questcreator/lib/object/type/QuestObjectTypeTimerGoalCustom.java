@@ -24,12 +24,17 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public abstract class QuestObjectTypeTimerGoalCustom extends QuestObjectTypeTimer {
 
-	public QuestObjectTypeTimerGoalCustom(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread) {
+	public QuestObjectTypeTimerGoalCustom(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread);
 	}
 
-	public QuestObjectTypeTimerGoalCustom(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread, long ticksModulo) {
-		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread, ticksModulo);
+	public QuestObjectTypeTimerGoalCustom(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread, long ticksModulo) {
+		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread,
+				ticksModulo);
 	}
 
 	// ----- elements/goals/progression
@@ -49,7 +54,8 @@ public abstract class QuestObjectTypeTimerGoalCustom extends QuestObjectTypeTime
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		progression.alterDefault(1d);
 	}
 

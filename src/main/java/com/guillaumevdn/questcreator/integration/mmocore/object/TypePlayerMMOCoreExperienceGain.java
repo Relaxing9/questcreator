@@ -44,22 +44,26 @@ public class TypePlayerMMOCoreExperienceGain extends QuestObjectTypeEventGoalCus
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event,
+			Player eventPlayer) {
 		Profession profession = object.directParseOrNull("profession", call);
 		if (profession != null && (event.getProfession() == null || !profession.getId().equals(event.getProfession().getId()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected profession " + profession.getId() + " but found " + (event.getProfession() == null ? "null" : event.getProfession().getId()));
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected profession " + profession.getId() + " but found "
+					+ (event.getProfession() == null ? "null" : event.getProfession().getId()));
 			return false;
 		}
 		EXPSource source = object.directParseOrNull("source", call);
 		if (source != null && !source.name().equals(event.getSource().name())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected xp source " + source.name() + " but found " + event.getSource().name());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected xp source " + source.name() + " but found " + event.getSource().name());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerExperienceGainEvent event, Player eventPlayer) {
 		progression.alterDefault((double) event.getExperience());
 	}
 

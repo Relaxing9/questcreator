@@ -15,35 +15,40 @@ import com.guillaumevdn.questcreator.ConfigQC;
  */
 public class PlayerPlacedBlocksChunk {
 
-	private final RWHashMap<Integer, /* by x */ RWHashMap<Integer, /* by z */ RWHashMap<Integer, PlayerPlacedBlock> /* blocks on the y coordinate that were placed by players */ >> blocks = new RWHashMap<>(5, 1f);
+	private final RWHashMap<Integer, /* by x */ RWHashMap<Integer, /* by z */ RWHashMap<Integer, PlayerPlacedBlock> /*
+																													 * blocks on the y coordinate that were
+																													 * placed by players
+																													 */ >> blocks = new RWHashMap<>(5, 1f);
 	final RWHashSet<Triple<Integer, Integer, Integer>> mustRemoveFromDB = new RWHashSet<>(10);
 
 	boolean wasPlacedByPlayer(int x, int y, int z, Mat currentType) {
 		RWHashMap<Integer, PlayerPlacedBlock> byY = blocks.computeIfAbsent(x, __ -> new RWHashMap<>(10, 1f)).computeIfAbsent(z, __ -> new RWHashMap<>(10, 1f));
 		return byY.compute(y, (__, mapped) -> {
-			if (mapped != null && System.currentTimeMillis() > mapped.placed + ConfigQC.playerPlacedBlocksCacheRemovalMillis) {  // remove if outdated
+			if (mapped != null && System.currentTimeMillis() > mapped.placed + ConfigQC.playerPlacedBlocksCacheRemovalMillis) { // remove if outdated
 				return null;
 			}
-			if (mapped != null && mapped.mat.isAir()) {  // update if is AIR (converted from old valuesCache)
+			if (mapped != null && mapped.mat.isAir()) { // update if is AIR (converted from old valuesCache)
 				return new PlayerPlacedBlock(currentType, System.currentTimeMillis());
 			}
-			if (mapped == null || mapped.mat.equals(currentType)) {  // same type
+			if (mapped == null || mapped.mat.equals(currentType)) { // same type
 				return mapped;
 			}
 			String currentName = currentType.getData().getDataName();
 			String mappedName = mapped.mat.getData().getDataName();
 			if (currentName.equals("KELP_PLANT") && mappedName.equals("KELP")) {
-				return mapped;  // when you place kelp on the top of a kelp, it becomes a kelp plant itself
+				return mapped; // when you place kelp on the top of a kelp, it becomes a kelp plant itself
 			}
 			if (currentName.contains("STRIPPED_") || currentName.contains("CARVED_")) {
 				if (mappedName.equals(currentName.replace("STRIPPED_", "").replace("CARVED_", ""))) {
-					return mapped;  // tolerate stripped logs and carved pumpkins ; since checking for the STRIP object can be done asynchronously, we consider those as the same block temporarily to check if they were placed by players
+					return mapped; // tolerate stripped logs and carved pumpkins ; since checking for the STRIP object can be done asynchronously, we
+									// consider those as the same block temporarily to check if they were placed by players
 				}
 			}
 			if (currentName.equals("DIRT_PATH") && !mappedName.equals("DIRT_PATH")) {
-				return mapped;  // tolerate dirt path ; since checking for the MAKE PATH object can be done asynchronously, we consider those as the same block temporarily to check if they were placed by players
+				return mapped; // tolerate dirt path ; since checking for the MAKE PATH object can be done asynchronously, we consider those as the
+								// same block temporarily to check if they were placed by players
 			}
-			return null;  // remove if not the same type
+			return null; // remove if not the same type
 		}) != null;
 	}
 
@@ -121,9 +126,11 @@ public class PlayerPlacedBlocksChunk {
 						changed.set(true);
 					}
 				});
-				if (byY.isEmpty()) iterByZ.remove();
+				if (byY.isEmpty())
+					iterByZ.remove();
 			});
-			if (byZ.isEmpty()) iterBlocks.remove();
+			if (byZ.isEmpty())
+				iterBlocks.remove();
 		});
 		return changed.get();
 	}
@@ -149,8 +156,8 @@ public class PlayerPlacedBlocksChunk {
 		// here we read 3 simple maps because it's a map of map of map of values
 		// objects have to be simpler
 		reader.readSimpleMap("blocks", Integer.class, blocks, (keyX, __, xMapReader) -> {
-			return xMapReader.readSimpleMap(keyX, Integer.class, new RWHashMap<>(10, 1f) , (keyZ, ___, zMapReader) -> {
-				return zMapReader.readSimpleMap(keyZ, Integer.class, new RWHashMap<>(10, 1f) , (keyY, ____, yMapReader) -> {
+			return xMapReader.readSimpleMap(keyX, Integer.class, new RWHashMap<>(10, 1f), (keyZ, ___, zMapReader) -> {
+				return zMapReader.readSimpleMap(keyZ, Integer.class, new RWHashMap<>(10, 1f), (keyY, ____, yMapReader) -> {
 					String[] split = yMapReader.readString(keyY).split("\\-");
 					Mat mat = Serializer.MAT.deserialize(split[0]);
 					return mat == null ? null : new PlayerPlacedBlock(mat, Long.parseLong(split[1]));

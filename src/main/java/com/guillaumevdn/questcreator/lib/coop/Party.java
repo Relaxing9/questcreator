@@ -13,6 +13,7 @@ import com.guillaumevdn.gcore.lib.string.placeholder.ReplacerData;
 
 /**
  * The state of a player group - not updated in real time ; contains a leader and eventually coop players
+ * 
  * @author GuillaumeVDN
  */
 public final class Party implements Replacer {
@@ -30,7 +31,7 @@ public final class Party implements Replacer {
 		this.leader = leader;
 		this.replacer = new ReplacerData().with(leader);
 		coop = (coop == null ? new ArrayList<>() : CollectionUtils.asList(coop));
-		coop.removeIf(pl -> pl.getUniqueId().equals(leader.getUniqueId()));  // happens sometimes ? MMOCore party ?
+		coop.removeIf(pl -> pl.getUniqueId().equals(leader.getUniqueId())); // happens sometimes ? MMOCore party ?
 		this.coop = coop;
 		this.allPlayers = CollectionUtils.asListMultiple(Player.class, leader, coop);
 	}
@@ -91,7 +92,8 @@ public final class Party implements Replacer {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) return true;
+		if (this == obj)
+			return true;
 		Party other = ObjectUtils.castOrNull(obj, Party.class);
 		return other != null && leader.equals(other.leader) && CollectionUtils.contentEquals(coop, other.coop, false);
 	}

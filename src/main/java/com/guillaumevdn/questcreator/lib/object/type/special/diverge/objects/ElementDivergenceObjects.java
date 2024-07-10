@@ -22,7 +22,8 @@ import com.guillaumevdn.questcreator.lib.object.element.QuestObjectNode;
  */
 public class ElementDivergenceObjects extends ContainerElement {
 
-	private ElementQuestObjectRelativeReference object = add(new ElementQuestObjectRelativeReference(this, (ElementQuestObjectList) getParent().getParent().getParent(), "object", Need.required(), TextEditorQC.descriptionDivergenceObjectsObject));
+	private ElementQuestObjectRelativeReference object = add(new ElementQuestObjectRelativeReference(this,
+			(ElementQuestObjectList) getParent().getParent().getParent(), "object", Need.required(), TextEditorQC.descriptionDivergenceObjectsObject));
 	private ElementConditions conditions = add(new ElementConditions(this, "conditions", Need.optional(), TextEditorQC.descriptionDivergenceObjectsConditions));
 	private ElementGoto goto_ = add(new ElementGoto(this, "goto", Need.required(), TextEditorQC.descriptionDivergenceObjectsGoto));
 

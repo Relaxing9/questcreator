@@ -24,7 +24,8 @@ import io.lumine.mythic.bukkit.events.MythicMobDeathEvent;
  */
 public class IntegrationInstanceMythicMobsV5 extends IntegrationInstanceQC {
 
-	public static final QuestObjectEvent<MythicMobDeathEvent> EVENT_MOB_DEATH = EventRegistry.inst().register(MythicMobDeathEvent.class, "getKiller"); {
+	public static final QuestObjectEvent<MythicMobDeathEvent> EVENT_MOB_DEATH = EventRegistry.inst().register(MythicMobDeathEvent.class, "getKiller");
+	{
 		EVENT_MOB_DEATH.setPreProcessor((event, player) -> {
 			// generate "death near" events for players who have that object
 			Location loc = event.getEntity().getLocation();
@@ -32,11 +33,12 @@ public class IntegrationInstanceMythicMobsV5 extends IntegrationInstanceQC {
 				if (WorkerQC.inst().hasQuestsToProcess(MythicMobDeathNearPlayerEvent.class, pl.getUniqueId())) {
 					double distance = pl.getLocation().distance(loc);
 					if (distance < 75d) {
-						Bukkit.getPluginManager().callEvent(new MythicMobDeathNearPlayerEvent(event, pl, distance));  // trigger death near player object
+						Bukkit.getPluginManager().callEvent(new MythicMobDeathNearPlayerEvent(event, pl, distance)); // trigger death near player object
 					}
 				}
 			}
-			// progress quests automatically only if there's a killer (only object mob kill would progress automatically from this and it's pointless if there's no player)
+			// progress quests automatically only if there's a killer (only object mob kill would progress automatically from this
+			// and it's pointless if there's no player)
 			return player != null;
 		});
 	}
@@ -53,11 +55,10 @@ public class IntegrationInstanceMythicMobsV5 extends IntegrationInstanceQC {
 		registerObjectType("SERVER_MYTHICMOBS_MOBS_SPAWN", TypeServerMythicMobsMobsSpawn.class);
 	}
 
-	/*public static boolean isVersion5() {
-		Plugin plugin = PluginUtils.getPlugin("MythicMobs");
-		Integer version = plugin == null ? null : StringUtils.getUniqueVersionNumber(plugin.getDescription().getVersion());
-		int expected = StringUtils.getUniqueVersionNumber("5.0.0");
-		return version != null && version >= expected;
-	}*/
+	/*
+	 * public static boolean isVersion5() { Plugin plugin = PluginUtils.getPlugin("MythicMobs"); Integer version = plugin ==
+	 * null ? null : StringUtils.getUniqueVersionNumber(plugin.getDescription().getVersion()); int expected =
+	 * StringUtils.getUniqueVersionNumber("5.0.0"); return version != null && version >= expected; }
+	 */
 
 }

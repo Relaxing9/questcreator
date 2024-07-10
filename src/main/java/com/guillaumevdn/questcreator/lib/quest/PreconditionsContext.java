@@ -5,8 +5,7 @@ package com.guillaumevdn.questcreator.lib.quest;
  */
 public enum PreconditionsContext {
 
-	CHECK_ACTIVATOR_STATUS(
-			false, /* allowQueue */
+	CHECK_ACTIVATOR_STATUS(false, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
 			true, /* checkPlayerMaxCompletions */
@@ -20,9 +19,7 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
-	CHECK_QUEST_STATUS(
-			false, /* allowQueue */
+	), CHECK_QUEST_STATUS(false, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
 			true, /* checkPlayerMaxCompletions */
@@ -36,9 +33,7 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
-	CHECK_IF_CAN_ACTIVATOR_AUTO_START(
-			false, /* allowQueue */
+	), CHECK_IF_CAN_ACTIVATOR_AUTO_START(false, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
 			true, /* checkPlayerMaxCompletions */
@@ -52,8 +47,7 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
-	CHECK_IF_CAN_START_OR_QUEUE(  // generic check to see if we can start/queue the quest, or not
+	), CHECK_IF_CAN_START_OR_QUEUE( // generic check to see if we can start/queue the quest, or not
 			true, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
@@ -68,8 +62,7 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
-	CHECK_IF_CAN_INIT_COOP(  // generic check to see if we can init a coop quest quest, or not
+	), CHECK_IF_CAN_INIT_COOP( // generic check to see if we can init a coop quest quest, or not
 			false, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
@@ -84,10 +77,11 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
+	),
 
 	// ----- queue
-	CHECK_IF_MUST_START_OR_QUEUE(  // check if the quest must be started or queued (nothing else) ; at this point, we're supposed to have checked the rest already
+	CHECK_IF_MUST_START_OR_QUEUE( // check if the quest must be started or queued (nothing else) ; at this point, we're supposed to have checked the rest
+									// already
 			true, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			false, /* checkPlayerAlreadyActive */
@@ -102,8 +96,7 @@ public enum PreconditionsContext {
 			false, /* checkPlayerPermission */
 			false, /* checkPlayerWorld */
 			false /* checkStartConditions */
-			),
-	CHECK_IF_MUST_START_FROM_QUEUE(  // check if the max quest instances are good for a start
+	), CHECK_IF_MUST_START_FROM_QUEUE( // check if the max quest instances are good for a start
 			false, /* allowQueue */
 			true, /* checkQuestMaxInstances */
 			false, /* checkPlayerAlreadyActive */
@@ -118,8 +111,8 @@ public enum PreconditionsContext {
 			false, /* checkPlayerPermission */
 			false, /* checkPlayerWorld */
 			false /* checkStartConditions */
-			),
-	CHECK_IF_CAN_START_FROM_QUEUE(  // if the max quest instances are good for a start, check if can actually start (otherwise it'll be added to the end of queue again)
+	), CHECK_IF_CAN_START_FROM_QUEUE( // if the max quest instances are good for a start, check if can actually start (otherwise it'll be added to the end of
+										// queue again)
 			false, /* allowQueue */
 			false, /* checkQuestMaxInstances */
 			true, /* checkPlayerAlreadyActive */
@@ -134,12 +127,16 @@ public enum PreconditionsContext {
 			true, /* checkPlayerPermission */
 			true, /* checkPlayerWorld */
 			true /* checkStartConditions */
-			),
-	;
+	),;
 
-	private boolean allowQueue, checkQuestMaxInstances, checkPlayerAlreadyActive, checkPlayerMaxCompletions, checkPlayerMaxQuests, checkPlayerCooldown, checkGroupMaxInstances, checkGroupExecutionOrder, checkGroupStartConditions, checkPlayerCount, checkPlayerTokens, checkPlayerPermission, checkPlayerWorld, checkStartConditions;
+	private boolean allowQueue, checkQuestMaxInstances, checkPlayerAlreadyActive, checkPlayerMaxCompletions, checkPlayerMaxQuests, checkPlayerCooldown,
+			checkGroupMaxInstances, checkGroupExecutionOrder, checkGroupStartConditions, checkPlayerCount, checkPlayerTokens, checkPlayerPermission,
+			checkPlayerWorld, checkStartConditions;
 
-	private PreconditionsContext(boolean allowQueue, boolean checkQuestMaxInstances, boolean checkPlayerAlreadyActive, boolean checkPlayerMaxCompletions, boolean checkPlayerMaxQuests, boolean checkPlayerCooldown, boolean checkGroupMaxInstances, boolean checkGroupExecutionOrder, boolean checkGroupStartConditions, boolean checkPlayerCount, boolean checkPlayerTokens, boolean checkPlayerPermission, boolean checkPlayerWorld, boolean checkStartConditions) {
+	private PreconditionsContext(boolean allowQueue, boolean checkQuestMaxInstances, boolean checkPlayerAlreadyActive, boolean checkPlayerMaxCompletions,
+			boolean checkPlayerMaxQuests, boolean checkPlayerCooldown, boolean checkGroupMaxInstances, boolean checkGroupExecutionOrder,
+			boolean checkGroupStartConditions, boolean checkPlayerCount, boolean checkPlayerTokens, boolean checkPlayerPermission, boolean checkPlayerWorld,
+			boolean checkStartConditions) {
 		this.allowQueue = allowQueue;
 		this.checkQuestMaxInstances = checkQuestMaxInstances;
 		this.checkPlayerAlreadyActive = checkPlayerAlreadyActive;

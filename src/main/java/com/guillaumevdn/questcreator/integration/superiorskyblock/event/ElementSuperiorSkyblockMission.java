@@ -23,7 +23,7 @@ public class ElementSuperiorSkyblockMission extends ElementAbstractEnum<Mission>
 
 	@Override
 	public List<Mission> getValues() {
-		List<Mission> result = new ArrayList<>();  // bruuuh
+		List<Mission> result = new ArrayList<>(); // bruuuh
 		SuperiorSkyblockAPI.getMissions().getAllMissions().forEach(mission -> result.add(mission));
 		return result;
 	}

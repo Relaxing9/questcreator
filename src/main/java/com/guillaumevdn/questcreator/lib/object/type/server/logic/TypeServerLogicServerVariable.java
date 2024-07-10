@@ -32,7 +32,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerLogicServerVariable extends QuestObjectTypeTimerAction {
 
 	public TypeServerLogicServerVariable(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.ASYNC);
 	}
 
 	@Override
@@ -43,24 +44,28 @@ public class TypeServerLogicServerVariable extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		performInstantEffects(object, call.getQuest().getModel(), call.getQuest(), call, playersOnline);
 		progression.completeDefault();
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
-		if (fromQuest != null) {  // from a regular object or for instance when calling from a PERFORM_OBJECT in SERVER_ACTIONS
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
+		if (fromQuest != null) { // from a regular object or for instance when calling from a PERFORM_OBJECT in SERVER_ACTIONS
 			object.directParseAndIfPresentDo("value_formula", "variable", replacer, (String formula, String variable) -> {
 				double current = BoardLocalQC.inst().getServerVariableAsDouble(variable);
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					String newValue = NumberUtils.roundString(NumberUtils.calculateExpression(parsedFormula), 3);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					BoardLocalQC.inst().setServerVariable(variable, newValue);
 				} catch (CalculationError exception) {
 					BoardLocalQC.inst().setServerVariable(variable, parsedFormula);
-					// QuestCreator.inst().getMainLogger().warning("Couldn't calculate expression '" + parsedFormula + "' in object " + getId() + " - set value to plain string");
+					// QuestCreator.inst().getMainLogger().warning("Couldn't calculate expression '" + parsedFormula + "' in object " +
+					// getId() + " - set value to plain string");
 				}
 			});
 		} else {

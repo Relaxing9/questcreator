@@ -35,7 +35,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerMoveByFootDistance extends QuestObjectTypeTimerGoalCustom implements ObjectTypeDistance {
 
 	public TypePlayerMoveByFootDistance(String id) {
-		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements
@@ -45,7 +46,8 @@ public class TypePlayerMoveByFootDistance extends QuestObjectTypeTimerGoalCustom
 	}
 
 	@Override
-	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return progression.getB() - progression.getA();
 	}
 
@@ -53,12 +55,14 @@ public class TypePlayerMoveByFootDistance extends QuestObjectTypeTimerGoalCustom
 	public RWWeakHashMap<ObjectProgression, WeakHashMap<Player, Location>> lastLocations = new RWWeakHashMap<>(2, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		Position position = object.directParseOrNull("position", call);
 		WeakHashMap<Player, Location> locs = lastLocations.computeIfAbsent(progression, __ -> new WeakHashMap<>());
 
 		playersOnline.forEach(player -> {
-			if (player.getVehicle() == null && !player.isFlying() && isOnGround(player) && (!Version.ATLEAST_1_9 || !player.isGliding()) && (position == null || position.match(player))) {
+			if (player.getVehicle() == null && !player.isFlying() && isOnGround(player) && (!Version.ATLEAST_1_9 || !player.isGliding())
+					&& (position == null || position.match(player))) {
 				Location last = locs.get(player);
 				if (last != null && last.getWorld().equals(player.getWorld()) && last.getY() - player.getLocation().getY() < 0.4d) {
 					progression.alterDefault(last.distance(player.getLocation()));
@@ -71,8 +75,10 @@ public class TypePlayerMoveByFootDistance extends QuestObjectTypeTimerGoalCustom
 	}
 
 	private boolean isOnGround(Player player) {
-		if (player.getLocation().getY() < 3) return player.isOnGround();
-		return player.isOnGround() || !Mat.fromBlock(player.getLocation().getBlock().getRelative(0, -1, 0)).orAir().getData().isTraversable() /* sprint jumping */;
+		if (player.getLocation().getY() < 3)
+			return player.isOnGround();
+		return player.isOnGround()
+				|| !Mat.fromBlock(player.getLocation().getBlock().getRelative(0, -1, 0)).orAir().getData().isTraversable() /* sprint jumping */;
 	}
 
 }

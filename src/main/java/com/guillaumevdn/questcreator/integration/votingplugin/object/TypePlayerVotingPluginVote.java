@@ -15,7 +15,7 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 /**
  * @author GuillaumeVDN
  */
-public  class TypePlayerVotingPluginVote extends QuestObjectTypeEventGoalCustom<PlayerVoteEvent> {
+public class TypePlayerVotingPluginVote extends QuestObjectTypeEventGoalCustom<PlayerVoteEvent> {
 
 	public static final QuestObjectEvent<PlayerVoteEvent> EVENT = EventRegistry.inst().register(PlayerVoteEvent.class);
 	static {

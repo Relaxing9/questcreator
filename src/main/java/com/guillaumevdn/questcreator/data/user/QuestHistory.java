@@ -22,7 +22,7 @@ import com.guillaumevdn.questcreator.lib.quest.QuestPathObject;
  */
 public class QuestHistory {
 
-	private final RWArrayList<QuestHistoryElement> elements;  // first element is always the latest
+	private final RWArrayList<QuestHistoryElement> elements; // first element is always the latest
 
 	public QuestHistory() {
 		this(new RWArrayList<>(5));
@@ -34,6 +34,7 @@ public class QuestHistory {
 
 	// ----- queries caches
 	private transient Map<Integer, List<QuestHistoryElement>> cacheGetElements = new HashMap<>();
+
 	private void clearQueriesCaches() {
 		cacheGetElements.clear();
 	}
@@ -48,17 +49,17 @@ public class QuestHistory {
 	}
 
 	public List<ElementModel> getModels() {
-		return elements.streamResult(s -> s.map(elem -> elem.getModelId()).distinct().map(modelId -> ConfigQC.models.getElement(modelId).orNull()).filter(elem -> elem != null).collect(Collectors.toList()));
+		return elements.streamResult(s -> s.map(elem -> elem.getModelId()).distinct().map(modelId -> ConfigQC.models.getElement(modelId).orNull())
+				.filter(elem -> elem != null).collect(Collectors.toList()));
 	}
 
 	public List<QuestHistoryElement> getElements(String modelId, Collection<QuestEndType> endTypes, long underMillis) {
 		int hash = Objects.hash(modelId, endTypes, underMillis);
 		List<QuestHistoryElement> cache = cacheGetElements.get(hash);
 		if (cache == null) {
-			cache = elements.streamResult(s -> s
-					.filter(element -> (modelId == null || element.getModelId().equalsIgnoreCase(modelId)) && (endTypes == null || endTypes.isEmpty() || endTypes.contains(element.getEndType())) && (underMillis <= 0L || System.currentTimeMillis() - element.getEnded() <= underMillis))
-					.collect(Collectors.toList())
-					);
+			cache = elements.streamResult(s -> s.filter(element -> (modelId == null || element.getModelId().equalsIgnoreCase(modelId))
+					&& (endTypes == null || endTypes.isEmpty() || endTypes.contains(element.getEndType()))
+					&& (underMillis <= 0L || System.currentTimeMillis() - element.getEnded() <= underMillis)).collect(Collectors.toList()));
 		}
 		return cache;
 	}
@@ -68,7 +69,7 @@ public class QuestHistory {
 	}
 
 	public int countElements(String modelId, Collection<QuestEndType> endTypes, long underMillis) {
-		return getElements(modelId, endTypes, underMillis).size();  // since we use a cache, it's fine to call getElements instead of counting a stream
+		return getElements(modelId, endTypes, underMillis).size(); // since we use a cache, it's fine to call getElements instead of counting a stream
 	}
 
 	public boolean hasElement(String modelId, Collection<QuestEndType> endTypes) {
@@ -76,7 +77,7 @@ public class QuestHistory {
 	}
 
 	public boolean hasElement(String modelId, Collection<QuestEndType> endTypes, long underMillis) {
-		return !getElements(modelId, endTypes, underMillis).isEmpty();  // since we use a cache, it's fine to call getElements instead of using a stream
+		return !getElements(modelId, endTypes, underMillis).isEmpty(); // since we use a cache, it's fine to call getElements instead of using a stream
 	}
 
 	public QuestHistoryElement getLatestElement(String modelId, Collection<QuestEndType> endTypes) {
@@ -84,7 +85,8 @@ public class QuestHistory {
 	}
 
 	public QuestHistoryElement getLatestElement(String modelId, Collection<QuestEndType> endTypes, long underMillis) {
-		List<QuestHistoryElement> elements = getElements(modelId, endTypes, underMillis);  // since we use a cache, it's fine to call getElements instead of using a stream
+		List<QuestHistoryElement> elements = getElements(modelId, endTypes, underMillis); // since we use a cache, it's fine to call getElements instead of
+																							// using a stream
 		return elements.isEmpty() ? null : elements.get(0);
 	}
 
@@ -103,7 +105,9 @@ public class QuestHistory {
 		WrapperInteger removedCount = WrapperInteger.of(0);
 		WrapperInteger remaining = WrapperInteger.of(amount);
 		elements.iterate((element, it) -> {
-			if ((modelId == null || element.getModelId().equalsIgnoreCase(modelId)) && (endTypes == null || endTypes.isEmpty() || endTypes.contains(element.getEndType())) && (underMillis <= 0L || System.currentTimeMillis() - element.getEnded() <= underMillis)) {
+			if ((modelId == null || element.getModelId().equalsIgnoreCase(modelId))
+					&& (endTypes == null || endTypes.isEmpty() || endTypes.contains(element.getEndType()))
+					&& (underMillis <= 0L || System.currentTimeMillis() - element.getEnded() <= underMillis)) {
 				it.remove();
 				removedCount.alter(1);
 				if (remaining.alter(-1) <= 0) {
@@ -128,25 +132,18 @@ public class QuestHistory {
 
 	// ----- write
 	public void write(DataIO writer) {
-		writer.writeSerializedList("elements", elements.streamResult(s -> s
-				.map(element -> {
-					String serializedPath = element.getFollowedPath().isEmpty() ? "null" : "";
-					for (int i = 0; i < element.getFollowedPath().size(); ++i) {
-						QuestPathObject pathObject = element.getFollowedPath().get(i);
-						serializedPath += pathObject.toString();
-						if (i + 1 < element.getFollowedPath().size()) serializedPath += "-";
-					}
-					return element.getModelId()
-							+ "@" + (element.getPlayers().size() <= 1 ? "null" : StringUtils.toTextString(",", element.getPlayers()))
-							+ "@" + element.getStarted()
-							+ "@" + element.getEnded()
-							+ "@" + element.getPauseTime()
-							+ "@" + element.getStartCause()
-							+ "@" + element.getStopCause()
-							+ "@" + element.getEndType()
-							+ "@" + serializedPath;
-				}).collect(Collectors.toList())
-				));
+		writer.writeSerializedList("elements", elements.streamResult(s -> s.map(element -> {
+			String serializedPath = element.getFollowedPath().isEmpty() ? "null" : "";
+			for (int i = 0; i < element.getFollowedPath().size(); ++i) {
+				QuestPathObject pathObject = element.getFollowedPath().get(i);
+				serializedPath += pathObject.toString();
+				if (i + 1 < element.getFollowedPath().size())
+					serializedPath += "-";
+			}
+			return element.getModelId() + "@" + (element.getPlayers().size() <= 1 ? "null" : StringUtils.toTextString(",", element.getPlayers())) + "@"
+					+ element.getStarted() + "@" + element.getEnded() + "@" + element.getPauseTime() + "@" + element.getStartCause() + "@"
+					+ element.getStopCause() + "@" + element.getEndType() + "@" + serializedPath;
+		}).collect(Collectors.toList())));
 	}
 
 }

@@ -31,11 +31,11 @@ public class TypePlayerDungeonsXLDungeonComplete extends QuestObjectTypeEventGoa
 	public static final QuestObjectEvent<GroupFinishDungeonEvent> EVENT = EventRegistry.inst().register(GroupFinishDungeonEvent.class);
 
 	static {
-		EVENT.setPreProcessor((event, player) -> {  // player is null here
+		EVENT.setPreProcessor((event, player) -> { // player is null here
 			for (AbstractQuest quest : WorkerQC.inst().copyQuestsToProcess(event, event.getGroup().getMembers().getOnlinePlayers())) {
 				QuestUtilsProgress.progressAttemptQuest(quest, EVENT, event, quest.getOnlineLeader());
 			}
-			return false;  // don't progress quests automatically
+			return false; // don't progress quests automatically
 		});
 	}
 
@@ -52,10 +52,12 @@ public class TypePlayerDungeonsXLDungeonComplete extends QuestObjectTypeEventGoa
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, GroupFinishDungeonEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, GroupFinishDungeonEvent event,
+			Player eventPlayer) {
 		Dungeon dungeon = object.directParseOrNull("dungeon", call);
 		if (dungeon != null && !event.getGroup().getDungeon().getName().equalsIgnoreCase(dungeon.getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected dungeon " + dungeon.getName() + " but found " + event.getGroup().getDungeon().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected dungeon " + dungeon.getName() + " but found " + event.getGroup().getDungeon().getName());
 			return false;
 		}
 		return true;

@@ -22,6 +22,7 @@ public final class ElementBranchType extends ElementTypableElementType<BranchTyp
 	}
 
 	private static RWWeakHashMap<Object, List<BranchType>> cache = new RWWeakHashMap<>(1, 1f);
+
 	@Override
 	protected List<BranchType> cacheOrBuild() {
 		return cachedOrBuild(cache, () -> BranchTypes.inst().values().stream().sorted(Comparator.comparing(e -> e.getId())));

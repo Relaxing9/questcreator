@@ -32,7 +32,7 @@ public final class ActivatorTypePositionsInteract extends ActivatorTypePhysical 
 	@Override
 	protected void doFillTypeSpecificElements(ElementActivator activator) {
 		super.doFillTypeSpecificElements(activator);
-		activator.addPositionList("positions", Need.required(), SlotPlacement.START_ROW, TextEditorQC.descriptionActivatorPositionsInteract);	
+		activator.addPositionList("positions", Need.required(), SlotPlacement.START_ROW, TextEditorQC.descriptionActivatorPositionsInteract);
 	}
 
 	// ----- get

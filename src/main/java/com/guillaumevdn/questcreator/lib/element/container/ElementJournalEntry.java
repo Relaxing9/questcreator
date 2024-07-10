@@ -21,7 +21,8 @@ public class ElementJournalEntry extends ContainerElement {
 
 	private ElementString entryTitle = addString("entry_title", Need.required(), TextEditorQC.descriptionQuestObjectJournalEntryTitle);
 	private ElementString entryDetail = addString("entry_detail", Need.optional(), TextEditorQC.descriptionQuestObjectJournalEntryDetail);
-	private ElementQuestEndTypeList endTypes = add(new ElementQuestEndTypeList(this, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)), TextEditorQC.descriptionConditionQuestCompletedEndTypes));
+	private ElementQuestEndTypeList endTypes = add(new ElementQuestEndTypeList(this, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)),
+			TextEditorQC.descriptionConditionQuestCompletedEndTypes));
 
 	public ElementJournalEntry(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
@@ -45,7 +46,7 @@ public class ElementJournalEntry extends ContainerElement {
 	public Mat editorIconType() {
 		return CommonMats.BOOK;
 	}
-	
+
 	@Override
 	public List<String> editorCurrentValue() {
 		return entryTitle.parseGeneric().ifPresentMap(entryTitle -> CollectionUtils.asList(entryTitle)).orNull();

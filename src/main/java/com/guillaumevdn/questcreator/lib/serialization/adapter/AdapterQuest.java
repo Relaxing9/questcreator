@@ -63,28 +63,36 @@ public final class AdapterQuest extends DataAdapter<Quest> {
 			// branches and quest state
 			RWLowerCaseHashMap<Branch> currentBranches = readBranchesFrom("currentBranches", reader);
 			RWHashMap<UUID, RWLowerCaseHashMap<Branch>> currentIndividualBranches = readIndividualBranchesFrom("currentIndividualBranches", reader);
-			RWLowerCaseHashMap<String> modelVariables = reader.readSimpleMap("modelVariables", String.class, new RWLowerCaseHashMap<>(5, 1f), (variable, __, mapReader) -> mapReader.readString(variable));
+			RWLowerCaseHashMap<String> modelVariables = reader.readSimpleMap("modelVariables", String.class, new RWLowerCaseHashMap<>(5, 1f),
+					(variable, __, mapReader) -> mapReader.readString(variable));
 			Checkpoint checkpoint = reader.readObject("checkpoint", checkpointReader -> {
 				String checkpointBranchId = checkpointReader.readString("checkpointBranchId");
 				String checkpointObjectId = checkpointReader.readString("checkpointObjectId");
-				RWHashMap<UUID, Location> savedLocations = checkpointReader.readSimpleMap("savedLocations", UUID.class, new RWHashMap<>(10, 1f), (key, __, mapReader) -> {
-					return mapReader.readSerialized(key, Location.class);
-				});
+				RWHashMap<UUID, Location> savedLocations = checkpointReader.readSimpleMap("savedLocations", UUID.class, new RWHashMap<>(10, 1f),
+						(key, __, mapReader) -> {
+							return mapReader.readSerialized(key, Location.class);
+						});
 				Location savedSpecificLocation = checkpointReader.readSerialized("savedSpecificLocation", Location.class);
 				RWLowerCaseHashMap<Branch> savedBranches = readBranchesFrom("savedBranches", checkpointReader);
-				RWLowerCaseHashMap<String> savedModelVariables = checkpointReader.readSimpleMap("savedModelVariables", String.class, new RWLowerCaseHashMap<>(5, 1f), (variable, __, mapReader) -> mapReader.readString(variable));
+				RWLowerCaseHashMap<String> savedModelVariables = checkpointReader.readSimpleMap("savedModelVariables", String.class,
+						new RWLowerCaseHashMap<>(5, 1f), (variable, __, mapReader) -> mapReader.readString(variable));
 				RWHashMap<UUID, RWLowerCaseHashMap<Branch>> savedIndividualBranches = readIndividualBranchesFrom("savedIndividualBranches", reader);
-				RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables = checkpointReader.readObjectMap("savedUserVariables", UUID.class, new RWHashMap<>(10, 1f), (user, __, subReader) -> {
-					return checkpointReader.readSimpleMap(user, String.class, new RWLowerCaseHashMap<>(5, 1f), (variable, ___, mapReader) -> mapReader.readString(variable));
-				});
-				return new Checkpoint(checkpointBranchId, checkpointObjectId, savedLocations, savedSpecificLocation, savedBranches, savedIndividualBranches, savedModelVariables, savedUserVariables);
+				RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables = checkpointReader.readObjectMap("savedUserVariables", UUID.class,
+						new RWHashMap<>(10, 1f), (user, __, subReader) -> {
+							return checkpointReader.readSimpleMap(user, String.class, new RWLowerCaseHashMap<>(5, 1f),
+									(variable, ___, mapReader) -> mapReader.readString(variable));
+						});
+				return new Checkpoint(checkpointBranchId, checkpointObjectId, savedLocations, savedSpecificLocation, savedBranches, savedIndividualBranches,
+						savedModelVariables, savedUserVariables);
 			});
 			boolean cameraMode = reader.readBoolean("cameraMode");
-			RWHashMap<UUID, PreCameraModeData> preCameraModeData = reader.readSimpleMap("preCameraModeData", UUID.class, new RWHashMap<>(10, 1f), (user, __,  d) -> PreCameraModeData.fromString(d.readString(user)));
+			RWHashMap<UUID, PreCameraModeData> preCameraModeData = reader.readSimpleMap("preCameraModeData", UUID.class, new RWHashMap<>(10, 1f),
+					(user, __, d) -> PreCameraModeData.fromString(d.readString(user)));
 			RWHashSet<UUID> linkedEntities = reader.readSerializedList(modelId, UUID.class, new RWHashSet<>(5));
 
 			// return
-			return new Quest(uuid, modelId, started, startCause, players, QuestState.PAUSED, pauseTime, lastUpdate, path, currentBranches, currentIndividualBranches, modelVariables, checkpoint, cameraMode, preCameraModeData, linkedEntities, true);
+			return new Quest(uuid, modelId, started, startCause, players, QuestState.PAUSED, pauseTime, lastUpdate, path, currentBranches,
+					currentIndividualBranches, modelVariables, checkpoint, cameraMode, preCameraModeData, linkedEntities, true);
 		}
 		throw new IllegalArgumentException("unknown adapter version " + version);
 	}
@@ -106,19 +114,23 @@ public final class AdapterQuest extends DataAdapter<Quest> {
 		Integer waitTicks = branchData.readInteger("waitTicks");
 		Integer timeLimitTicks = branchData.readInteger("timeLimitTicks");
 		long lastObjectProgression = branchData.readLong("lastObjectProgression");
-		RWLowerCaseLinkedHashMap<DivergenceState> divergeChoices = branchData.readSimpleMap("divergeChoices", String.class, new RWLowerCaseLinkedHashMap<>(5, 1f), (key, __, mapReader) -> mapReader.readEnum(key, DivergenceState.class));
-		RWLowerCaseHashMap<ObjectProgression> objectProgression = branchData.readSimpleMap("objectProgression", String.class, new RWLowerCaseHashMap<>(5, 1f), (partId, __, mapReader) -> {
-			String raw = mapReader.readString(partId);
-			int atIndex = raw.indexOf('@');  // before v6.10
-			ObjectProgression progression = new ObjectProgression(new RWLowerCaseHashMap<RWDoublePair>(1, 1f));
-			for (String part : (atIndex == -1 ? raw : raw.substring(atIndex + 1)).split(",")) {
-				String[] prog = part.split("/");
-				progression.setPart(prog[0], Double.parseDouble(prog[1]), Double.parseDouble(prog[2]));
-			}
-			return progression;
-		});
-		RWLowerCaseHashMap<UUID> randomPlayerCache = branchData.readSimpleMap("randomPlayerCache", String.class, new RWLowerCaseHashMap<>(5, 1f), (key, __, mapReader) -> mapReader.readSerialized(key, UUID.class));
-		return new Branch(branchId, objectId, individual, hideChat != null && hideChat, waitTicks == null ? -1 : waitTicks, timeLimitTicks == null ? -1 : timeLimitTicks, lastObjectProgression, divergeChoices, objectProgression, randomPlayerCache);
+		RWLowerCaseLinkedHashMap<DivergenceState> divergeChoices = branchData.readSimpleMap("divergeChoices", String.class,
+				new RWLowerCaseLinkedHashMap<>(5, 1f), (key, __, mapReader) -> mapReader.readEnum(key, DivergenceState.class));
+		RWLowerCaseHashMap<ObjectProgression> objectProgression = branchData.readSimpleMap("objectProgression", String.class, new RWLowerCaseHashMap<>(5, 1f),
+				(partId, __, mapReader) -> {
+					String raw = mapReader.readString(partId);
+					int atIndex = raw.indexOf('@'); // before v6.10
+					ObjectProgression progression = new ObjectProgression(new RWLowerCaseHashMap<RWDoublePair>(1, 1f));
+					for (String part : (atIndex == -1 ? raw : raw.substring(atIndex + 1)).split(",")) {
+						String[] prog = part.split("/");
+						progression.setPart(prog[0], Double.parseDouble(prog[1]), Double.parseDouble(prog[2]));
+					}
+					return progression;
+				});
+		RWLowerCaseHashMap<UUID> randomPlayerCache = branchData.readSimpleMap("randomPlayerCache", String.class, new RWLowerCaseHashMap<>(5, 1f),
+				(key, __, mapReader) -> mapReader.readSerialized(key, UUID.class));
+		return new Branch(branchId, objectId, individual, hideChat != null && hideChat, waitTicks == null ? -1 : waitTicks,
+				timeLimitTicks == null ? -1 : timeLimitTicks, lastObjectProgression, divergeChoices, objectProgression, randomPlayerCache);
 	}
 
 }

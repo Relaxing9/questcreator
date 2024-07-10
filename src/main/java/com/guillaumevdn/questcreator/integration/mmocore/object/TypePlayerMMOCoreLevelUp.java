@@ -41,21 +41,25 @@ public class TypePlayerMMOCoreLevelUp extends QuestObjectTypeEventGoalCustom<Pla
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerLevelUpEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerLevelUpEvent event,
+			Player eventPlayer) {
 		if (event.getNewLevel() <= event.getOldLevel()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> new level " + event.getNewLevel() + " <= old level " + event.getOldLevel());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> new level " + event.getNewLevel() + " <= old level " + event.getOldLevel());
 			return false;
 		}
 		Profession profession = object.directParseOrNull("profession", call);
 		if (profession != null && (event.getProfession() == null || !profession.getId().equals(event.getProfession().getId()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected profession " + profession.getId() + " but found " + (event.getProfession() == null ? "null" : event.getProfession().getId()));
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected profession " + profession.getId() + " but found "
+					+ (event.getProfession() == null ? "null" : event.getProfession().getId()));
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerLevelUpEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerLevelUpEvent event, Player eventPlayer) {
 		progression.alterDefault((double) (event.getNewLevel() - event.getOldLevel()));
 	}
 

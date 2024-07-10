@@ -28,7 +28,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerEntitiesDamage extends AbstractTypePlayerEntities<PlayerDamageEntityEvent> {
 
 	public TypePlayerEntitiesDamage(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_DAMAGE_ENTITY_EVENT, "getDamaged");
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_DAMAGE_ENTITY_EVENT, "getDamaged");
 	}
 
 	// ----- elements
@@ -36,18 +37,21 @@ public class TypePlayerEntitiesDamage extends AbstractTypePlayerEntities<PlayerD
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
 		object.addBoolean("allow_same_entities", Need.optional(false), TextEditorQC.descriptionObjectTypePlayerEntitiesDamageAllowSameEntities);
-		object.addText("allow_same_entities_error_message", Need.optional(), TextEditorQC.descriptionObjectTypePlayerEntitiesDamageAllowSameEntitiesErrorMessage);
+		object.addText("allow_same_entities_error_message", Need.optional(),
+				TextEditorQC.descriptionObjectTypePlayerEntitiesDamageAllowSameEntitiesErrorMessage);
 	}
 
 	// ----- call
 	private WeakHashMap<ObjectProgression, Set<Entity>> sameEntities = new WeakHashMap<>(1);
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDamageEntityEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDamageEntityEvent event,
+			Player eventPlayer) {
 		if (!super.match(object, call, progression, event, eventPlayer)) {
 			return false;
 		}
-		if (!object.directParseOrElse("allow_same_entities", call, false) && !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getDamaged())) {
+		if (!object.directParseOrElse("allow_same_entities", call, false)
+				&& !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getDamaged())) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> entity already progressed");
 			object.directParseAndIfPresentDo("allow_same_entities_error_message", call, (Text text) -> text.send(eventPlayer));
 			return false;
@@ -56,7 +60,8 @@ public class TypePlayerEntitiesDamage extends AbstractTypePlayerEntities<PlayerD
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDamageEntityEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerDamageEntityEvent event, Player eventPlayer) {
 		progressMatchingEntity(object, call, progression, event, eventPlayer, event.getEvent().getFinalDamage());
 	}
 

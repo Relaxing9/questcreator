@@ -40,7 +40,9 @@ public final class MigrationV6Config extends Migration {
 
 	@Override
 	public boolean mustMigrate() {
-		return super.mustMigrate() && Stream.of("quests/activators.yml", "quests/registration.yml", "plugin_log.log", "texts.yml", "list_conditions.yml", "list_objects.yml").anyMatch(path -> new File(getPluginFolder() + "/" + path).exists());
+		return super.mustMigrate()
+				&& Stream.of("quests/activators.yml", "quests/registration.yml", "plugin_log.log", "texts.yml", "list_conditions.yml", "list_objects.yml")
+						.anyMatch(path -> new File(getPluginFolder() + "/" + path).exists());
 	}
 
 	@Override
@@ -50,8 +52,8 @@ public final class MigrationV6Config extends Migration {
 
 		// make sure all .yml files can be loaded with our new replacer
 		List<String> errors = new ArrayList<>();
-		attemptFilesOperation("making sure all files can be loaded by the new YAML parser", "file", BackupBehavior.RESTORE, getPluginFolder(), filterYMLIfNotOneOf("list_conditions.yml", "list_objects.yml", "texts.yml"),
-				file -> {
+		attemptFilesOperation("making sure all files can be loaded by the new YAML parser", "file", BackupBehavior.RESTORE, getPluginFolder(),
+				filterYMLIfNotOneOf("list_conditions.yml", "list_objects.yml", "texts.yml"), file -> {
 					try {
 						new YMLConfiguration(getPlugin(), file);
 					} catch (Throwable cause) {
@@ -116,7 +118,8 @@ public final class MigrationV6Config extends Migration {
 				config.write("camera_mode_lock_view", oldConfig.readBoolean("camera_mode_lock_view", true));
 				config.write("camera_mode_task_ticks", oldConfig.readInteger("camera_mode_refresh_ticks", 20));
 				config.write("dynmap_quest_marker_icon", oldConfig.readString("dynmap_quest_marker_icon", "exclamation"));
-				config.write("time_limit_reminder_seconds", oldConfig.readIntegerList("time_limit_reminder", CollectionUtils.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30, 60, 120, 180, 240, 300, 600, 1800, 3600, 7200)));
+				config.write("time_limit_reminder_seconds", oldConfig.readIntegerList("time_limit_reminder",
+						CollectionUtils.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30, 60, 120, 180, 240, 300, 600, 1800, 3600, 7200)));
 				if (oldConfig.contains("disallowed_server_commands_perform")) {
 					List<String> disallowedCommands = config.readStringList("disallowed_object_commands", new ArrayList<>());
 					disallowedCommands.addAll(oldConfig.readStringList("disallowed_server_commands_perform", null));
@@ -153,22 +156,28 @@ public final class MigrationV6Config extends Migration {
 		});
 
 		// global conditions
-		attemptFromBackupSingleYMLFileToMultiple("condition", BackupBehavior.RESTORE, "quests/conditions.yml", "conditions", "global_conditions", (src, o, target) -> MigrationV6Conditions.migrateGlobalCondition(this, src, o, target), "money_100");
+		attemptFromBackupSingleYMLFileToMultiple("condition", BackupBehavior.RESTORE, "quests/conditions.yml", "conditions", "global_conditions",
+				(src, o, target) -> MigrationV6Conditions.migrateGlobalCondition(this, src, o, target), "money_100");
 
 		// guis
-		attemptYMLFilesOperation("gui", BackupBehavior.RESTORE, "guis", "guis", (src, target) -> MigrationV6GUIs.migrateGUI(this, src, target), "gui_group_example_farm");
+		attemptYMLFilesOperation("gui", BackupBehavior.RESTORE, "guis", "guis", (src, target) -> MigrationV6GUIs.migrateGUI(this, src, target),
+				"gui_group_example_farm");
 
 		// groups
-		attemptFromBackupSingleYMLFileToMultiple("group", BackupBehavior.RESTORE, "quests/groups.yml", "groups", "quest_groups", (src, o, target) -> MigrationV6Groups.migrateGroup(this, src, o, target));
+		attemptFromBackupSingleYMLFileToMultiple("group", BackupBehavior.RESTORE, "quests/groups.yml", "groups", "quest_groups",
+				(src, o, target) -> MigrationV6Groups.migrateGroup(this, src, o, target));
 
 		// activators
-		attemptFromBackupSingleYMLFileToMultiple("activator", BackupBehavior.RESTORE, "quests/activators.yml", "activators", "quest_activators", (src, o, target) -> MigrationV6Activators.migrateActivator(this, src, o, target));
+		attemptFromBackupSingleYMLFileToMultiple("activator", BackupBehavior.RESTORE, "quests/activators.yml", "activators", "quest_activators",
+				(src, o, target) -> MigrationV6Activators.migrateActivator(this, src, o, target));
 
 		// pools
-		attemptFromBackupSingleYMLFileToMultiple("pool", BackupBehavior.RESTORE, "quests/pools.yml", "pools", "quest_pools", (src, o, target) -> MigrationV6Pools.migratePool(this, src, o, target), "example_daily_pool");
+		attemptFromBackupSingleYMLFileToMultiple("pool", BackupBehavior.RESTORE, "quests/pools.yml", "pools", "quest_pools",
+				(src, o, target) -> MigrationV6Pools.migratePool(this, src, o, target), "example_daily_pool");
 
 		// models
-		attemptYMLFilesOperation("model", BackupBehavior.RESTORE, "quests/models", "quest_models", (src, target) -> MigrationV6Models.migrateModel(this, src, target), "example", "example_farm_1", "example_farm_2");
+		attemptYMLFilesOperation("model", BackupBehavior.RESTORE, "quests/models", "quest_models",
+				(src, target) -> MigrationV6Models.migrateModel(this, src, target), "example", "example_farm_1", "example_farm_2");
 
 		// registration
 		attemptOperation("converting quest registration", BackupBehavior.RESTORE, () -> {
@@ -196,13 +205,9 @@ public final class MigrationV6Config extends Migration {
 			file.createNewFile();
 			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
 				writer.write("# ----------------------------------------------------------------------------------------------------\n"
-						+ "# Configuration file for GCore\n"
-						+ "# More information can be found in the documentation\n"
+						+ "# Configuration file for GCore\n" + "# More information can be found in the documentation\n"
 						+ "# ----------------------------------------------------------------------------------------------------\n\n"
-						+ "# Single particle script for " + particle + "\n\n"
-						+ "display(" + particle + ", baseX, baseY, baseZ, 1)\n"
-						+ "wait_ticks(30)\n"
-						);
+						+ "# Single particle script for " + particle + "\n\n" + "display(" + particle + ", baseX, baseY, baseZ, 1)\n" + "wait_ticks(30)\n");
 			}
 		}
 		return scriptId;
@@ -218,18 +223,21 @@ public final class MigrationV6Config extends Migration {
 		}
 	}
 
-	private static final Map<String, String> OPERATIONS_TO_LOGIC = CollectionUtils.asMap("LESS_THAN", "<", "LESS_OR_EQUALS", "<=", "EQUALS", "=", "MORE_OR_EQUALS", ">=", "MORE_THAN", ">", "DIFFERENT", "!=");
+	private static final Map<String, String> OPERATIONS_TO_LOGIC = CollectionUtils.asMap("LESS_THAN", "<", "LESS_OR_EQUALS", "<=", "EQUALS", "=",
+			"MORE_OR_EQUALS", ">=", "MORE_THAN", ">", "DIFFERENT", "!=");
 
 	static String operationToLogic(String placeholder, String operation, String value) {
 		String logicSign = operation == null ? null : OPERATIONS_TO_LOGIC.get(operation.trim().toUpperCase());
 		return placeholder + " " + (logicSign != null ? logicSign : "=") + " " + value;
 	}
 
-	static void migrateItemMatch(Migration migration, YMLMigrationReading src, String o, YMLMigrationWriting target, String n, String pathOldAdapterGoalMultiplier) {
+	static void migrateItemMatch(Migration migration, YMLMigrationReading src, String o, YMLMigrationWriting target, String n,
+			String pathOldAdapterGoalMultiplier) {
 		// item
 		MigrationV8Config.migrateItem(migration, src, o, target, n + ".item", false);
 		// match
-		target.write(n + ".check", src.readBoolean(o + ".exact_match", false) ? ItemCheck.ExactSame : (src.readBoolean(o + ".check_durability", false) ? ItemCheck.SameBase : ItemCheck.SameBase_SameDurability));
+		target.write(n + ".check", src.readBoolean(o + ".exact_match", false) ? ItemCheck.ExactSame
+				: (src.readBoolean(o + ".check_durability", false) ? ItemCheck.SameBase : ItemCheck.SameBase_SameDurability));
 		// amount
 		if (pathOldAdapterGoalMultiplier != null) {
 			String amount = src.readString(o + ".amount", null);
@@ -241,11 +249,13 @@ public final class MigrationV6Config extends Migration {
 		}
 	}
 
-	static void migrateItemObjective(Migration migration, YMLMigrationReading src, String o, YMLMigrationWriting target, String n, String pathOldAdapterGoalMultiplier) {
+	static void migrateItemObjective(Migration migration, YMLMigrationReading src, String o, YMLMigrationWriting target, String n,
+			String pathOldAdapterGoalMultiplier) {
 		// item
 		MigrationV8Config.migrateItem(migration, src, o, target, n + ".item", false);
 		// match
-		target.write(n + ".check", src.readBoolean(o + ".exact_match", false) ? ItemCheck.ExactSame : (src.readBoolean(o + ".check_durability", false) ? ItemCheck.SameBase : ItemCheck.SameBase_SameDurability));
+		target.write(n + ".check", src.readBoolean(o + ".exact_match", false) ? ItemCheck.ExactSame
+				: (src.readBoolean(o + ".check_durability", false) ? ItemCheck.SameBase : ItemCheck.SameBase_SameDurability));
 		// amount
 		if (pathOldAdapterGoalMultiplier != null) {
 			String amount = src.readString(o + ".amount", null);
@@ -269,7 +279,8 @@ public final class MigrationV6Config extends Migration {
 			target.write(n, MMOItemsUtils.buildItem(type, id));
 		} catch (Throwable error) {
 			justCopyConfig(src, o, target, n + ".old_config");
-			error("Couldn't migrate MMOItems item '" + type + "/" + id + "' in " + src.getLogFilePath() + " at path " + o + ", you'll need to fix it manually", error != null && !(error instanceof NullPointerException) && !"plugin not enabled".equals(error.getMessage()) ? error : null);
+			error("Couldn't migrate MMOItems item '" + type + "/" + id + "' in " + src.getLogFilePath() + " at path " + o + ", you'll need to fix it manually",
+					error != null && !(error instanceof NullPointerException) && !"plugin not enabled".equals(error.getMessage()) ? error : null);
 		}
 	}
 
@@ -295,7 +306,8 @@ public final class MigrationV6Config extends Migration {
 		target.write(n + ".colors", colors.isEmpty() ? null : colors);
 	}
 
-	static void migrateNotify(YMLMigrationWriting target, String n, List<String> message, String actionbar, String bossbar, String title, YMLConfiguration soundFrom, String soundFromPath) {
+	static void migrateNotify(YMLMigrationWriting target, String n, List<String> message, String actionbar, String bossbar, String title,
+			YMLConfiguration soundFrom, String soundFromPath) {
 		if (message != null) {
 			target.write(n + ".message", message);
 		}

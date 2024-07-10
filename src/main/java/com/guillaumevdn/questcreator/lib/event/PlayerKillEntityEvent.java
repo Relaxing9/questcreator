@@ -39,7 +39,7 @@ public class PlayerKillEntityEvent extends Event {
 	public Entity getKilled() {
 		return killed;
 	}
-	
+
 	public int getAmount() {
 		return amount;
 	}

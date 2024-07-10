@@ -24,7 +24,10 @@ public class OfflinePlayerDataRemovalTask implements ThrowableRunnable {
 				if (!player.isOnline() && System.currentTimeMillis() - player.getLastPlayed() >= ConfigQC.offlinePlayerDataRemovalMillis) {
 					BoardUsersQC.inst().fetchValue(player.getUniqueId(), user -> {
 						BoardUsersQC.inst().pullQuests(BukkitThread.ASYNC, user, () -> {
-							BoardQuests.inst().deleteElements(BukkitThread.ASYNC, user.cachedActiveQuestsStreamResult(str -> str.filter(quest -> quest.getLeader().equals(player.getUniqueId())).map(quest -> quest.getUniqueId()).collect(Collectors.toSet())), null);
+							BoardQuests.inst().deleteElements(BukkitThread.ASYNC,
+									user.cachedActiveQuestsStreamResult(str -> str.filter(quest -> quest.getLeader().equals(player.getUniqueId()))
+											.map(quest -> quest.getUniqueId()).collect(Collectors.toSet())),
+									null);
 							BoardUsersQC.inst().deleteElements(BukkitThread.ASYNC, CollectionUtils.asSet(player.getUniqueId()), null);
 						});
 					}, null, false, false);

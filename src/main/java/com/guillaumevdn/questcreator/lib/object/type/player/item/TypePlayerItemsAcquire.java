@@ -21,7 +21,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerItemsAcquire extends AbstractTypePlayerItems<PlayerInventoryChangedQuestEvent> {
 
 	public TypePlayerItemsAcquire(String id) {
-		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_INVENTORY_CHANGED, false);
+		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_INVENTORY_CHANGED, false);
 	}
 
 	// ----- call

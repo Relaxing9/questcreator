@@ -29,7 +29,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerFallDistance extends QuestObjectTypeEventGoalCustom<PlayerMoveEvent> implements ObjectTypeDistance {
 
 	public TypePlayerFallDistance(String id) {
-		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_MOVE);
+		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_MOVE);
 	}
 
 	// ----- elements
@@ -39,13 +40,15 @@ public class TypePlayerFallDistance extends QuestObjectTypeEventGoalCustom<Playe
 	}
 
 	@Override
-	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return progression.getB() - progression.getA();
 	}
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event,
+			Player eventPlayer) {
 		if (eventPlayer.isOnGround() || eventPlayer.getVehicle() != null || eventPlayer.isFlying() || (Version.ATLEAST_1_9 && eventPlayer.isGliding())) {
 			return false;
 		}
@@ -57,7 +60,8 @@ public class TypePlayerFallDistance extends QuestObjectTypeEventGoalCustom<Playe
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerMoveEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getFrom().getY() - event.getTo().getY());
 	}
 

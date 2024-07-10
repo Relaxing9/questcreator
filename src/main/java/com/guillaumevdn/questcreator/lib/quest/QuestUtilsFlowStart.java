@@ -51,35 +51,38 @@ import com.guillaumevdn.questcreator.lib.queue.QueuedQuest;
 public final class QuestUtilsFlowStart {
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- 		Can start
+	// ----- Can start
 	// ----------------------------------------------------------------------------------------------------
 
 	public static boolean canStartSolo(Player player, ElementModel model) {
-		if (!PermissionQC.inst().questcreatorGuiStart.has(player)) {  // check permission
+		if (!PermissionQC.inst().questcreatorGuiStart.has(player)) { // check permission
 			return false;
 		}
-		if (!QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, model, new Party(player)).isValid()) {  // check if he can actually start it
+		if (!QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, model, new Party(player)).isValid()) { // check if he can actually
+																																	// start it
 			return false;
 		}
 		return true;
 	}
 
 	public static boolean canStartCoop(Player player, ElementModel model) {
-		Party party = PartyUtils.getPartyOrSolo(player);  // either get the existing party (guild or whatever), and if there's none, still allow trying in a solo party !
-		if (party == null || !party.isLeader(player) || WorkerQC.inst().getCoop(player) != null) {  // check party, make sure he's leader and not in a coop already
+		Party party = PartyUtils.getPartyOrSolo(player); // either get the existing party (guild or whatever), and if there's none, still allow trying in a solo
+															// party !
+		if (party == null || !party.isLeader(player) || WorkerQC.inst().getCoop(player) != null) { // check party, make sure he's leader and not in a coop
+																									// already
 			return false;
 		}
-		if (!PermissionQC.inst().questcreatorGuiStart.has(player) || model.getMaxPlayers().parse(party).orElse(1) == 1) {  // check permission and coop quest
+		if (!PermissionQC.inst().questcreatorGuiStart.has(player) || model.getMaxPlayers().parse(party).orElse(1) == 1) { // check permission and coop quest
 			return false;
 		}
-		if (!QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_INIT_COOP, model, party).isValid()) {  // check if he can actually start it
+		if (!QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_INIT_COOP, model, party).isValid()) { // check if he can actually start it
 			return false;
 		}
 		return true;
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- 		Auto start
+	// ----- Auto start
 	// ----------------------------------------------------------------------------------------------------
 
 	private static RWWeakHashMap<Player, RWWeakHashMap<ElementActivator, Long>> autoActivatorsDelays = new RWWeakHashMap<>(5, 1f);
@@ -95,9 +98,11 @@ public final class QuestUtilsFlowStart {
 						// delay
 						Long delay = activator.getElementAs("delay", ElementDuration.class).parse(replacer).orNull();
 						if (delay != null) {
-							long last = autoActivatorsDelays.computeIfAbsent(player, __ -> new RWWeakHashMap<>(5, 1f)).computeIfAbsent(activator, __ -> System.currentTimeMillis());
+							long last = autoActivatorsDelays.computeIfAbsent(player, __ -> new RWWeakHashMap<>(5, 1f)).computeIfAbsent(activator,
+									__ -> System.currentTimeMillis());
 							if (System.currentTimeMillis() - last < delay) {
-								WorkerQC.inst().logSpam(null, null, player, () -> "> Invalid delay (" + (System.currentTimeMillis() - last) + " < " + delay + ")");
+								WorkerQC.inst().logSpam(null, null, player,
+										() -> "> Invalid delay (" + (System.currentTimeMillis() - last) + " < " + delay + ")");
 								return;
 							}
 							autoActivatorsDelays.get(player).put(activator, System.currentTimeMillis());
@@ -127,7 +132,7 @@ public final class QuestUtilsFlowStart {
 						});
 					} catch (Throwable error) {
 						if (error.getMessage() == null || !error.getMessage().toLowerCase().contains("async")) {
-							error.printStackTrace();  // ignore async catchers for POSITION activators
+							error.printStackTrace(); // ignore async catchers for POSITION activators
 							WorkerQC.inst().logSpam(null, null, player, () -> "> Error : " + error.getClass().getName() + ", " + error.getMessage());
 						}
 					}
@@ -140,7 +145,8 @@ public final class QuestUtilsFlowStart {
 		QuestCreator.inst().operateSync(() -> {
 			Party party = new Party(player);
 			PreconditionsCheckResult r = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_ACTIVATOR_AUTO_START, model, party);
-			WorkerQC.inst().logSpam(null, null, player, () -> "Attempting auto-start " + model.getId() + " from activator " + activator.getId() + ", result " + r.getResult());
+			WorkerQC.inst().logSpam(null, null, player,
+					() -> "Attempting auto-start " + model.getId() + " from activator " + activator.getId() + ", result " + r.getResult());
 			if (r.getResult().equals(PreconditionsCheckResult.Result.VALID)) {
 				doStartQuest(model, party, QuestStartCause.ACTIVATOR_AUTO);
 			}
@@ -148,7 +154,7 @@ public final class QuestUtilsFlowStart {
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- 		Attempt start
+	// ----- Attempt start
 	// ----------------------------------------------------------------------------------------------------
 
 	public static boolean attemptStartOrNotifyErrors(ElementModel model, Party party, PreconditionsContext preconditionsContext, QuestStartCause cause) {
@@ -157,7 +163,8 @@ public final class QuestUtilsFlowStart {
 			QuestUtilsFlowStart.doStartOrQueueQuest(model, party, cause);
 			return true;
 		} else {
-			WorkerQC.inst().logSpam(null, null, party.getLeader(), () -> "Attempted to start " + model.getId() + ", result " + result.getResult() + (result.getParty().isCoop() ? ", at fault " + result.getAtFault() : "") + ", errors : " + result.buildErrors());
+			WorkerQC.inst().logSpam(null, null, party.getLeader(), () -> "Attempted to start " + model.getId() + ", result " + result.getResult()
+					+ (result.getParty().isCoop() ? ", at fault " + result.getAtFault() : "") + ", errors : " + result.buildErrors());
 			result.sendErrors(false);
 			return false;
 		}
@@ -191,7 +198,7 @@ public final class QuestUtilsFlowStart {
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// ----- 		Do start
+	// ----- Do start
 	// ----------------------------------------------------------------------------------------------------
 
 	public static void doStartOrQueueQuest(ElementModel model, Party party, QuestStartCause cause) {
@@ -268,7 +275,7 @@ public final class QuestUtilsFlowStart {
 
 		// process users
 		quest.getPlayers().forEach(player -> {
-			UserQC.process(player, user -> {  // won't be unloaded if already present
+			UserQC.process(player, user -> { // won't be unloaded if already present
 				// set active quest
 				if (player.equals(quest.getLeader())) {
 					user.setActiveQuestLeader(model.getId(), quest.getUniqueId());
@@ -304,7 +311,8 @@ public final class QuestUtilsFlowStart {
 	public static Branch startBranch(Quest quest, ElementBranch branchElement, UUID individual) {
 		QuestObjectNode firstObject = branchElement.getStartsAt().parse(quest).orNull();
 		if (firstObject == null) {
-			quest.fastFail(QuestStopCause.INVALID_BRANCH, "couldn't find start object for branch '" + branchElement.getId() + "' in model '" + quest.getModelId() + "'");
+			quest.fastFail(QuestStopCause.INVALID_BRANCH,
+					"couldn't find start object for branch '" + branchElement.getId() + "' in model '" + quest.getModelId() + "'");
 		}
 		return startBranch(quest, branchElement.getId(), firstObject.getActualValue(), individual);
 	}
@@ -312,7 +320,8 @@ public final class QuestUtilsFlowStart {
 	public static Branch startBranch(FunctionalQuest quest, ElementFunctionalBranch branchElement) {
 		ElementFunctionalQuestObject firstObject = branchElement.getStartsAt().parse(quest).orNull();
 		if (firstObject == null) {
-			quest.fastFail(QuestStopCause.FUNCTIONAL_ERROR, "couldn't find start object for branch '" + branchElement.getId() + "' in functional model '" + quest.getModelId() + "'");
+			quest.fastFail(QuestStopCause.FUNCTIONAL_ERROR,
+					"couldn't find start object for branch '" + branchElement.getId() + "' in functional model '" + quest.getModelId() + "'");
 		}
 		return startBranch(quest, branchElement.getId(), firstObject, null);
 	}

@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerShootProjectile extends QuestObjectTypeEventGoalCustom<ProjectileHitEvent> {
 
 	public TypePlayerShootProjectile(String id) {
-		super(id, CommonMats.ARROW, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PROJECTILE_HIT);
+		super(id, CommonMats.ARROW, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PROJECTILE_HIT);
 	}
 
 	// ----- elements
@@ -39,10 +40,12 @@ public class TypePlayerShootProjectile extends QuestObjectTypeEventGoalCustom<Pr
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ProjectileHitEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ProjectileHitEvent event,
+			Player eventPlayer) {
 		List<ProjectileType> projectileTypes = object.directParseOrNull("projectile_types", call);
 		if (projectileTypes != null && !projectileTypes.contains(ProjectileType.fromProjectile(event.getEntity()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of projectile type " + projectileTypes + " but found " + ProjectileType.fromProjectile(event.getEntity()));
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of projectile type " + projectileTypes + " but found " + ProjectileType.fromProjectile(event.getEntity()));
 			return false;
 		}
 		return true;

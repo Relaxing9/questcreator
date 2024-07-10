@@ -20,11 +20,13 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerEntitiesBreed extends AbstractTypePlayerEntities<EntityBreedEvent> {
 
 	public TypePlayerEntitiesBreed(String id) {
-		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_BREED, "getEntity");
+		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_BREED, "getEntity");
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityBreedEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			EntityBreedEvent event, Player eventPlayer) {
 		progressMatchingEntity(object, call, progression, event, eventPlayer, WildStackerUtils.getEntityAmount(event.getEntity()));
 	}
 

@@ -22,7 +22,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsDrop extends AbstractTypePlayerItems<PlayerDropItemEvent> {
 
 	public TypePlayerItemsDrop(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_DROP_ITEM, true, "getItemDrop", "getItemStack");
+		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_DROP_ITEM, true, "getItemDrop", "getItemStack");
 	}
 
 	// ----- match

@@ -35,7 +35,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerSuperiorSkyblockIslandBlocksHave extends QuestObjectTypeTimer {
 
 	public TypePlayerSuperiorSkyblockIslandBlocksHave(String id) {
-		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements/goals
@@ -52,7 +53,8 @@ public class TypePlayerSuperiorSkyblockIslandBlocksHave extends QuestObjectTypeT
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		// not everybody's here
 		if (players.size() != playersOnline.size()) {
 			return false;
@@ -64,7 +66,7 @@ public class TypePlayerSuperiorSkyblockIslandBlocksHave extends QuestObjectTypeT
 				WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> player " + player + " has no island");
 				return false;
 			}
-			boolean good = true;  // use that to dynamically update goal when checking, so display is nice on scoreboard
+			boolean good = true; // use that to dynamically update goal when checking, so display is nice on scoreboard
 			int achieved = 0, expected = 0;
 			playerObjectives: for (ElementBlockObjective objective : object.getElementAs("goals", ElementBlockObjectiveList.class).values()) {
 				int goal = objective.getGoal().parse(call).orElse(1d).intValue();
@@ -77,14 +79,16 @@ public class TypePlayerSuperiorSkyblockIslandBlocksHave extends QuestObjectTypeT
 					if (count.compareTo(BigInteger.valueOf(goal)) >= 0) {
 						continue playerObjectives;
 					}
-					WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> player " + player + ", expected " + goal + " blocks for objective " + objective.getId() + " but found " + count);
+					WorkerQC.inst().logSpam(call.getQuest(), null, null,
+							() -> ">>>> player " + player + ", expected " + goal + " blocks for objective " + objective.getId() + " but found " + count);
 					good = false;
 				}
 				// specific block count
 				else {
 					BigInteger highest = BigInteger.valueOf(0);
 					for (Mat type : types) {
-						BigInteger count = island.getBlockCountAsBigInteger(Key.of(type.getData().getDataInstance(), (short) type.getData().getLegacyDataOrZero()));
+						BigInteger count = island
+								.getBlockCountAsBigInteger(Key.of(type.getData().getDataInstance(), (short) type.getData().getLegacyDataOrZero()));
 						if (count.compareTo(BigInteger.valueOf(goal)) >= 0) {
 							achieved += count.intValue();
 							continue playerObjectives;
@@ -94,18 +98,21 @@ public class TypePlayerSuperiorSkyblockIslandBlocksHave extends QuestObjectTypeT
 					}
 					achieved += highest.intValue();
 					final BigInteger highestF = highest;
-					WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> player " + player + ", expected " + goal + " blocks for objective " + objective.getId() + " but found " + highestF.toString());
+					WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> player " + player + ", expected " + goal + " blocks for objective "
+							+ objective.getId() + " but found " + highestF.toString());
 					good = false;
 				}
 			}
 			progression.setDefault(achieved, expected);
-			if (!good) return false;
+			if (!good)
+				return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		progression.completeDefault();
 	}
 

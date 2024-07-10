@@ -24,7 +24,9 @@ public class SuperiorSkyblock2PartyManager implements PartyManager {
 	public Party retrieve(Player player) {
 		Island island = SuperiorSkyblockAPI.getPlayer(player).getIsland();
 		Player leader = island == null ? null : island.getOwner().asPlayer();
-		return leader == null ? null : new Party(leader, island.getIslandMembers(false).stream().map(member -> member.asPlayer()).filter(p -> p != null).collect(Collectors.toList()));
+		return leader == null ? null
+				: new Party(leader,
+						island.getIslandMembers(false).stream().map(member -> member.asPlayer()).filter(p -> p != null).collect(Collectors.toList()));
 	}
 
 }

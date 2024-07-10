@@ -15,6 +15,7 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
  */
 public interface ObjectTypeTime {
 
-	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline);
+	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline);
 
 }

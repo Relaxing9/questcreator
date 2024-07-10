@@ -62,25 +62,30 @@ public abstract class AbstractQuest implements Replacer {
 
 	// ----- runtime
 
-	/* Restricts access to quest progression to a single thread at a time.
-	 * Other fields or data of this quest can still be accessed and potentially modified by multiple threads, but those use their own locks.
-	 * This one is only for quest progression, to avoid weird behavior like two threads applying goto's simultaneously.
-	 * Two threads should only ever access this lock, the main thread and the async quests thread. The main thread is prioritized.
+	/*
+	 * Restricts access to quest progression to a single thread at a time. Other fields or data of this quest can still be
+	 * accessed and potentially modified by multiple threads, but those use their own locks. This one is only for quest
+	 * progression, to avoid weird behavior like two threads applying goto's simultaneously. Two threads should only ever
+	 * access this lock, the main thread and the async quests thread. The main thread is prioritized.
 	 */
 	public final ProgressLock progressLock = new ProgressLock();
 
-	/* Controls which timer thread will be able to progress the quest.
-	 * Will be set to sync if any of the active objects should be progressed synchronously, async otherwise.
-	 * Will be forced to true if any 'async' exception occur during an async progression.
+	/*
+	 * Controls which timer thread will be able to progress the quest. Will be set to sync if any of the active objects
+	 * should be progressed synchronously, async otherwise. Will be forced to true if any 'async' exception occur during an
+	 * async progression.
 	 */
 	public final AtomicRef<Boolean> nextProgressSync = AtomicRef.of(false);
 
 	// ----- constructor
 	protected AbstractQuest(String modelId) {
-		this(UUID.randomUUID(), modelId, System.currentTimeMillis(), new RWLowerCaseHashMap<>(10, 1f), new RWLowerCaseHashMap<>(10, 1f), new QuestPath(), null, false, new RWHashMap<>(10, 1f), new RWHashSet<>(5), false);
+		this(UUID.randomUUID(), modelId, System.currentTimeMillis(), new RWLowerCaseHashMap<>(10, 1f), new RWLowerCaseHashMap<>(10, 1f), new QuestPath(), null,
+				false, new RWHashMap<>(10, 1f), new RWHashSet<>(5), false);
 	}
 
-	protected AbstractQuest(UUID uuid, String modelId, long started, RWLowerCaseHashMap<Branch> branches, RWLowerCaseHashMap<String> modelVariables, QuestPath path, Checkpoint checkpoint, boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData, RWHashSet<UUID> linkedEntities, boolean fromDataLoad) {
+	protected AbstractQuest(UUID uuid, String modelId, long started, RWLowerCaseHashMap<Branch> branches, RWLowerCaseHashMap<String> modelVariables,
+			QuestPath path, Checkpoint checkpoint, boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData, RWHashSet<UUID> linkedEntities,
+			boolean fromDataLoad) {
 		this.uuid = uuid;
 		this.modelId = modelId;
 		this.started = started;
@@ -154,7 +159,8 @@ public abstract class AbstractQuest implements Replacer {
 			if (nbtItem.hasKey(QuestUtils.NBT_TAG_QUEST)) {
 				return nbtItem.getString(QuestUtils.NBT_TAG_QUEST).equals(uuid.toString());
 			}
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) {
+		}
 		return false;
 	}
 
@@ -266,21 +272,35 @@ public abstract class AbstractQuest implements Replacer {
 		}
 	}
 
-	private final Function<Stream<Branch>, Boolean> PREDICATE_SYNC = s -> s.anyMatch(b -> b.getObjects(this).stream()
-			.anyMatch(o -> {
-				if (o.getType() instanceof QuestObjectTypeEvent) {
-					return ((QuestObjectTypeEvent) o.getType()).hasOneCancelEvent(o);  // if an event object, progress sync only if might need to cancel the event
-				} else {
-					return (!(o.getType() instanceof QuestObjectTypeTimer) || ((QuestObjectTypeTimer) o.getType()).progressionThread().equals(ProgressionThread.SYNC));  // if not an event object, progress sync if not a timer object explicitely set on async
-				}
-			}));
+	private final Function<Stream<Branch>, Boolean> PREDICATE_SYNC = s -> s.anyMatch(b -> b.getObjects(this).stream().anyMatch(o -> {
+		if (o.getType() instanceof QuestObjectTypeEvent) {
+			return ((QuestObjectTypeEvent) o.getType()).hasOneCancelEvent(o); // if an event object, progress sync only if might need to cancel the event
+		} else {
+			return (!(o.getType() instanceof QuestObjectTypeTimer) || ((QuestObjectTypeTimer) o.getType()).progressionThread().equals(ProgressionThread.SYNC)); // if
+																																								// not
+																																								// an
+																																								// event
+																																								// object,
+																																								// progress
+																																								// sync
+																																								// if
+																																								// not
+																																								// a
+																																								// timer
+																																								// object
+																																								// explicitely
+																																								// set
+																																								// on
+																																								// async
+		}
+	}));
 
 	public final void updateNextProgressSync() {
 		Quest regularQuest = ObjectUtils.castOrNull(this, Quest.class);
 
 		// mark sync/async depending on all branches in the quest
 		nextProgressSync.set(false);
-		if (branchesStreamResult(PREDICATE_SYNC) ) {
+		if (branchesStreamResult(PREDICATE_SYNC)) {
 			nextProgressSync.set(true);
 		} else if (regularQuest != null) {
 			for (UUID individual : regularQuest.copyIndividuals()) {
@@ -296,24 +316,32 @@ public abstract class AbstractQuest implements Replacer {
 	public abstract void fastFail(QuestStopCause stopCause, String error);
 
 	public abstract QuestState getState();
+
 	public abstract boolean isStopping();
+
 	public abstract void setToSave();
+
 	public abstract void setLastUpdate(long lastUpdate);
 
 	public abstract UUID getLeader();
 
 	public abstract Player getParser();
+
 	public final Player getOnlineLeader() {
 		return Bukkit.getPlayer(getLeader());
 	}
+
 	public final OfflinePlayer getOfflineLeader() {
 		return Bukkit.getOfflinePlayer(getLeader());
 	}
 
 	// those are abstract so that they can be cached
 	public abstract List<UUID> getPlayers(QuestUserRole... roles);
+
 	public abstract List<UUID> getPlayers(Set<QuestUserRole> roles);
+
 	public abstract List<Player> getOnlinePlayers(QuestUserRole... roles);
+
 	public abstract List<Player> getOnlinePlayers(Set<QuestUserRole> roles);
 
 	public final boolean isPlayer(OfflinePlayer player) {
@@ -325,6 +353,7 @@ public abstract class AbstractQuest implements Replacer {
 	public final boolean isWorldAllowed(World world) {
 		return getModel().isWorldAllowed(world, this);
 	}
+
 	public abstract String logspamWorldConfig();
 
 	// ----- obj

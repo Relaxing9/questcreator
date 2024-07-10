@@ -26,7 +26,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerGainHealth extends QuestObjectTypeEventGoalCustom<EntityRegainHealthEvent> {
 
 	public TypePlayerGainHealth(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_REGAIN_HEALTH);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_REGAIN_HEALTH);
 	}
 
 	// ----- elements
@@ -39,17 +40,20 @@ public class TypePlayerGainHealth extends QuestObjectTypeEventGoalCustom<EntityR
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityRegainHealthEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityRegainHealthEvent event,
+			Player eventPlayer) {
 		List<RegainReason> causes = object.parseElementAsList("causes", RegainReason.class, call).orEmptyList();
 		if (!causes.isEmpty() && !causes.contains(event.getRegainReason())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of gain causes " + causes + " but found " + event.getRegainReason());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of gain causes " + causes + " but found " + event.getRegainReason());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityRegainHealthEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			EntityRegainHealthEvent event, Player eventPlayer) {
 		if (object.directParseOrElse("final_health", call, false)) {
 			if (eventPlayer.getHealth() >= progression.getDefault().getB()) {
 				progression.completeDefault();

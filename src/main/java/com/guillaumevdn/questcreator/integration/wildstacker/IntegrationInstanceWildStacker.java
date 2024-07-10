@@ -43,12 +43,14 @@ public class IntegrationInstanceWildStacker extends IntegrationInstanceQC {
 			}
 			Player player = event.getPlayer();
 			try {
-				if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSEntities").invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
+				if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSEntities")
+						.invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
 					return;
 				}
 			} catch (Throwable ignored) {
 				try {
-					if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSAdapter").invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
+					if (!ReflectionObject.of(WildStackerPlugin.getPlugin()).invokeMethod("getNMSAdapter")
+							.invokeMethod("isAnimalFood", entity, player.getItemInHand()).get(boolean.class)) {
 						return;
 					}
 				} catch (Throwable error) {
@@ -70,12 +72,10 @@ public class IntegrationInstanceWildStacker extends IntegrationInstanceQC {
 				return;
 			}
 			RWArrayList<Player> list = attemptBreed.get(event.getEntity().getType());
-			Player player = list == null ? null : list.streamResult(str -> str
-					.filter(pl -> pl.getWorld().equals(entity.getWorld()))
-					.map(pl -> Pair.of(pl, pl.getLocation().distance(entity.getLocation())))
-					.sorted((a, b) -> Double.compare(a.getB(), b.getB()))
-					.findFirst().map(pair -> pair.getA()).orElse(null)
-					);
+			Player player = list == null ? null
+					: list.streamResult(str -> str.filter(pl -> pl.getWorld().equals(entity.getWorld()))
+							.map(pl -> Pair.of(pl, pl.getLocation().distance(entity.getLocation()))).sorted((a, b) -> Double.compare(a.getB(), b.getB()))
+							.findFirst().map(pair -> pair.getA()).orElse(null));
 			if (player == null) {
 				return;
 			}
@@ -104,7 +104,7 @@ public class IntegrationInstanceWildStacker extends IntegrationInstanceQC {
 		try {
 			LivingEntity living = (LivingEntity) entity;
 			return WildStackerAPI.getStackedEntity(living).getStackAmount();
-		} catch (Throwable ignored) {  // the API throws errors itself when pasing some arguments, such as a player. don't care, ignore it
+		} catch (Throwable ignored) { // the API throws errors itself when pasing some arguments, such as a player. don't care, ignore it
 			return 1;
 		}
 	}

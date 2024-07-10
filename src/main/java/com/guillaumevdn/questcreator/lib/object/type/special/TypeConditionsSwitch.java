@@ -30,7 +30,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeConditionsSwitch extends QuestObjectTypeTimerGoalDefault {
 
 	public TypeConditionsSwitch(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO, AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO,
+				AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
 	}
 
 	@Override
@@ -40,14 +41,17 @@ public class TypeConditionsSwitch extends QuestObjectTypeTimerGoalDefault {
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return players.size() == playersOnline.size();
 	}
 
-	private RWWeakHashMap<ObjectProgression, Goto> matchingGotos = new RWWeakHashMap<>(1, 1f);  // kind of dirty, but this avoids the need of re-checking conditions when getting custom goto
+	private RWWeakHashMap<ObjectProgression, Goto> matchingGotos = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need of re-checking
+																								// conditions when getting custom goto
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		ElementConditionsSwitchElementList cases = object.getElementAs("cases");
 		for (ElementConditionsSwitchElement elem : cases.values()) {
 			ConditionsCheckResult result = elem.getConditions().match(playersOnline, call.getQuest(), call, true);
@@ -66,7 +70,8 @@ public class TypeConditionsSwitch extends QuestObjectTypeTimerGoalDefault {
 	}
 
 	@Override
-	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return matchingGotos.get(progression);
 	}
 

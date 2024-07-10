@@ -57,7 +57,7 @@ public class ElementDivergenceChat extends ContainerElement {
 	}
 
 	@Override
-	public List<String> editorCurrentValue() {	
+	public List<String> editorCurrentValue() {
 		List<String> result = text.parseGeneric().ifPresentMap(Text::parseLines).orEmptyList();
 		if (conditions.getConditions().size() != 0) {
 			result.add(StringUtils.pluralizeAmountDesc("condition", conditions.getConditions().size()));

@@ -23,7 +23,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsFish extends AbstractTypePlayerItems<PlayerItemFishEvent> {
 
 	public TypePlayerItemsFish(String id) {
-		super(id, CommonMats.FISHING_ROD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_FISH, false, "getCaught", "getItemStack");
+		super(id, CommonMats.FISHING_ROD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_FISH, false, "getCaught", "getItemStack");
 	}
 
 	// ----- call
@@ -33,7 +34,8 @@ public class TypePlayerItemsFish extends AbstractTypePlayerItems<PlayerItemFishE
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerItemFishEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerItemFishEvent event,
+			Player eventPlayer) {
 		WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> caught item : " + ItemUtils.describe(event.getCaught().getItemStack()));
 		return super.match(object, call, progression, event, eventPlayer);
 	}

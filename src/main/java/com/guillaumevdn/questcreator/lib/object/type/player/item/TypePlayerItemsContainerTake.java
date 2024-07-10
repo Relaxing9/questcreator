@@ -29,7 +29,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsContainerTake extends AbstractTypePlayerItems<PlayerManipulatedContainerEvent> {
 
 	public TypePlayerItemsContainerTake(String id) {
-		super(id, CommonMats.CHEST, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_MANIPULATED_CONTAINER, true);
+		super(id, CommonMats.CHEST, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_MANIPULATED_CONTAINER, true);
 	}
 
 	// ----- elements
@@ -42,15 +43,18 @@ public class TypePlayerItemsContainerTake extends AbstractTypePlayerItems<Player
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerManipulatedContainerEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerManipulatedContainerEvent event, Player eventPlayer) {
 		List<InventoryType> inventoryTypes = object.parseElementAsList("inventory_types", InventoryType.class, call).orEmptyList();
 		if (inventoryTypes != null && !inventoryTypes.isEmpty() && !inventoryTypes.contains(event.getContainerAfter().getInventory().getType())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of inventory type " + inventoryTypes + " but found " + event.getContainerAfter().getInventory().getType());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of inventory type " + inventoryTypes + " but found " + event.getContainerAfter().getInventory().getType());
 			return false;
 		}
 		List<Integer> inventorySlots = object.parseElementAsList("inventory_slots", Integer.class, call).orEmptyList();
 		if (inventorySlots != null && !inventorySlots.isEmpty() && !inventorySlots.contains(event.getEvent().getRawSlot())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of inventory slots " + inventorySlots + " but found " + event);
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of inventory slots " + inventorySlots + " but found " + event);
 			return false;
 		}
 		return super.match(object, call, progression, event, eventPlayer);

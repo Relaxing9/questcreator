@@ -18,13 +18,15 @@ public final class QuestcreatorTitle extends AbstractUserManipulationCommand {
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorTitle() {
-		super(PermissionQC.inst().questcreatorCommandTitle, PermissionQC.inst().questcreatorCommandTitleOthers, TextQC.commandDescriptionQuestcreatorTitle, ConfigQC.commandsAliasesTitle, false);
+		super(PermissionQC.inst().questcreatorCommandTitle, PermissionQC.inst().questcreatorCommandTitleOthers, TextQC.commandDescriptionQuestcreatorTitle,
+				ConfigQC.commandsAliasesTitle, false);
 	}
 
 	@Override
 	protected void perform(CommandCall call, OfflinePlayer target, UserQC user) {
 		ToggleSetting.TITLE.toggle(user);
-		(user.isTitleToggle() ? TextQC.messageCommandQuestcreatorTitleToggleOn : TextQC.messageCommandQuestcreatorTitleToggleOff).send(target, call.getSender(), parameterSilent.has(call));
+		(user.isTitleToggle() ? TextQC.messageCommandQuestcreatorTitleToggleOn : TextQC.messageCommandQuestcreatorTitleToggleOff).send(target, call.getSender(),
+				parameterSilent.has(call));
 	}
 
 }

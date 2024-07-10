@@ -131,8 +131,10 @@ public final class QuestPools {
 		if (last == null) {
 			log += "\n- null = last";
 		} else {
-			ZonedDateTime lastTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(last + 10L /* tolerance since we use millis to save */), ConfigGCore.timeZone());
-			log += "\n- " + ConfigGCore.formatDate(lastTime) + " = " + (lastTime.toEpochSecond() * 1000L) + " = last | after start " + lastTime.isAfter(frame.getB().getA()) + " | before end " + lastTime.isBefore(frame.getB().getB());
+			ZonedDateTime lastTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(last + 10L /* tolerance since we use millis to save */),
+					ConfigGCore.timeZone());
+			log += "\n- " + ConfigGCore.formatDate(lastTime) + " = " + (lastTime.toEpochSecond() * 1000L) + " = last | after start "
+					+ lastTime.isAfter(frame.getB().getA()) + " | before end " + lastTime.isBefore(frame.getB().getB());
 		}
 
 		log += "\n- Last pool frames = " + StringUtils.toTextString(", ", ":", pool.lastFrames.copy());
@@ -200,7 +202,8 @@ public final class QuestPools {
 		writer.writeObject("pools", pw -> {
 			pools.forEach((poolId, pool) -> pw.writeObject(poolId, w -> {
 				w.write("lastFrames", pool.lastFrames.toTextString("-", ","));
-				if (pool.getStreak() != 0) w.write("streak", pool.getStreak());
+				if (pool.getStreak() != 0)
+					w.write("streak", pool.getStreak());
 			}));
 		});
 		writer.write("tokens", tokens.toTextString("-", ","));

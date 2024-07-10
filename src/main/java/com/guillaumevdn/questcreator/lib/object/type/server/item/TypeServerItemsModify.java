@@ -40,7 +40,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 
 	public TypeServerItemsModify(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.APPLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -63,7 +64,8 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("items", call, (List<ItemMatch> items) -> {
 			Integer count = object.directParseOrElse("count", call, null);
 			boolean unlinkQuest = object.directParseOrElse("quest_unlink", call, false);
@@ -76,13 +78,15 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 			List<String> loreRemove = object.directParseOrNull("lore_remove", call);
 			Map<Enchantment, Integer> enchantmentsAdd = object.directParseOrNull("enchantments_add", call);
 			List<Enchantment> enchantmentsRemove = object.directParseOrNull("enchantments_remove", call);
-			modify(playersOnline, items, count, call, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd, enchantmentsRemove);
+			modify(playersOnline, items, count, call, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove,
+					enchantmentsAdd, enchantmentsRemove);
 		});
 		progression.completeDefault();
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("items", replacer, (List<ItemMatch> items) -> {
 			Integer count = object.directParseOrElse("count", replacer, null);
 			boolean unlinkQuest = object.directParseOrElse("quest_unlink", replacer, false);
@@ -95,14 +99,18 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 			List<String> loreRemove = object.directParseOrNull("lore_remove", replacer);
 			Map<Enchantment, Integer> enchantmentsAdd = object.directParseOrNull("enchantments_add", replacer);
 			List<Enchantment> enchantmentsRemove = object.directParseOrNull("enchantments_remove", replacer);
-			modify(players, items, count, null, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd, enchantmentsRemove);
+			modify(players, items, count, null, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove,
+					enchantmentsAdd, enchantmentsRemove);
 		});
 	}
 
-	private void modify(List<Player> players, List<ItemMatch> items, Integer count, Replacer replacer, boolean unlinkQuest, Integer durabilitySet, Integer customModelDataSet, String nameSet, String nameRemove, List<String> loreSet, List<String> loreAdd, List<String> loreRemove, Map<Enchantment, Integer> enchantmentsAdd, List<Enchantment> enchantmentsRemove) {
+	private void modify(List<Player> players, List<ItemMatch> items, Integer count, Replacer replacer, boolean unlinkQuest, Integer durabilitySet,
+			Integer customModelDataSet, String nameSet, String nameRemove, List<String> loreSet, List<String> loreAdd, List<String> loreRemove,
+			Map<Enchantment, Integer> enchantmentsAdd, List<Enchantment> enchantmentsRemove) {
 		if (count == null || count == items.size()) {
 			players.forEach(player -> {
-				items.forEach(item -> modify(player, item, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd, enchantmentsRemove));
+				items.forEach(item -> modify(player, item, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove,
+						enchantmentsAdd, enchantmentsRemove));
 				player.updateInventory();
 			});
 		} else if (count != null && count < items.size()) {
@@ -111,7 +119,8 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 				int c = count + 1;
 				while (!plItems.isEmpty() && --c > 0) {
 					ItemMatch item = plItems.remove(NumberUtils.random(0, plItems.size() - 1));
-					if (modify(player, item, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd, enchantmentsRemove) == 0) {
+					if (modify(player, item, unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd,
+							enchantmentsRemove) == 0) {
 						++c; // if we failed to take that item, keep trying for others
 					}
 				}
@@ -121,14 +130,17 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 			players.forEach(player -> {
 				int c = count + 1;
 				while (--c > 0) {
-					modify(player, CollectionUtils.random(items), unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd, loreRemove, enchantmentsAdd, enchantmentsRemove);
+					modify(player, CollectionUtils.random(items), unlinkQuest, durabilitySet, customModelDataSet, nameSet, nameRemove, loreSet, loreAdd,
+							loreRemove, enchantmentsAdd, enchantmentsRemove);
 				}
 				player.updateInventory();
 			});
 		}
 	}
 
-	private int modify(Player player, ItemMatch match, boolean unlinkQuest, Integer durabilitySet, Integer customModelDataSet, String nameSet, String nameRemove, List<String> loreSet, List<String> loreAdd, List<String> loreRemove, Map<Enchantment, Integer> enchantmentsAdd, List<Enchantment> enchantmentsRemove) {
+	private int modify(Player player, ItemMatch match, boolean unlinkQuest, Integer durabilitySet, Integer customModelDataSet, String nameSet,
+			String nameRemove, List<String> loreSet, List<String> loreAdd, List<String> loreRemove, Map<Enchantment, Integer> enchantmentsAdd,
+			List<Enchantment> enchantmentsRemove) {
 		int modifiedCount = 0;
 		for (int slot : ItemUtils.findMatchingLocations(player.getInventory(), match.getReference(), match.getCheck())) {
 			ItemStack item = player.getInventory().getItem(slot);
@@ -168,7 +180,8 @@ public class TypeServerItemsModify extends QuestObjectTypeTimerAction {
 					++modifiedCount;
 				} else if (loreRemove != null) {
 					if (meta.hasLore()) {
-						List<String> newLore = meta.getLore().stream().filter(line -> !loreRemove.stream().anyMatch(verbotten -> line.contains(verbotten))).collect(Collectors.toList());
+						List<String> newLore = meta.getLore().stream().filter(line -> !loreRemove.stream().anyMatch(verbotten -> line.contains(verbotten)))
+								.collect(Collectors.toList());
 						meta.setLore(newLore.isEmpty() ? null : newLore);
 						++modifiedCount;
 					}

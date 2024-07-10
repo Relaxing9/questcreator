@@ -55,7 +55,8 @@ public class ConditionTypeLogic extends ConditionType {
 			return TextEditorQC.descriptionConditionGenericLogicLogicPlaceholder;
 		}
 		List<String> lines = TextEditorQC.descriptionConditionGenericLogicLogicPlaceholder.parseLines();
-		lines.addAll(TextEditorQC.descriptionConditionGenericLogicLogicPlaceholder.replace("{placeholders}", () -> StringUtils.toTextString(", ", (Object[]) placeholders)).parseLines());
+		lines.addAll(TextEditorQC.descriptionConditionGenericLogicLogicPlaceholder
+				.replace("{placeholders}", () -> StringUtils.toTextString(", ", (Object[]) placeholders)).parseLines());
 		return new TextElement(lines);
 	}
 

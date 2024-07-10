@@ -15,8 +15,10 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
  */
 public class ElementFunctionalBranch extends ContainerElement {
 
-	private ElementFunctionalQuestObjectList objects = add(new ElementFunctionalQuestObjectList(this, "objects", Need.required(), TextEditorQC.descriptionBranchObjects));
-	private ElementFunctionalQuestObjectRelativeReference startsAt = add(new ElementFunctionalQuestObjectRelativeReference(this, objects, "starts_at", Need.required(), TextEditorQC.descriptionBranchStartsAt));
+	private ElementFunctionalQuestObjectList objects = add(
+			new ElementFunctionalQuestObjectList(this, "objects", Need.required(), TextEditorQC.descriptionBranchObjects));
+	private ElementFunctionalQuestObjectRelativeReference startsAt = add(
+			new ElementFunctionalQuestObjectRelativeReference(this, objects, "starts_at", Need.required(), TextEditorQC.descriptionBranchStartsAt));
 	private ElementBoolean startsDirectly = addBoolean("starts_directly", Need.optional(true), TextEditorQC.descriptionBranchStartsDirectly);
 
 	public ElementFunctionalBranch(Element parent, String id, Need need, Text editorDescription) {
@@ -38,7 +40,8 @@ public class ElementFunctionalBranch extends ContainerElement {
 
 	public ElementFunctionalQuestObject getValidBranchObject(Quest quest, String objectId) {
 		ElementFunctionalQuestObject object = objects.getElement(objectId).orNull();
-		if (object != null) return object;
+		if (object != null)
+			return object;
 		throw new IllegalStateException("couldn't find object with id '" + objectId + "' in branch'" + getId() + "' in model '" + quest.getModelId() + "'");
 	}
 

@@ -26,7 +26,9 @@ public class GuildsPartyManager implements PartyManager {
 	public Party retrieve(Player player) {
 		Guild guild = Guilds.getApi().getGuildHandler().getGuild(player);
 		Player leader = guild == null || guild.getGuildMaster() == null /* :CommieCat: */ ? null : guild.getGuildMaster().getAsPlayer();
-		return leader == null ? null : new Party(leader, guild.getMembers().stream().map(GuildMember::getAsPlayer).filter(pl -> pl != null && !pl.equals(leader)).collect(Collectors.toList()));
+		return leader == null ? null
+				: new Party(leader,
+						guild.getMembers().stream().map(GuildMember::getAsPlayer).filter(pl -> pl != null && !pl.equals(leader)).collect(Collectors.toList()));
 	}
 
 }

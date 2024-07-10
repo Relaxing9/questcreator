@@ -23,7 +23,8 @@ public final class QuestHistoryElement {
 	private final QuestStopCause stopCause;
 	private final QuestEndType endType;
 
-	public QuestHistoryElement(String modelId, List<UUID> players, List<QuestPathObject> followedPath, long started, long ended, long pauseTime, QuestStartCause startCause, QuestStopCause stopCause, QuestEndType endType) {
+	public QuestHistoryElement(String modelId, List<UUID> players, List<QuestPathObject> followedPath, long started, long ended, long pauseTime,
+			QuestStartCause startCause, QuestStopCause stopCause, QuestEndType endType) {
 		this.modelId = modelId.toLowerCase();
 		this.players = Collections.unmodifiableList(players);
 		this.followedPath = Collections.unmodifiableList(followedPath);
@@ -55,7 +56,8 @@ public final class QuestHistoryElement {
 
 	public boolean containsFollowedPath(String branchId, String objectId, String extraData) {
 		for (QuestPathObject data : followedPath) {
-			if (data.getBranchId().equalsIgnoreCase(branchId) && data.getObjectId().equalsIgnoreCase(objectId) && (extraData == null ? true : extraData.equals(data.getExtraData()))) {
+			if (data.getBranchId().equalsIgnoreCase(branchId) && data.getObjectId().equalsIgnoreCase(objectId)
+					&& (extraData == null ? true : extraData.equals(data.getExtraData()))) {
 				return true;
 			}
 		}

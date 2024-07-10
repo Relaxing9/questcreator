@@ -22,11 +22,13 @@ import com.guillaumevdn.questcreator.data.BoardLocalQC;
 public final class QuestcreatorServerVariable extends Subcommand {
 
 	private ArgumentString argumentVariable = addArgumentString(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageVariable);
-	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
+	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(
+			new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
 	private Parameter parameterNumber = addParameter(false, null, "number", "nb");
 
 	public QuestcreatorServerVariable() {
-		super(false, PermissionQC.inst().questcreatorCommandServerVariable, TextQC.commandDescriptionQuestcreatorServerVariable, ConfigQC.commandsAliasesServerVariable);
+		super(false, PermissionQC.inst().questcreatorCommandServerVariable, TextQC.commandDescriptionQuestcreatorServerVariable,
+				ConfigQC.commandsAliasesServerVariable);
 		setDependant(parameterNumber, argumentOperation);
 	}
 
@@ -41,12 +43,15 @@ public final class QuestcreatorServerVariable extends Subcommand {
 			if (operation != null) {
 				if (number) {
 					Double value = NumberUtils.doubleOrNull(BoardLocalQC.inst().getServerVariable(variable));
-					Double param = NumberUtils.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> call.getSenderPlayer()).parse(operation.getB())));
-					BoardLocalQC.inst().setServerVariable(variable, NumberUtils.roundString(operation.getA().apply(value != null ? value : 0d, param != null ? param : 0d), 3));
+					Double param = NumberUtils
+							.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> call.getSenderPlayer()).parse(operation.getB())));
+					BoardLocalQC.inst().setServerVariable(variable,
+							NumberUtils.roundString(operation.getA().apply(value != null ? value : 0d, param != null ? param : 0d), 3));
 				} else {
 					BoardLocalQC.inst().setServerVariable(variable, operation.getA().apply(BoardLocalQC.inst().getServerVariable(variable), operation.getB()));
 				}
-				TextQC.messageCommandQuestcreatorServerVariableOperate.replace("{value}", () -> BoardLocalQC.inst().getServerVariable(variable)).replace("{variable}", () -> variable).send(call.getSender());
+				TextQC.messageCommandQuestcreatorServerVariableOperate.replace("{value}", () -> BoardLocalQC.inst().getServerVariable(variable))
+						.replace("{variable}", () -> variable).send(call.getSender());
 			}
 			// display
 			else {
@@ -61,7 +66,8 @@ public final class QuestcreatorServerVariable extends Subcommand {
 	}
 
 	private static void display(String variable, CommandCall call) {
-		TextQC.messageCommandQuestcreatorServerVariable.replace("{value}", () -> BoardLocalQC.inst().getServerVariable(variable)).replace("{variable}", () -> variable).send(call.getSender());
+		TextQC.messageCommandQuestcreatorServerVariable.replace("{value}", () -> BoardLocalQC.inst().getServerVariable(variable))
+				.replace("{variable}", () -> variable).send(call.getSender());
 	}
 
 }

@@ -31,7 +31,8 @@ public final class QuestcreatorGoto extends AbstractUserManipulationCommand {
 	private ArgumentModel argumentModel = addArgument(new ArgumentModel(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageModel));
 	private ArgumentBranch argumentBranch = addArgument(new ArgumentBranch(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageBranch, argumentModel));
 	private ArgumentObject argumentObject = addArgument(new ArgumentObject(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageObject, argumentBranch));
-	private ArgumentBranch argumentStopBranch = addArgument(new ArgumentBranch(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageModel, argumentModel));
+	private ArgumentBranch argumentStopBranch = addArgument(
+			new ArgumentBranch(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageModel, argumentModel));
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorGoto() {
@@ -52,13 +53,16 @@ public final class QuestcreatorGoto extends AbstractUserManipulationCommand {
 			Branch fromBranch = quest.getBranch(branch.getId());
 			if (object != null) {
 				if (fromBranch == null) {
-					QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.BRANCH, CollectionUtils.asList(branch.getId())), null, QuestStopCause.COMMAND);
+					QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.BRANCH, CollectionUtils.asList(branch.getId())), null,
+							QuestStopCause.COMMAND);
 				}
-				QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.OBJECT, CollectionUtils.asList(object.getId())), null, QuestStopCause.COMMAND);
+				QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.OBJECT, CollectionUtils.asList(object.getId())), null,
+						QuestStopCause.COMMAND);
 			}
 			// goto branch
 			else {
-				QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.BRANCH, CollectionUtils.asList(branch.getId())), null, QuestStopCause.COMMAND);
+				QuestUtilsFlow.applyGoto(quest, fromBranch, null, new Goto(GotoType.BRANCH, CollectionUtils.asList(branch.getId())), null,
+						QuestStopCause.COMMAND);
 			}
 			// stop branch
 			if (stopBranch != null) {

@@ -57,7 +57,7 @@ import com.guillaumevdn.questcreator.lib.time.ElementTimeLimitGoto;
 public final class QuestUtilsProgress {
 
 	// ----------------------------------------------------------------------------------------------------
-	// 										Progress lock
+	// Progress lock
 	// ----------------------------------------------------------------------------------------------------
 
 	// thread locking
@@ -66,11 +66,14 @@ public final class QuestUtilsProgress {
 			quest.progressLock.tryLock();
 		} catch (ProgressLockMainThreadError exception) {
 			if (exception.getFailedAttempts() % 5 == 0) {
-				QuestCreator.inst().getMainLogger().error("Couldn't acquire quest progress lock on thread " + Thread.currentThread().getName() + ", " + exception.getFailedAttempts() + " failed attempts" + " (" + quest.getModelId() + ", " + quest.getState() + ", regular " + (quest instanceof Quest) + ")");
+				QuestCreator.inst().getMainLogger()
+						.error("Couldn't acquire quest progress lock on thread " + Thread.currentThread().getName() + ", " + exception.getFailedAttempts()
+								+ " failed attempts" + " (" + quest.getModelId() + ", " + quest.getState() + ", regular " + (quest instanceof Quest) + ")");
 			}
 			return onLockFail.get();
 		} catch (InterruptedException exception) {
-			QuestCreator.inst().getMainLogger().error("Couldn't acquire quest progress lock on thread " + Thread.currentThread().getName() + " (" + quest.getModelId() + ", " + quest.getState() + ", regular " + (quest instanceof Quest) + ")", exception);
+			QuestCreator.inst().getMainLogger().error("Couldn't acquire quest progress lock on thread " + Thread.currentThread().getName() + " ("
+					+ quest.getModelId() + ", " + quest.getState() + ", regular " + (quest instanceof Quest) + ")", exception);
 			return onLockFail.get();
 		}
 		try {
@@ -90,10 +93,13 @@ public final class QuestUtilsProgress {
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 									Progress attempt : event
+	// Progress attempt : event
 	// ----------------------------------------------------------------------------------------------------
 
-	/** @return two booleans ; the first one is true if the checks should stop for this event, and the second one is true if progress was made to the quest */
+	/**
+	 * @return two booleans ; the first one is true if the checks should stop for this event, and the second one is true if
+	 *         progress was made to the quest
+	 */
 	public static <E extends Event> BooleanPair progressAttemptQuest(AbstractQuest quest, QuestObjectEvent<E> objectEvent, E event, Player eventPlayer) {
 		return progressLock(quest, () -> ERROR_LOCK, () -> {
 			Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
@@ -103,7 +109,8 @@ public final class QuestUtilsProgress {
 
 				// world isn't allowed
 				if (!quest.isWorldAllowed(eventPlayer.getWorld())) {
-					WorkerQC.inst().logSpam(quest, event, eventPlayer, () -> "World isn't allowed (world " + eventPlayer.getWorld().getName() + ", config " + quest.logspamWorldConfig() + ")");
+					WorkerQC.inst().logSpam(quest, event, eventPlayer,
+							() -> "World isn't allowed (world " + eventPlayer.getWorld().getName() + ", config " + quest.logspamWorldConfig() + ")");
 					return BooleanPair.of(false, false);
 				}
 
@@ -112,7 +119,8 @@ public final class QuestUtilsProgress {
 				WorkerQC.inst().logSpam(quest, event, eventPlayer, () -> "Progress result " + result + " (" + result.getType() + ")");
 
 				// affected successfully : update users and scoreboard
-				if (result.getType().isSuccessfullyAffected() && regularQuest != null /*&& shouldNotUpdateVisualsNow.remove(quest) == null /* avoids spamming visuals for 1-tick sync timer calls */) {
+				if (result.getType().isSuccessfullyAffected()
+						&& regularQuest != null /* && shouldNotUpdateVisualsNow.remove(quest) == null /* avoids spamming visuals for 1-tick sync timer calls */) {
 					// update last progressed quests
 					regularQuest.getPlayers().forEach(questPlayer -> UserQC.process(questPlayer, user -> {
 						user.setLastProgressedQuest(regularQuest.getUniqueId());
@@ -128,7 +136,8 @@ public final class QuestUtilsProgress {
 
 				// update players invisibility
 				if (regularQuest != null) {
-					if (regularQuest.branchesStreamResult(s -> s.anyMatch(branch -> ((ElementQuestObject) branch.getObject(regularQuest)).getHidePlayers().parse(quest).orElse(false)))) {
+					if (regularQuest.branchesStreamResult(
+							s -> s.anyMatch(branch -> ((ElementQuestObject) branch.getObject(regularQuest)).getHidePlayers().parse(quest).orElse(false)))) {
 						QuestUtilsFlow.updateVisibility(regularQuest, false);
 					} else if (regularQuest.affectedPlayersVisibility.get()) {
 						QuestUtilsFlow.updateVisibility(regularQuest, true);
@@ -153,19 +162,22 @@ public final class QuestUtilsProgress {
 				}
 			} catch (Throwable otherError) {
 				OfflinePlayer leader = Bukkit.getOfflinePlayer(quest.getLeader());
-				throw new QuestError("An error occured while progressing quest " + leader.getName() + "/" + quest.getModelId() + " with event " + event.getClass(), otherError);
+				throw new QuestError(
+						"An error occured while progressing quest " + leader.getName() + "/" + quest.getModelId() + " with event " + event.getClass(),
+						otherError);
 			}
 			return BooleanPair.of(false, false);
 		});
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 									Progress attempt : timer
+	// Progress attempt : timer
 	// ----------------------------------------------------------------------------------------------------
 
 	public static void progressAttemptTimer(AbstractQuest quest, long timerTicks, long elapsedTicks) {
 		// invalid thread ; retry later
-		// we can check this boolean here because it's an atomic ref, and it's better to check this before locking progress and then realising we're on the wrong thread
+		// we can check this boolean here because it's an atomic ref, and it's better to check this before locking progress and
+		// then realising we're on the wrong thread
 		if (quest.nextProgressSync.get() && !Bukkit.isPrimaryThread()) {
 			return;
 		} else if (!quest.nextProgressSync.get() && Bukkit.isPrimaryThread()) {
@@ -188,7 +200,8 @@ public final class QuestUtilsProgress {
 			// world isn't allowed
 			for (Player player : quest.getOnlinePlayers()) {
 				if (!quest.isWorldAllowed(player.getWorld())) {
-					WorkerQC.inst().logSpam(quest, null, null, () -> "World isn't allowed (player " + player.getName() + ", world " + player.getWorld().getName() + ", config " + quest.logspamWorldConfig() + ")");
+					WorkerQC.inst().logSpam(quest, null, null, () -> "World isn't allowed (player " + player.getName() + ", world "
+							+ player.getWorld().getName() + ", config " + quest.logspamWorldConfig() + ")");
 					return;
 				}
 			}
@@ -196,10 +209,12 @@ public final class QuestUtilsProgress {
 			try {
 				// eventually restore checkpoint with conditions
 				if (quest.getCheckpoint() != null) {
-					ElementCheckpoint checkpoint = regularQuest != null ? quest.getCheckpoint().getElement(regularQuest) : quest.getCheckpoint().getElement((FunctionalQuest) quest);
+					ElementCheckpoint checkpoint = regularQuest != null ? quest.getCheckpoint().getElement(regularQuest)
+							: quest.getCheckpoint().getElement((FunctionalQuest) quest);
 					// restore all
 					List<Player> online = quest.getOnlinePlayers();
-					if (checkpoint.getRestoreConditions().getConditions().size() != 0 && checkpoint.getRestoreConditions().match(online, quest, quest, false).isValid()) {
+					if (checkpoint.getRestoreConditions().getConditions().size() != 0
+							&& checkpoint.getRestoreConditions().match(online, quest, quest, false).isValid()) {
 						quest.getCheckpoint().restoreAll(quest);
 					}
 					// restore individual
@@ -221,7 +236,8 @@ public final class QuestUtilsProgress {
 					quest.nextProgressSync.set(!quest.nextProgressSync.get());
 				} else {
 					// update users and scoreboard
-					if (result.getType().isSuccessfullyAffected() && regularQuest != null && shouldNotUpdateVisualsNow.remove(quest) == null /* avoids spamming visuals for 1-tick sync timer calls */) {
+					if (result.getType().isSuccessfullyAffected() && regularQuest != null
+							&& shouldNotUpdateVisualsNow.remove(quest) == null /* avoids spamming visuals for 1-tick sync timer calls */) {
 						// update last progressed quests
 						regularQuest.getPlayers().forEach(questPlayer -> UserQC.process(questPlayer, user -> {
 							user.setLastProgressedQuest(regularQuest.getUniqueId());
@@ -236,7 +252,8 @@ public final class QuestUtilsProgress {
 					}
 					// update players invisibility
 					if (regularQuest != null) {
-						if (regularQuest.branchesStreamResult(s -> s.anyMatch(branch -> ((ElementQuestObject) branch.getObject(regularQuest)).getHidePlayers().parse(quest).orElse(false)))) {
+						if (regularQuest.branchesStreamResult(
+								s -> s.anyMatch(branch -> ((ElementQuestObject) branch.getObject(regularQuest)).getHidePlayers().parse(quest).orElse(false)))) {
 							QuestUtilsFlow.updateVisibility(regularQuest, false);
 						} else if (regularQuest.affectedPlayersVisibility.get()) {
 							QuestUtilsFlow.updateVisibility(regularQuest, true);
@@ -263,7 +280,7 @@ public final class QuestUtilsProgress {
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 								Progress attempt : generic call
+	// Progress attempt : generic call
 	// ----------------------------------------------------------------------------------------------------
 
 	private static QuestCallResultQuest progressAttempt(QuestCallProgress call) throws IllegalStateException {
@@ -286,14 +303,17 @@ public final class QuestUtilsProgress {
 				if (uptime > timeLimitMillis) {
 					WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> "Took too much time");
 					Goto failGoto = timeLimit.getFailGoto().parse(call).orNull();
-					if (failGoto == null || !QuestUtilsFlow.applyGoto(regularQuest, null, call.getEvent(), failGoto, null, QuestStopCause.TIME_LIMIT_REACHED).getA()) {
+					if (failGoto == null
+							|| !QuestUtilsFlow.applyGoto(regularQuest, null, call.getEvent(), failGoto, null, QuestStopCause.TIME_LIMIT_REACHED).getA()) {
 						QuestUtilsFlowStop.stopQuest(regularQuest, QuestStopCause.TIME_LIMIT_REACHED, QuestEndType.FAIL, null);
 					}
 					return QuestCallResultQuest.COMPLETED;
 				}
 				// notify of the remaining time
-				else if (call.getType().equals(QuestCallType.PROGRESS_TIMER) && call.getTimerTicks() % 20 == 0 && ConfigQC.timeLimitReminderSeconds.contains((int) ((timeLimitMillis - uptime) / 1000L))) {
-					timeLimit.getReminder().sendAll(regularQuest.getOnlinePlayers(), Replacer.of("{time}", () -> StringUtils.formatDurationMillis(timeLimitMillis - uptime)));
+				else if (call.getType().equals(QuestCallType.PROGRESS_TIMER) && call.getTimerTicks() % 20 == 0
+						&& ConfigQC.timeLimitReminderSeconds.contains((int) ((timeLimitMillis - uptime) / 1000L))) {
+					timeLimit.getReminder().sendAll(regularQuest.getOnlinePlayers(),
+							Replacer.of("{time}", () -> StringUtils.formatDurationMillis(timeLimitMillis - uptime)));
 				}
 			}
 		}
@@ -315,7 +335,8 @@ public final class QuestUtilsProgress {
 		// check individual event if event, or all other individuals
 		if (regularQuest != null) {
 			if (call.getType().equals(QuestCallType.PROGRESS_EVENT)) {
-				List<Branch> individualBranches = call.getEventPlayer() == null ? null : regularQuest.shallowCopyIndividualBranches(call.getEventPlayer().getUniqueId());
+				List<Branch> individualBranches = call.getEventPlayer() == null ? null
+						: regularQuest.shallowCopyIndividualBranches(call.getEventPlayer().getUniqueId());
 				if (individualBranches != null && !individualBranches.isEmpty()) {
 					Pair<Object, Boolean> res2 = progressBranches(call, individualBranches, call.getEventPlayer().getUniqueId());
 					WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> "Progress individual branches result " + res2);
@@ -369,7 +390,8 @@ public final class QuestUtilsProgress {
 	}
 
 	private static Pair<Object, Boolean> progressBranches(QuestCallProgress call, List<Branch> branchesToProgress, UUID individual) {
-		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> "Progressing branches " + branchesToProgress.stream().map(Branch::getBranchId).collect(Collectors.toList()));
+		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+				() -> "Progressing branches " + branchesToProgress.stream().map(Branch::getBranchId).collect(Collectors.toList()));
 
 		int affectedBranches = 0;
 		WrapperInteger branchIndex = WrapperInteger.of(-1);
@@ -399,15 +421,17 @@ public final class QuestUtilsProgress {
 
 			// apply goto eventually
 			boolean completed = branchResult.getA().getType().equals(QuestCallResultType.COMPLETE);
-			if (callApplyGotoEventually(call.getQuest(), branch, completed, branchResult.getB(), call.getEvent(), call.getEventPlayer(), individual, call, branchIndex, branchesToProgress)) {
-				return Pair.of(true, false);  // quest end
+			if (callApplyGotoEventually(call.getQuest(), branch, completed, branchResult.getB(), call.getEvent(), call.getEventPlayer(), individual, call,
+					branchIndex, branchesToProgress)) {
+				return Pair.of(true, false); // quest end
 			}
 		}
 
 		return Pair.of(affectedBranches, invalidTimerThread);
 	}
 
-	static void callOnBranchComplete(AbstractQuest quest, Branch branch, Player eventPlayer, UUID individual, WrapperInteger branchIndex, List<Branch> branchesToProgress) {  // used for dynamic progression update
+	static void callOnBranchComplete(AbstractQuest quest, Branch branch, Player eventPlayer, UUID individual, WrapperInteger branchIndex,
+			List<Branch> branchesToProgress) { // used for dynamic progression update
 		Bukkit.getPluginManager().callEvent(new ObjectCompleteEvent(quest, branch, branch.getObject(quest)));
 		Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
 
@@ -421,27 +445,33 @@ public final class QuestUtilsProgress {
 			// stop compass
 			QuestUtilsFlow.stopGPSCompass(regularQuest, false);
 			// goto start branches
-			if (branchObject.getGotoStartBranches() != null) {  // might not have, if global for instance
+			if (branchObject.getGotoStartBranches() != null) { // might not have, if global for instance
 				for (ElementBranch gotoStartBranch : branchObject.getGotoStartBranches().parse(quest).orEmptyList()) {
-					branchesToProgress.add(QuestUtilsFlowStart.startBranch(regularQuest, gotoStartBranch, branch.getIndividual())); // new branch, progress it next ; if there's already an individual, continue on individual branches
+					branchesToProgress.add(QuestUtilsFlowStart.startBranch(regularQuest, gotoStartBranch, branch.getIndividual())); // new branch, progress it
+																																	// next ; if there's already
+																																	// an individual, continue
+																																	// on individual branches
 				}
 			}
 			// goto start individual branches
-			if (branchObject.getGotoStartIndividualBranches() != null) {  // might not have, if global for instance
+			if (branchObject.getGotoStartIndividualBranches() != null) { // might not have, if global for instance
 				List<ElementBranch> gotoStartIndividualBranches = branchObject.getGotoStartIndividualBranches().parse(quest).orNull();
 				if (gotoStartIndividualBranches != null && !gotoStartIndividualBranches.isEmpty()) {
-					UUID newIndividual = eventPlayer != null ? eventPlayer.getUniqueId() : individual; // if there's already an individual, it will be the same as the event
+					UUID newIndividual = eventPlayer != null ? eventPlayer.getUniqueId() : individual; // if there's already an individual, it will be the same
+																										// as the event
 					for (ElementBranch gotoStartIndividualBranch : gotoStartIndividualBranches) {
 						if (newIndividual == null) {
 							LogUtils.log(LogType.BRANCH_START_INVALID_INDIVIDUAL, regularQuest, gotoStartIndividualBranch);
 						} else {
-							branchesToProgress.add(QuestUtilsFlowStart.startBranch(regularQuest, gotoStartIndividualBranch, newIndividual)); // new branch, progress it next
+							branchesToProgress.add(QuestUtilsFlowStart.startBranch(regularQuest, gotoStartIndividualBranch, newIndividual)); // new branch,
+																																				// progress it
+																																				// next
 						}
 					}
 				}
 			}
 			// goto stop branches
-			if (branchObject.getGotoStopBranches() != null) {  // might not have, if global for instance
+			if (branchObject.getGotoStopBranches() != null) { // might not have, if global for instance
 				List<ElementBranch> gotoStopBranches = branchObject.getGotoStopBranches().parse(quest).orEmptyList();
 				gotoStopBranchesIds = new ArrayList<>(gotoStopBranches.size());
 				for (ElementBranch b : gotoStopBranches) {
@@ -456,13 +486,15 @@ public final class QuestUtilsProgress {
 			// send complete notify
 			branchObject.getCompleteNotify().sendAll(functionalQuest, branch, branchObject, quest);
 			// goto start branches
-			if (branchObject.getGotoStartBranches() != null) {  // might not have, if global for instance
+			if (branchObject.getGotoStartBranches() != null) { // might not have, if global for instance
 				for (ElementFunctionalBranch gotoStartBranch : branchObject.getGotoStartBranches().parse(quest).orEmptyList()) {
-					branchesToProgress.add(QuestUtilsFlowStart.startBranch(functionalQuest, gotoStartBranch)); // new branch, progress it next ; if there's already an individual, continue on individual branches
+					branchesToProgress.add(QuestUtilsFlowStart.startBranch(functionalQuest, gotoStartBranch)); // new branch, progress it next ; if there's
+																												// already an individual, continue on individual
+																												// branches
 				}
 			}
 			// goto stop branches
-			if (branchObject.getGotoStopBranches() != null) {  // might not have, if global for instance
+			if (branchObject.getGotoStopBranches() != null) { // might not have, if global for instance
 				List<ElementFunctionalBranch> gotoStopBranches = branchObject.getGotoStopBranches().parse(quest).orEmptyList();
 				gotoStopBranchesIds = new ArrayList<>(gotoStopBranches.size());
 				for (ElementFunctionalBranch b : gotoStopBranches) {
@@ -473,12 +505,14 @@ public final class QuestUtilsProgress {
 		// goto stop branches
 		if (gotoStopBranchesIds != null) {
 			for (String gotoStopBranchId : gotoStopBranchesIds) {
-				Branch toStop = branch.getIndividual() != null ? regularQuest.getIndividualBranch(branch.getIndividual(), gotoStopBranchId) : (Branch) quest.getBranch(gotoStopBranchId);
+				Branch toStop = branch.getIndividual() != null ? regularQuest.getIndividualBranch(branch.getIndividual(), gotoStopBranchId)
+						: (Branch) quest.getBranch(gotoStopBranchId);
 				if (toStop != null) {
 					QuestUtilsFlowStop.stopBranch(quest, toStop);
 					// don't progress branch if it should be progressed
 					if (branchesToProgress.remove(toStop)) {
-						branchIndex.alter(-1);  // adapt index to not skip the branch after this one (we might have removed a branch that was processed before this one)
+						branchIndex.alter(-1); // adapt index to not skip the branch after this one (we might have removed a branch that was processed before
+												// this one)
 					}
 				}
 			}
@@ -486,7 +520,8 @@ public final class QuestUtilsProgress {
 	}
 
 	/** @return true if goto is quest end */
-	static boolean callApplyGotoEventually(AbstractQuest quest, Branch branch, boolean completed, Goto customGoto, Event event, Player eventPlayer, UUID individual, @Nullable QuestCallProgress call, WrapperInteger branchIndex, List<Branch> branchesToProgress) {
+	static boolean callApplyGotoEventually(AbstractQuest quest, Branch branch, boolean completed, Goto customGoto, Event event, Player eventPlayer,
+			UUID individual, @Nullable QuestCallProgress call, WrapperInteger branchIndex, List<Branch> branchesToProgress) {
 		Goto goto_ = customGoto;
 		WorkerQC.inst().logSpam(quest, event, eventPlayer, () -> "> Must apply goto " + customGoto);
 
@@ -494,9 +529,12 @@ public final class QuestUtilsProgress {
 			goto_ = branch.parseGoto(quest);
 			WorkerQC.inst().logSpam(quest, event, eventPlayer, () -> "> Replaced goto by " + branch.parseGoto(quest));
 		}
-		if (completed || (goto_ != null && !goto_.getType().equals(GotoType.NONE))) {  // if completed, apply goto in all cases ; a null goto will stop the branch
+		if (completed || (goto_ != null && !goto_.getType().equals(GotoType.NONE))) { // if completed, apply goto in all cases ; a null goto will stop the
+																						// branch
 
-			//new Error("[QCDBG] Applying goto " + goto_ + ", thread " + Thread.currentThread().getName() + ", from call " + call.getType() + ", event " + (event == null ? null : event.getClass().getSimpleName()) + ", object result was " + branchResult + ", affected branches " + affectedBranches).printStackTrace();
+			// new Error("[QCDBG] Applying goto " + goto_ + ", thread " + Thread.currentThread().getName() + ", from call " +
+			// call.getType() + ", event " + (event == null ? null : event.getClass().getSimpleName()) + ", object result was " +
+			// branchResult + ", affected branches " + affectedBranches).printStackTrace();
 
 			Pair<Boolean, Branch> gotoResult = QuestUtilsFlow.applyGoto(quest, branch, event, goto_, individual, null);
 			if (gotoResult.getA()) {
@@ -524,10 +562,10 @@ public final class QuestUtilsProgress {
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 									Utils
+	// Utils
 	// ----------------------------------------------------------------------------------------------------
 
-	public static final RWWeakHashMap<AbstractQuest, Object> shouldNotUpdateVisualsNow = new RWWeakHashMap<>(5, 1f);  // used after all branches are progressed
+	public static final RWWeakHashMap<AbstractQuest, Object> shouldNotUpdateVisualsNow = new RWWeakHashMap<>(5, 1f); // used after all branches are progressed
 	public static final ImmutableBooleanPair ERROR_SYNC = ImmutableBooleanPair.of(false, false);
 	public static final ImmutableBooleanPair ERROR_LOCK = ImmutableBooleanPair.of(false, false);
 
@@ -539,18 +577,22 @@ public final class QuestUtilsProgress {
 				return true;
 			}
 			if (next.getType() instanceof QuestObjectTypeDelegate) {
-				return ((QuestObjectTypeDelegate) next.getType()).parseDelegates((ElementQuestObject) next, call).stream().anyMatch(obj -> obj.getType() instanceof QuestObjectTypeEvent);
+				return ((QuestObjectTypeDelegate) next.getType()).parseDelegates((ElementQuestObject) next, call).stream()
+						.anyMatch(obj -> obj.getType() instanceof QuestObjectTypeEvent);
 			}
 		}
 		return false;
 
 		// previously only for diverge. comment :
 		// if two diverge events follow each other, wait to progress it (don't progress it in the same event call)
-		// --> in the case where we want to restart the choice in the same call (eventually after a few objects of progression in this call and then looping back),
-		//     the event stored in the call will still contain a choice, therefore causing an infinite loop at worst, or an unwanted choice at best
-		//     no worries for the choices to be sent, they'll be sent (on "branch/object start")
-		//     #1165
-		// return call.getEvent() != null && call.getEvent().getClass().getName().toLowerCase().contains("diverge") && next.getType().getClass().getName().toLowerCase().contains("diverge");
+		// --> in the case where we want to restart the choice in the same call (eventually after a few objects of progression
+		// in this call and then looping back),
+		// the event stored in the call will still contain a choice, therefore causing an infinite loop at worst, or an unwanted
+		// choice at best
+		// no worries for the choices to be sent, they'll be sent (on "branch/object start")
+		// #1165
+		// return call.getEvent() != null && call.getEvent().getClass().getName().toLowerCase().contains("diverge") &&
+		// next.getType().getClass().getName().toLowerCase().contains("diverge");
 	}
 
 }

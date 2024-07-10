@@ -24,7 +24,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerPlayerDamage extends QuestObjectTypeTimerAction {
 
 	public TypeServerPlayerDamage(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -36,7 +37,8 @@ public class TypeServerPlayerDamage extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("damage", replacer, (Double damage) -> {
 			players.forEach(player -> player.damage(damage));
 		});

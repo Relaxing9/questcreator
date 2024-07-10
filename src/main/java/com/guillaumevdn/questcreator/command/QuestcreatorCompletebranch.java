@@ -26,7 +26,8 @@ public final class QuestcreatorCompletebranch extends AbstractUserManipulationCo
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorCompletebranch() {
-		super(PermissionQC.inst().questcreatorCommandCompletebranch, null, TextQC.commandDescriptionQuestcreatorCompletebranch, ConfigQC.commandsAliasesCompletebranch, true);
+		super(PermissionQC.inst().questcreatorCommandCompletebranch, null, TextQC.commandDescriptionQuestcreatorCompletebranch,
+				ConfigQC.commandsAliasesCompletebranch, true);
 	}
 
 	@Override
@@ -42,7 +43,8 @@ public final class QuestcreatorCompletebranch extends AbstractUserManipulationCo
 				branch.getObjectProgression().forEach((__, prog) -> prog.completeAll());
 			}
 			// notify
-			TextQC.messageCommandQuestcreatorCompleteBranch.replace("{quest}", () -> model.getDisplayName().parse(quest)).replace("{branch}", () -> elementBranch.getId()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorCompleteBranch.replace("{quest}", () -> model.getDisplayName().parse(quest))
+					.replace("{branch}", () -> elementBranch.getId()).send(target, call.getSender(), silent);
 		}
 		// hasn't active quest
 		else {

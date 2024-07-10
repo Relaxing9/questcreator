@@ -31,12 +31,13 @@ public final class QuestPath {
 	}
 
 	public boolean contains(String branchId, String objectId, String extraData) {
-		return followedPath.streamResult(s -> s.anyMatch(data -> data.getBranchId().equalsIgnoreCase(branchId) && data.getObjectId().equalsIgnoreCase(objectId) && (extraData == null ? true : extraData.equals(data.getExtraData()))));
+		return followedPath.streamResult(s -> s.anyMatch(data -> data.getBranchId().equalsIgnoreCase(branchId) && data.getObjectId().equalsIgnoreCase(objectId)
+				&& (extraData == null ? true : extraData.equals(data.getExtraData()))));
 	}
 
 	// ----- set
 	public void setLastObject(String branchId, String objectId) {
-		lastObject.set(Pair.of(branchId, objectId));  // replace pair
+		lastObject.set(Pair.of(branchId, objectId)); // replace pair
 	}
 
 }

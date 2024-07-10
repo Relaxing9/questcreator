@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerHolographicDisplaysCreateHologram extends QuestObjectTypeTimerAction {
 
 	public TypeServerHolographicDisplaysCreateHologram(String id) {
-		super(id, CommonMats.PAPER, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PAPER, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -39,7 +40,8 @@ public class TypeServerHolographicDisplaysCreateHologram extends QuestObjectType
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.getElementAs("hologram", ElementHolographicDisplaysHologram.class).create(position.findRandom(), players, replacer, null);

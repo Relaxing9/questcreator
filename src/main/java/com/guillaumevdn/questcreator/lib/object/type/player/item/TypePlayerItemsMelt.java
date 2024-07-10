@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsMelt extends AbstractTypePlayerItems<PlayerSmeltItemsEvent> {
 
 	public TypePlayerItemsMelt(String id) {
-		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_MELT_ITEMS, false);
+		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_MELT_ITEMS, false);
 	}
 
 	// ----- call
@@ -42,7 +43,8 @@ public class TypePlayerItemsMelt extends AbstractTypePlayerItems<PlayerSmeltItem
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerSmeltItemsEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerSmeltItemsEvent event, Player eventPlayer) {
 		Map<ElementItemObjective, List<ItemStack>> matching = matchingItems.get(event);
 		if (matching != null) {
 			matching.forEach((matchingItem, eventItems) -> {
@@ -73,7 +75,8 @@ public class TypePlayerItemsMelt extends AbstractTypePlayerItems<PlayerSmeltItem
 				}
 			});
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

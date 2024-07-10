@@ -13,7 +13,7 @@ import com.guillaumevdn.gcore.lib.string.Text;
 public class ElementBossObjectiveList extends ListElement<ElementBossObjective> {
 
 	private boolean allowInitialProgression;
-	
+
 	public ElementBossObjectiveList(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(true, parent, id, need, editorDescription);
 		this.allowInitialProgression = allowInitialProgression;

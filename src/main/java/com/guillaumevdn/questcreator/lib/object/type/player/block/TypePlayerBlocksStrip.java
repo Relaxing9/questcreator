@@ -28,7 +28,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlocksStrip extends AbstractTypePlayerBlocks<BlockStatePlaceEvent> {
 
 	public TypePlayerBlocksStrip(String id) {
-		super(id, CommonMats.OAK_LOG, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE, "getBlock");
+		super(id, CommonMats.OAK_LOG, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_PLACE, "getBlock");
 	}
 
 	// ----- elements
@@ -43,17 +44,20 @@ public class TypePlayerBlocksStrip extends AbstractTypePlayerBlocks<BlockStatePl
 	private static final List<String> ACCEPTED_CONTAINS = CollectionUtils.asList("WOOD", "LOG", "STEM", "PUMPKIN");
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event,
+			Player eventPlayer) {
 
 		Mat blockMat = Mat.fromBlock(event.getBlock()).orElse(null);
 		String matStr = blockMat == null ? null : blockMat.getData().getDataName().toUpperCase();
-		if (matStr == null || !(matStr.contains("STRIPPED") || matStr.contains("CARVED")) || !ACCEPTED_CONTAINS.stream().anyMatch(contains -> matStr.contains(contains))) {
+		if (matStr == null || !(matStr.contains("STRIPPED") || matStr.contains("CARVED"))
+				|| !ACCEPTED_CONTAINS.stream().anyMatch(contains -> matStr.contains(contains))) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found block " + blockMat + " isn't stripped wood/log/pumpkin");
 			return false;
 		}
 
 		Mat itemMat = Mat.fromItem(event.getItemInHand()).orElse(null);
-		if (itemMat == null || (matStr.contains("CARVED") ? !itemMat.getData().getDataName().toUpperCase().equals("SHEARS") : !itemMat.getData().getDataName().toUpperCase().contains("_AXE"))) {
+		if (itemMat == null || (matStr.contains("CARVED") ? !itemMat.getData().getDataName().toUpperCase().equals("SHEARS")
+				: !itemMat.getData().getDataName().toUpperCase().contains("_AXE"))) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found item " + itemMat + " isn't an axe");
 			return false;
 		}

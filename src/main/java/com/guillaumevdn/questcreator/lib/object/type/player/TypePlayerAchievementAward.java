@@ -28,14 +28,16 @@ public class TypePlayerAchievementAward extends QuestObjectTypeEventGoalCustom {
 	private static final Class classAchievement = ObjectUtils.safeClass("org.bukkit.Achievement");
 
 	public TypePlayerAchievementAward(String id) {
-		super(id, CommonMats.BOOK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_ACHIEVEMENT_AWARDED);
+		super(id, CommonMats.BOOK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_ACHIEVEMENT_AWARDED);
 	}
 
 	// ----- elements
 	@Override
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
-		object.add(new ElementDirectEnum(classAchievement, object, "achievement_type", Need.optional(), TextEditorQC.descriptionObjectTypePlayerAchievementAwardAchievementType));
+		object.add(new ElementDirectEnum(classAchievement, object, "achievement_type", Need.optional(),
+				TextEditorQC.descriptionObjectTypePlayerAchievementAwardAchievementType));
 	}
 
 	// ----- call
@@ -44,7 +46,8 @@ public class TypePlayerAchievementAward extends QuestObjectTypeEventGoalCustom {
 		Object achievementType = object.directParseOrNull("achievement_type", call);
 		try {
 			if (achievementType != null && achievementType.equals(ReflectionObject.of(event).invokeMethod("getAchievement").get())) {
-				WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected achievement type " + achievementType + " but found " + achievementType.equals(ReflectionObject.of(event).invokeMethod("getAchievement").get()));
+				WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected achievement type " + achievementType + " but found "
+						+ achievementType.equals(ReflectionObject.of(event).invokeMethod("getAchievement").get()));
 				return false;
 			}
 			return true;

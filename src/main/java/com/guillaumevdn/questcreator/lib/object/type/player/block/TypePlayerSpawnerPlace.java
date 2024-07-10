@@ -30,7 +30,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerSpawnerPlace extends QuestObjectTypeEventGoalCustom<BlockStatePlaceEvent> {
 
 	public TypePlayerSpawnerPlace(String id) {
-		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE);
+		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_PLACE);
 	}
 
 	// ----- elements
@@ -42,7 +43,8 @@ public class TypePlayerSpawnerPlace extends QuestObjectTypeEventGoalCustom<Block
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event,
+			Player eventPlayer) {
 		if (!event.getBlock().getType().equals(Material.SPAWNER)) {
 			return false;
 		}
@@ -52,7 +54,8 @@ public class TypePlayerSpawnerPlace extends QuestObjectTypeEventGoalCustom<Block
 		}
 		List<EntityType> spawnTypes = object.parseElementAsList("spawn_types", EntityType.class, call).orEmptyList();
 		if (!spawnTypes.isEmpty() && !spawnTypes.contains(spawner.getSpawnedType())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of spawn type " + spawnTypes + ", found " + spawner.getSpawnedType());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of spawn type " + spawnTypes + ", found " + spawner.getSpawnedType());
 			return false;
 		}
 		return true;

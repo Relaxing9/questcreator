@@ -44,7 +44,8 @@ import com.guillaumevdn.questcreator.lib.quest.element.ElementQuestEndTypeList;
 public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 
 	public TypeRandom(String id) {
-		super(id, CommonMats.ENDER_CHEST, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO, AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
+		super(id, CommonMats.ENDER_CHEST, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO,
+				AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
 	}
 
 	// ----- elements
@@ -52,14 +53,17 @@ public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
 		object.add(new ElementGotoList(object, "gotos", Need.required(), TextEditorQC.descriptionObjectTypeRandomGotos));
-		object.add(new ElementQuestEndTypeList(object, "avoid_repeat_end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)), TextEditorQC.descriptionObjectTypeRandomGotosAvoidRepeatEndTypes));
+		object.add(new ElementQuestEndTypeList(object, "avoid_repeat_end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)),
+				TextEditorQC.descriptionObjectTypeRandomGotosAvoidRepeatEndTypes));
 	}
 
 	// ----- match
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
-			QuestCreator.inst().getMainLogger().error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
+			QuestCreator.inst().getMainLogger()
+					.error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
 			progression.completeDefault();
 			return false;
 		}
@@ -68,12 +72,13 @@ public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 
 	// ----- methods
 	@Override
-	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		Quest regularQuest = ObjectUtils.castOrNull(call.getQuest(), Quest.class);
 		return object.directParseAndIfPresentMap("gotos", call, (List<Goto> gotos) -> {
 			// select a goto that wasn't selected yet
 			List<QuestEndType> avoidRepeatEndTypes = object.directParseOrElse("avoid_repeat_end_types", call, null);
-			List<Goto> shuffled = CollectionUtils.asList(gotos);  // obviously clone the list, you pepega, otherwise it takes the cached list and empties it
+			List<Goto> shuffled = CollectionUtils.asList(gotos); // obviously clone the list, you pepega, otherwise it takes the cached list and empties it
 			Collections.shuffle(shuffled);
 			WorkerQC.inst().logSpam(regularQuest, null, null, () -> ">>>> available goto's : " + shuffled);
 			while (!shuffled.isEmpty()) {
@@ -82,7 +87,8 @@ public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 				// object, already done
 				if (!avoidRepeatEndTypes.isEmpty() && goto_.getType().equals(GotoType.OBJECT)) {
 					ElementQuestObject obj = regularQuest.getModelBranchObject(call.getBranch().getBranchId(), goto_.getValidArgument(0)).getActualValue();
-					if (checkMadeObject(call.getReplacerData().getPlayer(), regularQuest.getModel(), regularQuest.getModelBranch(call.getBranch().getBranchId()), obj, avoidRepeatEndTypes)) {
+					if (checkMadeObject(call.getReplacerData().getPlayer(), regularQuest.getModel(),
+							regularQuest.getModelBranch(call.getBranch().getBranchId()), obj, avoidRepeatEndTypes)) {
 						WorkerQC.inst().logSpam(regularQuest, null, null, () -> ">>>> -object, already done");
 						continue;
 					}
@@ -91,7 +97,8 @@ public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 				if (!avoidRepeatEndTypes.isEmpty() && goto_.getType().equals(GotoType.BRANCH)) {
 					ElementBranch br = regularQuest.getModelBranch(goto_.getValidArgument(0));
 					QuestObjectNode obj = br.getStartsAt().parse(call).orNull();
-					if (obj != null && checkMadeObject(call.getReplacerData().getPlayer(), regularQuest.getModel(), br, obj.getActualValue(), avoidRepeatEndTypes)) {
+					if (obj != null
+							&& checkMadeObject(call.getReplacerData().getPlayer(), regularQuest.getModel(), br, obj.getActualValue(), avoidRepeatEndTypes)) {
 						WorkerQC.inst().logSpam(regularQuest, null, null, () -> ">>>> -branch, already done");
 						continue;
 					}
@@ -112,7 +119,8 @@ public class TypeRandom extends QuestObjectTypeTimerGoalDefault {
 		}).orNull();
 	}
 
-	private static boolean checkMadeObject(Player leader, ElementModel model, ElementBranch branch, AbstractElementQuestObject object, List<QuestEndType> endTypes) {
+	private static boolean checkMadeObject(Player leader, ElementModel model, ElementBranch branch, AbstractElementQuestObject object,
+			List<QuestEndType> endTypes) {
 		UserQC user = UserQC.cachedOrNull(leader);
 		if (user == null) {
 			return false;

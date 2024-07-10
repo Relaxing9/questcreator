@@ -14,7 +14,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerBlocksPlace extends AbstractTypePlayerBlocks<BlockStatePlaceEvent> {
 
 	public TypePlayerBlocksPlace(String id) {
-		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE, "getBlock");
+		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_PLACE, "getBlock");
 	}
 
 }

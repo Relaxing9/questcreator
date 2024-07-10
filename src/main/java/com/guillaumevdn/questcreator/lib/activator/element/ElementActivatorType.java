@@ -22,6 +22,7 @@ public final class ElementActivatorType extends ElementTypableElementType<Activa
 	}
 
 	private static RWWeakHashMap<Object, List<ActivatorType>> cache = new RWWeakHashMap<>(1, 1f);
+
 	@Override
 	protected List<ActivatorType> cacheOrBuild() {
 		return cachedOrBuild(cache, () -> ActivatorTypes.inst().values().stream().sorted(Comparator.comparing(e -> e.getId())));

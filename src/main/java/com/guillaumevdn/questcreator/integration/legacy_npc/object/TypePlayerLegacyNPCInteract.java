@@ -36,7 +36,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerLegacyNPCInteract extends QuestObjectTypeEventGoalCustom<PlayerInteractedNPCEvent> {
 
 	public TypePlayerLegacyNPCInteract(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, IntegrationInstanceLegacyNPCs.EVENT_INTERACT);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				IntegrationInstanceLegacyNPCs.EVENT_INTERACT);
 	}
 
 	// ----- elements
@@ -45,28 +46,34 @@ public class TypePlayerLegacyNPCInteract extends QuestObjectTypeEventGoalCustom<
 		super.doFillSettingsElements(object);
 		object.addInteger("npc", Need.optional(), 1, new TextElement(CollectionUtils.asList("§7The NPC id")));
 		object.addStringList("npc_names", Need.optional(), new TextElement(CollectionUtils.asList("§7The NPC names")));
-		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)), TextEditorQC.descriptionIntegrationCitizensClickTypes);
+		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)),
+				TextEditorQC.descriptionIntegrationCitizensClickTypes);
 	}
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractedNPCEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractedNPCEvent event,
+			Player eventPlayer) {
 		// npc match : by id
 		Integer npcId = object.directParseOrNull("npc", call);
 		if (npcId != null && event.getNPC().getId() != npcId) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npcId + " but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected npc " + npcId + " but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
 			return false;
 		}
 		// npc match : by name
 		List<String> npcNames = npcId != null ? null : object.directParseOrNull("npc_names", call);
 		if (npcNames != null && !npcNames.stream().anyMatch(n -> n.equals(event.getNPC().getName()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getName() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getName() + "'");
 			return false;
 		}
 		// click match
-		List<NPCInteraction> interactions = object.directParseOrElse("click_types", call, new ArrayList<PhysicalClickType>()).stream().map(type -> NPCInteraction.fromPhysicalClickType(type)).filter(inter -> inter != null).collect(Collectors.toList());
+		List<NPCInteraction> interactions = object.directParseOrElse("click_types", call, new ArrayList<PhysicalClickType>()).stream()
+				.map(type -> NPCInteraction.fromPhysicalClickType(type)).filter(inter -> inter != null).collect(Collectors.toList());
 		if (interactions != null && !interactions.isEmpty() && !interactions.contains(event.getInteraction())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of interactions " + interactions + " for NPC but found '" + event.getInteraction() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of interactions " + interactions + " for NPC but found '" + event.getInteraction() + "'");
 			return false;
 		}
 		return true;

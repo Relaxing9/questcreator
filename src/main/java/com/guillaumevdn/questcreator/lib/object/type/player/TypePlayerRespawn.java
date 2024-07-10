@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerRespawn extends QuestObjectTypeEventGoalCustom<PlayerRespawnEvent> {
 
 	public TypePlayerRespawn(String id) {
-		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_RESPAWN);
+		super(id, CommonMats.RED_BED, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_RESPAWN);
 	}
 
 	// ----- match

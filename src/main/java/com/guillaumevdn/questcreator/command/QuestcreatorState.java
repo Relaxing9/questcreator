@@ -57,7 +57,8 @@ public final class QuestcreatorState extends Subcommand {
 		UserQC user = UserQC.cachedOrNull(target);
 		ElementState state = argumentState.get(call);
 		// notify here, before starting
-		TextQC.messageCommandQuestcreatorState.replace("{state}", () -> state.getDisplayName().parse(replacer).orElse(state.getId())).send(target, call.getSender(), parameterSilent.has(call));
+		TextQC.messageCommandQuestcreatorState.replace("{state}", () -> state.getDisplayName().parse(replacer).orElse(state.getId())).send(target,
+				call.getSender(), parameterSilent.has(call));
 		// pre-state objects
 		instantObjects(target, replacer, CollectionUtils.asList(target), state.getPreStateObjects().values());
 		// stop quests
@@ -89,7 +90,8 @@ public final class QuestcreatorState extends Subcommand {
 				// ensure it's started
 				Quest quest = user.getCachedActiveQuest(model.getId());
 				if (quest != null && position != null && position.canFindRandom()) { // set position for other players too
-					quest.getOnlinePlayers().stream().filter(player -> !player.getUniqueId().equals(target.getUniqueId())).forEach(player -> player.teleport(position.findRandom()));
+					quest.getOnlinePlayers().stream().filter(player -> !player.getUniqueId().equals(target.getUniqueId()))
+							.forEach(player -> player.teleport(position.findRandom()));
 				}
 				if (quest == null) {
 					quest = QuestUtilsFlowStart.doStartQuest(model, new Party(target), QuestStartCause.COMMAND);

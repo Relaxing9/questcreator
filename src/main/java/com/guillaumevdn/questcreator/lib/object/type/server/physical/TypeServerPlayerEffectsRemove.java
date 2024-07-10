@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerPlayerEffectsRemove extends QuestObjectTypeTimerAction {
 
 	public TypeServerPlayerEffectsRemove(String id) {
-		super(id, CommonMats.POTION, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.POTION, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -40,7 +41,8 @@ public class TypeServerPlayerEffectsRemove extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("effects", replacer, (List<PotionEffectType> effects) -> {
 			Integer count = object.directParseOrElse("count", replacer, null);
 			if (count == null || count == effects.size()) {

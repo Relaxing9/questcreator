@@ -18,20 +18,18 @@ public final class MigrationV6_21 extends MigrationNextMinor {
 		super(QuestCreator.inst(), "data_v6", 6, 21);
 	}
 
-	private static final Map<String, List<String>> OBJECTIVES_TYPES = CollectionUtils.asMap(
-			"items", CollectionUtils.asList("PLAYER_ITEMS_", "PLAYER_CITIZENS_NPC_DELIVER_ITEMS", "PLAYER_GCORE_NPC_DELIVER_ITEMS"),
-			"blocks", CollectionUtils.asList("PLAYER_BLOCKS_", "PLAYER_SUPERIORSKYBLOCK_ISLAND_BLOCKS_HAVE", "PLAYER_TOKENENCHANT_BLOCKS_EXPLODE"),
-			"entities", CollectionUtils.asList("PLAYER_ENTITIES_", "SERVER_ENTITIES_"),
-			"bosses", CollectionUtils.asList("PLAYER_BOSS_", "SERVER_BOSS_"),
-			"fishes", CollectionUtils.asList("PLAYER_DREAMFISH_"),
-			"mobs", CollectionUtils.asList("PLAYER_MYTHICMOBS_", "SERVER_MYTHICMOBS_")
-			);
+	private static final Map<String, List<String>> OBJECTIVES_TYPES = CollectionUtils.asMap("items",
+			CollectionUtils.asList("PLAYER_ITEMS_", "PLAYER_CITIZENS_NPC_DELIVER_ITEMS", "PLAYER_GCORE_NPC_DELIVER_ITEMS"), "blocks",
+			CollectionUtils.asList("PLAYER_BLOCKS_", "PLAYER_SUPERIORSKYBLOCK_ISLAND_BLOCKS_HAVE", "PLAYER_TOKENENCHANT_BLOCKS_EXPLODE"), "entities",
+			CollectionUtils.asList("PLAYER_ENTITIES_", "SERVER_ENTITIES_"), "bosses", CollectionUtils.asList("PLAYER_BOSS_", "SERVER_BOSS_"), "fishes",
+			CollectionUtils.asList("PLAYER_DREAMFISH_"), "mobs", CollectionUtils.asList("PLAYER_MYTHICMOBS_", "SERVER_MYTHICMOBS_"));
 
 	@Override
 	protected void doMigrate() throws Throwable {
-		attemptDirectYMLFilesOperation("converting 'goals' options from their different named forms", "file", BackupBehavior.RESTORE, getPluginFolder(), config -> {
-			renameObjectives(config, "");
-		});
+		attemptDirectYMLFilesOperation("converting 'goals' options from their different named forms", "file", BackupBehavior.RESTORE, getPluginFolder(),
+				config -> {
+					renameObjectives(config, "");
+				});
 	}
 
 	private void renameObjectives(YMLConfiguration config, String sectionPath) {

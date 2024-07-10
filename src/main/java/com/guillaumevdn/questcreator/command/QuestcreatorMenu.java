@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.gui.element.ElementGUIQC;
 
 public class QuestcreatorMenu extends Subcommand {
 
-	private ArgumentPlayer argumentTarget = addArgumentPlayer(NeedType.OPTIONAL, false, PermissionQC.inst().questcreatorCommandMenuOthers, TextGeneric.commandParameterUsageTarget, true);
+	private ArgumentPlayer argumentTarget = addArgumentPlayer(NeedType.OPTIONAL, false, PermissionQC.inst().questcreatorCommandMenuOthers,
+			TextGeneric.commandParameterUsageTarget, true);
 	private ArgumentGUIQC argumentGUI = addArgument(new ArgumentGUIQC(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageGUI));
 	private Parameter active = addParameter(true, PermissionQC.inst().questcreatorCommandMenuActive, "active", "act");
 
@@ -43,7 +44,8 @@ public class QuestcreatorMenu extends Subcommand {
 			ElementGUIQC gui = argumentGUI.get(call);
 			gui.build(Replacer.justPlayer(target)).openFor(target, null);
 		} else {
-			TextGeneric.messageCommandMissingArgumentFound.replace("{argument}", () -> argumentGUI.getUsage().parseLines()).replace("{found}", () -> StringUtils.toTextString(", ", argumentTarget.getUsage().parseLine())).send(call.getSender());
+			TextGeneric.messageCommandMissingArgumentFound.replace("{argument}", () -> argumentGUI.getUsage().parseLines())
+					.replace("{found}", () -> StringUtils.toTextString(", ", argumentTarget.getUsage().parseLine())).send(call.getSender());
 		}
 	}
 

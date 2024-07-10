@@ -36,7 +36,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerPosition extends QuestObjectTypeTimerGoalDefault implements ObjectTypeDistance {
 
 	public TypePlayerPosition(String id) {
-		super(id, CommonMats.MINECART, PositionNeed.REQUIRED, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.MINECART, PositionNeed.REQUIRED, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements
@@ -47,7 +48,8 @@ public class TypePlayerPosition extends QuestObjectTypeTimerGoalDefault implemen
 	}
 
 	@Override
-	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		if (players.size() != playersOnline.size()) {
 			WorkerQC.inst().logSpam(quest, null, null, () -> ">>>> not everyone is online");
 			return -1d;
@@ -78,7 +80,8 @@ public class TypePlayerPosition extends QuestObjectTypeTimerGoalDefault implemen
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		// not everyone is there (we need everyone to validate objectives)
 		if (players.size() != playersOnline.size()) {
 			return false;

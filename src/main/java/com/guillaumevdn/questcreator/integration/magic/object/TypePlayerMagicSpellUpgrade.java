@@ -43,15 +43,18 @@ public class TypePlayerMagicSpellUpgrade extends QuestObjectTypeEventGoalCustom<
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, SpellUpgradeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, SpellUpgradeEvent event,
+			Player eventPlayer) {
 		SpellTemplate spell = object.directParseOrNull("spell", call);
 		if (spell != null && !spell.getKey().equals(event.getNewSpell().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected spell " + spell.getKey() + " but found " + event.getNewSpell().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected spell " + spell.getKey() + " but found " + event.getNewSpell().getKey());
 			return false;
 		}
 		WandTemplate wand = object.directParseOrNull("wand", call);
 		if (wand != null && !wand.getKey().equals(event.getWand().getTemplate().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
 			return false;
 		}
 		return true;

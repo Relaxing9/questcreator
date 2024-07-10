@@ -19,7 +19,9 @@ public final class MigrationV6Registration {
 		File groupsRoot = migration.getPlugin().getDataFile("quest_groups");
 
 		for (String modelId : src.readKeysForSection("quests")) {
-			if (modelId.equalsIgnoreCase("example") || modelId.equalsIgnoreCase("example_farm_1") || modelId.equalsIgnoreCase("example_farm_2")) {  // legacy default, ignore it
+			if (modelId.equalsIgnoreCase("example") || modelId.equalsIgnoreCase("example_farm_1") || modelId.equalsIgnoreCase("example_farm_2")) { // legacy
+																																					// default,
+																																					// ignore it
 				continue;
 			}
 			// unknown model

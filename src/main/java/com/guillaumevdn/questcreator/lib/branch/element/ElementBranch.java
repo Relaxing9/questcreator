@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
 public class ElementBranch extends TypableContainerElement<BranchType> {
 
 	private ElementQuestObjectList objects = add(new ElementQuestObjectList(false, this, "objects", Need.required(), TextEditorQC.descriptionBranchObjects));
-	private ElementQuestObjectRelativeReference startsAt = add(new ElementQuestObjectRelativeReference(this, objects, "starts_at", Need.required(), TextEditorQC.descriptionBranchStartsAt));
+	private ElementQuestObjectRelativeReference startsAt = add(
+			new ElementQuestObjectRelativeReference(this, objects, "starts_at", Need.required(), TextEditorQC.descriptionBranchStartsAt));
 	private ElementBoolean startsDirectly = addBoolean("starts_directly", Need.optional(true), TextEditorQC.descriptionBranchStartsDirectly);
 
 	public ElementBranch(Element parent, String id, Need need, Text editorDescription) {
@@ -47,7 +48,8 @@ public class ElementBranch extends TypableContainerElement<BranchType> {
 
 	public QuestObjectNode getValidBranchObject(Quest quest, String objectId) {
 		QuestObjectNode node = objects.getElement(objectId).orNull();
-		if (node != null) return node;
+		if (node != null)
+			return node;
 		throw new IllegalStateException("couldn't find object with id '" + objectId + "' in branch'" + getId() + "' in model '" + quest.getModelId() + "'");
 	}
 

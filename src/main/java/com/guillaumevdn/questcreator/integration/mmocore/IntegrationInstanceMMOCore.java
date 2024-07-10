@@ -37,13 +37,12 @@ public class IntegrationInstanceMMOCore extends IntegrationInstanceQC {
 		registerSerializer(Profession.class, Profession::getId, string -> MMOCore.plugin.professionManager.get(string));
 		registerSerializer(RegisteredSkill.class, s -> s.getHandler().getId(), string -> MMOCore.plugin.skillManager.getSkill(string));
 		// events
-		/*  // apparently fixed!
-		registerEvent(CustomBlockMineEvent.class, event -> {
-			BlockStateBreakEvent ev = new BlockStateBreakEvent(CollectionUtils.asList(event.getBlock().getState()), event.getPlayer());
-			WorkerQC.inst().copyQuestsToProcess(ev, event.getPlayer().getUniqueId()).forEach(quest -> {
-				QuestUtilsProgress.progressAttemptQuest(quest, EventRegistry.inst().BLOCK_BREAK, ev, ev.getPlayer());
-			});
-		});*/
+		/*
+		 * // apparently fixed! registerEvent(CustomBlockMineEvent.class, event -> { BlockStateBreakEvent ev = new
+		 * BlockStateBreakEvent(CollectionUtils.asList(event.getBlock().getState()), event.getPlayer());
+		 * WorkerQC.inst().copyQuestsToProcess(ev, event.getPlayer().getUniqueId()).forEach(quest -> {
+		 * QuestUtilsProgress.progressAttemptQuest(quest, EventRegistry.inst().BLOCK_BREAK, ev, ev.getPlayer()); }); });
+		 */
 		// conditions
 		registerConditionType("MMOCORE_LOGIC", ConditionTypeMMOCoreLogic.class);
 		// objects

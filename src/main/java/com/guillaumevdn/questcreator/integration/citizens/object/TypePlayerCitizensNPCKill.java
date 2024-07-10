@@ -47,17 +47,20 @@ public class TypePlayerCitizensNPCKill extends QuestObjectTypeEventGoalCustom<NP
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCDeathEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCDeathEvent event,
+			Player eventPlayer) {
 		// npc match
 		NPC npc = object.directParseOrNull("npc", call);
 		if (npc != null && event.getNPC().getId() != npc.getId()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found "
+					+ event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
 			return false;
 		}
 		// npc match : by name
 		List<String> npcNames = npc != null ? null : object.directParseOrNull("npc_names", call);
 		if (npcNames != null && !npcNames.stream().anyMatch(n -> n.equals(event.getNPC().getFullName()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getFullName() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getFullName() + "'");
 			return false;
 		}
 		return true;

@@ -23,7 +23,8 @@ public final class QuestcreatorList extends Subcommand {
 			TextQC.messageCommandQuestcreatorListEmpty.send(call);
 		} else {
 			TextQC.messageCommandQuestcreatorListHeader.send(call);
-			ConfigQC.models.values().forEach(model -> TextQC.messageCommandQuestcreatorListElement.replace("{id}", () -> model.getId()).replace("{name}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer()))).send(call));
+			ConfigQC.models.values().forEach(model -> TextQC.messageCommandQuestcreatorListElement.replace("{id}", () -> model.getId())
+					.replace("{name}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer()))).send(call));
 		}
 	}
 

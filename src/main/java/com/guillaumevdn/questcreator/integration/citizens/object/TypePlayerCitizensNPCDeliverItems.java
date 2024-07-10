@@ -46,7 +46,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypePlayerCitizensNPCDeliverItems extends QuestObjectTypeEvent<NPCBothClickEvent> {
 
 	public TypePlayerCitizensNPCDeliverItems(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, IntegrationInstanceCitizens.EVENT_CLICK);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				IntegrationInstanceCitizens.EVENT_CLICK);
 	}
 
 	// ----- elements/goals
@@ -55,7 +56,8 @@ public class TypePlayerCitizensNPCDeliverItems extends QuestObjectTypeEvent<NPCB
 		object.add(new ElementCitizensNPC(object, "npc", Need.optional(), TextEditorQC.descriptionIntegrationCitizensNPC));
 		object.addStringList("npc_names", Need.optional(), TextEditorQC.descriptionIntegrationCitizensNPCNames);
 		object.add(new ElementItemObjectiveList(object, "goals", true, true, Need.required(), TextEditorQC.descriptionObjectTypeGenericItemObjectives));
-		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)), TextEditorQC.descriptionIntegrationCitizensClickTypes);
+		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)),
+				TextEditorQC.descriptionIntegrationCitizensClickTypes);
 	}
 
 	@Override
@@ -65,47 +67,65 @@ public class TypePlayerCitizensNPCDeliverItems extends QuestObjectTypeEvent<NPCB
 		if (items.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
-			items.values().forEach(item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
+			items.values().forEach(
+					item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	protected RWWeakHashMap<NPCBothClickEvent, Map<ElementItemObjective, Map<Integer, ItemStack>>> matchingItems = new RWWeakHashMap<>(5, 1f);  // kind of dirty, but this avoids the need of re-checking which items matches when performing effects
+	protected RWWeakHashMap<NPCBothClickEvent, Map<ElementItemObjective, Map<Integer, ItemStack>>> matchingItems = new RWWeakHashMap<>(5, 1f); // kind of dirty,
+																																				// but this
+																																				// avoids the
+																																				// need of
+																																				// re-checking
+																																				// which items
+																																				// matches when
+																																				// performing
+																																				// effects
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event,
+			Player eventPlayer) {
 		// npc match
 		NPC npc = object.directParseOrNull("npc", call);
 		if (npc != null && event.getNPC().getId() != npc.getId()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found "
+					+ event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
 			return false;
 		}
 
 		// npc match : by name
 		List<String> npcNames = npc != null ? null : object.directParseOrNull("npc_names", call);
 		if (npcNames != null && !npcNames.stream().anyMatch(n -> n.equals(event.getNPC().getFullName()))) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getFullName() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of names " + npcNames + " for NPC but found '" + event.getNPC().getFullName() + "'");
 			return false;
 		}
 
 		// click match
 		List<PhysicalClickType> clicks = object.directParseOrNull("click_types", call);
 		if (clicks != null && !clicks.isEmpty() && !clicks.contains(event.getClick())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of clicks " + clicks + " for NPC but found '" + event.getClick() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of clicks " + clicks + " for NPC but found '" + event.getClick() + "'");
 			return false;
 		}
 
 		// find matching items
 		ElementItemObjectiveList items = object.getElementAs("goals");
-		List<ElementItemObjective> remainingToMatch = items.values().stream().filter(obj -> !progression.getPart(obj.getId()).aAtLeastB()).collect(Collectors.toList());
+		List<ElementItemObjective> remainingToMatch = items.values().stream().filter(obj -> !progression.getPart(obj.getId()).aAtLeastB())
+				.collect(Collectors.toList());
 		Map<ElementItemObjective, Map<Integer, ItemStack>> matching = matchingItems.compute(event, (__, ___) -> new HashMap<>());
 		for (int slot = 0; slot < eventPlayer.getInventory().getContents().length; ++slot) {
 			ItemStack playerItem = eventPlayer.getInventory().getContents()[slot];
 			if (playerItem != null) {
 				ElementItemObjective objective = remainingToMatch.stream().filter(obj -> obj.match(playerItem, call)).findFirst().orElse(null);
 				if (objective != null) {
-					matching.computeIfAbsent(objective, __ -> new HashMap<>()).put(slot, objective.getTake().parse(call).orElse(false) ? playerItem.clone() : playerItem);  // #2203, clone the item if must take ; our algorithm below will get confused when taking, since it's the same item object apparently...
+					matching.computeIfAbsent(objective, __ -> new HashMap<>()).put(slot,
+							objective.getTake().parse(call).orElse(false) ? playerItem.clone() : playerItem); // #2203, clone the item if must take ; our
+																												// algorithm below will get confused when
+																												// taking, since it's the same item object
+																												// apparently...
 				}
 			}
 		}
@@ -115,12 +135,14 @@ public class TypePlayerCitizensNPCDeliverItems extends QuestObjectTypeEvent<NPCB
 		}
 
 		// done
-		WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found matching items : " + StringUtils.toTextString(", ", matching.keySet().stream().map(Element::getId)));
+		WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+				() -> ">>>> found matching items : " + StringUtils.toTextString(", ", matching.keySet().stream().map(Element::getId)));
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			NPCBothClickEvent event, Player eventPlayer) {
 		Map<ElementItemObjective, Map<Integer, ItemStack>> matching = matchingItems.remove(event);
 		if (matching != null) {
 			matching.forEach((matchingItem, slots) -> {
@@ -145,7 +167,8 @@ public class TypePlayerCitizensNPCDeliverItems extends QuestObjectTypeEvent<NPCB
 				}
 			});
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

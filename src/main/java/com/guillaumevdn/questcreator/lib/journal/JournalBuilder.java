@@ -53,13 +53,14 @@ public class JournalBuilder {
 	public List<String> buildPages() {
 		// get entries in order
 		List<ElementQuestObject> objects = new ArrayList<>();
-		user.getQuestHistory().iterateElements(element -> {  // first element of list is always the most recent element
+		user.getQuestHistory().iterateElements(element -> { // first element of list is always the most recent element
 			ElementModel model = ConfigQC.models.getElement(element.getModelId()).orNull();
 			if (model != null) {
 				element.getFollowedPath().forEach(path -> {
 					ElementBranch branch = model.getBranches().getActualValue(path.getBranchId()).orNull();
 					ElementQuestObject object = branch == null ? null : branch.getObjects().getActualElementValue(path.getObjectId()).orNull();
-					if (object != null && object.getCompleteJournalEntry().readContains() && object.getCompleteJournalEntry().getEndTypes().parse(replacer).orEmptyList().contains(element.getEndType())) {
+					if (object != null && object.getCompleteJournalEntry().readContains()
+							&& object.getCompleteJournalEntry().getEndTypes().parse(replacer).orEmptyList().contains(element.getEndType())) {
 						objects.add(object);
 					}
 				});
@@ -86,14 +87,13 @@ public class JournalBuilder {
 						replacer.with("{messages}", () -> {
 							List<String> messages = new ArrayList<>();
 							if (object.getType() instanceof TypeServerActions && object.directParseOrElse("complete_journal_entry_messages", replacer, false)) {
-								object
-								.parseElementAsList("actions", ServerAction.class, replacer).orEmptyList().stream()
-								.filter(action -> action.getType().equals(ServerActionType.SEND_MESSAGE))
-								.forEach(action -> messages.add(PlaceholderReplacer.parseAll(action.getValidArguments(), player)));
-							} else if (object.getType() instanceof TypePlayerCitizensNPCDialog && object.directParseOrElse("complete_journal_entry_messages", replacer, false)) {
-								object
-								.parseElementAsList("messages", String.class, replacer).orEmptyList().stream()
-								.forEach(message -> messages.add(PlaceholderReplacer.parseAll(message, player)));
+								object.parseElementAsList("actions", ServerAction.class, replacer).orEmptyList().stream()
+										.filter(action -> action.getType().equals(ServerActionType.SEND_MESSAGE))
+										.forEach(action -> messages.add(PlaceholderReplacer.parseAll(action.getValidArguments(), player)));
+							} else if (object.getType() instanceof TypePlayerCitizensNPCDialog
+									&& object.directParseOrElse("complete_journal_entry_messages", replacer, false)) {
+								object.parseElementAsList("messages", String.class, replacer).orEmptyList().stream()
+										.forEach(message -> messages.add(PlaceholderReplacer.parseAll(message, player)));
 							}
 							return messages;
 						});

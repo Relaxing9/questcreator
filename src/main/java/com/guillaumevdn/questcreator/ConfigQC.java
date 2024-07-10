@@ -167,7 +167,7 @@ public class ConfigQC extends GPluginConfig {
 	public static boolean bungeecord;
 	public static int bungeecordDataLoadDelayTicks;
 	public static boolean bungeecordSkipUnknownModels;
-	//public static int delayLoadingSeconds;
+	// public static int delayLoadingSeconds;
 	public static String mainGUI;
 	public static SortedHashMap<Integer, String> maxConcurrentQuestsPerPlayer;
 	public static boolean concurrentEventProgression;
@@ -183,7 +183,7 @@ public class ConfigQC extends GPluginConfig {
 	public static int startSplittingDetailedProgressionName;
 	public static String dynmapQuestMarkerIcon;
 	public static boolean disableAutoParty;
-	public static Map<ToggleSetting, Boolean> defaultUserSettings = new HashMap<>();  // initialized here because needed in migration
+	public static Map<ToggleSetting, Boolean> defaultUserSettings = new HashMap<>(); // initialized here because needed in migration
 
 	public static boolean canHaveMaxConcurrentQuests(OfflinePlayer player, int count) {
 		// if empty, assuming true
@@ -263,9 +263,10 @@ public class ConfigQC extends GPluginConfig {
 		baseConfig = QuestCreator.inst().loadConfigurationFile("config.yml");
 
 		// mkdir empty directories since ResourceExtractor only take jar entries
-		Stream.of("global_conditions", "global_gui_items", "global_objects", "global_time_frames", "guis", "quest_activators", "quest_groups", "quest_models", "quest_models_functional", "quest_pools", "quest_states").forEach(path -> {
-			QuestCreator.inst().getDataFile(path).mkdir();
-		});
+		Stream.of("global_conditions", "global_gui_items", "global_objects", "global_time_frames", "guis", "quest_activators", "quest_groups", "quest_models",
+				"quest_models_functional", "quest_pools", "quest_states").forEach(path -> {
+					QuestCreator.inst().getDataFile(path).mkdir();
+				});
 
 		// commands aliases
 		commandsAliasesActionbar = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.actionbar"));
@@ -276,12 +277,14 @@ public class ConfigQC extends GPluginConfig {
 		commandsAliasesEdit = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.edit"));
 		commandsAliasesGoto = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.goto"));
 		commandsAliasesGPS = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.gps"));
-		commandsAliasesIncreaseProgress = CollectionUtils.asLowercaseList(baseConfig.readStringList("commands_aliases.increaseprogress", CollectionUtils.asList("increaseprogress", "incprog", "addprog")));
+		commandsAliasesIncreaseProgress = CollectionUtils.asLowercaseList(
+				baseConfig.readStringList("commands_aliases.increaseprogress", CollectionUtils.asList("increaseprogress", "incprog", "addprog")));
 		commandsAliasesJournal = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.journal"));
 		commandsAliasesList = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.list"));
 		commandsAliasesLogspam = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.logspam"));
 		commandsAliasesMenu = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.menu"));
-		commandsAliasesModelVariable = CollectionUtils.asLowercaseList(baseConfig.readStringList("commands_aliases.modelvariables", CollectionUtils.asList("mvariable", "mvar")));
+		commandsAliasesModelVariable = CollectionUtils
+				.asLowercaseList(baseConfig.readStringList("commands_aliases.modelvariables", CollectionUtils.asList("mvariable", "mvar")));
 		commandsAliasesPerformglobalbranch = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.performglobalbranch"));
 		commandsAliasesPerformglobalobject = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.performglobalobject"));
 		commandsAliasesPoints = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.points"));
@@ -291,7 +294,8 @@ public class ConfigQC extends GPluginConfig {
 		commandsAliasesReset = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.reset"));
 		commandsAliasesResetpool = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.resetpool"));
 		commandsAliasesScoreboard = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.scoreboard"));
-		commandsAliasesServerVariable = CollectionUtils.asLowercaseList(baseConfig.readStringList("commands_aliases.servervariable", CollectionUtils.asList("svariable", "svar")));
+		commandsAliasesServerVariable = CollectionUtils
+				.asLowercaseList(baseConfig.readStringList("commands_aliases.servervariable", CollectionUtils.asList("svariable", "svar")));
 		commandsAliasesSetpooltokens = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.setpooltokens"));
 		commandsAliasesStart = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.start"));
 		commandsAliasesState = CollectionUtils.asLowercaseList(baseConfig.readMandatoryStringList("commands_aliases.state"));
@@ -305,9 +309,11 @@ public class ConfigQC extends GPluginConfig {
 		questAutoStartTaskTicks = baseConfig.readMandatoryInteger("quest_auto_start_task_ticks");
 		questQueueStartTaskTicks = baseConfig.readMandatoryInteger("quest_queue_start_task_ticks");
 		questTimerAsyncTaskTicks = baseConfig.readMandatoryInteger("quest_timer_async_task_ticks");
-		if (questTimerAsyncTaskTicks <= 0) questTimerAsyncTaskTicks = 1;
+		if (questTimerAsyncTaskTicks <= 0)
+			questTimerAsyncTaskTicks = 1;
 		questTimerSyncTaskTicks = baseConfig.readMandatoryInteger("quest_timer_sync_task_ticks");
-		if (questTimerSyncTaskTicks <= 0) questTimerSyncTaskTicks = 1;
+		if (questTimerSyncTaskTicks <= 0)
+			questTimerSyncTaskTicks = 1;
 		cameraModeTaskTicks = baseConfig.readMandatoryInteger("camera_mode_task_ticks");
 		inactiveQuestCancelMillis = baseConfig.readMandatoryLong("inactive_quest_cancel_minutes") * 60L * 20L;
 		inactiveQuestCancelTaskTicks = baseConfig.readMandatoryInteger("inactive_quest_cancel_task_ticks");
@@ -349,13 +355,14 @@ public class ConfigQC extends GPluginConfig {
 		bungeecord = baseConfig.readMandatoryBoolean("bungeecord");
 		bungeecordDataLoadDelayTicks = baseConfig.readMandatoryInteger("bungeecord_data_load_delay_ticks");
 		bungeecordSkipUnknownModels = baseConfig.readMandatoryBoolean("bungeecord_skip_unknown_models");
-		//delayLoadingSeconds = baseConfig.readInteger("delay_loading_seconds", -1);
+		// delayLoadingSeconds = baseConfig.readInteger("delay_loading_seconds", -1);
 		mainGUI = baseConfig.readMandatoryString("main_gui");
 		maxConcurrentQuestsPerPlayer = SortedHashMap.keySorted();
 		for (String line : baseConfig.readMandatoryStringList("max_concurrent_quests_per_player")) {
 			String[] split = line.trim().split(",");
 			Integer count = NumberUtils.integerOrNull(split[0]);
-			if (count == null) throw new ConfigError("invalid line '" + line + "' for max_concurrent_quest_per_player");
+			if (count == null)
+				throw new ConfigError("invalid line '" + line + "' for max_concurrent_quest_per_player");
 			String permission = split.length == 1 ? null : split[1].trim();
 			maxConcurrentQuestsPerPlayer.put(count, permission);
 		}
@@ -372,7 +379,8 @@ public class ConfigQC extends GPluginConfig {
 		unknownServerVariableResult = baseConfig.readMandatoryString("unknown_server_variable_result");
 		detailedProgressionNoGroupCompleted = baseConfig.readMandatoryBoolean("detailed_progression_no_group_completed");
 		defaultActivatorParticleScript = baseConfig.readString("default_quest_particle_script", null);
-		disallowedObjectCommands = baseConfig.readStringList("disallowed_object_commands", new ArrayList<>()).stream().filter(e -> !e.isEmpty()).collect(Collectors.toList());
+		disallowedObjectCommands = baseConfig.readStringList("disallowed_object_commands", new ArrayList<>()).stream().filter(e -> !e.isEmpty())
+				.collect(Collectors.toList());
 		startSplittingDetailedProgressionName = baseConfig.readMandatoryInteger("start_splitting_detailed_progression_name");
 		dynmapQuestMarkerIcon = baseConfig.readString("dynmap_quest_marker_icon", "exclamation");
 		disableAutoParty = baseConfig.readBoolean("disable_auto_party", false);
@@ -389,11 +397,10 @@ public class ConfigQC extends GPluginConfig {
 		questProgressNotifyBossbarsDynamicColors = new ArrayList<>();
 		if (baseConfig.contains("quest_progress_notify_bossbars_dynamic_colors")) {
 			for (String key : baseConfig.readMandatoryKeysForSection("quest_progress_notify_bossbars_dynamic_colors")) {
-				questProgressNotifyBossbarsDynamicColors.add(Triple.of(
-						baseConfig.readMandatoryDouble("quest_progress_notify_bossbars_dynamic_colors." + key + ".min"),
-						baseConfig.readMandatoryDouble("quest_progress_notify_bossbars_dynamic_colors." + key + ".max"),
-						baseConfig.readMandatoryEnum("quest_progress_notify_bossbars_dynamic_colors." + key + ".color", BossbarColor.class)
-						));
+				questProgressNotifyBossbarsDynamicColors
+						.add(Triple.of(baseConfig.readMandatoryDouble("quest_progress_notify_bossbars_dynamic_colors." + key + ".min"),
+								baseConfig.readMandatoryDouble("quest_progress_notify_bossbars_dynamic_colors." + key + ".max"),
+								baseConfig.readMandatoryEnum("quest_progress_notify_bossbars_dynamic_colors." + key + ".color", BossbarColor.class)));
 			}
 		} else {
 			questProgressNotifyBossbarsDynamicColors.add(Triple.of(0d, 0.33d, BossbarColor.RED));
@@ -457,13 +464,17 @@ public class ConfigQC extends GPluginConfig {
 		pointsCategories = SortedLowerCaseHashMap.keySorted();
 
 		// delay loading ?
-		if (QuestCreator.inst().isReloading()) {  // don't wait for anything on internal reload
+		if (QuestCreator.inst().isReloading()) { // don't wait for anything on internal reload
 			QuestCreator.inst().getConfiguration().loadElements();
 			QuestCreator.inst().wereElementsLoaded = true;
 		} else {
-			List<Plugin> awaitingPlugins = QuestCreator.inst().getIntegrations().streamResultValues(str -> str.map(integ -> integ.getPlugin()).filter(pl -> pl != null && !pl.isEnabled()).collect(Collectors.toList()));
+			List<Plugin> awaitingPlugins = QuestCreator.inst().getIntegrations()
+					.streamResultValues(str -> str.map(integ -> integ.getPlugin()).filter(pl -> pl != null && !pl.isEnabled()).collect(Collectors.toList()));
 			if (!awaitingPlugins.isEmpty()) {
-				QuestCreator.inst().getMainLogger().warning("Waiting for " + (awaitingPlugins.size() > 1 ? "those integrated plugins" : "this integrated plugin") + " to be enabled before loading elements : " + StringUtils.toTextString(", ", awaitingPlugins.stream().map(pl -> pl.getName())));
+				QuestCreator.inst().getMainLogger()
+						.warning("Waiting for " + (awaitingPlugins.size() > 1 ? "those integrated plugins" : "this integrated plugin")
+								+ " to be enabled before loading elements : "
+								+ StringUtils.toTextString(", ", awaitingPlugins.stream().map(pl -> pl.getName())));
 
 				// sync tasks are only executed once the server finishes loading ; so wait for everything else to load before loading QC
 				QuestCreator.inst().operateSyncLater(() -> {
@@ -472,7 +483,10 @@ public class ConfigQC extends GPluginConfig {
 					if (stillAwaiting.isEmpty()) {
 						QuestCreator.inst().getMainLogger().info("Server finished loading, now loading elements, all integrated plugins are now enabled");
 					} else {
-						QuestCreator.inst().getMainLogger().error("Server finished loading, now loading elements, but " + (stillAwaiting.size() > 1 ? "those plugins" : "this plugin") + " is still not enabled, the integration might not work properly : " + StringUtils.toTextString(", ", stillAwaiting.stream().map(pl -> pl.getName())) + ".");
+						QuestCreator.inst().getMainLogger()
+								.error("Server finished loading, now loading elements, but " + (stillAwaiting.size() > 1 ? "those plugins" : "this plugin")
+										+ " is still not enabled, the integration might not work properly : "
+										+ StringUtils.toTextString(", ", stillAwaiting.stream().map(pl -> pl.getName())) + ".");
 					}
 
 					// load elements
@@ -509,17 +523,20 @@ public class ConfigQC extends GPluginConfig {
 		models.load();
 		functionalModels.load();
 		activators.load();
-		ActivatorTypes.inst().values().forEach(type -> activatorsByType.put(type, new LowerCaseHashMap<>(5, 1f)));;
+		ActivatorTypes.inst().values().forEach(type -> activatorsByType.put(type, new LowerCaseHashMap<>(5, 1f)));
+		;
 		activators.values().forEach(activator -> activatorsByType.get(activator.getType()).put(activator.getId(), activator));
 		groups.load();
 		pools.load();
 		states.load();
 		guis.load();
 		YMLConfiguration pointsCategoriesConfig = QuestCreator.inst().loadConfigurationFile("points_categories.yml");
-		pointsCategoriesConfig.readKeysForSection("").forEach(key -> pointsCategories.put(key, new PointsCategory(key, pointsCategoriesConfig.readMandatoryString(key + ".name"))));
+		pointsCategoriesConfig.readKeysForSection("")
+				.forEach(key -> pointsCategories.put(key, new PointsCategory(key, pointsCategoriesConfig.readMandatoryString(key + ".name"))));
 
 		guiActiveQuests = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_active_quests.yml", (file, id) -> new ElementGUIQC(file, id));
-		guiActivatorStartConfirm = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_activator_start_confirm.yml", (file, id) -> new ActivatorPhysicalStartConfirmGUIElement(file, id));
+		guiActivatorStartConfirm = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_activator_start_confirm.yml",
+				(file, id) -> new ActivatorPhysicalStartConfirmGUIElement(file, id));
 		guiModelSelect = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_select_model.yml", (file, id) -> new ElementGUIQC(file, id));
 		guiPoolSelect = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_select_pool.yml", (file, id) -> new ElementGUIQC(file, id));
 		guiDiverge = ConfigGCore.loadGUI(QuestCreator.inst(), "guis/SYSTEM_diverge.yml", (file, id) -> new ElementGUIQC(file, id));

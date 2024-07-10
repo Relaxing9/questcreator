@@ -9,11 +9,7 @@ import com.guillaumevdn.gcore.lib.element.type.basic.LinearObjectType;
  */
 public enum ActorRestrictionType implements LinearObjectType {
 
-	NONE(false, CommonMats.BEDROCK),
-	ROLE(true, CommonMats.PAPER),
-	RANDOM(false, CommonMats.ENCHANTING_TABLE),
-	JOIN_ORDER(true, CommonMats.RAIL)
-	;
+	NONE(false, CommonMats.BEDROCK), ROLE(true, CommonMats.PAPER), RANDOM(false, CommonMats.ENCHANTING_TABLE), JOIN_ORDER(true, CommonMats.RAIL);
 
 	private boolean requiredParam;
 	private Mat icon;

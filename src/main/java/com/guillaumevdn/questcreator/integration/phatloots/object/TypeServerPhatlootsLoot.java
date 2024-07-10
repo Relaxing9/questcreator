@@ -30,12 +30,14 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerPhatlootsLoot extends QuestObjectTypeTimerAction {
 
 	public TypeServerPhatlootsLoot(String id) {
-		super(id, CommonMats.CHEST, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.CHEST, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		if (!playersOnline.isEmpty()) {
 			object.directParseAndIfPresentDo("position", call, (Position position) -> {
 				if (position.canFindRandom()) {
@@ -49,7 +51,8 @@ public class TypeServerPhatlootsLoot extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		if (!players.isEmpty()) {
 			object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 				if (position.canFindRandom()) {

@@ -45,7 +45,8 @@ public abstract class QuestObjectType extends TypableElementType<AbstractElement
 	private final boolean allowItemsNeeded;
 	private final boolean allowProgressConditions;
 
-	public QuestObjectType(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions) {
+	public QuestObjectType(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded,
+			AllowProgressConditions allowProgressConditions) {
 		super(id, icon);
 		this.positionNeed = positionNeed;
 		this.allowDynamicProgression = allowDynamicProgression.equals(AllowDynamicProgression.YES);
@@ -84,12 +85,14 @@ public abstract class QuestObjectType extends TypableElementType<AbstractElement
 	@Override
 	protected void doFillTypeSpecificElements(AbstractElementQuestObject object) {
 		if (!getPositionNeed().equals(PositionNeed.FORBIDDEN)) {
-			object.addPosition("position", getPositionNeed().equals(PositionNeed.REQUIRED) ? Need.required() : Need.optional(), TextEditorQC.descriptionQuestObjectPosition);
+			object.addPosition("position", getPositionNeed().equals(PositionNeed.REQUIRED) ? Need.required() : Need.optional(),
+					TextEditorQC.descriptionQuestObjectPosition);
 			onFilledPosition(object);
 			object.add(new ElementGoto(object, "position_fail_goto", Need.optional(), TextEditorQC.descriptionQuestObjectPositionFailGoto));
 		}
 		if (allowDynamicProgression()) {
-			object.add(new ElementDynamicProgressionList(object, "dynamic_progression", Need.optional(), TextEditorQC.descriptionQuestObjectItemsDynamicProgression));
+			object.add(new ElementDynamicProgressionList(object, "dynamic_progression", Need.optional(),
+					TextEditorQC.descriptionQuestObjectItemsDynamicProgression));
 		}
 		if (allowItemsNeeded()) {
 			object.addItemsNeeded("items_needed", Need.optional(), TextEditorQC.descriptionQuestObjectItemsNeeded);
@@ -97,7 +100,8 @@ public abstract class QuestObjectType extends TypableElementType<AbstractElement
 		}
 		if (allowProgressConditions()) {
 			object.add(new ElementConditions(object, "progress_conditions", Need.optional(), TextEditorQC.descriptionQuestObjectProgressConditions));
-			object.add(new ElementGoto(object, "progress_conditions_fail_goto", Need.optional(), TextEditorQC.descriptionQuestObjectProgressConditionsFailGoto));
+			object.add(
+					new ElementGoto(object, "progress_conditions_fail_goto", Need.optional(), TextEditorQC.descriptionQuestObjectProgressConditionsFailGoto));
 		}
 		object.add(new ElementGoto(object, "no_match_fail_goto", Need.optional(), TextEditorQC.descriptionQuestObjectNoMatchFailGoto));
 	}
@@ -107,6 +111,7 @@ public abstract class QuestObjectType extends TypableElementType<AbstractElement
 
 	// ----- call
 	public abstract Pair<QuestCallResultObject, Goto> call(AbstractElementQuestObject object, QuestCall call);
+
 	public abstract ObjectProgression buildGoals(AbstractElementQuestObject object, AbstractQuest quest);
 
 	// ----- misc
@@ -143,7 +148,8 @@ public abstract class QuestObjectType extends TypableElementType<AbstractElement
 		Position position = object.getElementAs("position", ElementPosition.class).parse(replacer).orNull();
 		players.forEach(player -> {
 			Location loc = position.findGPSFor(player);
-			if (loc == null) loc = findGPSCompassLocationIfNoPosition(object, player, replacer);
+			if (loc == null)
+				loc = findGPSCompassLocationIfNoPosition(object, player, replacer);
 			if (loc != null) {
 				result.put(player, loc);
 			}

@@ -40,10 +40,12 @@ public class TypePlayerSkillAPISkillUpgrade extends QuestObjectTypeEventGoalCust
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerSkillUpgradeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerSkillUpgradeEvent event,
+			Player eventPlayer) {
 		Skill skill = object.directParseOrNull("skill", call);
 		if (skill != null && !skill.getName().equals(event.getUpgradedSkill().getData().getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected skill " + skill.getName() + " but found " + event.getUpgradedSkill().getData().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected skill " + skill.getName() + " but found " + event.getUpgradedSkill().getData().getName());
 			return false;
 		}
 		return true;

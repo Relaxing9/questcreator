@@ -34,7 +34,10 @@ import com.guillaumevdn.questcreator.QuestCreator;
 public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPlacedBlocksChunk> {
 
 	private static BoardLocalPlayerBlocksQC instance = null;
-	public static BoardLocalPlayerBlocksQC inst() { return instance; }
+
+	public static BoardLocalPlayerBlocksQC inst() {
+		return instance;
+	}
 
 	public BoardLocalPlayerBlocksQC() {
 		super(QuestCreator.inst(), "questcreator_local_player_blocks", PlayerPlacedBlocksChunk.class, 20 * 60);
@@ -63,13 +66,14 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 		return blocks.wasPlacedByPlayer(x, y, z, current);
 
-		/*WrapperBoolean res = WrapperBoolean.of(false);  // kinda cringe
-
-		fetchValue(BukkitThread.current(), key, found -> {
-			res.set(found.wasPlacedByPlayer(x, y, z, current));
-		}, () -> new PlayerPlacedBlocksChunk(), false, true);
-
-		return res.get();*/
+		/*
+		 * WrapperBoolean res = WrapperBoolean.of(false); // kinda cringe
+		 * 
+		 * fetchValue(BukkitThread.current(), key, found -> { res.set(found.wasPlacedByPlayer(x, y, z, current)); }, () -> new
+		 * PlayerPlacedBlocksChunk(), false, true);
+		 * 
+		 * return res.get();
+		 */
 	}
 
 	public void setPlacedByPlayer(Block block) {
@@ -90,17 +94,17 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 		if (!ConfigQC.playerBlocksCacheFilter.isEmpty() && !ConfigQC.playerBlocksCacheFilter.contains(type)) {
 			return;
 		}
-		QuestCreator.inst().operateAsync(() -> {  // don't block main thread
+		QuestCreator.inst().operateAsync(() -> { // don't block main thread
 			final ChunkPos key = ChunkPos.ofBlock(world, x, z);
 			final PlayerPlacedBlocksChunk blocks = computeValueIfAbsent(key, __ -> new PlayerPlacedBlocksChunk());
 
 			blocks.setPlacedByPlayer(x, y, z, type, true);
 			addCachedToSave(key);
 
-			/*fetchValue(BukkitThread.SYNC, key, found -> {
-					found.setPlacedByPlayer(x, y, z, type, true);
-					addCachedToSave(key);
-				}, () -> new PlayerPlacedBlocksChunk(), false, true);*/
+			/*
+			 * fetchValue(BukkitThread.SYNC, key, found -> { found.setPlacedByPlayer(x, y, z, type, true); addCachedToSave(key); },
+			 * () -> new PlayerPlacedBlocksChunk(), false, true);
+			 */
 		});
 	}
 
@@ -109,7 +113,7 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 			return;
 		}
 
-		QuestCreator.inst().operateAsync(() -> {  // don't block main thread
+		QuestCreator.inst().operateAsync(() -> { // don't block main thread
 			final ChunkPos key = ChunkPos.ofBlock(block);
 			final PlayerPlacedBlocksChunk blocks = getCachedValue(key);
 
@@ -117,11 +121,10 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 				addCachedToSave(key);
 			}
 
-			/*fetchValue(BukkitThread.SYNC, key, found -> {
-				if (found.removePlacedByPlayer(block.getX(), block.getY(), block.getZ())) {
-					addCachedToSave(key);
-				}
-			}, () -> new PlayerPlacedBlocksChunk(), false, true);*/
+			/*
+			 * fetchValue(BukkitThread.SYNC, key, found -> { if (found.removePlacedByPlayer(block.getX(), block.getY(),
+			 * block.getZ())) { addCachedToSave(key); } }, () -> new PlayerPlacedBlocksChunk(), false, true);
+			 */
 		});
 	}
 
@@ -147,6 +150,7 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 	@Override
 	protected ConnectorKeyed<ChunkPos, PlayerPlacedBlocksChunk> createConnectorJson() {
 		return new ConnectorKeyedJson<ChunkPos, PlayerPlacedBlocksChunk>(this) {
+
 			@Override
 			public File getRoot() {
 				return QuestCreator.inst().getDataFile("data_v6/local_player_blocks/");
@@ -176,6 +180,7 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 				});
 				super.forcePushAllCached();
 			}
+
 		};
 	}
 
@@ -185,6 +190,7 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 	private ConnectorKeyed<ChunkPos, PlayerPlacedBlocksChunk> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyed<ChunkPos, PlayerPlacedBlocksChunk>(this) {
+
 			public String tableName() {
 				return board.getId();
 			}
@@ -198,38 +204,20 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 			public void remoteInit() throws Throwable {
 				if (handler instanceof SQLiteHandler) {
 					handler.performUpdateQuery(board.getPlugin(), board.getLogger(),
-							"CREATE TABLE IF NOT EXISTS " + tableName() + " ("
-									+ "world VARCHAR(75) NOT NULL,"
-									+ "chunkX INTEGER NOT NULL,"
-									+ "chunkZ INTEGER NOT NULL,"
-									+ "x INTEGER NOT NULL,"
-									+ "y INTEGER NOT NULL,"
-									+ "z INTEGER NOT NULL,"
-									+ "mat VARCHAR(50) NOT NULL,"
-									+ "placed BIGINT NOT NULL,"
-									+ "PRIMARY KEY(world, x, y, z)"
-									+ ");"
-							);
+							"CREATE TABLE IF NOT EXISTS " + tableName() + " (" + "world VARCHAR(75) NOT NULL," + "chunkX INTEGER NOT NULL,"
+									+ "chunkZ INTEGER NOT NULL," + "x INTEGER NOT NULL," + "y INTEGER NOT NULL," + "z INTEGER NOT NULL,"
+									+ "mat VARCHAR(50) NOT NULL," + "placed BIGINT NOT NULL," + "PRIMARY KEY(world, x, y, z)" + ");");
 				} else {
 					handler.performUpdateQuery(board.getPlugin(), board.getLogger(),
-							"CREATE TABLE IF NOT EXISTS " + tableName() + " ("
-									+ "world VARCHAR(75) NOT NULL,"
-									+ "chunkX INTEGER NOT NULL,"
-									+ "chunkZ INTEGER NOT NULL,"
-									+ "x INTEGER NOT NULL,"
-									+ "y INTEGER NOT NULL,"
-									+ "z INTEGER NOT NULL,"
-									+ "mat VARCHAR(50) NOT NULL,"
-									+ "placed BIGINT NOT NULL,"
-									+ "PRIMARY KEY(world, x, y, z)"
-									+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"
-							);
+							"CREATE TABLE IF NOT EXISTS " + tableName() + " (" + "world VARCHAR(75) NOT NULL," + "chunkX INTEGER NOT NULL,"
+									+ "chunkZ INTEGER NOT NULL," + "x INTEGER NOT NULL," + "y INTEGER NOT NULL," + "z INTEGER NOT NULL,"
+									+ "mat VARCHAR(50) NOT NULL," + "placed BIGINT NOT NULL," + "PRIMARY KEY(world, x, y, z)"
+									+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';");
 				}
 
 				// remove expired blocks
 				long removePlacedBefore = System.currentTimeMillis() - ConfigQC.playerPlacedBlocksCacheRemovalMillis;
-				handler.performUpdateQuery(board.getPlugin(), board.getLogger(),
-						"DELETE FROM " + tableName() + " WHERE placed < " + removePlacedBefore + ";");
+				handler.performUpdateQuery(board.getPlugin(), board.getLogger(), "DELETE FROM " + tableName() + " WHERE placed < " + removePlacedBefore + ";");
 			}
 
 			@Override
@@ -239,11 +227,13 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 			@Override
 			public void remotePullElements(Set<ChunkPos> references) throws Throwable {
-				if (references.isEmpty()) return;
+				if (references.isEmpty())
+					return;
 				String query = "SELECT * FROM " + tableName() + " ";
 				int i = -1;
 				for (ChunkPos ref : references) {
-					query += (++i == 0 ? "WHERE" : "OR") + " (world = " + Query.escapeValue(ref.getWorld()) + " AND chunkX = " + ref.getX() + " AND chunkZ = " + ref.getZ() + ")";
+					query += (++i == 0 ? "WHERE" : "OR") + " (world = " + Query.escapeValue(ref.getWorld()) + " AND chunkX = " + ref.getX() + " AND chunkZ = "
+							+ ref.getZ() + ")";
 				}
 				query += ";";
 				remotePull(new Query(query), () -> board.removeElementsFromCache(references));
@@ -284,8 +274,10 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 			@Override
 			public void remotePushElements(Set<ChunkPos> refs) throws Throwable {
-				if (refs.isEmpty()) return;
-				for (Collection<? extends ChunkPos> references : CollectionUtils.splitCollection(refs, 999)) {  // multiple VALUES are limited to 1000 elements ; https://stackoverflow.com/questions/452859/inserting-multiple-rows-in-a-single-sql-query#comment22032805_452934
+				if (refs.isEmpty())
+					return;
+				for (Collection<? extends ChunkPos> references : CollectionUtils.splitCollection(refs, 999)) { // multiple VALUES are limited to 1000 elements ;
+																												// https://stackoverflow.com/questions/452859/inserting-multiple-rows-in-a-single-sql-query#comment22032805_452934
 
 					// delete query
 					Query query = new Query();
@@ -309,7 +301,7 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 						deleteQuery += " );";
 						query.add(deleteQuery);
 
-						if (handler instanceof SQLiteHandler) {  // one query at once in SQLite, no semicolons
+						if (handler instanceof SQLiteHandler) { // one query at once in SQLite, no semicolons
 							handler.performUpdateQuery(board.getPlugin(), board.getLogger(), query);
 							query = new Query();
 						}
@@ -325,7 +317,8 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 						if (value != null) {
 							value.processToUpdateInDB((x, y, z, block) -> {
 								String q = i.alter(1) != 0 ? "," : "";
-								q += "(" + Query.escapeValue(key.getWorld()) + "," + x + "," + y + "," + z + "," + (x >> 4) + "," + (z >> 4) + "," + Query.escapeValue(block.mat.getId()) + "," + block.placed + ")";
+								q += "(" + Query.escapeValue(key.getWorld()) + "," + x + "," + y + "," + z + "," + (x >> 4) + "," + (z >> 4) + ","
+										+ Query.escapeValue(block.mat.getId()) + "," + block.placed + ")";
 								insertQuery.add(q);
 							});
 						}
@@ -333,20 +326,11 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 					if (i.get() != -1) {
 						if (handler instanceof SQLiteHandler) {
-							insertQuery.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET "
-									+ "mat = excluded.mat, "
-									+ "placed = excluded.placed"
-									+ ";");
+							insertQuery.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET " + "mat = excluded.mat, " + "placed = excluded.placed" + ";");
 						} else if (ConfigGCore.mySQLPre8019) {
-							insertQuery.add(" ON DUPLICATE KEY UPDATE "
-									+ "mat = VALUES(mat), "
-									+ "placed = VALUES(placed)"
-									+ ";");
+							insertQuery.add(" ON DUPLICATE KEY UPDATE " + "mat = VALUES(mat), " + "placed = VALUES(placed)" + ";");
 						} else {
-							insertQuery.add(" AS new ON DUPLICATE KEY UPDATE "
-									+ "mat = new.mat, "
-									+ "placed = new.placed"
-									+ ";");
+							insertQuery.add(" AS new ON DUPLICATE KEY UPDATE " + "mat = new.mat, " + "placed = new.placed" + ";");
 						}
 						query.add(insertQuery);
 					}
@@ -357,7 +341,8 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 			@Override
 			public void remoteDeleteElements(Set<ChunkPos> references) throws Throwable {
-				if (references.isEmpty()) return;  // let's avoid deleting the whole table just because there's no WHERE clause
+				if (references.isEmpty())
+					return; // let's avoid deleting the whole table just because there's no WHERE clause
 				String deleteQuery = "DELETE FROM " + tableName() + " WHERE (world,x,z) IN ( VALUES ";
 				int i = -1;
 				for (ChunkPos key : references) {

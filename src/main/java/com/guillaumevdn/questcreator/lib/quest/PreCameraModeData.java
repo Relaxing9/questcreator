@@ -21,7 +21,7 @@ public final class PreCameraModeData {
 		this.walkSpeed = walkSpeed;
 	}
 
-	// ----- get	
+	// ----- get
 	public boolean getAllowFlight() {
 		return allowFlight;
 	}

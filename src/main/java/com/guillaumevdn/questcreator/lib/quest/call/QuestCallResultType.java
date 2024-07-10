@@ -6,10 +6,7 @@ package com.guillaumevdn.questcreator.lib.quest.call;
 public enum QuestCallResultType {
 
 	// ----- values
-	NONE,
-	AFFECTED,
-	COMPLETE,
-	FAIL;
+	NONE, AFFECTED, COMPLETE, FAIL;
 
 	// ----- get
 	public boolean isAtLeast(QuestCallResultType other) {

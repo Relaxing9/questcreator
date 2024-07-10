@@ -59,7 +59,10 @@ import com.guillaumevdn.questcreator.lib.queue.QueuedQuest;
 public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 
 	private static BoardUsersQC instance = null;
-	public static BoardUsersQC inst() { return instance; }
+
+	public static BoardUsersQC inst() {
+		return instance;
+	}
 
 	public BoardUsersQC() {
 		super(QuestCreator.inst(), "questcreator_users_v6", UserQC.class, 20);
@@ -107,7 +110,8 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 	}
 
 	public void pullOnline() {
-		Set<UUID> keys = PlayerUtils.getOnlineStream().filter(pl -> getCachedValue(pl.getUniqueId()) == null).map(pl -> pl.getUniqueId()).collect(Collectors.toSet());
+		Set<UUID> keys = PlayerUtils.getOnlineStream().filter(pl -> getCachedValue(pl.getUniqueId()) == null).map(pl -> pl.getUniqueId())
+				.collect(Collectors.toSet());
 		pullElements(BukkitThread.ASYNC, keys, null);
 	}
 
@@ -120,7 +124,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 		} else {
 			LogUtils.log(LogType.USER_FETCHED, Bukkit.getOfflinePlayer(reference), "active quests " + usr.getActiveQuests().toTextString(", ", "="));
 		}
-		UserQC user = usr;  // pepega
+		UserQC user = usr; // pepega
 
 		// not connected
 		Player player = Bukkit.getPlayer(reference);
@@ -141,7 +145,8 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 		List<Player> plList = CollectionUtils.asList(player);
 		user.consumeAwaitingEndObjects().forEach((modelId, endType) -> {
 			ElementModel model = ConfigQC.models.getElement(modelId).orNull();
-			QuestHistoryElement historyElement = model == null ? null : user.getQuestHistory().getLatestElement(model.getId(), CollectionUtils.asList(endType.getA()), endType.getB());
+			QuestHistoryElement historyElement = model == null ? null
+					: user.getQuestHistory().getLatestElement(model.getId(), CollectionUtils.asList(endType.getA()), endType.getB());
 			if (historyElement != null) {
 				model.getEndObjects().getElement(endType.getA()).ifPresentDo(objects -> {
 					QuestCreator.inst().operateSync(() -> {
@@ -197,10 +202,8 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 		}
 
 		// pull quests that aren't already cached (so we don't re-fetch coop quests and lose progress, for example)
-		Set<UUID> questsToFetch = user.getActiveQuests().streamResultValues(s -> s
-				.filter(questUUID -> BoardQuests.inst().getCachedValue(questUUID) == null)
-				.collect(Collectors.toSet())
-				);
+		Set<UUID> questsToFetch = user.getActiveQuests()
+				.streamResultValues(s -> s.filter(questUUID -> BoardQuests.inst().getCachedValue(questUUID) == null).collect(Collectors.toSet()));
 
 		detailedLog += "\n- user active quests : " + user.getActiveQuests().toTextString(", ", "=");
 		detailedLog += "\n- filtered (non-cached) : " + StringUtils.toTextString(", ", questsToFetch.stream().map(k -> k.toString()));
@@ -216,7 +219,11 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 				DiscardReason reason = BoardQuests.inst().getDiscardReason(ref);
 				if (reason != null) {
 					if (reason.equals(DiscardReason.DISCARDED_BY_BOARD)) {
-						QuestCreator.inst().getMainLogger().warning("Board discarded quest " + user.getActiveQuests().streamResult(str -> str.filter(e -> e.getValue().equals(ref)).findFirst().map(e -> e.getKey())).orElse("null") + "/" + ref + " for player " + Bukkit.getOfflinePlayer(user.getUniqueId()).getName() + "/" + user.getUniqueId());
+						QuestCreator.inst().getMainLogger()
+								.warning("Board discarded quest "
+										+ user.getActiveQuests().streamResult(str -> str.filter(e -> e.getValue().equals(ref)).findFirst().map(e -> e.getKey()))
+												.orElse("null")
+										+ "/" + ref + " for player " + Bukkit.getOfflinePlayer(user.getUniqueId()).getName() + "/" + user.getUniqueId());
 					}
 					detailedLogCallback += " | discarded for " + reason.toString();
 					if (reason.mustClean()) {
@@ -292,12 +299,15 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 		String detailedLog = "\n- must dispose quests";
 		Set<UUID> questsReferences = new HashSet<>();
 		for (Quest quest : user.getCachedActiveQuests()) {
-			List<Player> online = quest.getPlayers().stream().map(pl -> Bukkit.getPlayer(pl)).filter(pl -> pl != null && !pl.getUniqueId().equals(user.getUniqueId())).collect(Collectors.toList());
-			if (online.isEmpty() || (quest.getLeader().equals(user.getUniqueId()) && quest.getModel().getDisposeOnLeaderDisconnect().parseGeneric().orElse(true))) {
+			List<Player> online = quest.getPlayers().stream().map(pl -> Bukkit.getPlayer(pl))
+					.filter(pl -> pl != null && !pl.getUniqueId().equals(user.getUniqueId())).collect(Collectors.toList());
+			if (online.isEmpty()
+					|| (quest.getLeader().equals(user.getUniqueId()) && quest.getModel().getDisposeOnLeaderDisconnect().parseGeneric().orElse(true))) {
 				questsReferences.add(quest.getUniqueId());
 				detailedLog += " | " + quest.getModelId() + " (" + quest.getUniqueId() + ")";
 			} else {
-				detailedLog += " | " + quest.getModelId() + " (" + quest.getUniqueId() + ")" + ", NOT disposing, " + online.size() + "/" + quest.getLeader().equals(user.getUniqueId()) + "/" + quest.getModel().getDisposeOnLeaderDisconnect().parseGeneric().orElse(true);
+				detailedLog += " | " + quest.getModelId() + " (" + quest.getUniqueId() + ")" + ", NOT disposing, " + online.size() + "/"
+						+ quest.getLeader().equals(user.getUniqueId()) + "/" + quest.getModel().getDisposeOnLeaderDisconnect().parseGeneric().orElse(true);
 				// bungee : mark quest as to be disposed only if he reconnects somewhere else
 				BungeeHandler.ifPresentDo(bungee -> {
 					bungee.mightDisposeQuestsIfLeaderReconnect.computeIfAbsent(reference, __ -> new HashSet<>()).add(quest.getUniqueId());
@@ -306,7 +316,13 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 			QuestCreator.inst().operateAsyncLater(() -> quest.refreshPlayersCache(true), 5);
 		}
 		LogUtils.log(LogType.USER_DISPOSING_QUESTS, Bukkit.getOfflinePlayer(reference), detailedLog);
-		BoardQuests.inst().disposeCacheElements(thread, questsReferences, () -> LogUtils.log(LogType.USER_DISPOSED_QUESTS, Bukkit.getOfflinePlayer(reference)));  // this will pause quests and save them
+		BoardQuests.inst().disposeCacheElements(thread, questsReferences, () -> LogUtils.log(LogType.USER_DISPOSED_QUESTS, Bukkit.getOfflinePlayer(reference))); // this
+																																									// will
+																																									// pause
+																																									// quests
+																																									// and
+																																									// save
+																																									// them
 
 		// not online
 		Player player = Bukkit.getPlayer(reference);
@@ -354,6 +370,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 	@Override
 	protected ConnectorKeyed<UUID, UserQC> createConnectorJson() {
 		return new ConnectorKeyedJson<UUID, UserQC>(this) {
+
 			@Override
 			public File getRoot() {
 				return QuestCreator.inst().getDataFile("data_v6/users/");
@@ -368,6 +385,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 			public UUID getKey(File file) {
 				return ObjectUtils.uuidOrNull(FileUtils.getSimpleName(file));
 			}
+
 		};
 	}
 
@@ -377,6 +395,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 
 	private ConnectorKeyedSQL<UUID, UserQC> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyedSQL<UUID, UserQC>(this, handler) {
+
 			@Override
 			public String keyName() {
 				return "user_uuid";
@@ -384,7 +403,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 
 			@Override
 			protected UUID decodeKey(String raw) {
-				return UUID.fromString(raw);  // row can't contain an invalid UUID, since the query was built from a valid UUID object
+				return UUID.fromString(raw); // row can't contain an invalid UUID, since the query was built from a valid UUID object
 			}
 
 			@Override
@@ -416,6 +435,7 @@ public class BoardUsersQC extends KeyedBoardRemote<UUID, UserQC> {
 					LogUtils.log(LogType.USER_QUERY_PUSH, Bukkit.getOfflinePlayer(reference), query.logToString(reference.toString()));
 				}
 			}
+
 		};
 	}
 

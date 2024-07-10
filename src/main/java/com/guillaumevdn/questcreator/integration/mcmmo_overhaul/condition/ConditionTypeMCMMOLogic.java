@@ -32,7 +32,8 @@ public class ConditionTypeMCMMOLogic extends ConditionType {
 	@Override
 	protected void doFillTypeSpecificElements(ElementCondition condition) {
 		super.doFillTypeSpecificElements(condition);
-		condition.add(new ElementDirectEnum(IntegrationInstanceMCMMOOverhaul.skillClass, condition, "skill", Need.optional(), TextEditorQC.descriptionIntegrationMCMMOSkill));
+		condition.add(new ElementDirectEnum(IntegrationInstanceMCMMOOverhaul.skillClass, condition, "skill", Need.optional(),
+				TextEditorQC.descriptionIntegrationMCMMOSkill));
 		condition.add(new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{level}", "{xp}")));
 	}
 
@@ -42,21 +43,30 @@ public class ConditionTypeMCMMOLogic extends ConditionType {
 		return condition.directParseAndIfPresentMap("logic", replacer, (String logic) -> {
 			return condition.directParseAndIfPresentMap("skill", replacer, (Object skill) -> {
 				try {
-					String skillName = ReflectionObject.of(skill).invokeMethod("name").get();  // needed in the API methods :CringeHarold:
+					String skillName = ReflectionObject.of(skill).invokeMethod("name").get(); // needed in the API methods :CringeHarold:
 					int skillXp = Reflection.invokeMethod("com.gmail.nossr50.api.ExperienceAPI", "getXP", null, player, skillName).get();
 					int skillLevel = Reflection.invokeMethod("com.gmail.nossr50.api.ExperienceAPI", "getLevel", null, player, skillName).get();
 
-					WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "'"
-							+ ", skill " + skill
-							+ ", skillXp " + skillXp + ", skillLevel " + skillLevel);
+					WorkerQC.inst().logSpam(fromQuest, null, player,
+							() -> ">>>> expecting logic '" + logic + "'" + ", skill " + skill + ", skillXp " + skillXp + ", skillLevel " + skillLevel);
 
-					return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false)
-							.with("{skill_xp}", () -> skillXp)
-							.with("{skill_level}", () -> skillLevel)
-							);  // placeholder containers uses the replacer's settings, so use replacer because of quest variables
+					return LogicUtils.match(logic,
+							replacer.cloneReplacer().formatNumbers(false).with("{skill_xp}", () -> skillXp).with("{skill_level}", () -> skillLevel)); // placeholder
+																																						// containers
+																																						// uses
+																																						// the
+																																						// replacer's
+																																						// settings,
+																																						// so
+																																						// use
+																																						// replacer
+																																						// because
+																																						// of
+																																						// quest
+																																						// variables
 
 				} catch (Throwable exception) {
-					if (!Reflection.stackTraceContainsIgnoreCase(exception, "McMMOPlayerNotFoundException")) {  // happens on load, just ignore
+					if (!Reflection.stackTraceContainsIgnoreCase(exception, "McMMOPlayerNotFoundException")) { // happens on load, just ignore
 						QuestCreator.inst().getMainLogger().error("Couldn't affect mcMMO overhaul", exception);
 					}
 					return false;

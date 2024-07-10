@@ -23,7 +23,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsPickup extends AbstractTypePlayerItems<PlayerPickupItemEvent> {
 
 	public TypePlayerItemsPickup(String id) {
-		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_PICKUP_ITEM, false, "getItem", "getItemStack");
+		super(id, CommonMats.APPLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_PICKUP_ITEM, false, "getItem", "getItemStack");
 	}
 
 	// ----- match

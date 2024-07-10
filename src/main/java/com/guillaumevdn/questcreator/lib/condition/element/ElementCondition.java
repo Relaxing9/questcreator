@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
 public class ElementCondition extends TypableContainerElement<ConditionType> {
 
 	private ElementText errorMessage = addText("error_message", Need.optional(), TextEditorQC.descriptionConditionErrorMessage);
-	private ElementActorRestriction actorRestriction = add(new ElementActorRestriction(this, "actor_restriction", Need.optional(), TextEditorQC.descriptionConditionActorRestriction));
+	private ElementActorRestriction actorRestriction = add(
+			new ElementActorRestriction(this, "actor_restriction", Need.optional(), TextEditorQC.descriptionConditionActorRestriction));
 	private ElementBoolean takeAfterCompletion = addBoolean("must_take", Need.optional(false), TextEditorQC.descriptionConditionMustTake);
 
 	public ElementCondition(Element parent, String id, Need need, Text editorDescription) {
@@ -74,36 +75,19 @@ public class ElementCondition extends TypableContainerElement<ConditionType> {
 	}
 
 	/** @return player at fault, or null if all valid */
-	/*public Player match(Collection<? extends Player> players, AbstractQuest fromQuest, Replacer replacer, boolean sendErrorMessage) {
-		Quest regularQuest = ObjectUtils.castOrNull(fromQuest, Quest.class);
-		if (regularQuest == null) {
-			for (Player player : players) {
-				if (!doMatch(players, player, fromQuest, replacer, sendErrorMessage)) {
-					return player;
-				}
-			}
-			return null;
-		}
-		ActorRestriction restriction = directParseOrNull("actor_restriction", replacer);
-		for (Player player : players) {
-			if ((restriction == null || restriction.match(player.getUniqueId(), regularQuest)) && !doMatch(players, player, fromQuest, replacer, sendErrorMessage)) {
-				return player;
-			}
-		}
-		return null;
-	}
-
-	private boolean doMatch(Collection<? extends Player> players, Player playerToCheck, AbstractQuest fromQuest, Replacer replacer, boolean sendErrorMessage) {
-		if (!match(playerToCheck, fromQuest, replacer, false)) {
-			if (sendErrorMessage) {
-				directParseAndIfPresentDo("error_message", replacer, (Text errorMessage) -> {
-					errorMessage.send(players);
-				});
-			}
-			return false;
-		}
-		return true;
-	}*/
+	/*
+	 * public Player match(Collection<? extends Player> players, AbstractQuest fromQuest, Replacer replacer, boolean
+	 * sendErrorMessage) { Quest regularQuest = ObjectUtils.castOrNull(fromQuest, Quest.class); if (regularQuest == null) {
+	 * for (Player player : players) { if (!doMatch(players, player, fromQuest, replacer, sendErrorMessage)) { return
+	 * player; } } return null; } ActorRestriction restriction = directParseOrNull("actor_restriction", replacer); for
+	 * (Player player : players) { if ((restriction == null || restriction.match(player.getUniqueId(), regularQuest)) &&
+	 * !doMatch(players, player, fromQuest, replacer, sendErrorMessage)) { return player; } } return null; }
+	 * 
+	 * private boolean doMatch(Collection<? extends Player> players, Player playerToCheck, AbstractQuest fromQuest, Replacer
+	 * replacer, boolean sendErrorMessage) { if (!match(playerToCheck, fromQuest, replacer, false)) { if (sendErrorMessage)
+	 * { directParseAndIfPresentDo("error_message", replacer, (Text errorMessage) -> { errorMessage.send(players); }); }
+	 * return false; } return true; }
+	 */
 
 	// ----- take
 	public void takeIfNeededAndSupported(Player player, AbstractQuest fromQuest, Replacer replacer) {
@@ -118,8 +102,7 @@ public class ElementCondition extends TypableContainerElement<ConditionType> {
 					if (restriction.match(player.getUniqueId(), regularQuest)) {
 						getType().takeIfSupported(this, player, fromQuest, replacer);
 					}
-				})
-				.orDo(() -> getType().takeIfSupported(this, player, fromQuest, replacer));
+				}).orDo(() -> getType().takeIfSupported(this, player, fromQuest, replacer));
 			}
 		});
 	}
@@ -140,8 +123,7 @@ public class ElementCondition extends TypableContainerElement<ConditionType> {
 							getType().takeIfSupported(this, player, fromQuest, replacer);
 						}
 					});
-				})
-				.orDo(() -> players.forEach(player -> getType().takeIfSupported(this, player, fromQuest, replacer)));
+				}).orDo(() -> players.forEach(player -> getType().takeIfSupported(this, player, fromQuest, replacer)));
 			}
 		});
 	}

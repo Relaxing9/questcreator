@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerElytraFlyDistance extends QuestObjectTypeTimerGoalCustom implements ObjectTypeDistance {
 
 	public TypePlayerElytraFlyDistance(String id) {
-		super(id, CommonMats.ELYTRA, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
+		super(id, CommonMats.ELYTRA, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, ConfigQC.questTimerAsyncTaskTicks);
 	}
 
 	// ----- elements
@@ -43,7 +44,8 @@ public class TypePlayerElytraFlyDistance extends QuestObjectTypeTimerGoalCustom 
 	}
 
 	@Override
-	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public double getRemainingDistance(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return progression.getB() - progression.getA();
 	}
 
@@ -51,12 +53,14 @@ public class TypePlayerElytraFlyDistance extends QuestObjectTypeTimerGoalCustom 
 	public RWWeakHashMap<ObjectProgression, WeakHashMap<Player, Location>> lastLocations = new RWWeakHashMap<>(2, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		Position position = object.directParseOrNull("position", call);
 		WeakHashMap<Player, Location> locs = lastLocations.computeIfAbsent(progression, __ -> new WeakHashMap<>());
 
 		playersOnline.forEach(player -> {
-			if (player.isGliding() && !player.isOnGround() && !player.isFlying() && player.getVehicle() == null && (position == null || position.match(player))) {
+			if (player.isGliding() && !player.isOnGround() && !player.isFlying() && player.getVehicle() == null
+					&& (position == null || position.match(player))) {
 				Location last = locs.get(player);
 				if (last != null && last.getWorld().equals(player.getWorld())) {
 					progression.alterDefault(last.distance(player.getLocation()));

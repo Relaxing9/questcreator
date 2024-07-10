@@ -25,7 +25,8 @@ import de.erethon.dungeonsxl.api.event.group.GroupStartFloorEvent;
 public class TypePlayerDungeonsXLDungeonStart extends QuestObjectTypeEventGoalCustom<GroupStartFloorEvent> {
 
 	public TypePlayerDungeonsXLDungeonStart(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, TypePlayerDungeonsXLFloorStart.EVENT);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				TypePlayerDungeonsXLFloorStart.EVENT);
 	}
 
 	// ----- elements
@@ -37,14 +38,17 @@ public class TypePlayerDungeonsXLDungeonStart extends QuestObjectTypeEventGoalCu
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, GroupStartFloorEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, GroupStartFloorEvent event,
+			Player eventPlayer) {
 		if (event.getGroup().getGame().getFloorCount() != 0) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected floor count 0 but found " + event.getGroup().getGame().getFloorCount());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected floor count 0 but found " + event.getGroup().getGame().getFloorCount());
 			return false;
 		}
 		Dungeon dungeon = object.directParseOrNull("dungeon", call);
 		if (dungeon != null && !event.getGroup().getDungeon().getName().equalsIgnoreCase(dungeon.getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected dungeon " + dungeon.getName() + " but found " + event.getGroup().getDungeon().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected dungeon " + dungeon.getName() + " but found " + event.getGroup().getDungeon().getName());
 			return false;
 		}
 		return true;

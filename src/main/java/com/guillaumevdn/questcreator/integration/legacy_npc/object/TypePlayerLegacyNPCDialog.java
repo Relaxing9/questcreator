@@ -39,7 +39,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerLegacyNPCDialog extends QuestObjectTypeEventGoalCustom<PlayerInteractedNPCEvent> {
 
 	public TypePlayerLegacyNPCDialog(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, IntegrationInstanceLegacyNPCs.EVENT_INTERACT);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				IntegrationInstanceLegacyNPCs.EVENT_INTERACT);
 	}
 
 	// ----- elements
@@ -55,16 +56,23 @@ public class TypePlayerLegacyNPCDialog extends QuestObjectTypeEventGoalCustom<Pl
 	// ----- call
 	@Override
 	public ObjectProgression buildGoals(AbstractElementQuestObject object, AbstractQuest quest) {
-		ObjectProgression progression = new ObjectProgression(object.parseElementAsList("messages", String.class, quest).orEmptyList().size()); // not + 1 here because the last message is sent and then we goto next object
+		ObjectProgression progression = new ObjectProgression(object.parseElementAsList("messages", String.class, quest).orEmptyList().size()); // not + 1 here
+																																				// because the
+																																				// last message
+																																				// is sent and
+																																				// then we goto
+																																				// next object
 		progression.getDefault().setA(-1d); // start at index -1 so we can do ++index
 		return progression;
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractedNPCEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractedNPCEvent event,
+			Player eventPlayer) {
 		Integer npcId = object.directParseOrNull("npc", call);
 		if (npcId != null && event.getNPC().getId() != npcId) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npcId + " but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected npc " + npcId + " but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
 			return false;
 		}
 		return true;
@@ -73,7 +81,8 @@ public class TypePlayerLegacyNPCDialog extends QuestObjectTypeEventGoalCustom<Pl
 	public RWWeakHashMap<ObjectProgression, ActiveDialog> current = new RWWeakHashMap<>(5, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractedNPCEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerInteractedNPCEvent event, Player eventPlayer) {
 		// no more messages for some reason
 		List<String> messages = object.parseElementAsList("messages", String.class, call).orEmptyList();
 		if (progression.getDefault().getA() + 1d >= messages.size()) {
@@ -96,7 +105,8 @@ public class TypePlayerLegacyNPCDialog extends QuestObjectTypeEventGoalCustom<Pl
 		progression.alterDefault(1d);
 		String message = call.getQuest().parse(messages.get(progression.getDefault().getA().intValue()));
 		PlayerUtils.sendMessage(object.getMatchingActorsOnline(call.getQuest(), call.getBranch()), message);
-		// if we're done, remove from current dialog ! otherwise, if there's something like reset_goto or reset_distance, the dialog will reset even though we're done with this object
+		// if we're done, remove from current dialog ! otherwise, if there's something like reset_goto or reset_distance, the
+		// dialog will reset even though we're done with this object
 		if (progression.isComplete()) {
 			current.remove(progression);
 		}

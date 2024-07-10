@@ -32,7 +32,8 @@ import net.Indyuce.mmocore.experience.EXPSource;
 public class TypeServerMMOCoreLogicPlayerXP extends QuestObjectTypeTimerAction {
 
 	public TypeServerMMOCoreLogicPlayerXP(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -44,7 +45,8 @@ public class TypeServerMMOCoreLogicPlayerXP extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 			players.forEach(player -> {
 				PlayerData data = PlayerData.get(player);
@@ -52,13 +54,14 @@ public class TypeServerMMOCoreLogicPlayerXP extends QuestObjectTypeTimerAction {
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					double newValue = NumberUtils.calculateExpression(parsedFormula);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					try {
 						if (newValue != current) {
 							double delta = newValue - current;
 							if (delta < 0) {
 								if (-delta > current) {
-									delta = -current;  // avoid negative values
+									delta = -current; // avoid negative values
 								}
 							}
 							final double deltaF = delta;

@@ -25,14 +25,20 @@ import com.guillaumevdn.questcreator.lib.quest.element.ElementQuestStatusList;
  */
 public class ElementGUIQC extends ElementGUI {
 
-	private ElementQuestStatusList showStatus = add(new ElementQuestStatusList(this, "show_status", Need.optional(CollectionUtils.asList(QuestStatus.values())), TextEditorQC.descriptionGuiShowStatus));
+	private ElementQuestStatusList showStatus = add(new ElementQuestStatusList(this, "show_status", Need.optional(CollectionUtils.asList(QuestStatus.values())),
+			TextEditorQC.descriptionGuiShowStatus));
 	private ElementBoolean orderQuests = addBoolean("order_quests", Need.optional(true), TextEditorQC.descriptionGuiOrderQuests);
 	private ElementBoolean sortQuestsByStatus = addBoolean("sort_quests_by_status", Need.optional(true), TextEditorQC.descriptionGuiSortQuestsByStatus);
-	private ElementClickType overrideClickTypeInfo = addClickType("override_click_type_info", Need.optional(), TextEditorQC.descriptionGuiOverrideClickTypeInfo);
-	private ElementClickType overrideClickTypeStart = addClickType("override_click_type_start", Need.optional(), TextEditorQC.descriptionGuiOverrideClickTypeStart);
-	private ElementClickType overrideClickTypeStartCoop = addClickType("override_click_type_start_coop", Need.optional(), TextEditorQC.descriptionGuiOverrideClickTypeStartCoop);
-	private ElementClickType overrideClickTypeStop = addClickType("override_click_type_stop", Need.optional(), TextEditorQC.descriptionGuiOverrideClickTypeStop);
-	private ElementClickType overrideClickTypeLeave = addClickType("override_click_type_leave", Need.optional(), TextEditorQC.descriptionGuiOverrideClickTypeLeave);
+	private ElementClickType overrideClickTypeInfo = addClickType("override_click_type_info", Need.optional(),
+			TextEditorQC.descriptionGuiOverrideClickTypeInfo);
+	private ElementClickType overrideClickTypeStart = addClickType("override_click_type_start", Need.optional(),
+			TextEditorQC.descriptionGuiOverrideClickTypeStart);
+	private ElementClickType overrideClickTypeStartCoop = addClickType("override_click_type_start_coop", Need.optional(),
+			TextEditorQC.descriptionGuiOverrideClickTypeStartCoop);
+	private ElementClickType overrideClickTypeStop = addClickType("override_click_type_stop", Need.optional(),
+			TextEditorQC.descriptionGuiOverrideClickTypeStop);
+	private ElementClickType overrideClickTypeLeave = addClickType("override_click_type_leave", Need.optional(),
+			TextEditorQC.descriptionGuiOverrideClickTypeLeave);
 
 	private ElementGUIItemListQC contents = null;
 

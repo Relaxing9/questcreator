@@ -22,7 +22,8 @@ public class PlayerSmeltItemsEvent extends Event {
 	private InventoryState inventoryBefore, inventoryAfter;
 	private Map<Integer, ItemStack> cost, smelt;
 
-	public PlayerSmeltItemsEvent(UUID player, Furnace furnace, InventoryState inventoryBefore, InventoryState inventoryAfter, Map<Integer, ItemStack> cost, Map<Integer, ItemStack> smelt) {
+	public PlayerSmeltItemsEvent(UUID player, Furnace furnace, InventoryState inventoryBefore, InventoryState inventoryAfter, Map<Integer, ItemStack> cost,
+			Map<Integer, ItemStack> smelt) {
 		super(!Bukkit.isPrimaryThread());
 		this.player = player;
 		this.furnace = furnace;

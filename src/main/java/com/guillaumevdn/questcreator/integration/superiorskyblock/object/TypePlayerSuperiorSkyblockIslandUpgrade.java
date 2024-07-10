@@ -40,10 +40,12 @@ public class TypePlayerSuperiorSkyblockIslandUpgrade extends QuestObjectTypeEven
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, IslandUpgradeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, IslandUpgradeEvent event,
+			Player eventPlayer) {
 		Upgrade upgrade = object.directParseOrNull("upgrade", call);
 		if (upgrade != null && !event.getUpgradeName().equals(upgrade.getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected upgrade " + upgrade.getName() + " but found " + event.getUpgradeName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected upgrade " + upgrade.getName() + " but found " + event.getUpgradeName());
 			return false;
 		}
 		return true;

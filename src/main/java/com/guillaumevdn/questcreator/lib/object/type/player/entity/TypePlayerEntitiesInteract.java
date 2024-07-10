@@ -28,7 +28,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerEntitiesInteract extends AbstractTypePlayerEntities<PlayerInteractEntityEvent> {
 
 	public TypePlayerEntitiesInteract(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_INTERACT_ENTITY, "getRightClicked");
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_INTERACT_ENTITY, "getRightClicked");
 	}
 
 	// ----- elements
@@ -36,18 +37,21 @@ public class TypePlayerEntitiesInteract extends AbstractTypePlayerEntities<Playe
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
 		object.addBoolean("allow_same_entities", Need.optional(false), TextEditorQC.descriptionObjectTypePlayerEntitiesInteractAllowSameEntities);
-		object.addText("allow_same_entities_error_message", Need.optional(), TextEditorQC.descriptionObjectTypePlayerEntitiesInteractAllowSameEntitiesErrorMessage);
+		object.addText("allow_same_entities_error_message", Need.optional(),
+				TextEditorQC.descriptionObjectTypePlayerEntitiesInteractAllowSameEntitiesErrorMessage);
 	}
 
 	// ----- call
 	private WeakHashMap<ObjectProgression, Set<Entity>> sameEntities = new WeakHashMap<>(1);
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractEntityEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractEntityEvent event,
+			Player eventPlayer) {
 		if (!super.match(object, call, progression, event, eventPlayer)) {
 			return false;
 		}
-		if (!object.directParseOrElse("allow_same_entities", call, false) && !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getRightClicked())) {
+		if (!object.directParseOrElse("allow_same_entities", call, false)
+				&& !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getRightClicked())) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> entity already progressed");
 			object.directParseAndIfPresentDo("allow_same_entities_error_message", call, (Text text) -> text.send(eventPlayer));
 			return false;

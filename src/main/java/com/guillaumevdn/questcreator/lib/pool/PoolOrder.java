@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.lib.pool;
  */
 public enum PoolOrder {
 
-	IN_ORDER,
-	RANDOM;
+	IN_ORDER, RANDOM;
 
 }

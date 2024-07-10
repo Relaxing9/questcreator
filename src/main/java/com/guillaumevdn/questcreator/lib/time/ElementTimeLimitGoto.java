@@ -11,7 +11,7 @@ import com.guillaumevdn.questcreator.lib.goto_.ElementGoto;
  * @author GuillaumeVDN
  */
 public class ElementTimeLimitGoto extends ElementTimeLimit {
-	
+
 	private ElementGoto failGoto = add(new ElementGoto(this, "fail_goto", Need.optional(), TextEditorQC.descriptionModelTimeLimitFailGoto));
 
 	public ElementTimeLimitGoto(Element parent, String id, Need need, Text editorDescription) {

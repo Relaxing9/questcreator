@@ -71,7 +71,7 @@ public final class WorkerQC {
 	}
 
 	// ----- quests - shared
-	private final Object __VALUE = new Object();  // use a weak map with a dummy value to not worry about stopped quests
+	private final Object __VALUE = new Object(); // use a weak map with a dummy value to not worry about stopped quests
 	private final Set<AbstractQuest> NONE = Collections.unmodifiableSet(new HashSet<>());
 
 	private RWHashMap<Class, RWWeakHashMap<AbstractQuest, Object>> questsToProcessEvent = new RWHashMap<>(10, 1f);
@@ -146,13 +146,13 @@ public final class WorkerQC {
 		questsToProcessTimer.remove(quest);
 		questsToProcessEvent.iterateAndModify((eventClass, eventQuests, iter) -> {
 			if (eventQuests.remove(quest) != null && eventQuests.isEmpty()) {
-				iter.remove();  // entirely remove this event from the map since there are no others awaiting
+				iter.remove(); // entirely remove this event from the map since there are no others awaiting
 			}
 		});
 		questsToProcessEventByPlayer.iterateAndModify((eventClass, eventByPlayer, it1) -> {
 			eventByPlayer.iterateAndModify((player, eventQuests, it2) -> {
 				if (eventQuests.remove(quest) != null && eventQuests.isEmpty()) {
-					it2.remove();  // entirely remove this event from the map since there are no others awaiting
+					it2.remove(); // entirely remove this event from the map since there are no others awaiting
 				}
 			});
 			if (eventByPlayer.isEmpty()) {
@@ -174,12 +174,14 @@ public final class WorkerQC {
 			if (!questsToProcessTimer.containsKey(quest)) {
 				// checkpoint restore conditions
 				ElementCheckpoint checkpoint = quest.getCheckpoint() != null ? quest.getCheckpoint().getElement(quest) : null;
-				if (checkpoint != null && (checkpoint.getRestoreConditions().getConditions().size() != 0 || checkpoint.getIndividualRestoreConditions().getConditions().size() != 0)) {
+				if (checkpoint != null && (checkpoint.getRestoreConditions().getConditions().size() != 0
+						|| checkpoint.getIndividualRestoreConditions().getConditions().size() != 0)) {
 					questsToProcessTimer.put(quest, __VALUE);
 					timer.set(true);
 				} else {
 					// quest limit
-					if (regularQuest != null && regularQuest.getModel().getTimeLimit().readContains() && regularQuest.getModel().getTimeLimit().getDuration().parse(quest).orNull() != null) {
+					if (regularQuest != null && regularQuest.getModel().getTimeLimit().readContains()
+							&& regularQuest.getModel().getTimeLimit().getDuration().parse(quest).orNull() != null) {
 						questsToProcessTimer.put(quest, __VALUE);
 						timer.set(true);
 					}
@@ -212,7 +214,8 @@ public final class WorkerQC {
 			if (typeEvent != null) {
 				questsToProcessEvent.computeIfAbsent(typeEvent.getEvent().getEventClass(), __ -> new RWWeakHashMap<>(5, 1f)).put(quest, __VALUE);
 				quest.getOnlinePlayers().forEach(pl -> {
-					questsToProcessEventByPlayer.computeIfAbsent(typeEvent.getEvent().getEventClass(), __ -> new RWWeakHashMap<>(5, 1f)).computeIfAbsent(pl, __ -> new RWWeakHashMap<>(5, 1f)).put(quest, __VALUE);
+					questsToProcessEventByPlayer.computeIfAbsent(typeEvent.getEvent().getEventClass(), __ -> new RWWeakHashMap<>(5, 1f))
+							.computeIfAbsent(pl, __ -> new RWWeakHashMap<>(5, 1f)).put(quest, __VALUE);
 				});
 				logSpam(quest, null, null, () -> "Set to process : event " + typeEvent.getEvent().getEventClass().getSimpleName());
 			}
@@ -245,17 +248,17 @@ public final class WorkerQC {
 		}
 	}
 
-	/*public void executeAsync(ThrowableRunnable runnable) {
-		toExecuteAsync.add(runnable);
-	}
-
-	@Nullable
-	public ThrowableRunnable consumeExecuteAsync() {
-		return toExecuteAsync.consumeFirst();
-	}*/
+	/*
+	 * public void executeAsync(ThrowableRunnable runnable) { toExecuteAsync.add(runnable); }
+	 * 
+	 * @Nullable public ThrowableRunnable consumeExecuteAsync() { return toExecuteAsync.consumeFirst(); }
+	 */
 
 	// ----- valuesCache
-	private RWWeakHashMap<Player, RWHashMap<ElementActivator, Set<ElementModel>>> autoActivatorsCache = new RWWeakHashMap<>(1, 1f);  // shared, might cause problems at high player count ? (group rewards) so RW
+	private RWWeakHashMap<Player, RWHashMap<ElementActivator, Set<ElementModel>>> autoActivatorsCache = new RWWeakHashMap<>(1, 1f); // shared, might cause
+																																	// problems at high player
+																																	// count ? (group rewards)
+																																	// so RW
 	private RWWeakHashMap<Player, RWHashMap<ElementModel, Set<ElementGroup>>> modelsGroupsCache = new RWWeakHashMap<>(1, 1f);
 
 	private RWLowerCaseHashMap<PositionCache<Object>> playerIgnitedBlocks = new RWLowerCaseHashMap<>(5, 1f);
@@ -269,8 +272,16 @@ public final class WorkerQC {
 	}
 
 	public void cachePlayerModels(Player player) {
-		Map<ElementActivator, Set<ElementModel>> activatorsCache = autoActivatorsCache.compute(player, (__, cache) -> { if (cache != null) cache.clear(); return cache == null ? new RWHashMap<>(1, 1f) : cache; });
-		Map<ElementModel, Set<ElementGroup>> groupsCache = modelsGroupsCache.compute(player, (__, cache) -> { if (cache != null) cache.clear(); return cache == null ? new RWHashMap<>(1, 1f) : cache; });
+		Map<ElementActivator, Set<ElementModel>> activatorsCache = autoActivatorsCache.compute(player, (__, cache) -> {
+			if (cache != null)
+				cache.clear();
+			return cache == null ? new RWHashMap<>(1, 1f) : cache;
+		});
+		Map<ElementModel, Set<ElementGroup>> groupsCache = modelsGroupsCache.compute(player, (__, cache) -> {
+			if (cache != null)
+				cache.clear();
+			return cache == null ? new RWHashMap<>(1, 1f) : cache;
+		});
 		ConfigQC.groups.values().forEach(group -> {
 			if (group.getLoadErrors().isEmpty()) {
 				for (ElementModel model : group.getQuests().parseGeneric().orEmptyList()) {
@@ -311,8 +322,9 @@ public final class WorkerQC {
 	}
 
 	// ----- logs
-	private RWHashSet<Player> logSpam = new RWHashSet<>(5); {
-		Player guigui = Bukkit.getPlayer("GuillaumeVDN");  // set log spam if dev
+	private RWHashSet<Player> logSpam = new RWHashSet<>(5);
+	{
+		Player guigui = Bukkit.getPlayer("GuillaumeVDN"); // set log spam if dev
 		if (guigui != null) {
 			logSpam.add(guigui);
 		}
@@ -325,7 +337,8 @@ public final class WorkerQC {
 	}
 
 	public boolean toggleLogSpam(Player player) {
-		if (logSpam.add(player)) return true;
+		if (logSpam.add(player))
+			return true;
 		logSpam.remove(player);
 		return false;
 	}
@@ -354,7 +367,8 @@ public final class WorkerQC {
 	private void doLogSpam(AbstractQuest quest, Player player, Event event, ThrowableSupplier<String> messageBuilder) {
 		if (player != null && isLogSpam(player)) {
 			try {
-				QuestCreator.inst().getLogSpamLogger().debug("[" + player.getName() + (quest == null ? "" : "/" + quest.getModelId()) + "]" + (event == null ? "" : " " + event.getClass().getSimpleName() + " :") + " " + messageBuilder.get());
+				QuestCreator.inst().getLogSpamLogger().debug("[" + player.getName() + (quest == null ? "" : "/" + quest.getModelId()) + "]"
+						+ (event == null ? "" : " " + event.getClass().getSimpleName() + " :") + " " + messageBuilder.get());
 			} catch (Throwable exception) {
 				exception.printStackTrace();
 			}
@@ -389,7 +403,8 @@ public final class WorkerQC {
 		coops.add(coop);
 		// leader
 		coop.getGuiLeader().openFor(party.getLeader(), null);
-		TextQC.messageCoopCreateLeader.replace("{quest}", () -> model.getDisplayName().parse(party).orNull()).replace("{max}", () -> model.getMaxPlayers().parse(party).orElse(1)).send(party.getLeader());
+		TextQC.messageCoopCreateLeader.replace("{quest}", () -> model.getDisplayName().parse(party).orNull())
+				.replace("{max}", () -> model.getMaxPlayers().parse(party).orElse(1)).send(party.getLeader());
 		// coop players (GUI will be opened when adding)
 		party.getCoop().forEach(coopPlayer -> CoopUtils.attemptToJoinCoop(coop, coopPlayer, true));
 		// done
@@ -438,20 +453,15 @@ public final class WorkerQC {
 
 	public QueuedQuest getQueuedQuest(Player player) {
 		return questQueue.streamResult(s -> s
-				.map(entry -> entry.getValue().streamResult(s2 -> s2
-						.filter(quest -> quest.getParty().getAllPlayers().contains(player))
-						.findFirst().orElse(null)))
-				.filter(opt -> opt != null /* #1415 */)
-				.findFirst().orElse(null));
+				.map(entry -> entry.getValue()
+						.streamResult(s2 -> s2.filter(quest -> quest.getParty().getAllPlayers().contains(player)).findFirst().orElse(null)))
+				.filter(opt -> opt != null /* #1415 */).findFirst().orElse(null));
 	}
 
 	public QueuedQuest getQueuedQuest(Party party) {
-		return questQueue.streamResult(s -> s
-				.map(entry -> entry.getValue().streamResult(s2 -> s2
-						.filter(quest -> quest.getParty().equals(party))
-						.findFirst().orElse(null)))
-				.filter(opt -> opt != null /* #1415 */)
-				.findFirst().orElse(null));
+		return questQueue.streamResult(
+				s -> s.map(entry -> entry.getValue().streamResult(s2 -> s2.filter(quest -> quest.getParty().equals(party)).findFirst().orElse(null)))
+						.filter(opt -> opt != null /* #1415 */).findFirst().orElse(null));
 	}
 
 	public void queueQuest(QueuedQuest quest) {
@@ -471,7 +481,8 @@ public final class WorkerQC {
 		RWArrayList<QueuedQuest> list = getQuestQueue(quest.getModelId());
 		if (list != null) {
 			int index = list.indexOf(quest);
-			if (index != -1) list.remove(index);
+			if (index != -1)
+				list.remove(index);
 			if (list.isEmpty()) {
 				questQueue.remove(quest.getModelId());
 			}

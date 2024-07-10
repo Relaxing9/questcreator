@@ -16,7 +16,8 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 public class TypePlayerDisconnect extends QuestObjectTypeEventGoalCustom<PlayerQuitEvent> {
 
 	public TypePlayerDisconnect(String id) {
-		super(id, CommonMats.IRON_DOOR, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_QUIT);
+		super(id, CommonMats.IRON_DOOR, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_QUIT);
 	}
 
 }

@@ -16,7 +16,9 @@ public final class PartyUtils {
 
 	public static Party getPartyOrSolo(Player player) {
 		Party party = getParty(player);
-		//Bukkit.getLogger().info("getting player party - found " + (party == null ? "null, creating one empty" : "leader " + party.getLeader().getName() + ", coop " + party.getCoop().stream().map(Player::getName).collect(Collectors.toList())));
+		// Bukkit.getLogger().info("getting player party - found " + (party == null ? "null, creating one empty" : "leader " +
+		// party.getLeader().getName() + ", coop " +
+		// party.getCoop().stream().map(Player::getName).collect(Collectors.toList())));
 		return party != null ? party : new Party(player);
 	}
 
@@ -25,12 +27,11 @@ public final class PartyUtils {
 			if (ConfigQC.disableAutoParty) {
 				return null;
 			}
-			return managers.stream()
-					.map(m -> m.retrieve(player)).filter(p -> p != null)
-					.sorted((a, b) -> Boolean.compare(b.isLeader(player), a.isLeader(player)))
-					.findFirst().orElse(null);
+			return managers.stream().map(m -> m.retrieve(player)).filter(p -> p != null)
+					.sorted((a, b) -> Boolean.compare(b.isLeader(player), a.isLeader(player))).findFirst().orElse(null);
 		} catch (Throwable exception) {
-			QuestCreator.inst().getMainLogger().error("An error occured when fetching parties", exception);  // if error within one of the managers, don't block execution ; #1625
+			QuestCreator.inst().getMainLogger().error("An error occured when fetching parties", exception); // if error within one of the managers, don't block
+																											// execution ; #1625
 			return null;
 		}
 	}
@@ -49,8 +50,8 @@ public final class PartyUtils {
 
 	// ----- priority
 	public static enum Type {
-		PARTY,  // actual parties
-		GUILD  // guilds and such
+		PARTY, // actual parties
+		GUILD // guilds and such
 	}
 
 }

@@ -32,7 +32,8 @@ import com.guillaumevdn.questcreator.lib.quest.QuestEndType;
 public final class LogUtils {
 
 	public static void log(LogType type, Object... parameters) {
-		if (!QuestCreator.inst().getQuestsLogger().isLogConsole() && !QuestCreator.inst().getQuestsLogger().isLogFile() && !ConfigQC.individualPlayerLogger && !ConfigQC.individualQuestLogger) {
+		if (!QuestCreator.inst().getQuestsLogger().isLogConsole() && !QuestCreator.inst().getQuestsLogger().isLogFile() && !ConfigQC.individualPlayerLogger
+				&& !ConfigQC.individualQuestLogger) {
 			return;
 		}
 		Params params = Params.of(parameters);
@@ -49,7 +50,8 @@ public final class LogUtils {
 		OfflinePlayer p = params.getOrDefault(OfflinePlayer.class, null);
 		if (p == null) {
 			UUID playerUUID = params.getOrDefault(UUID.class, null);
-			if (playerUUID != null) p = Bukkit.getOfflinePlayer(playerUUID);
+			if (playerUUID != null)
+				p = Bukkit.getOfflinePlayer(playerUUID);
 		}
 		AbstractQuest quest = params.getOrDefault(AbstractQuest.class, null);
 		if (p == null && quest != null) {
@@ -61,7 +63,8 @@ public final class LogUtils {
 
 		// quest
 		if (quest != null) {
-			line += " | quest " + Bukkit.getOfflinePlayer(quest.getLeader()).getName() + "/" + quest.getModelId() + (quest instanceof FunctionalQuest ? " (functional)" : "");
+			line += " | quest " + Bukkit.getOfflinePlayer(quest.getLeader()).getName() + "/" + quest.getModelId()
+					+ (quest instanceof FunctionalQuest ? " (functional)" : "");
 			Branch branch = params.getOrDefault(Branch.class, null);
 			QuestEndType endType = params.getOrDefault(QuestEndType.class, null);
 			AbstractElementQuestObject object = params.getOrDefault(AbstractElementQuestObject.class, null);
@@ -105,7 +108,8 @@ public final class LogUtils {
 			}
 			if (quest != null && ConfigQC.logCoopInIndividualPlayerLogger) {
 				final String lineF = line; // fbfDebilus
-				quest.getOnlinePlayers().stream().filter(pl -> player == null || !player.equals(pl)).forEach(pl -> getPlayerLogger(pl.getUniqueId()).log(type.getLevel(), lineF, false, trace));
+				quest.getOnlinePlayers().stream().filter(pl -> player == null || !player.equals(pl))
+						.forEach(pl -> getPlayerLogger(pl.getUniqueId()).log(type.getLevel(), lineF, false, trace));
 			}
 		}
 
@@ -123,36 +127,46 @@ public final class LogUtils {
 		Logger logger = QuestCreator.inst().getLogger(id);
 		if (logger == null) {
 			QuestCreator.inst().registerLogger(logger = new Logger(QuestCreator.inst(), id, false, true) {
+
 				@Override
 				public boolean isLogConsole() {
 					return super.isLogConsole() || WorkerQC.inst().isLogSpam(Bukkit.getPlayer(player));
 				}
+
 				@Override
 				public File getFile() {
 					return new File(QuestCreator.inst().getDataFolder() + "/logs/players/" + id.substring("player_".length()) + ".log");
 				}
+
 				@Override
 				public File getArchiveFile(ZonedDateTime date) {
-					return new File(QuestCreator.inst().getDataFolder() + "/logs/archived/players/" + id.substring("player_".length()) + "-" + date.format(LOCALDATETIME_FORMAT) + ".log");
+					return new File(QuestCreator.inst().getDataFolder() + "/logs/archived/players/" + id.substring("player_".length()) + "-"
+							+ date.format(LOCALDATETIME_FORMAT) + ".log");
 				}
+
 			});
 		}
 		return logger;
 	}
 
 	private static Logger getQuestLogger(AbstractQuest quest) {
-		String id = (quest instanceof FunctionalQuest ? "functional_" : "") + "quest_" + quest.getModelId() + "_" + Bukkit.getOfflinePlayer(quest.getLeader()).getName() + "_" + quest.getUniqueId();
+		String id = (quest instanceof FunctionalQuest ? "functional_" : "") + "quest_" + quest.getModelId() + "_"
+				+ Bukkit.getOfflinePlayer(quest.getLeader()).getName() + "_" + quest.getUniqueId();
 		Logger logger = QuestCreator.inst().getLogger(id);
 		if (logger == null) {
 			QuestCreator.inst().registerLogger(logger = new Logger(QuestCreator.inst(), id, false, true) {
+
 				@Override
 				public File getFile() {
 					return new File(QuestCreator.inst().getDataFolder() + "/logs/quests/" + id.substring("quest_".length()) + ".log");
 				}
+
 				@Override
 				public File getArchiveFile(ZonedDateTime date) {
-					return new File(QuestCreator.inst().getDataFolder() + "/logs/archived/quests/" + id.substring("quest_".length()) + "-" + date.format(LOCALDATETIME_FORMAT) + ".log");
+					return new File(QuestCreator.inst().getDataFolder() + "/logs/archived/quests/" + id.substring("quest_".length()) + "-"
+							+ date.format(LOCALDATETIME_FORMAT) + ".log");
 				}
+
 			});
 		}
 		return logger;

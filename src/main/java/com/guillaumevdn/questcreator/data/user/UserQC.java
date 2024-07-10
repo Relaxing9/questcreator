@@ -50,9 +50,10 @@ public final class UserQC {
 	private final UUID playerUUID;
 
 	private RWLowerCaseHashMap<UUID> activeQuests;
-	private RWArrayList<UUID> lastProgressedQuests = new RWArrayList<>(5);  // index 0 is always the latest
-	private RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects = new RWLowerCaseHashMap<>(1, 1f);  // value is <end type, ended epoch> so we can retrieve the history
-	private RWLowerCaseHashMap<Integer> awaitingPoolRewards = new RWLowerCaseHashMap<>(1, 1f);  // value is the streak to be given
+	private RWArrayList<UUID> lastProgressedQuests = new RWArrayList<>(5); // index 0 is always the latest
+	private RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects = new RWLowerCaseHashMap<>(1, 1f); // value is <end type, ended epoch> so we can
+																												// retrieve the history
+	private RWLowerCaseHashMap<Integer> awaitingPoolRewards = new RWLowerCaseHashMap<>(1, 1f); // value is the streak to be given
 	private RWLowerCaseArrayList awaitingGroupRewards = new RWLowerCaseArrayList(1);
 	private QuestHistory questHistory = new QuestHistory();
 	private QuestPools questPools = new QuestPools();
@@ -71,7 +72,11 @@ public final class UserQC {
 		this.activeQuests = new RWLowerCaseHashMap<>(5, 1f);
 	}
 
-	public UserQC(UUID playerUUID, RWLowerCaseHashMap<UUID> activeQuests, RWArrayList<UUID> lastProgressedQuests, RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects, RWLowerCaseHashMap<Integer> awaitingPoolRewards, RWLowerCaseArrayList awaitingGroupRewards, QuestHistory questHistory, QuestPools questPools, RWLowerCaseHashMap<String> variables, RWLowerCaseHashMap<Integer> functionalQuestsCompletions, boolean journalToggle, boolean gpsToggle, boolean actionbarToggle, boolean bossbarToggle, boolean scoreboardToggle, boolean titleToggle) {
+	public UserQC(UUID playerUUID, RWLowerCaseHashMap<UUID> activeQuests, RWArrayList<UUID> lastProgressedQuests,
+			RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects, RWLowerCaseHashMap<Integer> awaitingPoolRewards,
+			RWLowerCaseArrayList awaitingGroupRewards, QuestHistory questHistory, QuestPools questPools, RWLowerCaseHashMap<String> variables,
+			RWLowerCaseHashMap<Integer> functionalQuestsCompletions, boolean journalToggle, boolean gpsToggle, boolean actionbarToggle, boolean bossbarToggle,
+			boolean scoreboardToggle, boolean titleToggle) {
 		this.playerUUID = playerUUID;
 		this.activeQuests = activeQuests;
 		this.lastProgressedQuests = lastProgressedQuests;
@@ -119,9 +124,11 @@ public final class UserQC {
 	}
 
 	// ----- quests sorting/selecting
-	private static final Comparator<Quest> displaySortQuestsComparator = Comparator.comparingInt((Quest q) -> q.getModel().getDisplayPriority().parse(q).orElse(Integer.MAX_VALUE));
+	private static final Comparator<Quest> displaySortQuestsComparator = Comparator
+			.comparingInt((Quest q) -> q.getModel().getDisplayPriority().parse(q).orElse(Integer.MAX_VALUE));
+
 	private static void displaySortQuests(List<Quest> quests) {
-		Map<Quest, Long> lastUpdates = new HashMap<>();  // sometimes it changes while the sorting is happening ; to prevent this, we save one number for all
+		Map<Quest, Long> lastUpdates = new HashMap<>(); // sometimes it changes while the sorting is happening ; to prevent this, we save one number for all
 		quests.forEach(q -> lastUpdates.put(q, q.getLastUpdate()));
 		quests.sort(displaySortQuestsComparator.thenComparingLong((Quest q) -> -lastUpdates.get(q)));
 	}
@@ -151,7 +158,8 @@ public final class UserQC {
 	}
 
 	public List<Quest> getCachedActiveQuests() {
-		return activeQuests.streamResultValues(str -> str.map(uuid -> BoardQuests.inst().getCachedValue(uuid)).filter(quest -> quest != null).collect(Collectors.toList()));
+		return activeQuests.streamResultValues(
+				str -> str.map(uuid -> BoardQuests.inst().getCachedValue(uuid)).filter(quest -> quest != null).collect(Collectors.toList()));
 	}
 
 	public Quest findCachedActiveQuest(Function<Stream<Quest>, Quest> function) {
@@ -171,38 +179,48 @@ public final class UserQC {
 	}
 
 	public Quest getDisplaySortedCachedActiveQuestNonSecret(Player player) {
-		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.hasActiveBranch(true, false))));
+		return findCachedActiveQuest(
+				str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.hasActiveBranch(true, false))));
 	}
 
 	public List<Quest> getDisplaySortedCachedActiveQuestsForScoreboard(Player player) {
-		return cachedActiveQuestsStreamResult(str -> collectDisplaySortedQuests(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.getModel().getProgressNotifyScoreboard().parse(quest).orElse(false) && quest.hasActiveBranch(true, false))));
+		return cachedActiveQuestsStreamResult(str -> collectDisplaySortedQuests(str.filter(quest -> quest.isWorldAllowed(player.getWorld())
+				&& quest.getModel().getProgressNotifyScoreboard().parse(quest).orElse(false) && quest.hasActiveBranch(true, false))));
 	}
 
 	public Quest getDisplaySortedCachedActiveQuestForScoreboard(Player player) {
-		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.getModel().getProgressNotifyScoreboard().parse(quest).orElse(false) && quest.hasActiveBranch(true, false))));
+		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld())
+				&& quest.getModel().getProgressNotifyScoreboard().parse(quest).orElse(false) && quest.hasActiveBranch(true, false))));
 	}
 
 	public Quest getDisplaySortedCachedActiveQuestForActionbar(Player player) {
-		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.getModel().getProgressNotify().getActionbar().parse(quest).orNull() != null && quest.hasActiveBranch(true, false))));
+		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld())
+				&& quest.getModel().getProgressNotify().getActionbar().parse(quest).orNull() != null && quest.hasActiveBranch(true, false))));
 	}
 
 	public Quest getDisplaySortedCachedActiveQuestForBossbar(Player player) {
-		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.getModel().getProgressNotify().getBossbar().parse(quest).orNull() != null && quest.hasActiveBranch(true, false))));
+		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld())
+				&& quest.getModel().getProgressNotify().getBossbar().parse(quest).orNull() != null && quest.hasActiveBranch(true, false))));
 	}
 
 	public Quest getDisplaySortedCachedActiveQuestForTitle(Player player) {
-		return findCachedActiveQuest(str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && (quest.getModel().getProgressNotify().getTitle().parse(quest).orNull() != null || quest.getModel().getProgressNotify().getTitleSubtitle().parse(quest).orNull() != null) && quest.hasActiveBranch(true, false))));
+		return findCachedActiveQuest(
+				str -> collectDisplaySortedQuest(str.filter(quest -> quest.isWorldAllowed(player.getWorld())
+						&& (quest.getModel().getProgressNotify().getTitle().parse(quest).orNull() != null
+								|| quest.getModel().getProgressNotify().getTitleSubtitle().parse(quest).orNull() != null)
+						&& quest.hasActiveBranch(true, false))));
 	}
 
 	public List<Quest> getDisplaySortedCachedActiveQuestsForGPS(Player player) {
-		return cachedActiveQuestsStreamResult(str -> collectDisplaySortedQuests(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.hasActiveBranch(false, true))));
+		return cachedActiveQuestsStreamResult(
+				str -> collectDisplaySortedQuests(str.filter(quest -> quest.isWorldAllowed(player.getWorld()) && quest.hasActiveBranch(false, true))));
 	}
 
 	public QuestStatus getQuestStatus(ElementModel model, Player player, Replacer replacer) {
 		// active
 		UUID active = getActiveQuest(model.getId());
 		if (active != null) {
-			if (BoardQuests.inst().getCachedValue(active) == null) {  // seems to happen when a quest is discarded by bungee handler ?  #1248
+			if (BoardQuests.inst().getCachedValue(active) == null) { // seems to happen when a quest is discarded by bungee handler ? #1248
 				return QuestStatus.UNAVAILABLE;
 			}
 			return QuestStatus.PROGRESS;
@@ -234,7 +252,8 @@ public final class UserQC {
 		// quest pool
 		if (questPools.getTokens(model, player) == 0) {
 			for (ElementPool pool : ConfigQC.pools.values()) {
-				if (pool.containsQuest(model.getId(), replacer) && getQuestPools().getActualTokens(model.getId()) == 0 && getCachedActiveQuest(model.getId()) == null) {
+				if (pool.containsQuest(model.getId(), replacer) && getQuestPools().getActualTokens(model.getId()) == 0
+						&& getCachedActiveQuest(model.getId()) == null) {
 					Long poolEnd = getPoolCooldownEnd(pool, replacer);
 					if (poolEnd != null) {
 						return poolEnd;
@@ -428,7 +447,7 @@ public final class UserQC {
 
 	public void setLastProgressedQuest(UUID questUUID) {
 		if (!lastProgressedQuests.isEmpty() && lastProgressedQuests.get(0).equals(questUUID)) {
-			return;  // already the last progressed quest ; useless to save for this #2184
+			return; // already the last progressed quest ; useless to save for this #2184
 		}
 		lastProgressedQuests.remove(questUUID);
 		lastProgressedQuests.add(0, questUUID);
@@ -499,7 +518,9 @@ public final class UserQC {
 		BoardUsersQC.inst().fetchValue(key.getUniqueId(), consumer, null, false, true);
 	}
 
-	public static final RWHashMap<UUID, RWArrayList<Consumer<Runnable>>> offlineActionsQueue = new RWHashMap<>(5, 1f);  // this avoids data being overwritten by multiples commands ran simultaneously on the same player
+	public static final RWHashMap<UUID, RWArrayList<Consumer<Runnable>>> offlineActionsQueue = new RWHashMap<>(5, 1f); // this avoids data being overwritten by
+																														// multiples commands ran simultaneously
+																														// on the same player
 
 	public static void process(UUID key, Consumer<UserQC> processor) {
 		// already loaded if online
@@ -545,7 +566,7 @@ public final class UserQC {
 							if (Bukkit.getPlayer(key) == null) {
 								BoardUsersQC.inst().disposeCacheElements(BukkitThread.ASYNC, CollectionUtils.asSet(key), () -> {
 									whenDone.run();
-								});  // this will dispose quests as well
+								}); // this will dispose quests as well
 							} else {
 								whenDone.run();
 							}

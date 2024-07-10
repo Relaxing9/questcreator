@@ -50,16 +50,17 @@ public final class BranchUtilsProgress {
 	private static final RWWeakHashMap<ObjectProgression, Integer> positionStayRemainingDelay = new RWWeakHashMap<>(5, 1f);
 
 	public static Pair<QuestCallResultBranch, Goto> progressAttempt(QuestCallBranchProgress call) {
-		/*// we don't have the lock somehow ; invalid call
-		if (!call.getQuest().progressLock.isHeldByCurrentThread()) {
-			throw new IllegalStateException("current thread doesn't hold the progress lock");
-		}*/
+		/*
+		 * // we don't have the lock somehow ; invalid call if (!call.getQuest().progressLock.isHeldByCurrentThread()) { throw
+		 * new IllegalStateException("current thread doesn't hold the progress lock"); }
+		 */
 
 		// quest is not active
 		if (!call.getQuest().getState().isRunning() || call.getQuest().isStopping()) {
 			return Pair.of(QuestCallResultBranch.NONE, null);
 		}
-		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">> Progressing " + call.getBranch().getBranchId() + "/" + call.getBranch().getObjectId());
+		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+				() -> ">> Progressing " + call.getBranch().getBranchId() + "/" + call.getBranch().getObjectId());
 
 		// must wait
 		AbstractElementQuestObject mainObject = call.getBranch().getObject(call.getQuest());
@@ -73,7 +74,8 @@ public final class BranchUtilsProgress {
 			// still have to wait
 			call.getBranch().setWaitTicks(call.getBranch().getWaitTicks() - call.getElapsedTicks().intValue());
 			if (call.getBranch().getWaitTicks() > 0) {
-				WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">> Must wait, remaining " + call.getBranch().getWaitTicks());
+				WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+						() -> ">> Must wait, remaining " + call.getBranch().getWaitTicks());
 				return Pair.of(QuestCallResultBranch.INVALID_WAITING_TIME, null);
 			}
 			// waiting time is over so notify start
@@ -96,8 +98,10 @@ public final class BranchUtilsProgress {
 					return Pair.of(QuestCallResultBranch.TIME_LIMIT_REACHED, mainObject.getTimeLimit().getFailGoto().parse(call).orNull());
 				}
 				// notify of time limit
-				else if (call.getBranch().getTimeLimitTicks() % 20 == 0 && ConfigQC.timeLimitReminderSeconds.contains(call.getBranch().getTimeLimitTicks() / 20) && regularMainObject != null) {
-					regularMainObject.getTimeLimit().getReminder().sendAll(regularMainObject.getMatchingActorsOnline(call.getQuest(), call.getBranch()), Replacer.of("{time}", () -> StringUtils.formatDurationTicks(call.getBranch().getTimeLimitTicks())));
+				else if (call.getBranch().getTimeLimitTicks() % 20 == 0 && ConfigQC.timeLimitReminderSeconds.contains(call.getBranch().getTimeLimitTicks() / 20)
+						&& regularMainObject != null) {
+					regularMainObject.getTimeLimit().getReminder().sendAll(regularMainObject.getMatchingActorsOnline(call.getQuest(), call.getBranch()),
+							Replacer.of("{time}", () -> StringUtils.formatDurationTicks(call.getBranch().getTimeLimitTicks())));
 				}
 			}
 		}
@@ -111,11 +115,13 @@ public final class BranchUtilsProgress {
 			objects.addAll(delegate.parseDelegates(regularMainObject, call));
 			objectsExecuteInOrder = delegate.parseOrderedDelegates(regularMainObject, call).orElse(false);
 			objectsRequired = delegate.parseRequiredDelegates(regularMainObject, call).orElse(objects.size());
-			if (objectsRequired > objects.size()) objectsRequired = objects.size();
+			if (objectsRequired > objects.size())
+				objectsRequired = objects.size();
 		} else {
 			objects.add(mainObject);
 		}
-		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">> Found objects " + objects.stream().map(AbstractElementQuestObject::getId).collect(Collectors.toList()));
+		WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+				() -> ">> Found objects " + objects.stream().map(AbstractElementQuestObject::getId).collect(Collectors.toList()));
 
 		// check objects
 		List<AbstractElementQuestObject> completed = new ArrayList<>();
@@ -126,8 +132,10 @@ public final class BranchUtilsProgress {
 			ElementQuestObject regularObjectElement = ObjectUtils.castOrNull(objectElement, ElementQuestObject.class);
 			ObjectProgression progression = call.getBranch().getObjectProgression().get(objectElement.getId());
 
-			// already completed, just mark it as such (to avoid re-sending complete notify and such, but to still count it in DIVERGE_OBJECTS and such)
-			// at this point, we're sure that if it's complete, it's not due to some kind of thread error (because of the quest progress lock), so we can safely do this again
+			// already completed, just mark it as such (to avoid re-sending complete notify and such, but to still count it in
+			// DIVERGE_OBJECTS and such)
+			// at this point, we're sure that if it's complete, it's not due to some kind of thread error (because of the quest
+			// progress lock), so we can safely do this again
 			if (progression.isComplete()) {
 				completed.add(objectElement);
 				continue;
@@ -139,14 +147,19 @@ public final class BranchUtilsProgress {
 			}
 
 			// progress
-			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>> Object " + objectElement.getId() + ", progression " + progression.serializeParts());
+			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+					() -> ">>> Object " + objectElement.getId() + ", progression " + progression.serializeParts());
 			Pair<QuestCallResultObject, Goto> objectResult = objectElement.getType().call(objectElement, call);
-			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>> result " + objectResult + ", custom goto is " + objectResult.getB());
+			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+					() -> ">>> result " + objectResult + ", custom goto is " + objectResult.getB());
 
-			// find out wether we should do all visual updates (scoreboard, progress notify, progress paticles, ...) if we're in an async timer call
-			// exception : if we have dynamic progression and dynamically progressed this quest, then force update (usually dynamic progression will be on "NONE" objects so in async timers)
+			// find out wether we should do all visual updates (scoreboard, progress notify, progress paticles, ...) if we're in an
+			// async timer call
+			// exception : if we have dynamic progression and dynamically progressed this quest, then force update (usually dynamic
+			// progression will be on "NONE" objects so in async timers)
 			boolean shouldUpdateVisualsAndMisc = true;
-			if (objectResult.getA().equals(QuestCallResultObject.PROGRESSED_DYNAMIC) || objectResult.getA().equals(QuestCallResultObject.PROGRESSED_DYNAMIC_CANCELLED_EVENT)) {
+			if (objectResult.getA().equals(QuestCallResultObject.PROGRESSED_DYNAMIC)
+					|| objectResult.getA().equals(QuestCallResultObject.PROGRESSED_DYNAMIC_CANCELLED_EVENT)) {
 				QuestUtilsProgress.shouldNotUpdateVisualsNow.remove(call.getQuest());
 			} else if (call.getType().equals(QuestCallType.PROGRESS_TIMER) && !Bukkit.isPrimaryThread()) {
 				if (System.currentTimeMillis() - lastAsyncUpdates.computeIfAbsent(progression, __ -> 0L) <= 990L) {
@@ -163,7 +176,8 @@ public final class BranchUtilsProgress {
 				justCompleted.add(objectElement);
 				call.getBranch().setLastObjectProgression(System.currentTimeMillis());
 				if (objectElement.getAddToHistory().directParseOrElse(call, true)) {
-					call.getQuest().getPath().getFollowedPath().add(new QuestPathObject(call.getBranch().getBranchId(), objectElement.getId(), regularObjectElement == null ? null : objectElement.getType().getCompletionExtra(regularObjectElement, call)));
+					call.getQuest().getPath().getFollowedPath().add(new QuestPathObject(call.getBranch().getBranchId(), objectElement.getId(),
+							regularObjectElement == null ? null : objectElement.getType().getCompletionExtra(regularObjectElement, call)));
 				}
 				call.getQuest().getPath().setLastObject(call.getBranch().getBranchId(), objectElement.getId());
 				call.getQuest().setLastUpdate(System.currentTimeMillis());
@@ -176,7 +190,8 @@ public final class BranchUtilsProgress {
 						ParticleScript completeScript = regularObjectElement.getCompleteNotifyParticleScript().parse(call).orNull();
 						Position completeScriptPosition = completeScript == null ? null : regularObjectElement.directParseOrNull("position", call);
 						if (completeScriptPosition != null && completeScriptPosition.canFindRandom()) {
-							ParticlesUpdateTask.startOther(completeScript, regularObjectElement.getMatchingActorsOnline(call.getQuest(), call.getBranch()), () -> completeScriptPosition.findRandom(), false);
+							ParticlesUpdateTask.startOther(completeScript, regularObjectElement.getMatchingActorsOnline(call.getQuest(), call.getBranch()),
+									() -> completeScriptPosition.findRandom(), false);
 						}
 					}
 				}
@@ -188,8 +203,9 @@ public final class BranchUtilsProgress {
 				call.getQuest().getPath().setLastObject(call.getBranch().getBranchId(), objectElement.getId());
 				call.getQuest().setLastUpdate(System.currentTimeMillis());
 				lastObjectProgress.put(progression, System.currentTimeMillis());
-				// progress notify	
-				//if (shouldUpdateVisualsAndMisc && regularObjectElement != null && ((Quest) call.getQuest()).hasActiveBranch(true, false) /* don't send if we have nothing to say */) {
+				// progress notify
+				// if (shouldUpdateVisualsAndMisc && regularObjectElement != null && ((Quest) call.getQuest()).hasActiveBranch(true,
+				// false) /* don't send if we have nothing to say */) {
 				if (shouldUpdateVisualsAndMisc && regularObjectElement != null && regularObjectElement.getProgressNotify().readContains()) {
 					regularObjectElement.getProgressNotify().sendAll((Quest) call.getQuest(), call.getBranch(), regularObjectElement, call.getQuest());
 				}
@@ -199,7 +215,8 @@ public final class BranchUtilsProgress {
 					if (objectResult.getB() != null) {
 						return Pair.of(QuestCallResultBranch.COMPLETED, objectResult.getB());
 					} else {
-						WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>> Objects must progress in order and this one isn't over");
+						WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+								() -> ">>> Objects must progress in order and this one isn't over");
 						break;
 					}
 				}
@@ -215,15 +232,20 @@ public final class BranchUtilsProgress {
 					ElementPositionStay positionStay = objectElement.getElementAs("position_stay");
 					if (positionStay != null && positionStay.readContains()) {
 						// no match position, or invalid call type (-> check the position here)
-						if (objectResult.getA().equals(QuestCallResultObject.NO_MATCH_POSITION) || (objectResult.getA().equals(QuestCallResultObject.INVALID_CALL_NOT_EVENT) && !objectElement.getType().asEvent().positionMatch(regularMainObject, call))) {
+						if (objectResult.getA().equals(QuestCallResultObject.NO_MATCH_POSITION)
+								|| (objectResult.getA().equals(QuestCallResultObject.INVALID_CALL_NOT_EVENT)
+										&& !objectElement.getType().asEvent().positionMatch(regularMainObject, call))) {
 							// delay
 							Long warningDelay = positionStay.getWarningDelay().parse(call).orNull();
 							if (warningDelay != null) {
-								int remainingTicks = positionStayRemainingDelay.compute(progression, (__, curr) -> curr == null ? (int) (warningDelay / 50L) : curr - call.getElapsedTicks().intValue());
+								int remainingTicks = positionStayRemainingDelay.compute(progression,
+										(__, curr) -> curr == null ? (int) (warningDelay / 50L) : curr - call.getElapsedTicks().intValue());
 								if (remainingTicks > 0) {
 									// still time ; maybe send notify
-									if (regularObjectElement != null && call.getTimerTicks() % 20L == 0L && ConfigQC.timeLimitReminderSeconds.contains((int) Math.floor(((double) remainingTicks) / 20d))) {
-										positionStay.getWarningNotify().sendAll((Quest) call.getQuest(), call.getBranch(), regularObjectElement, call.getQuest().cloneReplacer().with("{time}", () -> StringUtils.formatDurationTicks(remainingTicks, false)));
+									if (regularObjectElement != null && call.getTimerTicks() % 20L == 0L
+											&& ConfigQC.timeLimitReminderSeconds.contains((int) Math.floor(((double) remainingTicks) / 20d))) {
+										positionStay.getWarningNotify().sendAll((Quest) call.getQuest(), call.getBranch(), regularObjectElement,
+												call.getQuest().cloneReplacer().with("{time}", () -> StringUtils.formatDurationTicks(remainingTicks, false)));
 									}
 								}
 								// le délai accordé est écoulé ! veuillez rembourser les intérêts !
@@ -249,9 +271,11 @@ public final class BranchUtilsProgress {
 					}
 				}
 				// send update notify
-				if (shouldUpdateVisualsAndMisc && regularObjectElement != null && (!regularObjectElement.getUpdateNotify().isNotifyEmpty() || !regularObjectElement.getUpdateNotifyParticleScript().readContains())) {
+				if (shouldUpdateVisualsAndMisc && regularObjectElement != null
+						&& (!regularObjectElement.getUpdateNotify().isNotifyEmpty() || !regularObjectElement.getUpdateNotifyParticleScript().readContains())) {
 					long repeat = regularObjectElement.getUpdateNotifyDelay().parse(call).orElse(30000L);
-					if (System.currentTimeMillis() - lastObjectProgress.computeIfAbsent(progression, __ -> System.currentTimeMillis() /* not progressed yet ; don't send update now */) >= repeat) {
+					if (System.currentTimeMillis() - lastObjectProgress.computeIfAbsent(progression,
+							__ -> System.currentTimeMillis() /* not progressed yet ; don't send update now */) >= repeat) {
 						lastObjectProgress.put(progression, System.currentTimeMillis());
 						// notify
 						regularObjectElement.getUpdateNotify().sendAll((Quest) call.getQuest(), call.getBranch(), regularObjectElement, call.getQuest());
@@ -259,10 +283,12 @@ public final class BranchUtilsProgress {
 						ParticleScript notifyScript = regularObjectElement.getUpdateNotifyParticleScript().parse(call).orNull();
 						if (notifyScript != null) {
 							Position notifyScriptPosition = regularObjectElement.directParseOrNull("update_notify_particle_script_position", call);
-							if (notifyScriptPosition == null || !notifyScriptPosition.canFindRandom()) notifyScriptPosition = regularObjectElement.directParseOrNull("position", call);
+							if (notifyScriptPosition == null || !notifyScriptPosition.canFindRandom())
+								notifyScriptPosition = regularObjectElement.directParseOrNull("position", call);
 							if (notifyScriptPosition != null && notifyScriptPosition.canFindRandom()) {
-								final Position p = notifyScriptPosition;  // pepega
-								ParticlesUpdateTask.startOther(notifyScript, regularObjectElement.getMatchingActorsOnline(call.getQuest(), call.getBranch()), () -> p.findRandom(), false);
+								final Position p = notifyScriptPosition; // pepega
+								ParticlesUpdateTask.startOther(notifyScript, regularObjectElement.getMatchingActorsOnline(call.getQuest(), call.getBranch()),
+										() -> p.findRandom(), false);
 							}
 						}
 					}
@@ -272,16 +298,19 @@ public final class BranchUtilsProgress {
 				if (shouldUpdateVisualsAndMisc) {
 					// chat
 					TypeDivergeChat divergeChat = ObjectUtils.castOrNull(objectElement.getType(), TypeDivergeChat.class);
-					if (divergeChat != null && System.currentTimeMillis() - divergeChat.getLastSendChoice(call.getQuest()) >= objectElement.directParseOrElse("repeat_delay", call, 30000L)) {
+					if (divergeChat != null && System.currentTimeMillis() - divergeChat.getLastSendChoice(call.getQuest()) >= objectElement
+							.directParseOrElse("repeat_delay", call, 30000L)) {
 						if (regularObjectElement != null) {
 							regularObjectElement.getStartNotify().sendAll(call.getQuest(), call.getBranch(), regularObjectElement, call.getQuest());
-							divergeChat.sendChoices(call.getQuest(), call.getBranch(), regularObjectElement, call.getBranch().getObjectProgression(regularObjectElement.getId()));
+							divergeChat.sendChoices(call.getQuest(), call.getBranch(), regularObjectElement,
+									call.getBranch().getObjectProgression(regularObjectElement.getId()));
 						}
 					}
 					// gui
 					if (regularQuest != null) {
 						TypeDivergeGUI divergeGUI = ObjectUtils.castOrNull(objectElement.getType(), TypeDivergeGUI.class);
-						if (divergeGUI != null && System.currentTimeMillis() - divergeGUI.getLastOpenedGUI(regularQuest) >= objectElement.directParseOrElse("reopen_delay", call, 30000L)) {
+						if (divergeGUI != null && System.currentTimeMillis() - divergeGUI.getLastOpenedGUI(regularQuest) >= objectElement
+								.directParseOrElse("reopen_delay", call, 30000L)) {
 							if (regularObjectElement != null) {
 								regularObjectElement.getStartNotify().sendAll(regularQuest, call.getBranch(), regularObjectElement, call.getQuest());
 								divergeGUI.openChoiceSelector(regularQuest, call.getBranch(), regularObjectElement);
@@ -315,12 +344,15 @@ public final class BranchUtilsProgress {
 					Goto goto_ = divergence == null ? null : divergence.getGoto().parse(call).orNull();
 					if (goto_ != null) {
 						if (!divergence.getConditions().match(call.getQuest(), call, false).isValid()) {
-							WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">> Diverge objects, completed object " + completedObject.getId() + " but conditions don't match");
+							WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+									() -> ">> Diverge objects, completed object " + completedObject.getId() + " but conditions don't match");
 						} else {
 							divergence.getConditions().takeIfNeededAndSupported(call.getQuest(), call);
-							WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">> Diverge objects, completed object " + completedObject.getId() + ", applying goto " + goto_);
+							WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+									() -> ">> Diverge objects, completed object " + completedObject.getId() + ", applying goto " + goto_);
 							if (completedObject.getAddToHistory().directParseOrElse(call, true)) {
-								call.getQuest().getPath().getFollowedPath().add(new QuestPathObject(call.getBranch().getBranchId(), completedObject.getId(), divergence.getId()));
+								call.getQuest().getPath().getFollowedPath()
+										.add(new QuestPathObject(call.getBranch().getBranchId(), completedObject.getId(), divergence.getId()));
 							}
 							return Pair.of(QuestCallResultBranch.COMPLETED, goto_);
 						}

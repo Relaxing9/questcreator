@@ -21,7 +21,8 @@ public final class JournalUtils {
 	public static boolean isJournal(ItemStack item) {
 		try {
 			return new NBTItem(item).hasKey(JournalBuilder.NBT_TAG_JOURNAL);
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) {
+		}
 		return false;
 	}
 
@@ -43,7 +44,8 @@ public final class JournalUtils {
 				}
 				// copy or drop item on slot if not a quest journal
 				ItemStack item = player.getInventory().getItem(ConfigQC.hotbarJournalSlot);
-				if (!JournalBuilder.ITEM_TYPE.match(item)) {  // only checking type ; it's very unlikely that they will have another book in that precise slot on a journal-enabled server (if that ever happens, then I'm a lazy b*tch)
+				if (!JournalBuilder.ITEM_TYPE.match(item)) { // only checking type ; it's very unlikely that they will have another book in that precise slot on
+																// a journal-enabled server (if that ever happens, then I'm a lazy b*tch)
 					int first = player.getInventory().firstEmpty();
 					if (first == -1) {
 						player.getWorld().dropItem(player.getEyeLocation(), item);

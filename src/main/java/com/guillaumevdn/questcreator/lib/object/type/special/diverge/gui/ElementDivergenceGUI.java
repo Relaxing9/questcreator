@@ -26,7 +26,8 @@ public class ElementDivergenceGUI extends ContainerElement {
 	private ElementInteger slot = addInteger("slot", Need.required(), 0, 54, TextEditorQC.descriptionDivergenceGUISlot);
 	private ElementItem item = addItem("item", Need.required(), ElementItemMode.BUILDABLE, TextEditorQC.descriptionDivergenceGUIItem);
 	private ElementItem redoItem = addItem("redo_item", Need.optional(), ElementItemMode.BUILDABLE, TextEditorQC.descriptionDivergenceGUIRedoItem);
-	private ElementItem unavailableItem = addItem("unavailable_item", Need.optional(), ElementItemMode.BUILDABLE, TextEditorQC.descriptionDivergenceGUIUnavailableItem);
+	private ElementItem unavailableItem = addItem("unavailable_item", Need.optional(), ElementItemMode.BUILDABLE,
+			TextEditorQC.descriptionDivergenceGUIUnavailableItem);
 	private ElementInteger maxCompletions = addInteger("max_completions", Need.optional(), 0, TextEditorQC.descriptionDivergenceGUIMaxCompletions);
 	private ElementConditions conditions = add(new ElementConditions(this, "conditions", Need.optional(), TextEditorQC.descriptionDivergenceGUIConditions));
 	private ElementGoto goto_ = add(new ElementGoto(this, "goto", Need.required(), TextEditorQC.descriptionDivergenceGUIGoto));

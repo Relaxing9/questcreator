@@ -35,7 +35,8 @@ public class NavigatingLegacyNPC {
 	private List<Player> players;
 	private List<NPC> npcs;
 
-	public NavigatingLegacyNPC(int npcId, ElementNPC config, Location target, Double waitForPlayerRadius, ElementNotify waitForPlayersNotify, Long waitForPlayersNotifyDelay) {
+	public NavigatingLegacyNPC(int npcId, ElementNPC config, Location target, Double waitForPlayerRadius, ElementNotify waitForPlayersNotify,
+			Long waitForPlayersNotifyDelay) {
 		this.npcId = npcId;
 		this.config = config;
 		this.target = target;
@@ -62,7 +63,7 @@ public class NavigatingLegacyNPC {
 		return waitForPlayerRadius == null || waitForPlayerRadius <= 0d || players.stream().allMatch(player -> {
 			NPC npc = getNPC(player);
 			if (npc == null) {
-				return true;  // no NPC even though we tried to force spawn it ; consider as good, to finish navigation and teleport NPC at the end
+				return true; // no NPC even though we tried to force spawn it ; consider as good, to finish navigation and teleport NPC at the end
 			}
 			return player.getWorld().equals(npc.getLocation().getWorld()) && player.getLocation().distance(npc.getLocation()) <= waitForPlayerRadius;
 		});
@@ -85,16 +86,19 @@ public class NavigatingLegacyNPC {
 		if (!hasRunningNavigator()) {
 			NPC replacerNPC = getNPC(replacer.getReplacerData().getPlayer());
 			Location start = (replacerNPC != null ? replacerNPC.getLocation() : replacer.getReplacerData().getLocationOrPlayer());
-			currentNavigator = new Navigator(start.getWorld(), new Point(target.getBlockX(), target.getBlockY() - 1, target.getBlockZ()), PointTolerance.COORDS, MovementFinder.ofProperties(1, -3, false, false), result -> {
-				navResult = result;
-			}) {
+			currentNavigator = new Navigator(start.getWorld(), new Point(target.getBlockX(), target.getBlockY() - 1, target.getBlockZ()), PointTolerance.COORDS,
+					MovementFinder.ofProperties(1, -3, false, false), result -> {
+						navResult = result;
+					}) {
+
 				@Override
 				public List<NPC> getNpcs() {
 					return npcs;
 				}
+
 			};
 			currentNavigator.start();
-			lastWaitNotify = 0L;  // reset notify delay so we can send it again instantly on fail
+			lastWaitNotify = 0L; // reset notify delay so we can send it again instantly on fail
 		}
 	}
 
@@ -121,10 +125,10 @@ public class NavigatingLegacyNPC {
 				});
 				updateNpcDataLocation(target);
 				return true;
-			}
-			else if (!currentNavigator.isActive()) {
+			} else if (!currentNavigator.isActive()) {
 				updateNpcDataLocation(target);
-				return navResult.equals(NavigatorResult.SUCCESS);  // if it was cancelled (because of players aren't nearby  for instance), don't finish ; we'll need to restart at some point
+				return navResult.equals(NavigatorResult.SUCCESS); // if it was cancelled (because of players aren't nearby for instance), don't finish ; we'll
+																	// need to restart at some point
 			}
 			// just walking ; maybe stop if players aren't nearby anymore
 			if (!playersAreGood(players)) {
@@ -145,7 +149,8 @@ public class NavigatingLegacyNPC {
 			startNavigator(players, replacer);
 		}
 		// can't start because players aren't good ; maybe notify again if there's a delay
-		else if (waitForPlayersNotify != null && waitForPlayersNotifyDelay != null && System.currentTimeMillis() - lastWaitNotify >= waitForPlayersNotifyDelay) {
+		else if (waitForPlayersNotify != null && waitForPlayersNotifyDelay != null
+				&& System.currentTimeMillis() - lastWaitNotify >= waitForPlayersNotifyDelay) {
 			waitForPlayersNotify.sendAll(players, replacer);
 			lastWaitNotify = System.currentTimeMillis();
 		}
@@ -158,7 +163,8 @@ public class NavigatingLegacyNPC {
 			UserNPCs user = UserNPCs.get(player);
 			if (user != null) {
 				UserNPC userNpc = user.getNPC(this.npcId);
-				userNpc.saveNonDefault(this.config, Replacer.justPlayer(player), null, null, null, null, location, null, null, null, null, null, null, null, null);
+				userNpc.saveNonDefault(this.config, Replacer.justPlayer(player), null, null, null, null, location, null, null, null, null, null, null, null,
+						null);
 				user.updateNpc(this.npcId, userNpc);
 			}
 		}

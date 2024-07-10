@@ -17,7 +17,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerItemsThrow extends AbstractTypePlayerItems<PlayerItemThrowEvent> {
 
 	public TypePlayerItemsThrow(String id) {
-		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_ITEM_THROW, false, "getItem");
+		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_ITEM_THROW, false, "getItem");
 	}
 
 	// ----- call

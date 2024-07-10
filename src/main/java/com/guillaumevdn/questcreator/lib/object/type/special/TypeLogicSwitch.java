@@ -29,7 +29,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeLogicSwitch extends QuestObjectTypeTimerGoalDefault {
 
 	public TypeLogicSwitch(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO, AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO,
+				AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC);
 	}
 
 	// ----- elements
@@ -41,7 +42,8 @@ public class TypeLogicSwitch extends QuestObjectTypeTimerGoalDefault {
 
 	// ----- call
 	@Override
-	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		ElementLogicSwitchElementList cases = object.getElementAs("cases");
 		for (ElementLogicSwitchElement elem : cases.values()) {
 			String logic = elem.getLogic().parse(call).orNull();

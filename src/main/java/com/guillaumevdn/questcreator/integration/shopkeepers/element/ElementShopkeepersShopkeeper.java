@@ -50,7 +50,8 @@ public class ElementShopkeepersShopkeeper extends ElementAbstractEnum<Shopkeeper
 	public void onEditorClick(ClickCall call) {
 		// right-click : select
 		if (call.getType().equals(ClickType.RIGHT)) {
-			EnumSelectorGUI.openSelector(call.getClicker(), false, getSerializer(), () -> getValues(), editorIconType(), value -> value.getId() + " (" + value.getName() + ")",
+			EnumSelectorGUI.openSelector(call.getClicker(), false, getSerializer(), () -> getValues(), editorIconType(),
+					value -> value.getId() + " (" + value.getName() + ")",
 					// on select
 					value -> {
 						setValue(CollectionUtils.asList(getSerializer().serialize(value)));

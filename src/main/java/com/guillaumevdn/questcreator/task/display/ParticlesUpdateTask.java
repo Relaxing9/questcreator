@@ -36,10 +36,12 @@ public class ParticlesUpdateTask implements ThrowableRunnable {
 
 	public static void startOther(ParticleScript script, List<Player> players, Supplier<Location> baseLocation, boolean autoLoop) {
 		otherScripts.put(new ParticleScriptExecution(QuestCreator.inst(), script, autoLoop) {
+
 			@Override
 			public Location getBaseLocation() {
 				return baseLocation.get();
 			}
+
 		}, players);
 	}
 
@@ -68,15 +70,17 @@ public class ParticlesUpdateTask implements ThrowableRunnable {
 
 		// display particles
 		activatorsCache.forEach((activator, scriptCache) -> {
-			WeakHashMap<Player, MultipleBasedParticleScriptExecution<Object>> executionCache = activatorsExecutions.computeIfAbsent(activator, __ -> new WeakHashMap<>(5, 1f));
+			WeakHashMap<Player, MultipleBasedParticleScriptExecution<Object>> executionCache = activatorsExecutions.computeIfAbsent(activator,
+					__ -> new WeakHashMap<>(5, 1f));
 			scriptCache.forEach((player, script) -> {
 				// maybe init execution
 				MultipleBasedParticleScriptExecution<Object> execution = executionCache.get(player);
 				if (execution == null) {
 					executionCache.put(player, execution = new MultipleBasedParticleScriptExecution<>(QuestCreator.inst(), script, () -> {
-						Map<Object, Location> map = ((ActivatorTypePhysical) activator.getType()).getKeyedLocations(activator, Replacer.justPlayer(player), activator.getElementAs("particles_location"));
+						Map<Object, Location> map = ((ActivatorTypePhysical) activator.getType()).getKeyedLocations(activator, Replacer.justPlayer(player),
+								activator.getElementAs("particles_location"));
 						if (map == null) {
-							return EMPTY;  // apparently happens sometimes
+							return EMPTY; // apparently happens sometimes
 						}
 						CollectionUtils.iterate(map.entrySet(), (next, it) -> {
 							if (!player.getWorld().equals(next.getValue().getWorld())) {

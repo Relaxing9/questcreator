@@ -23,7 +23,7 @@ public class QuestcreatorEdit extends Subcommand {
 	public QuestcreatorEdit() {
 		super(true, PermissionQC.inst().questcreatorCommandEdit, TextQC.commandDescriptionQuestcreatorEdit, ConfigQC.commandsAliasesEdit);
 	}
-	
+
 	@Override
 	public void perform(CommandCall call) {
 		if (specificGlobalVariables.has(call)) {

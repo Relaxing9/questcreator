@@ -70,7 +70,7 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 	@Override
 	public String onPlaceholderRequest(Player player, String params) {
 		// other player
-		for (int last = params.length(); (last = params.lastIndexOf('_', last - 1)) != -1; ) {
+		for (int last = params.length(); (last = params.lastIndexOf('_', last - 1)) != -1;) {
 			Player otherPlayer = Bukkit.getPlayer(params.substring(last + 1));
 			if (otherPlayer != null) {
 				return parse(otherPlayer, params.substring(0, last));
@@ -79,7 +79,8 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 
 		// parsing without a player
 		if (player == null) {
-			return null;  // might happen, for instance, when parsing placeholders temporarily, in GUIs ; it's important to return null so that it will be replaced later
+			return null; // might happen, for instance, when parsing placeholders temporarily, in GUIs ; it's important to return null so that it
+							// will be replaced later
 		}
 
 		// this player
@@ -229,7 +230,8 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 			if (params.startsWith("group_")) {
 				ElementGroup group = ConfigQC.groups.getElement(params.substring("group_".length())).orNull();
 				if (group != null) {
-					return "" + group.getQuests().parse(replacer).orEmptyList().stream().mapToInt(model -> user.getQuestHistory().countElements(model.getId(), endTypes)).sum();
+					return "" + group.getQuests().parse(replacer).orEmptyList().stream()
+							.mapToInt(model -> user.getQuestHistory().countElements(model.getId(), endTypes)).sum();
 				}
 			}
 			// invalid placeholder
@@ -246,7 +248,7 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 
 	private static String parseQuest(Player player, UserQC user, ElementModel model, String params, Replacer replacer) {
 		// id
-		if (params.equals("id")) {  // for 'active quest' most likely
+		if (params.equals("id")) { // for 'active quest' most likely
 			return model.getId();
 		}
 		// concurrentcount
@@ -337,7 +339,8 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 			return ConfigGCore.unknownPlaceholderResult;
 		}
 		if (params.equals("remainingtimebranch")) {
-			Branch branch = quest.branchesStreamResult(stream -> stream.filter(br -> br.getTimeLimitTicks() > 0).sorted(Comparator.comparing((Branch br) -> br.getTimeLimitTicks())).findFirst().orElse(null));
+			Branch branch = quest.branchesStreamResult(stream -> stream.filter(br -> br.getTimeLimitTicks() > 0)
+					.sorted(Comparator.comparing((Branch br) -> br.getTimeLimitTicks())).findFirst().orElse(null));
 			if (branch != null) {
 				return StringUtils.formatDurationTicks(branch.getTimeLimitTicks());
 			}
@@ -370,4 +373,5 @@ public class PlaceholderExpansionQC extends PlaceholderExpansion {
 		// invalid placeholder
 		return null;
 	}
+
 }

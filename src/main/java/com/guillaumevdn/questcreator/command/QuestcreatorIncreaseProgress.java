@@ -31,7 +31,8 @@ import com.guillaumevdn.questcreator.lib.quest.QuestUtilsFlow;
  */
 public final class QuestcreatorIncreaseProgress extends AbstractUserManipulationCommand {
 
-	private ArgumentDouble argumentAmount = addArgumentDouble(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageAmount, TabCompleteMode._1_2_5_10);
+	private ArgumentDouble argumentAmount = addArgumentDouble(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageAmount,
+			TabCompleteMode._1_2_5_10);
 	private ArgumentModel argumentModel = addArgument(new ArgumentModel(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageModel));
 	private ArgumentBranch argumentBranch = addArgument(new ArgumentBranch(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageBranch, argumentModel));
 	private ArgumentObject argumentObject = addArgument(new ArgumentObject(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageObject, argumentBranch));
@@ -39,7 +40,8 @@ public final class QuestcreatorIncreaseProgress extends AbstractUserManipulation
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorIncreaseProgress() {
-		super(PermissionQC.inst().questcreatorCommandIncreaseProgress, null, TextQC.commandDescriptionQuestcreatorProgress, ConfigQC.commandsAliasesIncreaseProgress, true);
+		super(PermissionQC.inst().questcreatorCommandIncreaseProgress, null, TextQC.commandDescriptionQuestcreatorProgress,
+				ConfigQC.commandsAliasesIncreaseProgress, true);
 	}
 
 	@Override
@@ -48,7 +50,9 @@ public final class QuestcreatorIncreaseProgress extends AbstractUserManipulation
 		ElementBranch branch = argumentBranch.get(call);
 		ElementQuestObject object = argumentObject.get(call) == null ? null : argumentObject.get(call).getActualValue();
 		boolean silent = parameterSilent.has(call);
-		String part = partId.get(call); if (part == null) part = "default";
+		String part = partId.get(call);
+		if (part == null)
+			part = "default";
 		Quest quest = user.getCachedActiveQuest(model.getId());
 		Branch activeBranch = quest == null ? null : quest.getBranch(branch.getId());
 		ObjectProgression prog = activeBranch == null || object == null ? null : activeBranch.getObjectProgression(object.getId());
@@ -58,7 +62,8 @@ public final class QuestcreatorIncreaseProgress extends AbstractUserManipulation
 		} else {
 			pair.alterA(argumentAmount.get(call), true);
 			quest.setToSave();
-			TextQC.messageCommandQuestcreatorIncreaseProgressIncreased.replace("{progression}", () -> pair.getA() + "/" + pair.getB()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorIncreaseProgressIncreased.replace("{progression}", () -> pair.getA() + "/" + pair.getB()).send(target,
+					call.getSender(), silent);
 			if (pair.aAtLeastB()) {
 				QuestUtilsFlow.applyGoto(quest, activeBranch, null, object.getGoto().parse(quest).orNull(), null, QuestStopCause.COMMAND);
 			}

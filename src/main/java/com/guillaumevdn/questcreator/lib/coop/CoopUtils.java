@@ -30,8 +30,12 @@ public final class CoopUtils {
 		// add in coop if not there already
 		List<Player> others = coop.getParty().getAllPlayers();
 		if (coop.getParty().addCoopPlayer(player)) {
-			TextQC.messageCoopJoin.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop)).replace("{leader}", () -> coop.getParty().getLeader().getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1).replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(player);
-			TextQC.messageCoopJoinOthers.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop)).replace("{player}", () -> player.getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1).replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(others);
+			TextQC.messageCoopJoin.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop))
+					.replace("{leader}", () -> coop.getParty().getLeader().getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1)
+					.replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(player);
+			TextQC.messageCoopJoinOthers.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop)).replace("{player}", () -> player.getName())
+					.replace("{current}", () -> coop.getParty().getCoop().size() + 1)
+					.replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(others);
 			coop.getGuiLeader().refill();
 			coop.getGuiCoop().refill();
 		}
@@ -46,7 +50,8 @@ public final class CoopUtils {
 		if (coop.getParty().removeCoopPlayer(player)) {
 			if (!coop.getModel().equals(becauseStartingQuest)) {
 				TextQC.messageCoopLeave.replace("{leader}", () -> coop.getParty().getLeader().getName()).send(player);
-				TextQC.messageCoopLeaveOthers.replace("{player}", () -> player.getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1).replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(coop.getParty().getAllPlayers());
+				TextQC.messageCoopLeaveOthers.replace("{player}", () -> player.getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1)
+						.replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(coop.getParty().getAllPlayers());
 			}
 			coop.getGuiLeader().refill();
 			coop.getGuiCoop().refill();
@@ -61,7 +66,8 @@ public final class CoopUtils {
 		// remove from coop if there
 		if (coop.getParty().removeCoopPlayer(player)) {
 			TextQC.messageCoopKick.replace("{leader}", () -> coop.getParty().getLeader().getName()).send(player);
-			TextQC.messageCoopKickOthers.replace("{player}", () -> player.getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1).replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(player);
+			TextQC.messageCoopKickOthers.replace("{player}", () -> player.getName()).replace("{current}", () -> coop.getParty().getCoop().size() + 1)
+					.replace("{max}", () -> coop.getModel().getMaxPlayers().parse(coop).orElse(1)).send(player);
 			coop.getGuiLeader().refill();
 			coop.getGuiCoop().refill();
 			if (player.isOnline()) {
@@ -79,7 +85,8 @@ public final class CoopUtils {
 	}
 
 	public static void attemptToStart(Coop coop) {
-		QuestUtilsFlowStart.attemptStartOrNotifyErrors(coop.getModel(), coop.getParty(), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, coop.getStartCause());
+		QuestUtilsFlowStart.attemptStartOrNotifyErrors(coop.getModel(), coop.getParty(), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE,
+				coop.getStartCause());
 	}
 
 	public static void quitCoop(Party party, ElementModel becauseStartingQuest) {
@@ -95,7 +102,8 @@ public final class CoopUtils {
 		if (coop.getParty().getLeader().equals(player)) {
 			if (!coop.getModel().equals(becauseStartingQuest)) {
 				TextQC.messageCoopDisband.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop)).send(player);
-				coop.getParty().getCoop().forEach(pl -> TextQC.messageCoopDisbandOthers.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop)).replace("{leader}", () -> player.getName()).send(pl));
+				coop.getParty().getCoop().forEach(pl -> TextQC.messageCoopDisbandOthers.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop))
+						.replace("{leader}", () -> player.getName()).send(pl));
 			}
 			WorkerQC.inst().unregisterCoop(coop);
 		}

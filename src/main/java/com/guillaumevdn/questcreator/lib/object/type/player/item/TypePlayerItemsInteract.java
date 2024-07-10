@@ -28,7 +28,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsInteract extends AbstractTypePlayerItems<PlayerInteractItemEvent> {
 
 	public TypePlayerItemsInteract(String id) {
-		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_INTERACT_ITEM, true);
+		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_INTERACT_ITEM, true);
 	}
 
 	// ----- settings
@@ -45,7 +46,8 @@ public class TypePlayerItemsInteract extends AbstractTypePlayerItems<PlayerInter
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractItemEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerInteractItemEvent event,
+			Player eventPlayer) {
 		// - check click type first, less cost than item comparison
 		PhysicalClickType clickType = object.directParseOrNull("click_type", call);
 		if (clickType != null && !event.getClickType().equals(clickType)) {

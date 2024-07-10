@@ -49,7 +49,8 @@ public abstract class AbstractUserManipulationCommand extends Subcommand {
 				}
 			};
 			if (BungeeHandler.inst() != null && !target.isOnline()) {
-				BungeeHandler.inst().makeSurePlayerIsOffline(target.getName(), perform, () -> TextQC.messageCommandQuestcreatorBungeePlayerIsntOffline.send(call.getSender()));
+				BungeeHandler.inst().makeSurePlayerIsOffline(target.getName(), perform,
+						() -> TextQC.messageCommandQuestcreatorBungeePlayerIsntOffline.send(call.getSender()));
 			} else {
 				perform.run();
 			}

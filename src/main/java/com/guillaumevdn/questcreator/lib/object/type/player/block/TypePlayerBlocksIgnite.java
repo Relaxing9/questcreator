@@ -23,7 +23,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlocksIgnite extends AbstractTypePlayerBlocks<PlayerBlockStateIgniteEvent> {
 
 	public TypePlayerBlocksIgnite(String id) {
-		super(id, CommonMats.NETHERRACK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_IGNITE, "getOnFire");
+		super(id, CommonMats.NETHERRACK, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_IGNITE, "getOnFire");
 	}
 
 	// ----- elements
@@ -36,7 +37,8 @@ public class TypePlayerBlocksIgnite extends AbstractTypePlayerBlocks<PlayerBlock
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerBlockStateIgniteEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerBlockStateIgniteEvent event,
+			Player eventPlayer) {
 		if (!super.match(object, call, progression, event, eventPlayer)) {
 			return false;
 		}

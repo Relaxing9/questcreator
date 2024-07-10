@@ -40,10 +40,12 @@ public class TypePlayerMagicWandDeactivate extends QuestObjectTypeEventGoalCusto
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, WandDeactivatedEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, WandDeactivatedEvent event,
+			Player eventPlayer) {
 		WandTemplate wand = object.directParseOrNull("wand", call);
 		if (wand != null && !wand.getKey().equals(event.getWand().getTemplate().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
 			return false;
 		}
 		return true;

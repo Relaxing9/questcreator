@@ -30,8 +30,10 @@ import com.guillaumevdn.questcreator.lib.quest.element.ElementQuestEndTypeList;
 public class ElementQuestCooldown extends ContainerElement {
 
 	private ElementDuration duration = addDuration("duration", Need.required(), null, null, TextEditorQC.descriptionQuestCooldownDuration);
-	private ElementQuestEndTypeList endTypes = add(new ElementQuestEndTypeList(this, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)), TextEditorQC.descriptionQuestCooldownEndTypes));
-	private ElementActorRestriction applyActorRestriction = add(new ElementActorRestriction(this, "apply_actor_restriction", Need.optional(), TextEditorQC.descriptionQuestCooldownApplyActorRestriction));
+	private ElementQuestEndTypeList endTypes = add(new ElementQuestEndTypeList(this, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)),
+			TextEditorQC.descriptionQuestCooldownEndTypes));
+	private ElementActorRestriction applyActorRestriction = add(
+			new ElementActorRestriction(this, "apply_actor_restriction", Need.optional(), TextEditorQC.descriptionQuestCooldownApplyActorRestriction));
 
 	public ElementQuestCooldown(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
@@ -98,7 +100,8 @@ public class ElementQuestCooldown extends ContainerElement {
 		}
 		List<String> desc = duration.editorCurrentValue();
 		endTypes.parseGeneric().ifPresentDo(endTypes -> desc.add("only give on " + StringUtils.toTextString(", ", endTypes)));
-		applyActorRestriction.parseGeneric().ifPresentDo(restriction -> desc.add("only give to : " + restriction.getType() + " " + StringUtils.toTextString(", ", restriction)));
+		applyActorRestriction.parseGeneric()
+				.ifPresentDo(restriction -> desc.add("only give to : " + restriction.getType() + " " + StringUtils.toTextString(", ", restriction)));
 		return desc.isEmpty() ? null : desc;
 	}
 

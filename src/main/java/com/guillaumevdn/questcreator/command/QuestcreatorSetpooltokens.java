@@ -22,11 +22,13 @@ import com.guillaumevdn.questcreator.lib.model.ElementModel;
 public final class QuestcreatorSetpooltokens extends AbstractUserManipulationCommand {
 
 	private ArgumentModel argumentModel = addArgument(new ArgumentModel(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageModel));
-	private ArgumentInteger argumentAmount = addArgumentInteger(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageOperation, TabCompleteMode._1_2_5_10);
+	private ArgumentInteger argumentAmount = addArgumentInteger(NeedType.REQUIRED, false, null, TextGeneric.commandParameterUsageOperation,
+			TabCompleteMode._1_2_5_10);
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorSetpooltokens() {
-		super(PermissionQC.inst().questcreatorCommandSetpooltokens, null, TextQC.commandDescriptionQuestcreatorSetpooltokens, ConfigQC.commandsAliasesSetpooltokens, false);
+		super(PermissionQC.inst().questcreatorCommandSetpooltokens, null, TextQC.commandDescriptionQuestcreatorSetpooltokens,
+				ConfigQC.commandsAliasesSetpooltokens, false);
 	}
 
 	@Override
@@ -35,7 +37,8 @@ public final class QuestcreatorSetpooltokens extends AbstractUserManipulationCom
 		int amount = argumentAmount.get(call);
 		boolean silent = parameterSilent.has(call);
 		user.getQuestPools().setActualTokens(user, model.getId(), amount);
-		TextQC.messageCommandQuestcreatorSetpooltokens.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).send(target, call.getSender(), silent);
+		TextQC.messageCommandQuestcreatorSetpooltokens.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+				.send(target, call.getSender(), silent);
 	}
 
 }

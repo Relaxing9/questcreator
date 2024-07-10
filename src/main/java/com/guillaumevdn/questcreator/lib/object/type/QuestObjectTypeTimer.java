@@ -50,15 +50,19 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 	private final ProgressionThread progressionThread;
 	private final long ticksModulo;
 
-	public QuestObjectTypeTimer(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread) {
+	public QuestObjectTypeTimer(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread) {
 		this(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, allowWaitAfterMatchFail, progressionThread, 1L);
 	}
 
-	public QuestObjectTypeTimer(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail, ProgressionThread progressionThread, long ticksModulo) {
+	public QuestObjectTypeTimer(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, AllowWaitAfterMatchFail allowWaitAfterMatchFail,
+			ProgressionThread progressionThread, long ticksModulo) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions);
 		this.allowWaitAfterMatchFail = allowWaitAfterMatchFail.equals(AllowWaitAfterMatchFail.YES);
 		this.progressionThread = progressionThread;
-		if (ticksModulo <= 0L) {  // happens somewhere for some reason but I'm too lazy to check where
+		if (ticksModulo <= 0L) { // happens somewhere for some reason but I'm too lazy to check where
 			ticksModulo = 1L;
 		}
 		this.ticksModulo = ticksModulo;
@@ -86,12 +90,12 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		}
 		doFillSettingsElements(object);
 		// make it so type-specific elements will be on the next row
-		/*LowerCaseArrayList previousIds = CollectionUtils.asLowercaseList(object.keys());
-		doFillSettingsElements(object);
-		String firstExtra = CollectionUtils.findNew(previousIds, CollectionUtils.asLowercaseList(object.keys())).stream().findFirst().orElse(null);
-		if (firstExtra != null) {
-			object.getStartRowSlots().add(firstExtra);
-		}*/
+		/*
+		 * LowerCaseArrayList previousIds = CollectionUtils.asLowercaseList(object.keys()); doFillSettingsElements(object);
+		 * String firstExtra = CollectionUtils.findNew(previousIds,
+		 * CollectionUtils.asLowercaseList(object.keys())).stream().findFirst().orElse(null); if (firstExtra != null) {
+		 * object.getStartRowSlots().add(firstExtra); }
+		 */
 	}
 
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
@@ -112,7 +116,8 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 			return Pair.of(QuestCallResultObject.INVALID_CALL_NOT_TIMER, null);
 		}
 		if (call.getTimerTicks() % ticksModulo != 0 && (call.getTimerTicks() + 1 % ticksModulo != 0) /* seems to happen sometimes */) {
-			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> invalid ticks, " + call.getTimerTicks() + " % " + ticksModulo + " = " + (call.getTimerTicks() % ticksModulo));
+			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(),
+					() -> ">>>> invalid ticks, " + call.getTimerTicks() + " % " + ticksModulo + " = " + (call.getTimerTicks() % ticksModulo));
 			return Pair.of(QuestCallResultObject.INVALID_TIMER_TICKS, null);
 		}
 
@@ -129,7 +134,8 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		// no match
 		if (!match(object, call, progression, players, playersOnline)) {
 			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> no match");
-			if (waitAfterMatchFail != null) lastMatchFail.put(progression, System.currentTimeMillis());
+			if (waitAfterMatchFail != null)
+				lastMatchFail.put(progression, System.currentTimeMillis());
 			return Pair.of(QuestCallResultObject.NO_MATCH, object.directParseOrNull("no_match_fail_goto", call));
 		}
 
@@ -137,7 +143,8 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		ElementItemsNeeded itemsNeeded = allowItemsNeeded() ? object.getElementAs("items_needed") : null;
 		if (itemsNeeded != null && !itemsNeeded.match(call, call, players, playersOnline)) {
 			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> no match needed items");
-			if (waitAfterMatchFail != null) lastMatchFail.put(progression, System.currentTimeMillis());
+			if (waitAfterMatchFail != null)
+				lastMatchFail.put(progression, System.currentTimeMillis());
 			return Pair.of(QuestCallResultObject.NO_MATCH_NEEDED_ITEMS, object.directParseOrNull("items_needed_fail_goto", call));
 		}
 
@@ -148,7 +155,8 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 			if (!conditionsResult.isValid()) {
 				conditionsResult.getErrors().forEach(text -> text.send(playersOnline));
 				WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> no match progress conditions");
-				if (waitAfterMatchFail != null) lastMatchFail.put(progression, System.currentTimeMillis());
+				if (waitAfterMatchFail != null)
+					lastMatchFail.put(progression, System.currentTimeMillis());
 				return Pair.of(QuestCallResultObject.NO_MATCH_PROGRESS_CONDITIONS, object.directParseOrNull("progress_conditions_fail_goto", call));
 			}
 		}
@@ -157,13 +165,16 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		Double progressChance = object.getProgressChance().parse(call).orNull();
 		if (progressChance != null && NumberUtils.random(0d, 100d) > progressChance) {
 			WorkerQC.inst().logSpam(call.getQuest(), call.getEvent(), call.getEventPlayer(), () -> ">>>> no match progress chance");
-			if (waitAfterMatchFail != null) lastMatchFail.put(progression, System.currentTimeMillis());
+			if (waitAfterMatchFail != null)
+				lastMatchFail.put(progression, System.currentTimeMillis());
 			return Pair.of(QuestCallResultObject.NO_MATCH_PROGRESS_CHANCE, object.getProgressChanceFailGoto().parse(call).orNull());
 		}
 
 		// save initial progression if dynamic, to eventually return MATCH_NOT_PROGRESSED_DYNAMIC if no progress was made
 		ElementDynamicProgressionList dynamic = allowDynamicProgression() ? object.getElementAs("dynamic_progression") : null;
-		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance ? progression.toString().hashCode() : Integer.MAX_VALUE;
+		final int initialDynamicOrDistanceProgression = (dynamic != null && !dynamic.values().isEmpty()) || object.getType() instanceof ObjectTypeDistance
+				? progression.toString().hashCode()
+				: Integer.MAX_VALUE;
 
 		// progress
 		performEffectsAndAlterProgression(object, call, progression, players, playersOnline);
@@ -174,14 +185,16 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 				String partId = dyn.getPartId().parse(call).orNull();
 				RWDoublePair part = partId == null ? null : progression.getPart(partId);
 				if (part == null) {
-					QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", did not find a progression part with id " + partId);
+					QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString()
+							+ " in quest " + call.getQuest().getModelId() + ", did not find a progression part with id " + partId);
 				} else {
 					String formulaCurrent = dyn.getCurrent().parse(call).orNull();
 					if (formulaCurrent != null) {
 						try {
 							part.setA(NumberUtils.calculateExpression(formulaCurrent));
 						} catch (CalculationError exception) {
-							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
+							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object "
+									+ call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
 						}
 					}
 					String formulaGoal = dyn.getGoal().parse(call).orNull();
@@ -189,7 +202,8 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 						try {
 							part.setB(NumberUtils.calculateExpression(formulaGoal));
 						} catch (CalculationError exception) {
-							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object " + call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
+							QuestCreator.inst().getMainLogger().error("Could not calculate dynamic_progression_current for object "
+									+ call.getBranch().toString() + " in quest " + call.getQuest().getModelId() + ", " + exception.getMessage());
 						}
 					}
 				}
@@ -227,17 +241,21 @@ public abstract class QuestObjectTypeTimer extends QuestObjectType {
 		return Pair.of(result, getCustomGoto(object, call, progression, players, playersOnline));
 	}
 
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return true;
 	}
 
-	protected abstract void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline);
+	protected abstract void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline);
 
-	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected Goto getCustomGoto(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return null;
 	}
 
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> playersOnline) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> playersOnline) {
 		throw new UnsupportedOperationException();
 	}
 

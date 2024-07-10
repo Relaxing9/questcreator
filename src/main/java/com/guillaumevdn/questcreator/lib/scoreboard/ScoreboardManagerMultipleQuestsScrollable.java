@@ -48,14 +48,14 @@ public final class ScoreboardManagerMultipleQuestsScrollable extends ScoreboardM
 			// title
 			builder.title(TextQC.textScoreboardMultipleQuestTitle.replace(player).parseLine());
 			// content
-			List<String> cache = !mustTakeCache.remove(player) ? null : lineCache.get(player);  // maybe take cached lines because we come from a method to just adapt height
+			List<String> cache = !mustTakeCache.remove(player) ? null : lineCache.get(player); // maybe take cached lines because we come from a method to just
+																								// adapt height
 			List<String> lines = cache;
 			if (lines == null) {
 				List<Quest> quests = UserQC.forCached(player, user -> user.getDisplaySortedCachedActiveQuestsForScoreboard(player), null);
 				List<String> questsText = new ArrayList<>();
 				if (quests != null && !quests.isEmpty()) {
-					quests.forEach(quest -> questsText.addAll(TextQC.textScoreboardMultipleQuestContentQuest
-							.replace(quest)
+					quests.forEach(quest -> questsText.addAll(TextQC.textScoreboardMultipleQuestContentQuest.replace(quest)
 							.replace("{detailed_progression}", () -> QuestUtilsText.buildBranchesProgression(DetailedProgressionMode.SCOREBOARD, false, quest))
 							.parseLines()));
 					lines = TextQC.textScoreboardMultipleQuestContent.replace(player).replace("{quests}", () -> questsText).parseLines();
@@ -69,12 +69,13 @@ public final class ScoreboardManagerMultipleQuestsScrollable extends ScoreboardM
 			int startPosition = startPositions.computeIfAbsent(player.getUniqueId(), __ -> 0);
 			int maxPosition = lines.size() - 16;
 			if (maxPosition < 0) {
-				maxPosition = 0;  // less lines than 16
+				maxPosition = 0; // less lines than 16
 			}
 			maxPositions.put(player.getUniqueId(), maxPosition);
 			if (startPosition > maxPosition) {
 				startPosition = maxPosition;
-				// actually don't force update start position ; it'll just be adapted dynamically ; the player can scroll down when he wants ; startPositions.put(player.getUniqueId(), startPosition);
+				// actually don't force update start position ; it'll just be adapted dynamically ; the player can scroll down when he
+				// wants ; startPositions.put(player.getUniqueId(), startPosition);
 			}
 			// build lines
 			builder.addAll(lines.stream().skip(startPosition).limit(16).collect(Collectors.toList()));
@@ -139,7 +140,7 @@ public final class ScoreboardManagerMultipleQuestsScrollable extends ScoreboardM
 			return;
 		}
 		if (current > max) {
-			current = max;  // force max so it doesn't do nothing when he scrolls down
+			current = max; // force max so it doesn't do nothing when he scrolls down
 		}
 		// select position
 		if (goUp) {

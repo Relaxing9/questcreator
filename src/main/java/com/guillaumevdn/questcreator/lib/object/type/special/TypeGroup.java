@@ -37,23 +37,27 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeGroup extends QuestObjectTypeTimerGoalDefault implements QuestObjectTypeDelegate {
 
 	public TypeGroup(String id) {
-		super(id, CommonMats.ENDER_CHEST, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO, AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC, Long.MAX_VALUE);
+		super(id, CommonMats.ENDER_CHEST, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO,
+				AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC, Long.MAX_VALUE);
 	}
 
 	// ----- elements
 	@Override
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
-		object.add(new ElementQuestObjectRelativeReferenceList(object, (ElementQuestObjectList) object.getParent(), "objects", Need.required(), TextEditorQC.descriptionObjectTypeGroupObjects));
+		object.add(new ElementQuestObjectRelativeReferenceList(object, (ElementQuestObjectList) object.getParent(), "objects", Need.required(),
+				TextEditorQC.descriptionObjectTypeGroupObjects));
 		object.addBoolean("ordered_objects", Need.optional(false), TextEditorQC.descriptionObjectTypeGroupOrderedObjects);
 		object.addInteger("required_objects", Need.optional(999), 1, TextEditorQC.descriptionObjectTypeGroupRequiredObjects);
 	}
 
 	// ----- match
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
-			QuestCreator.inst().getMainLogger().error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
+			QuestCreator.inst().getMainLogger()
+					.error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
 			progression.completeDefault();
 			return false;
 		}
@@ -63,7 +67,8 @@ public class TypeGroup extends QuestObjectTypeTimerGoalDefault implements QuestO
 	// ----- delegates
 	@Override
 	public List<ElementQuestObject> parseDelegates(ElementQuestObject object, Replacer replacer) {
-		return object.getElementAs("objects", ElementQuestObjectRelativeReferenceList.class).parse(replacer).orEmptyList().stream().map(obj -> obj.getActualValue()).collect(Collectors.toList());
+		return object.getElementAs("objects", ElementQuestObjectRelativeReferenceList.class).parse(replacer).orEmptyList().stream()
+				.map(obj -> obj.getActualValue()).collect(Collectors.toList());
 	}
 
 	@Override

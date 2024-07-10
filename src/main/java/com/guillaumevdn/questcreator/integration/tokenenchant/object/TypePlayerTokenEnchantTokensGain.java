@@ -40,7 +40,8 @@ public class TypePlayerTokenEnchantTokensGain extends QuestObjectTypeEventGoalCu
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TETokenChangeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TETokenChangeEvent event,
+			Player eventPlayer) {
 		if (event.getNewTokenValue() <= event.getOldTokenValue()) {
 			return false;
 		}
@@ -53,7 +54,8 @@ public class TypePlayerTokenEnchantTokensGain extends QuestObjectTypeEventGoalCu
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TETokenChangeEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			TETokenChangeEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getNewTokenValue() - event.getOldTokenValue());
 	}
 

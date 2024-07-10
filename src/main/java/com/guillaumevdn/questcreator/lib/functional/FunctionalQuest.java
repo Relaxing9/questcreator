@@ -127,16 +127,16 @@ public final class FunctionalQuest extends AbstractQuest {
 
 	@Override
 	public String logspamWorldConfig() {
-		return getModel().getWorldRestriction().getWhitelist().parseGeneric().orNull() + "/" + getModel().getWorldRestriction().getBlacklist().parseGeneric().orNull();
+		return getModel().getWorldRestriction().getWhitelist().parseGeneric().orNull() + "/"
+				+ getModel().getWorldRestriction().getBlacklist().parseGeneric().orNull();
 	}
 
 	private transient ReplacerData replacerCache = null;
 
 	@Override
 	public ReplacerData getReplacerData() {
-		return replacerCache != null ? replacerCache : (replacerCache = new ReplacerData()
-				.with(player)
-				.with("functional quest " + getModelId(), placeholder -> {
+		return replacerCache != null ? replacerCache
+				: (replacerCache = new ReplacerData().with(player).with("functional quest " + getModelId(), placeholder -> {
 					if (placeholder.toLowerCase().startsWith("{variable:")) {
 						UserQC leaderUser = UserQC.cachedOrNull(getLeader());
 						if (leaderUser != null) {
@@ -147,8 +147,7 @@ public final class FunctionalQuest extends AbstractQuest {
 						return getModelVariable(placeholder.substring("{mvariable:".length(), placeholder.length() - 1));
 					}
 					return null;
-				})
-				);
+				}));
 	}
 
 }

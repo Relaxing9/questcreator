@@ -49,12 +49,8 @@ public final class ActivatorTypeLegacyNPCs extends ActivatorTypePhysical {
 		if (cache == null || System.currentTimeMillis() - cache.getA() > ConfigQC.activatorsLocationsCacheRefreshMillis) {
 			WrapperInteger key = WrapperInteger.of(-1);
 			Map<Object, Location> locs = CollectionUtils.asMap(map -> ids.stream()
-					.map(id -> NPCManager.inst().getNpc(replacer.getReplacerData().getPlayer(), id))
-					.filter(npc -> npc != null)
-					.map(npc -> !npc.isSpawned() ? null : npc.getLocation())
-					.filter(loc -> loc != null)
-					.forEach(location -> map.put(key.alter(1), location))
-					);
+					.map(id -> NPCManager.inst().getNpc(replacer.getReplacerData().getPlayer(), id)).filter(npc -> npc != null)
+					.map(npc -> !npc.isSpawned() ? null : npc.getLocation()).filter(loc -> loc != null).forEach(location -> map.put(key.alter(1), location)));
 			locationsCache.put(activator, cache = Pair.of(System.currentTimeMillis(), locs));
 		}
 		return cache.getB();

@@ -37,7 +37,9 @@ public class ConditionTypeLogicOnline extends ConditionType {
 		return condition.directParseAndIfPresentMap("goal", replacer, (Integer goal) -> {
 			int remaining = goal;
 			for (Player pl : PlayerUtils.getOnline()) {
-				Replacer rep = replacer.cloneReplacer().with(pl).formatNumbers(false);  // parse logic separately for each player, since PAPI and others things will already be parsed for the quest leader but we want to check online
+				Replacer rep = replacer.cloneReplacer().with(pl).formatNumbers(false); // parse logic separately for each player, since PAPI and others things
+																						// will already be parsed for the quest leader but we want to check
+																						// online
 				String logic = condition.directParseOrNull("logic", rep);
 				WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> checking logic '" + logic + "' for player " + pl.getName());
 				if (rep != null && LogicUtils.match(logic, rep) && --remaining <= 0) {

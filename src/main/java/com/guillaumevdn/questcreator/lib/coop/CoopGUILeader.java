@@ -40,6 +40,7 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 		this.coop = coop;
 
 		addItem(new ExtraElementGUIItemHolder(ConfigQC.guiCoopLeader.getItemDisband()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
@@ -49,9 +50,11 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 					CoopUtils.quitCoop(coop.getParty().getLeader(), null);
 				});
 			}
+
 		});
 
 		addItem(new ExtraElementGUIItemHolder(ConfigQC.guiCoopLeader.getItemInvite()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
@@ -66,7 +69,8 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 							if (coop.getParty().getCoop().contains(pl) || !coop.getInvited().add(pl.getUniqueId())) {
 								TextQC.messageCoopInviteAlreadyThereLeader.replace("{player}", () -> pl.getName()).send(coop.getParty().getLeader());
 							} else {
-								TextQC.messageCoopInvited.replace("{leader}", () -> coop.getParty().getLeader().getName()).replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop).orNull()).send(pl);
+								TextQC.messageCoopInvited.replace("{leader}", () -> coop.getParty().getLeader().getName())
+										.replace("{quest}", () -> coop.getModel().getDisplayName().parse(coop).orNull()).send(pl);
 								TextQC.messageCoopInvitedLeader.replace("{player}", () -> pl.getName()).send(coop.getParty().getLeader());
 							}
 						}
@@ -74,9 +78,11 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 					}, () -> openFor(call.getClicker(), call));
 				});
 			}
+
 		});
 
 		addItem(new ExtraElementGUIItemHolder(ConfigQC.guiCoopLeader.getItemStart()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
@@ -86,6 +92,7 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 					CoopUtils.attemptToStart(coop);
 				});
 			}
+
 		});
 	}
 
@@ -100,39 +107,47 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 		// leader
 		Player leader = coop.getParty().getLeader();
 		contents.add(new ItemHolder("player_" + leader.getName()) {
+
 			@Override
 			public ActiveItemHolder newActive(ActiveGUI instance) {
 				return new ActiveItemHolder(instance, this) {
+
 					@Override
 					protected void buildItems(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
 						Replacer replacer = instance.getReplacer().cloneReplacer().with("{player}", () -> leader.getName());
 						String itemName = ConfigQC.guiCoopCoop.getItemPlayerLeaderName().parse(replacer).orNull();
 						List<String> itemLore = ConfigQC.guiCoopCoop.getItemPlayerLeaderLore().parse(replacer).orNull();
 
-						Set<String> placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(itemName), StringUtils.getPlaceholders(itemLore));
+						Set<String> placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(itemName),
+								StringUtils.getPlaceholders(itemLore));
 
 						WorkerGCore.inst().buildPlayerHead(leader, itemName, itemLore, headItem -> {
 							GUIItem item = new GUIItem(getId(), headItem, null);
 							callback.accept(CollectionUtils.asList(item), placeholders, -1);
 						});
 					}
+
 				};
 			}
+
 		});
 
 		// coop players
 		coop.getParty().getCoop().forEach(pl -> {
 			contents.add(new ItemHolder("player_" + pl.getName()) {
+
 				@Override
 				public ActiveItemHolder newActive(ActiveGUI instance) {
 					return new ActiveItemHolder(instance, this) {
+
 						@Override
 						protected void buildItems(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
 							Replacer replacer = instance.getReplacer().cloneReplacer().with("{player}", () -> pl.getName());
 							String itemName = ConfigQC.guiCoopCoop.getItemPlayerCoopName().parse(replacer).orNull();
 							List<String> itemLore = ConfigQC.guiCoopCoop.getItemPlayerCoopLore().parse(replacer).orNull();
 
-							Set<String> placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(itemName), StringUtils.getPlaceholders(itemLore));
+							Set<String> placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(itemName),
+									StringUtils.getPlaceholders(itemLore));
 
 							WorkerGCore.inst().buildPlayerHead(leader, itemName, itemLore, headItem -> {
 								GUIItem item = new GUIItem(getId(), headItem, call -> {
@@ -142,8 +157,10 @@ public class CoopGUILeader extends ActiveExtraElementGUI {
 								callback.accept(CollectionUtils.asList(item), placeholders, -1);
 							});
 						}
+
 					};
 				}
+
 			});
 		});
 	}

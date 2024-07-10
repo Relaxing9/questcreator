@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeDivergeObjects extends QuestObjectTypeTimerGoalDefault implements QuestObjectTypeDelegate {
 
 	public TypeDivergeObjects(String id) {
-		super(id, CommonMats.PAPER, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO, AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC, Long.MAX_VALUE);
+		super(id, CommonMats.PAPER, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.NO, AllowProgressConditions.NO,
+				AllowWaitAfterMatchFail.NO, ProgressionThread.ASYNC, Long.MAX_VALUE);
 	}
 
 	// ----- elements
@@ -45,9 +46,11 @@ public class TypeDivergeObjects extends QuestObjectTypeTimerGoalDefault implemen
 
 	// ----- match
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
-			QuestCreator.inst().getMainLogger().error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
+			QuestCreator.inst().getMainLogger()
+					.error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
 			progression.completeDefault();
 			return false;
 		}
@@ -58,9 +61,7 @@ public class TypeDivergeObjects extends QuestObjectTypeTimerGoalDefault implemen
 	@Override
 	public List<ElementQuestObject> parseDelegates(ElementQuestObject object, Replacer replacer) {
 		return object.getElementAs("choices", ElementDivergenceObjectsList.class).values().stream()
-				.map(divergence -> divergence.getObject().parse(replacer).orNull())
-				.filter(obj -> obj != null)
-				.map(obj -> obj.getActualValue())
+				.map(divergence -> divergence.getObject().parse(replacer).orNull()).filter(obj -> obj != null).map(obj -> obj.getActualValue())
 				.collect(Collectors.toList());
 	}
 

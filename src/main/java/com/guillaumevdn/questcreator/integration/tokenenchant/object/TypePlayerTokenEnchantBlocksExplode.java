@@ -51,16 +51,22 @@ public class TypePlayerTokenEnchantBlocksExplode extends QuestObjectTypeEvent<TE
 		if (blocks.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no blocks are configured
 		} else {
-			blocks.values().forEach(block -> progression.setPart(block.getId(), block.getInitialProgression().parse(quest).orElse(0d), block.getGoal().parse(quest).orElse(0d)));
+			blocks.values().forEach(block -> progression.setPart(block.getId(), block.getInitialProgression().parse(quest).orElse(0d),
+					block.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	private RWWeakHashMap<TEBlockExplodeEvent, Map<ElementBlockObjective, Integer>> matchingBlocks = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need of re-checking which block matches when performing effects
+	private RWWeakHashMap<TEBlockExplodeEvent, Map<ElementBlockObjective, Integer>> matchingBlocks = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this
+																																	// avoids the need of
+																																	// re-checking which block
+																																	// matches when performing
+																																	// effects
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TEBlockExplodeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TEBlockExplodeEvent event,
+			Player eventPlayer) {
 		// find matching blocks
 		Map<ElementBlockObjective, Integer> matching = new HashMap<>();
 		ElementBlockObjectiveList blocks = object.getElementAs("goals");
@@ -80,12 +86,14 @@ public class TypePlayerTokenEnchantBlocksExplode extends QuestObjectTypeEvent<TE
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TEBlockExplodeEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			TEBlockExplodeEvent event, Player eventPlayer) {
 		Map<ElementBlockObjective, Integer> matching = matchingBlocks.remove(event);
 		if (matching != null) {
 			matching.forEach((objective, count) -> progression.alterPart(objective.getId(), count));
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching blocks for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching blocks for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

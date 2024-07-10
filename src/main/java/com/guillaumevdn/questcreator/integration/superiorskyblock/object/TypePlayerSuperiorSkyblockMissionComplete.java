@@ -40,10 +40,12 @@ public class TypePlayerSuperiorSkyblockMissionComplete extends QuestObjectTypeEv
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MissionCompleteEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MissionCompleteEvent event,
+			Player eventPlayer) {
 		Mission mission = object.directParseOrNull("mission", call);
 		if (mission != null && !event.getMission().getName().equals(mission.getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected mission " + mission.getName() + " but found " + event.getMission().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected mission " + mission.getName() + " but found " + event.getMission().getName());
 			return false;
 		}
 		return true;

@@ -5,9 +5,7 @@ package com.guillaumevdn.questcreator.lib.scoreboard;
  */
 public enum ScoreboardMode {
 
-	NONE(ScoreboardManagerNone.class),
-	ONE_QUEST(ScoreboardManagerOneQuest.class),
-	MULTIPLE_QUESTS(ScoreboardManagerMultipleQuests.class),
+	NONE(ScoreboardManagerNone.class), ONE_QUEST(ScoreboardManagerOneQuest.class), MULTIPLE_QUESTS(ScoreboardManagerMultipleQuests.class),
 	MULTIPLE_QUESTS_SCROLLABLE(ScoreboardManagerMultipleQuestsScrollable.class);
 
 	private Class<? extends ScoreboardManager> managerClass;

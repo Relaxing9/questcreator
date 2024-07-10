@@ -41,10 +41,12 @@ public class TypePlayerMMOCoreClassChange extends QuestObjectTypeEventGoalCustom
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerChangeClassEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerChangeClassEvent event,
+			Player eventPlayer) {
 		PlayerClass playerClass = object.directParseOrNull("class", call);
 		if (playerClass != null && !playerClass.getId().equals(event.getNewClass().getId())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected class " + playerClass.getId() + " but found " + event.getNewClass().getId());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected class " + playerClass.getId() + " but found " + event.getNewClass().getId());
 			return false;
 		}
 		return true;

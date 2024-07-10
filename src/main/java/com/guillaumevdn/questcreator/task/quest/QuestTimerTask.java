@@ -20,11 +20,12 @@ public class QuestTimerTask implements ThrowableRunnable {
 
 	@Override
 	public void run() {
-		/*long now = System.currentTimeMillis();
-		long elapsedTicks = Math.floorDiv(now - last, 50L);
-		last = now;*/
+		/*
+		 * long now = System.currentTimeMillis(); long elapsedTicks = Math.floorDiv(now - last, 50L); last = now;
+		 */
 
-		long elapsedTicks = taskTicks;  // using the calculation above sometimes rounds it incorrectly, like 18 or 19 instead of 20 ticks, which causes objects requiring %20 ticks to progress like once every minute ; so, use regular ticks, don't care if we lose them
+		long elapsedTicks = taskTicks; // using the calculation above sometimes rounds it incorrectly, like 18 or 19 instead of 20 ticks, which causes objects
+										// requiring %20 ticks to progress like once every minute ; so, use regular ticks, don't care if we lose them
 
 		// add elapsed ticks
 		totalTicks += taskTicks;

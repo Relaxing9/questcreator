@@ -15,7 +15,8 @@ import com.guillaumevdn.questcreator.lib.goto_.ElementGoto;
  */
 public class ElementConditionsSwitchElement extends ContainerElement {
 
-	private ElementConditions conditions = add(new ElementConditions(this, "conditions", Need.required(), TextEditorQC.descriptionObjectTypeConditionsSwitchElementConditions));
+	private ElementConditions conditions = add(
+			new ElementConditions(this, "conditions", Need.required(), TextEditorQC.descriptionObjectTypeConditionsSwitchElementConditions));
 	private ElementGoto goto_ = add(new ElementGoto(this, "goto", Need.required(), TextEditorQC.descriptionObjectTypeLogicSwitchElementGoto));
 
 	public ElementConditionsSwitchElement(Element parent, String id, Need need, Text editorDescription) {

@@ -35,7 +35,8 @@ import net.Indyuce.mmocore.api.player.profess.SavedClassInformation;
 public class TypeServerMMOCoreLogicClassLevel extends QuestObjectTypeTimerAction {
 
 	public TypeServerMMOCoreLogicClassLevel(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -48,20 +49,24 @@ public class TypeServerMMOCoreLogicClassLevel extends QuestObjectTypeTimerAction
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 			PlayerClass playerClass = object.directParseOrNull("class", null);
 			players.forEach(player -> {
 				PlayerData data = PlayerData.get(player);
 				SavedClassInformation classInfo = data.getClassInfo(playerClass != null ? playerClass : data.getProfess());
-				if (classInfo == null) classInfo = new SavedClassInformation(1, 0, 0, 0, 0);
+				if (classInfo == null)
+					classInfo = new SavedClassInformation(1, 0, 0, 0, 0);
 				int current = classInfo.getLevel();
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					int newValue = (int) NumberUtils.calculateExpression(parsedFormula);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					try {
-						ReflectionObject.of(classInfo).setField("level", newValue); // directly modify level in current class info and reapply the same object because I have no idea how to do it otherwise :CringeHarold:
+						ReflectionObject.of(classInfo).setField("level", newValue); // directly modify level in current class info and reapply the same object
+																					// because I have no idea how to do it otherwise :CringeHarold:
 						data.applyClassInfo(playerClass != null ? playerClass : data.getProfess(), classInfo);
 					} catch (Throwable exception) {
 						QuestCreator.inst().getMainLogger().error("Couldn't set level to '" + newValue + "' in object " + getId(), exception);

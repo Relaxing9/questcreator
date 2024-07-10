@@ -25,7 +25,8 @@ public class ElementFunctionalModel extends AbstractElementModel {
 
 	private ElementStringMap modelVariables = addStringMap("model_variables", Need.optional(), TextEditorQC.descriptionModelModelVariables);
 
-	private ElementFunctionalBranchList branches = add(new ElementFunctionalBranchList(this, "branches", Need.required(), TextEditorQC.descriptionModelBranches), SlotPlacement.START_ROW);
+	private ElementFunctionalBranchList branches = add(
+			new ElementFunctionalBranchList(this, "branches", Need.required(), TextEditorQC.descriptionModelBranches), SlotPlacement.START_ROW);
 
 	public ElementFunctionalModel(File file, String id) {
 		super(file, id);

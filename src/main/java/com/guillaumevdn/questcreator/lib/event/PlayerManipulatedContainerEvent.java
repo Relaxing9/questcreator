@@ -20,7 +20,8 @@ public class PlayerManipulatedContainerEvent extends Event {
 	private InventoryState containerBefore, containerAfter;
 	private Map<Integer, ItemStack> removed, added;
 
-	public PlayerManipulatedContainerEvent(InventoryClickEvent event, InventoryState containerBefore, InventoryState containerAfter, Map<Integer, ItemStack> removed, Map<Integer, ItemStack> added) {
+	public PlayerManipulatedContainerEvent(InventoryClickEvent event, InventoryState containerBefore, InventoryState containerAfter,
+			Map<Integer, ItemStack> removed, Map<Integer, ItemStack> added) {
 		super(!Bukkit.isPrimaryThread());
 		this.containerBefore = containerBefore;
 		this.containerAfter = containerAfter;

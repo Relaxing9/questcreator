@@ -35,7 +35,8 @@ public class ConditionTypeRacesOfThanaRace extends ConditionType {
 	public boolean match(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
 		return condition.directParseAndIfPresentMap("race", replacer, (Race race) -> {
 			if (!race.getName().equals(IntegrationInstanceRacesOfThana.raceManager.getRace(player).getName())) {
-				WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> expected race " + race.getName() + " but found " + IntegrationInstanceRacesOfThana.raceManager.getRace(player).getName());
+				WorkerQC.inst().logSpam(fromQuest, null, null,
+						() -> ">>>> expected race " + race.getName() + " but found " + IntegrationInstanceRacesOfThana.raceManager.getRace(player).getName());
 				return false;
 			}
 			return true;

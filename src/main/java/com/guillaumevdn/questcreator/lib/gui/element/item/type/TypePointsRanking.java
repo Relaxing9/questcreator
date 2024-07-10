@@ -51,6 +51,7 @@ public class TypePointsRanking extends GUIItemType {
 	@Override
 	public ActiveItemHolder newActive(ActiveGUI instance, ItemHolder holder, ElementGUIItem element) {
 		return new ActiveItemHolderElementGUIItemCommon(instance, holder, element) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 
@@ -66,23 +67,26 @@ public class TypePointsRanking extends GUIItemType {
 					List<String> lore;
 					Set<String> placeholders;
 					if (points > 0d) {
-						replacer.with("{points}", () -> points)
-						.with("{plural}", () -> StringUtils.pluralize((int) Math.floor(points)))
-						.with("{player}", () -> player.getName())
-						.with("{rank}", () -> {
-							List<UUID> sorted = map.entrySet().stream().map(e -> e.getKey()).sorted((a, b) -> map.get(a).compareTo(map.get(b))).collect(Collectors.toList());
-							return sorted.indexOf(player.getUniqueId()) + 1;
-						});
+						replacer.with("{points}", () -> points).with("{plural}", () -> StringUtils.pluralize((int) Math.floor(points)))
+								.with("{player}", () -> player.getName()).with("{rank}", () -> {
+									List<UUID> sorted = map.entrySet().stream().map(e -> e.getKey()).sorted((a, b) -> map.get(a).compareTo(map.get(b)))
+											.collect(Collectors.toList());
+									return sorted.indexOf(player.getUniqueId()) + 1;
+								});
 
 						name = ConfigQC.guiRanking.getItemRankedName().directParseOrNull(replacer);
 						lore = ConfigQC.guiRanking.getItemRankedLore().directParseOrNull(replacer);
-						placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedName().parseGeneric().orNull()), StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedLore().parseGeneric().orNull()));
+						placeholders = CollectionUtils.asSetMultiple(String.class,
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedName().parseGeneric().orNull()),
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemRankedLore().parseGeneric().orNull()));
 					} else {
 						replacer.with("{player}", () -> player.getName());
 
 						name = ConfigQC.guiRanking.getItemUnrankedName().directParseOrNull(replacer);
 						lore = ConfigQC.guiRanking.getItemUnrankedLore().directParseOrNull(replacer);
-						placeholders = CollectionUtils.asSetMultiple(String.class, StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemUnrankedName().parseGeneric().orNull()), StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemUnrankedLore().parseGeneric().orNull()));
+						placeholders = CollectionUtils.asSetMultiple(String.class,
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemUnrankedName().parseGeneric().orNull()),
+								StringUtils.getPlaceholders(ConfigQC.guiRanking.getItemUnrankedLore().parseGeneric().orNull()));
 					}
 
 					// build player head
@@ -91,6 +95,7 @@ public class TypePointsRanking extends GUIItemType {
 					});
 				}, !BoardStatistics.inst().getBackEnd().equals(DataBackEnd.JSON), true);
 			}
+
 		};
 	}
 

@@ -39,19 +39,30 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
 public class ElementCheckpoint extends ContainerElement {
 
 	private ElementBoolean saveLocation = addBoolean("save_location", Need.optional(false), TextEditorQC.descriptionCheckpointSaveLocation);
-	private ElementLocation saveSpecificLocation = addLocation("save_specific_location", Need.optional(), TextEditorQC.descriptionCheckpointSaveSpecificLocation);
-	private ElementBoolean saveBranches = addBoolean("save_branches", Need.optional(false), SlotPlacement.START_ROW, TextEditorQC.descriptionCheckpointSaveBranches);
-	private ElementBoolean saveIndividualBranches = hasFunctionalParent() ? null : addBoolean("save_individual_branches", Need.optional(false), TextEditorQC.descriptionCheckpointSaveIndividualBranches);
+	private ElementLocation saveSpecificLocation = addLocation("save_specific_location", Need.optional(),
+			TextEditorQC.descriptionCheckpointSaveSpecificLocation);
+	private ElementBoolean saveBranches = addBoolean("save_branches", Need.optional(false), SlotPlacement.START_ROW,
+			TextEditorQC.descriptionCheckpointSaveBranches);
+	private ElementBoolean saveIndividualBranches = hasFunctionalParent() ? null
+			: addBoolean("save_individual_branches", Need.optional(false), TextEditorQC.descriptionCheckpointSaveIndividualBranches);
 	private ElementBoolean saveModelVariables = addBoolean("save_model_variables", Need.optional(false), TextEditorQC.descriptionCheckpointSaveModelVariables);
 	private ElementStringList saveUserVariables = addStringList("save_user_variables", Need.optional(), TextEditorQC.descriptionCheckpointSaveUserVariables);
 
-	private ElementCheckpointRestoreType restoreOnRespawn = add(new ElementCheckpointRestoreType(this, "restore_on_respawn", Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnRespawn), SlotPlacement.START_ROW);
-	private ElementCheckpointRestoreType restoreOnConnect = add(new ElementCheckpointRestoreType(this, "restore_on_connect", Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnConnect));
-	private ElementCheckpointRestoreType restoreOnResume = add(new ElementCheckpointRestoreType(this, "restore_on_resume", Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnResume));
-	private ElementConditions restoreConditions = add(new ElementConditions(this, "restore_conditons", Need.optional(), TextEditorQC.descriptionCheckpointRestoreOnConditions));
-	private ElementConditions individualRestoreConditions = hasFunctionalParent() ? null : add(new ElementConditions(this, "individual_restore_conditons", Need.optional(), TextEditorQC.descriptionCheckpointRestoreOnIndividualConditions));
-	private ElementBoolean notifyRestore = addBoolean("notify_restore", Need.optional(true), SlotPlacement.START_ROW, TextEditorQC.descriptionCheckpointRestoreNotify);
-	private ElementQuestObjectList restoreObjects = add(new ElementQuestObjectList(true, this, "restore_objects", Need.optional(), TextEditorQC.descriptionCheckpointRestoreObjects));
+	private ElementCheckpointRestoreType restoreOnRespawn = add(new ElementCheckpointRestoreType(this, "restore_on_respawn",
+			Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnRespawn), SlotPlacement.START_ROW);
+	private ElementCheckpointRestoreType restoreOnConnect = add(new ElementCheckpointRestoreType(this, "restore_on_connect",
+			Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnConnect));
+	private ElementCheckpointRestoreType restoreOnResume = add(new ElementCheckpointRestoreType(this, "restore_on_resume",
+			Need.optional(CheckpointRestoreType.NONE), TextEditorQC.descriptionCheckpointRestoreOnResume));
+	private ElementConditions restoreConditions = add(
+			new ElementConditions(this, "restore_conditons", Need.optional(), TextEditorQC.descriptionCheckpointRestoreOnConditions));
+	private ElementConditions individualRestoreConditions = hasFunctionalParent() ? null
+			: add(new ElementConditions(this, "individual_restore_conditons", Need.optional(),
+					TextEditorQC.descriptionCheckpointRestoreOnIndividualConditions));
+	private ElementBoolean notifyRestore = addBoolean("notify_restore", Need.optional(true), SlotPlacement.START_ROW,
+			TextEditorQC.descriptionCheckpointRestoreNotify);
+	private ElementQuestObjectList restoreObjects = add(
+			new ElementQuestObjectList(true, this, "restore_objects", Need.optional(), TextEditorQC.descriptionCheckpointRestoreObjects));
 
 	public ElementCheckpoint(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
@@ -122,17 +133,28 @@ public class ElementCheckpoint extends ContainerElement {
 	}
 
 	public boolean isCheckpointEmpty() {
-		if (saveLocation.readContains()) return false;
-		if (saveSpecificLocation.readContains()) return false;
-		if (saveBranches.readContains()) return false;
-		if (saveIndividualBranches != null && saveIndividualBranches.readContains()) return false;
-		if (saveModelVariables.readContains()) return false;
-		if (saveUserVariables.readContains()) return false;
-		if (restoreOnRespawn.readContains()) return false;
-		if (restoreOnConnect.readContains()) return false;
-		if (restoreOnResume.readContains()) return false;
-		if (!restoreConditions.getConditions().isEmpty()) return false;
-		if (individualRestoreConditions != null && !individualRestoreConditions.getConditions().isEmpty()) return false;
+		if (saveLocation.readContains())
+			return false;
+		if (saveSpecificLocation.readContains())
+			return false;
+		if (saveBranches.readContains())
+			return false;
+		if (saveIndividualBranches != null && saveIndividualBranches.readContains())
+			return false;
+		if (saveModelVariables.readContains())
+			return false;
+		if (saveUserVariables.readContains())
+			return false;
+		if (restoreOnRespawn.readContains())
+			return false;
+		if (restoreOnConnect.readContains())
+			return false;
+		if (restoreOnResume.readContains())
+			return false;
+		if (!restoreConditions.getConditions().isEmpty())
+			return false;
+		if (individualRestoreConditions != null && !individualRestoreConditions.getConditions().isEmpty())
+			return false;
 		return true;
 	}
 
@@ -188,7 +210,8 @@ public class ElementCheckpoint extends ContainerElement {
 				}
 			}
 		});
-		return new Checkpoint(fromBranch.getBranchId(), fromBranch.getObjectId(), savedLocations, savedSpecificLocation, savedBranches, savedIndividualBranches, modelVariables, userVariables);
+		return new Checkpoint(fromBranch.getBranchId(), fromBranch.getObjectId(), savedLocations, savedSpecificLocation, savedBranches, savedIndividualBranches,
+				modelVariables, userVariables);
 	}
 
 	// ----- editor

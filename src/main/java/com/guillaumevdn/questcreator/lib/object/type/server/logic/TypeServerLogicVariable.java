@@ -34,7 +34,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerLogicVariable extends QuestObjectTypeTimerAction {
 
 	public TypeServerLogicVariable(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.ASYNC);
 	}
 
 	// ----- elements
@@ -47,7 +48,8 @@ public class TypeServerLogicVariable extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("value_formula", "variable", call, (String formula, String variable) -> {
 			logic(players, formula, variable, call.getQuest(), call);
 		});
@@ -55,7 +57,8 @@ public class TypeServerLogicVariable extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", "variable", replacer, (String formula, String variable) -> {
 			logic(players.stream().map(Player::getUniqueId).collect(Collectors.toList()), formula, variable, fromQuest, replacer);
 		});
@@ -70,11 +73,13 @@ public class TypeServerLogicVariable extends QuestObjectTypeTimerAction {
 				try {
 					setResult = NumberUtils.roundString(NumberUtils.calculateExpression(parsedFormula), 3);
 
-					final String setResultF = setResult;  // come on
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + setResultF);
+					final String setResultF = setResult; // come on
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + setResultF);
 				} catch (CalculationError exception) {
 					setResult = parsedFormula;
-					// QuestCreator.inst().getMainLogger().warning("Couldn't calculate expression '" + parsedFormula + "' in object " + getId() + ", set value to plain string");
+					// QuestCreator.inst().getMainLogger().warning("Couldn't calculate expression '" + parsedFormula + "' in object " +
+					// getId() + ", set value to plain string");
 				}
 
 				// set variable

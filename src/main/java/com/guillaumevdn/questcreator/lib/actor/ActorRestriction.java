@@ -60,7 +60,8 @@ public class ActorRestriction extends LinearObject<ActorRestrictionType> {
 		}
 		// join order
 		if (getType().equals(ActorRestrictionType.JOIN_ORDER)) {
-			return NumberUtils.streamIntegersIn(getArguments()).map(order -> quest.getPlayerAtJoinOrder(order)).filter(uuid -> uuid != null).collect(Collectors.toList());
+			return NumberUtils.streamIntegersIn(getArguments()).map(order -> quest.getPlayerAtJoinOrder(order)).filter(uuid -> uuid != null)
+					.collect(Collectors.toList());
 		}
 		// :huh:
 		return new ArrayList<>();

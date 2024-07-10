@@ -44,7 +44,7 @@ public final class QuestObjectNode implements IElement {
 	public String getKey() {
 		return key;
 	}
-	
+
 	public String getGlobalId() {
 		return globalId;
 	}
@@ -95,7 +95,8 @@ public final class QuestObjectNode implements IElement {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) return true;
+		if (this == obj)
+			return true;
 		QuestObjectNode other = ObjectUtils.castOrNull(obj, getClass());
 		return other != null && key.equals(other.key);
 	}

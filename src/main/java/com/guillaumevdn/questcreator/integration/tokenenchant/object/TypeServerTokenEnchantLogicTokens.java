@@ -30,7 +30,8 @@ import com.vk2gpz.tokenenchant.api.TokenEnchantAPI;
 public class TypeServerTokenEnchantLogicTokens extends QuestObjectTypeTimerAction {
 
 	public TypeServerTokenEnchantLogicTokens(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -42,14 +43,16 @@ public class TypeServerTokenEnchantLogicTokens extends QuestObjectTypeTimerActio
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 			players.forEach(player -> {
 				double current = TokenEnchantAPI.getInstance().getTokens(player);
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					double newValue = NumberUtils.round(NumberUtils.calculateExpression(parsedFormula), 3);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					TokenEnchantAPI.getInstance().setTokens(player, newValue);
 				} catch (CalculationError exception) {
 					QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());

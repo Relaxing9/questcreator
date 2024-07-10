@@ -21,33 +21,18 @@ public final class MigrationV6_5 extends MigrationNextMinor {
 		super(QuestCreator.inst(), "data_v6", 6, 5);
 	}
 
-	private final Map<String, String> TYPES = CollectionUtils.asMap(
-			"GUI", "QC_GUI",
-			"GUI_POINTS_RANKING", "QC_GUI_POINTS_RANKING",
-			"GUI_ACTIVE_QUESTS", "QC_GUI_ACTIVE_QUESTS",
-			"POINTS_RANKING_SELF", "QC_POINTS_RANKING",
-			"TOGGLE_SETTING", "QC_TOGGLE_SETTING",
-			"QUESTS", "QC_QUESTS",
-			"QUEST_QUEUE", "QC_QUEST_QUEUE"
-			);
+	private final Map<String, String> TYPES = CollectionUtils.asMap("GUI", "QC_GUI", "GUI_POINTS_RANKING", "QC_GUI_POINTS_RANKING", "GUI_ACTIVE_QUESTS",
+			"QC_GUI_ACTIVE_QUESTS", "POINTS_RANKING_SELF", "QC_POINTS_RANKING", "TOGGLE_SETTING", "QC_TOGGLE_SETTING", "QUESTS", "QC_QUESTS", "QUEST_QUEUE",
+			"QC_QUEST_QUEUE");
 
-	private Map<String, Map<String, String>> GUIS = CollectionUtils.asMap(
-			"SYSTEM_coop_leader", CollectionUtils.asMap("SRC_PATH", "coop_gui_leader", "DEFAULT_NAME", "&dCoop : {quest}",
-					"item_disband", "disband",
-					"item_invite", "invite",
-					"item_start", "start"
-					),
-			"SYSTEM_coop_coop", CollectionUtils.asMap("SRC_PATH", "coop_gui_coop", "DEFAULT_NAME", "&dCoop : {quest}",
-					"item_leave", "leave"
-					),
-			"SYSTEM_select_model", CollectionUtils.asMap("SRC_PATH", "model_select_gui", "DEFAULT_NAME", "&dSelect a quest"),
-			"SYSTEM_select_pool", CollectionUtils.asMap("SRC_PATH", "pool_select_gui", "DEFAULT_NAME", "&dSelect a pool"),
-			"SYSTEM_activator_start_confirm", CollectionUtils.asMap("SRC_PATH", "activator_start_confirm_gui", "DEFAULT_NAME", "&dStart a quest",
-					"item_yes", "confirm",
-					"item_no", "cancel"
-					),
-			"SYSTEM_diverge", CollectionUtils.asMap("SRC_PATH", "diverge_gui", "DEFAULT_NAME", "&dMake a choice")
-			);
+	private Map<String, Map<String, String>> GUIS = CollectionUtils.asMap("SYSTEM_coop_leader",
+			CollectionUtils.asMap("SRC_PATH", "coop_gui_leader", "DEFAULT_NAME", "&dCoop : {quest}", "item_disband", "disband", "item_invite", "invite",
+					"item_start", "start"),
+			"SYSTEM_coop_coop", CollectionUtils.asMap("SRC_PATH", "coop_gui_coop", "DEFAULT_NAME", "&dCoop : {quest}", "item_leave", "leave"),
+			"SYSTEM_select_model", CollectionUtils.asMap("SRC_PATH", "model_select_gui", "DEFAULT_NAME", "&dSelect a quest"), "SYSTEM_select_pool",
+			CollectionUtils.asMap("SRC_PATH", "pool_select_gui", "DEFAULT_NAME", "&dSelect a pool"), "SYSTEM_activator_start_confirm",
+			CollectionUtils.asMap("SRC_PATH", "activator_start_confirm_gui", "DEFAULT_NAME", "&dStart a quest", "item_yes", "confirm", "item_no", "cancel"),
+			"SYSTEM_diverge", CollectionUtils.asMap("SRC_PATH", "diverge_gui", "DEFAULT_NAME", "&dMake a choice"));
 
 	@Override
 	protected void doMigrate() throws Throwable {

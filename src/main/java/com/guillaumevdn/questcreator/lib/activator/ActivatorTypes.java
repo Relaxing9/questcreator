@@ -18,12 +18,12 @@ public final class ActivatorTypes extends TypableElementTypes<ActivatorType> {
 	}
 
 	// ----- types
-	public final ActivatorTypeAuto 					AUTO				= register(new ActivatorTypeAuto("AUTO"));
-	public final ActivatorTypeNone 					NONE				= register(new ActivatorTypeNone("NONE"));
-	public final ActivatorTypePosition 				POSITION			= register(new ActivatorTypePosition("POSITION"));
+	public final ActivatorTypeAuto AUTO = register(new ActivatorTypeAuto("AUTO"));
+	public final ActivatorTypeNone NONE = register(new ActivatorTypeNone("NONE"));
+	public final ActivatorTypePosition POSITION = register(new ActivatorTypePosition("POSITION"));
 
-	public final ActivatorTypePositionsInteract 	POSITIONS_INTERACT	= register(new ActivatorTypePositionsInteract("POSITIONS_INTERACT"));
-	public final ActivatorTypeEntities 				ENTITIES			= register(new ActivatorTypeEntities("ENTITIES"));
+	public final ActivatorTypePositionsInteract POSITIONS_INTERACT = register(new ActivatorTypePositionsInteract("POSITIONS_INTERACT"));
+	public final ActivatorTypeEntities ENTITIES = register(new ActivatorTypeEntities("ENTITIES"));
 
 	// ----- values
 	public static ActivatorTypes inst() {

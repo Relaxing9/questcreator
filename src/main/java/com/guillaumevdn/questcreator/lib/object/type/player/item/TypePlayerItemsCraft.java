@@ -22,7 +22,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerItemsCraft extends AbstractTypePlayerItems<PlayerCraftedItemsEvent> {
 
 	public TypePlayerItemsCraft(String id) {
-		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_CRAFTED_ITEMS, false);
+		super(id, CommonMats.DIAMOND_PICKAXE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_CRAFTED_ITEMS, false);
 	}
 
 	// ----- call

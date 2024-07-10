@@ -41,10 +41,12 @@ public class TypePlayerMagicMobKill extends QuestObjectTypeEventGoalCustom<Magic
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MagicMobDeathEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, MagicMobDeathEvent event,
+			Player eventPlayer) {
 		EntityData mob = object.directParseOrNull("mob", call);
 		if (mob != null && !mob.getKey().equals(event.getEntityData().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected mob " + mob.getKey() + " but found " + event.getEntityData().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected mob " + mob.getKey() + " but found " + event.getEntityData().getKey());
 			return false;
 		}
 		return true;

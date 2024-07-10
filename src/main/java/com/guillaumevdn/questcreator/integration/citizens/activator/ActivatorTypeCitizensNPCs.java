@@ -46,11 +46,9 @@ public final class ActivatorTypeCitizensNPCs extends ActivatorTypePhysical {
 		if (cache == null || System.currentTimeMillis() - cache.getA() > ConfigQC.activatorsLocationsCacheRefreshMillis) {
 			ElementCitizensNPCList npcs = activator.getElementAs("npcs");
 			WrapperInteger key = WrapperInteger.of(-1);
-			Map<Object, Location> locs = CollectionUtils.asMap(map -> npcs
-					.parse(replacer).orEmptyList().stream()
-					.map(npc -> !npc.isSpawned() ? null : npc.getEntity().getLocation())
-					.filter(loc -> loc != null)
-					.forEach(location -> map.put(key.alter(1), location)));
+			Map<Object, Location> locs = CollectionUtils
+					.asMap(map -> npcs.parse(replacer).orEmptyList().stream().map(npc -> !npc.isSpawned() ? null : npc.getEntity().getLocation())
+							.filter(loc -> loc != null).forEach(location -> map.put(key.alter(1), location)));
 			locationsCache.put(activator, cache = Pair.of(System.currentTimeMillis(), locs));
 		}
 		return cache.getB();

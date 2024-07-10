@@ -42,9 +42,10 @@ public class TypePlayerMMOCoreRegenResource extends QuestObjectTypeEventGoalCust
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerResourceUpdateEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerResourceUpdateEvent event,
+			Player eventPlayer) {
 		try {
-			PlayerResourceUpdateEvent.UpdateReason reason = ReflectionObject.of(event).getField("reason").get();  // COME ON BROOOOO
+			PlayerResourceUpdateEvent.UpdateReason reason = ReflectionObject.of(event).getField("reason").get(); // COME ON BROOOOO
 			if (!reason.equals(PlayerResourceUpdateEvent.UpdateReason.REGENERATION)) {
 				return false;
 			}
@@ -53,14 +54,16 @@ public class TypePlayerMMOCoreRegenResource extends QuestObjectTypeEventGoalCust
 		}
 		PlayerResource resource = object.directParseOrNull("resource", call);
 		if (resource != null && !resource.name().equals(event.getResource().name())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected player resource " + resource.name() + " but found " + event.getResource().name());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected player resource " + resource.name() + " but found " + event.getResource().name());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerResourceUpdateEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerResourceUpdateEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getAmount());
 	}
 

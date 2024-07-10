@@ -94,7 +94,10 @@ public class IntegrationInstanceGPS extends IntegrationInstanceQC {
 		}
 
 		// too close / invalid world
-		final String dummyId = "questcreator_dummy_" + StringUtils.generateRandomAlphanumericString(10);  // we do this so we can get the exact location that will be used by the GPS plugin ; I could do it myself but the internal behavior of GPS might change in the future so yeaahhhhh lame
+		final String dummyId = "questcreator_dummy_" + StringUtils.generateRandomAlphanumericString(10); // we do this so we can get the exact location that
+																											// will be used by the GPS plugin ; I could do it
+																											// myself but the internal behavior of GPS might
+																											// change in the future so yeaahhhhh lame
 		api.addPoint(dummyId, target.clone() /* it's modified directly in the API */);
 		Point dummy = getPointById(dummyId);
 		api.removePoint(dummyId);
@@ -129,7 +132,8 @@ public class IntegrationInstanceGPS extends IntegrationInstanceQC {
 
 		// invalid point / too close / invalid world
 		Point point = getPointById(targetPointId);
-		if (point == null || !player.getWorld().equals(point.getLocation().getWorld()) || player.getLocation().distance(point.getLocation()) <= Vars.getInstance().getPointUpdateDistance()) {
+		if (point == null || !player.getWorld().equals(point.getLocation().getWorld())
+				|| player.getLocation().distance(point.getLocation()) <= Vars.getInstance().getPointUpdateDistance()) {
 			stopGPS(player);
 			return;
 		}
@@ -141,23 +145,23 @@ public class IntegrationInstanceGPS extends IntegrationInstanceQC {
 	private void doStartGPS(Player player, Quest quest, String targetPointId, GPSMode mode) {
 		PlayerData data = PlayerData.getPlayerData(player);
 
-		if (player == null || !player.isOnline() || data == null) {  // #2485 ?
+		if (player == null || !player.isOnline() || data == null) { // #2485 ?
 			return;
 		}
 
 		Point point = getPointById(targetPointId);
-		if (point != null && (!api.gpsIsActive(player) || !data.getTargetLocation().equals(point.getLocation()))) {  // only refresh if needed, otherwise ugly
+		if (point != null && (!api.gpsIsActive(player) || !data.getTargetLocation().equals(point.getLocation()))) { // only refresh if needed, otherwise ugly
 
 			QuestCreator.inst().operateSync(() -> {
-				if (!player.isOnline() || PlayerData.getPlayerData(player) == null) {  // #2485, #2512 ?
+				if (!player.isOnline() || PlayerData.getPlayerData(player) == null) { // #2485, #2512 ?
 					active.remove(player);
 					return;
 				}
 
 				if (mode.equals(GPSMode.GPS)) {
-					ReflectionObject.of(api).invokeVoidMethod("startGPS", "" /* start message */, player, targetPointId);  // la vie de ma mère grrrrr
+					ReflectionObject.of(api).invokeVoidMethod("startGPS", "" /* start message */, player, targetPointId); // la vie de ma mère grrrrr
 				} else {
-					ReflectionObject.of(api).invokeVoidMethod("startCompass", "" /* start message */, player, targetPointId);  // la vie de ma mère grrrrr
+					ReflectionObject.of(api).invokeVoidMethod("startCompass", "" /* start message */, player, targetPointId); // la vie de ma mère grrrrr
 				}
 			});
 		}
@@ -169,9 +173,10 @@ public class IntegrationInstanceGPS extends IntegrationInstanceQC {
 		if (pair != null) {
 			// stop navigation if he has the correct point
 			PlayerData data = PlayerData.getPlayerData(player);
-			if (data != null && data.isGpsActive() && data.getPath() != null && data.getPath().getCurrentTarget() != null && pair.getB().equals(data.getPath().getCurrentTarget().getName())) {
+			if (data != null && data.isGpsActive() && data.getPath() != null && data.getPath().getCurrentTarget() != null
+					&& pair.getB().equals(data.getPath().getCurrentTarget().getName())) {
 				QuestCreator.inst().operateSync(() -> {
-					api.stopGPS(player);  // this will trigger stop event above ; don't care, the pair is no longer in 'active'
+					api.stopGPS(player); // this will trigger stop event above ; don't care, the pair is no longer in 'active'
 				});
 			}
 
@@ -185,7 +190,8 @@ public class IntegrationInstanceGPS extends IntegrationInstanceQC {
 		if (point != null) {
 			return point;
 		}
-		return GPSManager.getInstance().getExternalPoints().computeIfAbsent(QuestCreator.inst(), __ -> new ArrayList<>()).stream().filter(pt -> pt.getName().equals(id)).findFirst().orElse(null);
+		return GPSManager.getInstance().getExternalPoints().computeIfAbsent(QuestCreator.inst(), __ -> new ArrayList<>()).stream()
+				.filter(pt -> pt.getName().equals(id)).findFirst().orElse(null);
 	}
 
 }

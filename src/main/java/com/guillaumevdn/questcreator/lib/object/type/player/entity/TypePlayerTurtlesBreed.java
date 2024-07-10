@@ -14,7 +14,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerTurtlesBreed extends AbstractTypePlayerEntities<TurtlesBreedEvent> {
 
 	public TypePlayerTurtlesBreed(String id) {
-		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().TURTLES_BREED, "getParent2");
+		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().TURTLES_BREED, "getParent2");
 	}
 
 }

@@ -27,7 +27,8 @@ public final class QuestcreatorLogspam extends Subcommand {
 	public void perform(CommandCall call) {
 		Player target = argumentTarget.get(call);
 		boolean toggled = WorkerQC.inst().toggleLogSpam(target);
-		(toggled ? TextQC.messageCommandQuestcreatorLogspamToggleOn : TextQC.messageCommandQuestcreatorLogspamToggleOff).replace("{player}", () -> target.getName()).send(call.getSender());
+		(toggled ? TextQC.messageCommandQuestcreatorLogspamToggleOn : TextQC.messageCommandQuestcreatorLogspamToggleOff)
+				.replace("{player}", () -> target.getName()).send(call.getSender());
 	}
 
 }

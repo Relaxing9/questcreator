@@ -34,7 +34,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsTrade extends AbstractTypePlayerItems<PlayerTradedVillagerEvent> {
 
 	public TypePlayerItemsTrade(String id) {
-		super(id, CommonMats.EMERALD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_TRADE_VILLAGER, false);
+		super(id, CommonMats.EMERALD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_TRADE_VILLAGER, false);
 	}
 
 	// ----- elements
@@ -49,9 +50,11 @@ public class TypePlayerItemsTrade extends AbstractTypePlayerItems<PlayerTradedVi
 	private WeakHashMap<ObjectProgression, Set<Entity>> sameEntities = new WeakHashMap<>(1);
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerTradedVillagerEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerTradedVillagerEvent event,
+			Player eventPlayer) {
 		// same villagers
-		if (!object.directParseOrElse("allow_same_villagers", call, false) && !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getVillager())) {
+		if (!object.directParseOrElse("allow_same_villagers", call, false)
+				&& !sameEntities.computeIfAbsent(progression, __ -> new HashSet<>()).add(event.getVillager())) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> villager already progressed");
 			object.directParseAndIfPresentDo("allow_same_villagers_error_message", call, (Text text) -> text.send(eventPlayer));
 			return false;
@@ -66,7 +69,8 @@ public class TypePlayerItemsTrade extends AbstractTypePlayerItems<PlayerTradedVi
 	}
 
 	@Override
-	protected Location findLocationToMatch(AbstractElementQuestObject object, QuestCallBranchProgress call, PlayerTradedVillagerEvent event, Player eventPlayer) {
+	protected Location findLocationToMatch(AbstractElementQuestObject object, QuestCallBranchProgress call, PlayerTradedVillagerEvent event,
+			Player eventPlayer) {
 		return event.getVillager().getLocation();
 	}
 

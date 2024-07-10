@@ -58,16 +58,18 @@ import com.guillaumevdn.questcreator.task.quest.CameraModeTask;
 public final class QuestUtilsFlow {
 
 	// ----- goto
-	public static Pair<Boolean, Branch> applyGoto(AbstractQuest quest, Branch fromBranch, Event fromEvent, Goto goto_, UUID individual, QuestStopCause overrideStopCause) {
+	public static Pair<Boolean, Branch> applyGoto(AbstractQuest quest, Branch fromBranch, Event fromEvent, Goto goto_, UUID individual,
+			QuestStopCause overrideStopCause) {
 		LogUtils.log(LogType.GOTO, quest, goto_);
-		WorkerQC.inst().logSpam(quest, fromEvent, individual != null ? Bukkit.getPlayer(individual) : null, () -> "Applying goto " + goto_ + " (override stop cause " + overrideStopCause + ", coming from branch " + (fromBranch != null ? fromBranch.getBranchId() : "/") + ")");
+		WorkerQC.inst().logSpam(quest, fromEvent, individual != null ? Bukkit.getPlayer(individual) : null, () -> "Applying goto " + goto_
+				+ " (override stop cause " + overrideStopCause + ", coming from branch " + (fromBranch != null ? fromBranch.getBranchId() : "/") + ")");
 
 		Quest regularQuest = ObjectUtils.castOrNull(quest, Quest.class);
 		// no type
 		if (goto_ == null || goto_.getType() == null || goto_.getType().equals(GotoType.NONE)) {
 			// maybe stop old branch
 			if (fromBranch != null) {
-				QuestUtilsFlowStop.stopBranch(quest, fromBranch);  // this will refresh the quest in the worker
+				QuestUtilsFlowStop.stopBranch(quest, fromBranch); // this will refresh the quest in the worker
 			}
 		}
 		// has type
@@ -75,7 +77,8 @@ public final class QuestUtilsFlow {
 			// quest stop
 			if (goto_.getType().isQuestEnd()) {
 				if (regularQuest != null) {
-					QuestUtilsFlowStop.stopQuest(regularQuest, overrideStopCause != null ? overrideStopCause : QuestStopCause.GOTO, goto_.getType().getQuestEndType(), goto_);
+					QuestUtilsFlowStop.stopQuest(regularQuest, overrideStopCause != null ? overrideStopCause : QuestStopCause.GOTO,
+							goto_.getType().getQuestEndType(), goto_);
 				} else {
 					QuestUtilsFlowStop.stopQuest((FunctionalQuest) quest, true);
 				}
@@ -94,7 +97,8 @@ public final class QuestUtilsFlow {
 				// stop or leave
 				if (individual.equals(quest.getLeader())) {
 					if (goto_.getType().equals(GotoType.QUEST_COOP_LEAVE_OR_STOP)) {
-						QuestUtilsFlowStop.stopQuest(regularQuest, overrideStopCause != null ? overrideStopCause : QuestStopCause.GOTO, goto_.getType().getQuestEndType(), goto_);
+						QuestUtilsFlowStop.stopQuest(regularQuest, overrideStopCause != null ? overrideStopCause : QuestStopCause.GOTO,
+								goto_.getType().getQuestEndType(), goto_);
 					}
 				} else {
 					QuestUtilsFlowStop.leaveQuest(regularQuest, individual, true);
@@ -112,7 +116,9 @@ public final class QuestUtilsFlow {
 				}
 				// maybe skip if no chance
 				Replacer replacer = quest;
-				AbstractElementQuestObject nextObject = regularQuest != null ? regularQuest.getModelBranchObject(fromBranch.getBranchId(), goto_.getValidArgument(0)).getActualValue() : ((FunctionalQuest) quest).getModelBranchObject(fromBranch.getBranchId(), goto_.getValidArgument(0));
+				AbstractElementQuestObject nextObject = regularQuest != null
+						? regularQuest.getModelBranchObject(fromBranch.getBranchId(), goto_.getValidArgument(0)).getActualValue()
+						: ((FunctionalQuest) quest).getModelBranchObject(fromBranch.getBranchId(), goto_.getValidArgument(0));
 				double chance = nextObject.getExecutionChance().parse(replacer).orElse(100d);
 				if (chance >= 0d && chance < 100d && NumberUtils.random(0d, 100d) > chance) {
 					LogUtils.log(LogType.GOOT_SKIP_CHANCE, quest, goto_);
@@ -212,8 +218,7 @@ public final class QuestUtilsFlow {
 					if (show) {
 						other.showPlayer(pl);
 						pl.showPlayer(other);
-					}
-					else {
+					} else {
 						other.hidePlayer(pl);
 						pl.hidePlayer(other);
 					}
@@ -294,9 +299,12 @@ public final class QuestUtilsFlow {
 
 		// dynamically update goals for active objects
 
-		// #2042, call gotos after iterating on branches ; a goto stopping the branch was called in the reloadBranchGoals method, which :
-		// - was causing the current thread to wait for a write lock while it had a read lock due to iterateBranches (so, deadlock, because you can't upgrade a read lock to a write lock)
-		// - was causing other threads (such as the main thread) to be prevented to acquire a read lock due to a write lock currently waiting to be acquired!
+		// #2042, call gotos after iterating on branches ; a goto stopping the branch was called in the reloadBranchGoals
+		// method, which :
+		// - was causing the current thread to wait for a write lock while it had a read lock due to iterateBranches (so,
+		// deadlock, because you can't upgrade a read lock to a write lock)
+		// - was causing other threads (such as the main thread) to be prevented to acquire a read lock due to a write lock
+		// currently waiting to be acquired!
 		List<Pair<Branch, AbstractElementQuestObject>> mustCallGoto = new ArrayList<>();
 
 		quest.iterateBranches((__, branch) -> reloadBranchGoals(quest, branch, mustCallGoto));
@@ -306,8 +314,9 @@ public final class QuestUtilsFlow {
 			Branch branch = pair.getA();
 			AbstractElementQuestObject object = pair.getB();
 			QuestUtilsProgress.callOnBranchComplete(quest, branch, null, branch.getIndividual(), WrapperInteger.of(-1), new ArrayList<>(0));
-			if (QuestUtilsProgress.callApplyGotoEventually(quest, branch, true, object.getGoto().parse(quest).orNull(), null, null, branch.getIndividual(), null, WrapperInteger.of(-1), new ArrayList<>(0))) {
-				return;  // quest end
+			if (QuestUtilsProgress.callApplyGotoEventually(quest, branch, true, object.getGoto().parse(quest).orNull(), null, null, branch.getIndividual(),
+					null, WrapperInteger.of(-1), new ArrayList<>(0))) {
+				return; // quest end
 			}
 		});
 
@@ -332,7 +341,32 @@ public final class QuestUtilsFlow {
 					if (newPart != null) {
 						RWDoublePair currentPart = current.getPart(currentPartId);
 
-						if (dynamic != null && !dynamic.values().stream().anyMatch(dyn -> dyn.getPartId().parseGeneric().orElse("").equals(currentPartId))) {  // force refresh goal only if there's no dynamic progression ; otherwise it might reset to goal 1 and complete the objective even though it's not complete
+						if (dynamic != null && !dynamic.values().stream().anyMatch(dyn -> dyn.getPartId().parseGeneric().orElse("").equals(currentPartId))) { // force
+																																								// refresh
+																																								// goal
+																																								// only
+																																								// if
+																																								// there's
+																																								// no
+																																								// dynamic
+																																								// progression
+																																								// ;
+																																								// otherwise
+																																								// it
+																																								// might
+																																								// reset
+																																								// to
+																																								// goal
+																																								// 1
+																																								// and
+																																								// complete
+																																								// the
+																																								// objective
+																																								// even
+																																								// though
+																																								// it's
+																																								// not
+																																								// complete
 							currentPart.setB(newPart.getB());
 						}
 
@@ -457,7 +491,7 @@ public final class QuestUtilsFlow {
 	private static RWHashMap<Player, Pair<String, Long>> lastProgressTitle = new RWHashMap<>(10, 1f);
 
 	public static void sendProgressNotify(Quest quest) {
-		if (!quest.hasActiveBranch(true, false)) {  /* don't send if we have nothing to say */
+		if (!quest.hasActiveBranch(true, false)) { /* don't send if we have nothing to say */
 			return;
 		}
 		ElementNotify notify = quest.getModel().getProgressNotify();
@@ -485,14 +519,16 @@ public final class QuestUtilsFlow {
 		return players.stream().filter(pl -> UserQC.forCached(pl, user -> pred.test(user), false)).collect(Collectors.toList());
 	}
 
-	private static void sendNotifyBossbarMaybeDynamic(ElementNotify notify, Quest quest, Long forceDurationMillis, Double forceProgressIfNotDynamic, List<Player> players) {
+	private static void sendNotifyBossbarMaybeDynamic(ElementNotify notify, Quest quest, Long forceDurationMillis, Double forceProgressIfNotDynamic,
+			List<Player> players) {
 		if (players.isEmpty()) {
 			return;
 		}
 		if (ConfigQC.questProgressNotifyBossbarsDynamicEnabled) {
 			Branch branch = quest.getFirstBranch(true, false);
 			double ratio = branch.createMergedProgression().getTotalRatio();
-			BossbarColor color = ConfigQC.questProgressNotifyBossbarsDynamicColors.stream().filter(c -> ratio >= c.getA() && ratio <= c.getB()).findFirst().map(c -> c.getC()).orElse(BossbarColor.WHITE);
+			BossbarColor color = ConfigQC.questProgressNotifyBossbarsDynamicColors.stream().filter(c -> ratio >= c.getA() && ratio <= c.getB()).findFirst()
+					.map(c -> c.getC()).orElse(BossbarColor.WHITE);
 			notify.sendBossbar(players, quest, forceDurationMillis, ratio, color);
 		} else {
 			notify.sendBossbar(players, quest, forceDurationMillis, forceProgressIfNotDynamic, null);
@@ -509,12 +545,15 @@ public final class QuestUtilsFlow {
 					if (!quest.getModelId().equals(last.getA()) || (forceIfQuest != null && quest.getModelId().equals(forceIfQuest.getModelId()))) {
 						last.setA(quest.getModelId());
 						last.setB(System.currentTimeMillis());
-						quest.getModel().getProgressNotify().sendActionbar(CollectionUtils.asList(player), quest, ConfigQC.progressNotifyActionbarLoopTicks, false);
+						quest.getModel().getProgressNotify().sendActionbar(CollectionUtils.asList(player), quest, ConfigQC.progressNotifyActionbarLoopTicks,
+								false);
 					}
 					// same quest but we need to update it now
-					else if (System.currentTimeMillis() - last.getB() + (ConfigQC.progressNotifyActionbarLoopMillis / 2L /* lenient if slightly lagging */) >= ConfigQC.progressNotifyActionbarLoopMillis) {
+					else if (System.currentTimeMillis() - last.getB() + (ConfigQC.progressNotifyActionbarLoopMillis
+							/ 2L /* lenient if slightly lagging */) >= ConfigQC.progressNotifyActionbarLoopMillis) {
 						last.setB(System.currentTimeMillis());
-						quest.getModel().getProgressNotify().sendActionbar(CollectionUtils.asList(player), quest, ConfigQC.progressNotifyActionbarLoopTicks, false);
+						quest.getModel().getProgressNotify().sendActionbar(CollectionUtils.asList(player), quest, ConfigQC.progressNotifyActionbarLoopTicks,
+								false);
 					}
 				}
 				// no quest should be displayed but we sent one too recently, clear actionbar
@@ -550,12 +589,15 @@ public final class QuestUtilsFlow {
 					if (!quest.getModelId().equals(last.getA()) || (forceIfQuest != null && quest.getModelId().equals(forceIfQuest.getModelId()))) {
 						last.setA(quest.getModelId());
 						last.setB(System.currentTimeMillis());
-						sendNotifyBossbarMaybeDynamic(quest.getModel().getProgressNotify(), quest, /*ConfigQC.progressNotifyBossbarLoopMillis*/ null, 1d, CollectionUtils.asList(player));
+						sendNotifyBossbarMaybeDynamic(quest.getModel().getProgressNotify(), quest, /* ConfigQC.progressNotifyBossbarLoopMillis */ null, 1d,
+								CollectionUtils.asList(player));
 					}
 					// same quest but we need to update it now
-					else if (System.currentTimeMillis() - last.getB() + (ConfigQC.progressNotifyBossbarLoopMillis / 2L /* lenient if slightly lagging */) > ConfigQC.progressNotifyBossbarLoopMillis) {
+					else if (System.currentTimeMillis() - last.getB()
+							+ (ConfigQC.progressNotifyBossbarLoopMillis / 2L /* lenient if slightly lagging */) > ConfigQC.progressNotifyBossbarLoopMillis) {
 						last.setB(System.currentTimeMillis());
-						sendNotifyBossbarMaybeDynamic(quest.getModel().getProgressNotify(), quest, /*ConfigQC.progressNotifyBossbarLoopMillis*/ null, null, CollectionUtils.asList(player));
+						sendNotifyBossbarMaybeDynamic(quest.getModel().getProgressNotify(), quest, /* ConfigQC.progressNotifyBossbarLoopMillis */ null, null,
+								CollectionUtils.asList(player));
 					}
 				}
 				// no quest should be displayed but there is one, clear
@@ -589,7 +631,8 @@ public final class QuestUtilsFlow {
 						quest.getModel().getProgressNotify().sendTitle(CollectionUtils.asList(player), quest, 0, ConfigQC.progressNotifyTitleLoopTicks, 0);
 					}
 					// same quest but we need to update it now
-					else if (System.currentTimeMillis() - last.getB() + (ConfigQC.progressNotifyTitleLoopMillis / 2L /* lenient if slightly lagging */) > ConfigQC.progressNotifyTitleLoopMillis) {
+					else if (System.currentTimeMillis() - last.getB()
+							+ (ConfigQC.progressNotifyTitleLoopMillis / 2L /* lenient if slightly lagging */) > ConfigQC.progressNotifyTitleLoopMillis) {
 						last.setB(System.currentTimeMillis());
 						quest.getModel().getProgressNotify().sendTitle(CollectionUtils.asList(player), quest, 0, ConfigQC.progressNotifyTitleLoopTicks, 0);
 					}

@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.lib.object;
  */
 public enum AllowProgressConditions {
 
-	YES,
-	NO
+	YES, NO
 
 }

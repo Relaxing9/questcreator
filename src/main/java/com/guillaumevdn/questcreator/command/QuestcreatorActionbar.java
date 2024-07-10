@@ -18,13 +18,15 @@ public final class QuestcreatorActionbar extends AbstractUserManipulationCommand
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorActionbar() {
-		super(PermissionQC.inst().questcreatorCommandActionbar, PermissionQC.inst().questcreatorCommandActionbarOthers, TextQC.commandDescriptionQuestcreatorActionbar, ConfigQC.commandsAliasesActionbar, false);
+		super(PermissionQC.inst().questcreatorCommandActionbar, PermissionQC.inst().questcreatorCommandActionbarOthers,
+				TextQC.commandDescriptionQuestcreatorActionbar, ConfigQC.commandsAliasesActionbar, false);
 	}
 
 	@Override
 	protected void perform(CommandCall call, OfflinePlayer target, UserQC user) {
 		ToggleSetting.ACTIONBAR.toggle(user);
-		(user.isActionbarToggle() ? TextQC.messageCommandQuestcreatorActionbarToggleOn : TextQC.messageCommandQuestcreatorActionbarToggleOff).send(target, call.getSender(), parameterSilent.has(call));
+		(user.isActionbarToggle() ? TextQC.messageCommandQuestcreatorActionbarToggleOn : TextQC.messageCommandQuestcreatorActionbarToggleOff).send(target,
+				call.getSender(), parameterSilent.has(call));
 	}
 
 }

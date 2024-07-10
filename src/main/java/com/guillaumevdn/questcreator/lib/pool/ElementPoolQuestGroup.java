@@ -23,15 +23,19 @@ import com.guillaumevdn.questcreator.lib.quest.element.ElementQuestEndTypeList;
  */
 public class ElementPoolQuestGroup extends ContainerElement {
 
-	private ElementConditions processConditions = add(new ElementConditions(this, "process_conditions", Need.optional(), TextEditorQC.descriptionPoolQuestGroupProcessConditions));
+	private ElementConditions processConditions = add(
+			new ElementConditions(this, "process_conditions", Need.optional(), TextEditorQC.descriptionPoolQuestGroupProcessConditions));
 	private ElementInteger amount = addInteger("amount", Need.optional(1), TextEditorQC.descriptionPoolQuestGroupAmount);
 	private ElementBoolean preResetTokens = addBoolean("pre_reset_tokens", Need.optional(true), TextEditorQC.descriptionPoolQuestGroupPreResetTokens);
 	private ElementBoolean preStop = addBoolean("pre_stop", Need.optional(true), TextEditorQC.descriptionPoolQuestGroupPreStop);
 	private ElementBoolean preResetHistory = addBoolean("pre_reset_history", Need.optional(true), TextEditorQC.descriptionPoolQuestGroupPreResetHistory);
-	private ElementBoolean selectedResetTokens = addBoolean("selected_reset_tokens", Need.optional(false), TextEditorQC.descriptionPoolQuestGroupSelectedResetTokens);
+	private ElementBoolean selectedResetTokens = addBoolean("selected_reset_tokens", Need.optional(false),
+			TextEditorQC.descriptionPoolQuestGroupSelectedResetTokens);
 	private ElementBoolean selectedStop = addBoolean("selected_stop", Need.optional(false), TextEditorQC.descriptionPoolQuestGroupSelectedStop);
-	private ElementBoolean selectedResetHistory = addBoolean("selected_reset_history", Need.optional(false), TextEditorQC.descriptionPoolQuestGroupSelectedResetHistory);
-	private ElementQuestEndTypeList refundTokensOnEndType = add(new ElementQuestEndTypeList(this, "refund_token_on_end_types", Need.optional(CollectionUtils.asList(QuestEndType.CANCEL)), TextEditorQC.descriptionPoolQuestGroupRefundTokenOnEndTypes));
+	private ElementBoolean selectedResetHistory = addBoolean("selected_reset_history", Need.optional(false),
+			TextEditorQC.descriptionPoolQuestGroupSelectedResetHistory);
+	private ElementQuestEndTypeList refundTokensOnEndType = add(new ElementQuestEndTypeList(this, "refund_token_on_end_types",
+			Need.optional(CollectionUtils.asList(QuestEndType.CANCEL)), TextEditorQC.descriptionPoolQuestGroupRefundTokenOnEndTypes));
 	private ElementInteger minTokens = addInteger("min_tokens", Need.optional(1), TextEditorQC.descriptionPoolQuestGroupMinTokens);
 	private ElementInteger maxTokens = addInteger("max_tokens", Need.optional(1), TextEditorQC.descriptionPoolQuestGroupMaxTokens);
 
@@ -93,13 +97,20 @@ public class ElementPoolQuestGroup extends ContainerElement {
 	@Override
 	public List<String> editorCurrentValue() {
 		List<String> desc = new ArrayList<>();
-		if (processConditions.getConditions().size() != 0) desc.add("has process conditions");
-		if (preResetTokens.parseGeneric().orElse(true)) desc.add("pre-reset tokens");
-		if (preStop.parseGeneric().orElse(false)) desc.add("pre-stop");
-		if (preResetHistory.parseGeneric().orElse(false)) desc.add("pre-reset history");
-		if (selectedResetTokens.parseGeneric().orElse(true)) desc.add("selected reset tokens");
-		if (selectedStop.parseGeneric().orElse(false)) desc.add("selected stop");
-		if (selectedResetHistory.parseGeneric().orElse(false)) desc.add("selected reset history");
+		if (processConditions.getConditions().size() != 0)
+			desc.add("has process conditions");
+		if (preResetTokens.parseGeneric().orElse(true))
+			desc.add("pre-reset tokens");
+		if (preStop.parseGeneric().orElse(false))
+			desc.add("pre-stop");
+		if (preResetHistory.parseGeneric().orElse(false))
+			desc.add("pre-reset history");
+		if (selectedResetTokens.parseGeneric().orElse(true))
+			desc.add("selected reset tokens");
+		if (selectedStop.parseGeneric().orElse(false))
+			desc.add("selected stop");
+		if (selectedResetHistory.parseGeneric().orElse(false))
+			desc.add("selected reset history");
 		refundTokensOnEndType.parseGeneric().ifPresentDo(endTypes -> desc.add("refund token on " + StringUtils.toTextString(", ", endTypes)));
 		amount.parseGeneric().ifPresentDo(amount -> desc.add("give tokens to " + StringUtils.pluralizeAmountDesc("quest", amount) + " of the group"));
 		int min = minTokens.parseGeneric().orElse(1);

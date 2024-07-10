@@ -57,7 +57,7 @@ public final class Quest extends AbstractQuest {
 	private final QuestStartCause startCause;
 
 	// ----- players and misc (state, times, path)
-	private final AtomicRef<List<UUID>> players;  // a list, because of the join order ; atomic ref because the list is immutable but might be replaced
+	private final AtomicRef<List<UUID>> players; // a list, because of the join order ; atomic ref because the list is immutable but might be replaced
 	private final AtomicRef<QuestState> state;
 	private final AtomicRef<Long> pauseTime;
 	private final AtomicRef<Long> lastUpdate;
@@ -71,14 +71,23 @@ public final class Quest extends AbstractQuest {
 
 	// ----- constructor
 	Quest(String modelId, UUID leader, List<UUID> coopPlayers, QuestStartCause startCause) {
-		this(UUID.randomUUID(), modelId, System.currentTimeMillis(), startCause, CollectionUtils.asListMultiple(UUID.class, leader, coopPlayers), QuestState.RUNNING, 0L, System.currentTimeMillis(), new QuestPath(), new RWLowerCaseHashMap<>(5, 1f), new RWHashMap<>(10, 1f), new RWLowerCaseHashMap<>(5, 1f), null, false, new RWHashMap<>(10, 1f), new RWHashSet<>(5), false);
+		this(UUID.randomUUID(), modelId, System.currentTimeMillis(), startCause, CollectionUtils.asListMultiple(UUID.class, leader, coopPlayers),
+				QuestState.RUNNING, 0L, System.currentTimeMillis(), new QuestPath(), new RWLowerCaseHashMap<>(5, 1f), new RWHashMap<>(10, 1f),
+				new RWLowerCaseHashMap<>(5, 1f), null, false, new RWHashMap<>(10, 1f), new RWHashSet<>(5), false);
 	}
 
-	public Quest(UUID uuid, String modelId, long started, QuestStartCause startCause, List<UUID> players, QuestState state, long pauseTime, long lastUpdate, QuestPath path, RWLowerCaseHashMap<Branch> currentBranches, RWHashMap<UUID, RWLowerCaseHashMap<Branch>> currentIndividualBranches, RWLowerCaseHashMap<String> modelVariables, Checkpoint checkpoint, boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData, RWHashSet<UUID> linkedEntities, boolean fromDataLoad) {
-		this(false, uuid, modelId, started, startCause, players, state, pauseTime, lastUpdate, path, currentBranches, currentIndividualBranches, modelVariables, checkpoint, cameraMode, preCameraModeData, linkedEntities, fromDataLoad);
+	public Quest(UUID uuid, String modelId, long started, QuestStartCause startCause, List<UUID> players, QuestState state, long pauseTime, long lastUpdate,
+			QuestPath path, RWLowerCaseHashMap<Branch> currentBranches, RWHashMap<UUID, RWLowerCaseHashMap<Branch>> currentIndividualBranches,
+			RWLowerCaseHashMap<String> modelVariables, Checkpoint checkpoint, boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData,
+			RWHashSet<UUID> linkedEntities, boolean fromDataLoad) {
+		this(false, uuid, modelId, started, startCause, players, state, pauseTime, lastUpdate, path, currentBranches, currentIndividualBranches, modelVariables,
+				checkpoint, cameraMode, preCameraModeData, linkedEntities, fromDataLoad);
 	}
 
-	public Quest(boolean v6DataMigrationMode, UUID uuid, String modelId, long started, QuestStartCause startCause, List<UUID> players, QuestState state, long pauseTime, long lastUpdate, QuestPath path, RWLowerCaseHashMap<Branch> currentBranches, RWHashMap<UUID, RWLowerCaseHashMap<Branch>> currentIndividualBranches, RWLowerCaseHashMap<String> modelVariables, Checkpoint checkpoint, boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData, RWHashSet<UUID> linkedEntities, boolean fromDataLoad) {
+	public Quest(boolean v6DataMigrationMode, UUID uuid, String modelId, long started, QuestStartCause startCause, List<UUID> players, QuestState state,
+			long pauseTime, long lastUpdate, QuestPath path, RWLowerCaseHashMap<Branch> currentBranches,
+			RWHashMap<UUID, RWLowerCaseHashMap<Branch>> currentIndividualBranches, RWLowerCaseHashMap<String> modelVariables, Checkpoint checkpoint,
+			boolean cameraMode, RWHashMap<UUID, PreCameraModeData> preCameraModeData, RWHashSet<UUID> linkedEntities, boolean fromDataLoad) {
 		super(uuid, modelId, started, currentBranches, modelVariables, path, checkpoint, cameraMode, preCameraModeData, linkedEntities, fromDataLoad);
 		this.startCause = startCause;
 		this.players = AtomicRef.of(Collections.unmodifiableList(players));
@@ -92,7 +101,7 @@ public final class Quest extends AbstractQuest {
 		affectedPlayersVisibility = AtomicRef.of(false);
 
 		if (v6DataMigrationMode) {
-			this.model = null;  // only for v6 data migration, which is a separate migration, so ConfigQC.models don't exist
+			this.model = null; // only for v6 data migration, which is a separate migration, so ConfigQC.models don't exist
 		} else {
 			this.model = ConfigQC.models.getElement(getModelId()).orNull();
 			if (this.model == null && !isStopping()) {
@@ -131,7 +140,8 @@ public final class Quest extends AbstractQuest {
 			Player pl = Bukkit.getPlayer(players.get(i));
 			if (pl != null) {
 				online.add(pl);
-				if (i > 0) coopOnline.add(pl);
+				if (i > 0)
+					coopOnline.add(pl);
 			}
 		}
 		cachePlayersOnline.set(Collections.unmodifiableList(online));
@@ -259,10 +269,13 @@ public final class Quest extends AbstractQuest {
 		ElementBranch branch = getModelBranch(branchId);
 		QuestObjectNode object = branch.getObjects().getElement(objectId).orNull();
 		if (object == null) {
-			object = branch.getObjects().getElements().stream().filter(p -> objectId.equalsIgnoreCase(p.getB().getGlobalId())).findFirst().map(Pair::getB).orElse(null);  // global objects are stored by their global id, not local id ; this prevents from using them more than once in each branch but I'm too lazy to change this right now
+			object = branch.getObjects().getElements().stream().filter(p -> objectId.equalsIgnoreCase(p.getB().getGlobalId())).findFirst().map(Pair::getB)
+					.orElse(null); // global objects are stored by their global id, not local id ; this prevents from using them more than once in each
+									// branch but I'm too lazy to change this right now
 		}
 		if (object == null && !isStopping()) {
-			fastFail(QuestStopCause.INVALID_OBJECT, "Could not find object with id " + objectId + " for branch " + branchId + " for quest with model " + getModelId() + ", stopped quest");
+			fastFail(QuestStopCause.INVALID_OBJECT,
+					"Could not find object with id " + objectId + " for branch " + branchId + " for quest with model " + getModelId() + ", stopped quest");
 		}
 		return object;
 	}
@@ -290,7 +303,8 @@ public final class Quest extends AbstractQuest {
 
 	@Override
 	public String logspamWorldConfig() {
-		return getModel().getWorldRestriction().getWhitelist().parseGeneric().orNull() + "/" + getModel().getWorldRestriction().getBlacklist().parseGeneric().orNull();
+		return getModel().getWorldRestriction().getWhitelist().parseGeneric().orNull() + "/"
+				+ getModel().getWorldRestriction().getBlacklist().parseGeneric().orNull();
 	}
 
 	public Set<UUID> copyIndividuals() {
@@ -358,7 +372,7 @@ public final class Quest extends AbstractQuest {
 		}));
 	}
 
-	private int branchFilter(Branch branch, boolean mustHaveNameOrObjectiveDetail, boolean mustHaveGPS) {  // 0 = not accepted, 1 = has name, 2 = has GPS
+	private int branchFilter(Branch branch, boolean mustHaveNameOrObjectiveDetail, boolean mustHaveGPS) { // 0 = not accepted, 1 = has name, 2 = has GPS
 		if (getModelBranch(branch.getBranchId()).getType().equals(BranchTypes.inst().SECRET)) {
 			return 0;
 		}
@@ -368,7 +382,8 @@ public final class Quest extends AbstractQuest {
 				return 1;
 			}
 			if (object.getType() instanceof QuestObjectTypeDelegate) {
-				if (((QuestObjectTypeDelegate) object.getType()).parseDelegates(object).stream().anyMatch(obj -> obj.hasName(true) || obj.getObjectiveDetail().readContains())) {
+				if (((QuestObjectTypeDelegate) object.getType()).parseDelegates(object).stream()
+						.anyMatch(obj -> obj.hasName(true) || obj.getObjectiveDetail().readContains())) {
 					return 1;
 				}
 			}
@@ -464,7 +479,35 @@ public final class Quest extends AbstractQuest {
 
 	@Override
 	public void setToSave() {
-		if (QuestCreator.inst().getBungeeHandler() == null || !QuestCreator.inst().getBungeeHandler().awaitCoopQuestConfirmation.contains(getUniqueId())) {  // don't set awaiting coop quests to save ; if it's validated, then it'll be set to save at some point (maybe just when set paused in the worst case)
+		if (QuestCreator.inst().getBungeeHandler() == null || !QuestCreator.inst().getBungeeHandler().awaitCoopQuestConfirmation.contains(getUniqueId())) { // don't
+																																							// set
+																																							// awaiting
+																																							// coop
+																																							// quests
+																																							// to
+																																							// save
+																																							// ;
+																																							// if
+																																							// it's
+																																							// validated,
+																																							// then
+																																							// it'll
+																																							// be
+																																							// set
+																																							// to
+																																							// save
+																																							// at
+																																							// some
+																																							// point
+																																							// (maybe
+																																							// just
+																																							// when
+																																							// set
+																																							// paused
+																																							// in
+																																							// the
+																																							// worst
+																																							// case)
 			BoardQuests.inst().addCachedToSave(getUniqueId());
 		}
 	}
@@ -473,33 +516,32 @@ public final class Quest extends AbstractQuest {
 	@Override
 	public final Player getParser() {
 		Player pl = getOnlineLeader();
-		return pl != null || (model != null /* called sometimes on fastFail, for instance when the player is offline #1841 */ && !model.getOnlyLeaderParsing().parseGeneric().orElse(false)) ? pl : getOnlinePlayers().stream().findAny().orElse(null);
+		return pl != null || (model != null
+				/* called sometimes on fastFail, for instance when the player is offline #1841 */ && !model.getOnlyLeaderParsing().parseGeneric().orElse(false))
+						? pl
+						: getOnlinePlayers().stream().findAny().orElse(null);
 	}
 
-	private final ReplacerData replacer = new ReplacerData()
-			.withPlayer(() -> getParser())
+	private final ReplacerData replacer = new ReplacerData().withPlayer(() -> getParser())
 			.with("{quest}", () -> getModel().getDisplayName().parse(this).orElse(ConfigGCore.unknownPlaceholderResult))
 			.with("{name}", () -> getModel().getDisplayName().parse(this).orElse(ConfigGCore.unknownPlaceholderResult))
-			.with("{description}", () -> getModel().getDescription().parse(this).orEmptyText().parseLines())
-			.with("{leader}", () -> {
+			.with("{description}", () -> getModel().getDescription().parse(this).orEmptyText().parseLines()).with("{leader}", () -> {
 				OfflinePlayer pl = Bukkit.getOfflinePlayer(getLeader());
-				return pl == null ? "?" : pl.getName();  // #1841 ?
-			})
-			.with("{remaining_time}", () -> {
+				return pl == null ? "?" : pl.getName(); // #1841 ?
+			}).with("{remaining_time}", () -> {
 				Long timeLimitMillis = !getModel().getTimeLimit().readContains() ? null : getModel().getTimeLimit().getDuration().parse(this).orNull();
 				if (timeLimitMillis != null) {
 					return StringUtils.formatDurationMillis(timeLimitMillis - getUptime());
 				}
 				return ConfigGCore.unknownPlaceholderResult;
-			})
-			.with("{remaining_time_branch}", () -> {
-				Branch branch = branchesStreamResult(stream -> stream.filter(br -> br.getTimeLimitTicks() > 0).sorted(Comparator.comparing((Branch br) -> br.getTimeLimitTicks())).findFirst().orElse(null));
+			}).with("{remaining_time_branch}", () -> {
+				Branch branch = branchesStreamResult(stream -> stream.filter(br -> br.getTimeLimitTicks() > 0)
+						.sorted(Comparator.comparing((Branch br) -> br.getTimeLimitTicks())).findFirst().orElse(null));
 				if (branch != null) {
 					return StringUtils.formatDurationTicks(branch.getTimeLimitTicks());
 				}
 				return ConfigGCore.unknownPlaceholderResult;
-			})
-			.with("quest " + getModelId(), placeholder -> {
+			}).with("quest " + getModelId(), placeholder -> {
 				// variables
 				if (placeholder.toLowerCase().startsWith("{variable:")) {
 					UserQC leaderUser = UserQC.cachedOrNull(getLeader());
@@ -511,7 +553,8 @@ public final class Quest extends AbstractQuest {
 					return getModelVariable(placeholder.substring("{mvariable:".length(), placeholder.length() - 1));
 				}
 				// maybe objectives
-				return QuestUtilsText.parseObjectivePlaceholders(DetailedProgressionMode.PLACEHOLDER, placeholder.substring(1, placeholder.length() - 1), this, false);
+				return QuestUtilsText.parseObjectivePlaceholders(DetailedProgressionMode.PLACEHOLDER, placeholder.substring(1, placeholder.length() - 1), this,
+						false);
 			});
 
 	@Override

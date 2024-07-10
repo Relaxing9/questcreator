@@ -47,7 +47,10 @@ import com.guillaumevdn.questcreator.lib.quest.QuestUtilsFlow;
 public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listener {
 
 	private static BoardQuests instance = null;
-	public static BoardQuests inst() { return instance; }
+
+	public static BoardQuests inst() {
+		return instance;
+	}
 
 	public BoardQuests() {
 		super(QuestCreator.inst(), "questcreator_quests_v6", Quest.class, 20);
@@ -59,10 +62,7 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 	// ----------------------------------------------------------------------------------------------------
 
 	public List<Quest> getCacheValuesWithModel(String modelId) {
-		return streamResultValues(s -> s
-				.filter(q -> q.getModelId().equalsIgnoreCase(modelId))
-				.collect(Collectors.toList())
-				);
+		return streamResultValues(s -> s.filter(q -> q.getModelId().equalsIgnoreCase(modelId)).collect(Collectors.toList()));
 	}
 
 	// ----------------------------------------------------------------------------------------------------
@@ -108,7 +108,8 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 				removeElementsFromCache(CollectionUtils.asSet(reference));
 				return;
 			}
-			// force validate model by getting it ; this will remove the quest from valuesCache, and also from the users' quests list !
+			// force validate model by getting it ; this will remove the quest from valuesCache, and also from the users' quests
+			// list !
 			discardReasons.put(reference, DiscardReason.INVALID_MODEL);
 			try {
 				quest.getModel();
@@ -120,14 +121,16 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 
 		// discard quest if leader isn't online and coop players can't progress the quest when he's offline
 		// - ignore the case where we're using UserQC.processWithQuests, load it normally
-		if (quest.getModel().getDisposeOnLeaderDisconnect().parse(quest).orElse(true) && quest.getOnlineLeader() == null && !processingUserWithQuests.contains(quest.getLeader())) {
+		if (quest.getModel().getDisposeOnLeaderDisconnect().parse(quest).orElse(true) && quest.getOnlineLeader() == null
+				&& !processingUserWithQuests.contains(quest.getLeader())) {
 			discardReasons.put(reference, DiscardReason.LEADER_OFFLINE);
 			removeElementsFromCache(CollectionUtils.asSet(reference));
 			return;
 		}
 
 		// quest was loaded but the leader isn't connected here (means a coop player loaded it on this server)
-		// make sure that there's not actually another instance of the quest somewhere else (either leader or another coop player) and prevent saving until we're sure
+		// make sure that there's not actually another instance of the quest somewhere else (either leader or another coop
+		// player) and prevent saving until we're sure
 		// - ignore the case where we're using UserQC.processWithQuests, load it normally
 		if (quest.getOnlineLeader() == null && !processingUserWithQuests.contains(quest.getLeader())) {
 			BungeeHandler.ifPresentDo(bungee -> {
@@ -157,11 +160,11 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 	protected void beforeDisposeCacheElement(BukkitThread thread, UUID reference, Quest quest) {
 		if (quest != null) {
 			// pause quests
-			QuestUtilsFlow.pauseQuest(quest);  // this will add quest to "save later" and it'll be saved on dispose
+			QuestUtilsFlow.pauseQuest(quest); // this will add quest to "save later" and it'll be saved on dispose
 
 			// put it in our current worker if saving is PLUGIN_ENABLED
 			if (quest.getModel().getSaving().parseGeneric().orElse(ModelSaving.ENABLED).equals(ModelSaving.PLUGIN_ACTIVE)) {
-				if (WorkerQC.inst() != null) {  // null if plugin is disabling, in which case we don't care
+				if (WorkerQC.inst() != null) { // null if plugin is disabling, in which case we don't care
 					WorkerQC.inst().setAwaitingPluginActiveSavingQuests(quest.getLeader(), quest);
 				}
 			}
@@ -181,12 +184,13 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 		connectors
+	// connectors
 	// ----------------------------------------------------------------------------------------------------
 
 	@Override
 	protected ConnectorKeyed<UUID, Quest> createConnectorJson() {
 		return new ConnectorKeyedJson<UUID, Quest>(this) {
+
 			@Override
 			public File getRoot() {
 				return QuestCreator.inst().getDataFile("data_v6/quests/");
@@ -214,11 +218,13 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 					throw error;
 				}
 			}
+
 		};
 	}
 
 	private ConnectorKeyedSQL<UUID, Quest> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyedSQL<UUID, Quest>(this, handler) {
+
 			@Override
 			public String keyName() {
 				return "quest_uuid";
@@ -226,7 +232,7 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 
 			@Override
 			protected UUID decodeKey(String raw) {
-				return UUID.fromString(raw);  // row can't contain an invalid UUID, since the query was built from a valid UUID object
+				return UUID.fromString(raw); // row can't contain an invalid UUID, since the query was built from a valid UUID object
 			}
 
 			@Override
@@ -247,9 +253,11 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 			@Override
 			protected void logPullQuery(Set<UUID> references, Query query) {
 				for (UUID reference : references) {
-					final UserQC user = BoardUsersQC.inst().streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
+					final UserQC user = BoardUsersQC.inst()
+							.streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
 					if (user != null)
-						LogUtils.log(LogType.QUEST_QUERY_FETCH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()), query.logToString(reference.toString()));
+						LogUtils.log(LogType.QUEST_QUERY_FETCH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()),
+								query.logToString(reference.toString()));
 				}
 			}
 
@@ -260,12 +268,15 @@ public class BoardQuests extends KeyedBoardRemote<UUID, Quest> implements Listen
 					if (quest != null)
 						LogUtils.log(LogType.QUEST_QUERY_PUSH, reference, quest, quest.getOfflineLeader(), query.logToString(reference.toString()));
 					else {
-						final UserQC user = BoardUsersQC.inst().streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
+						final UserQC user = BoardUsersQC.inst()
+								.streamResultValues(str -> str.filter(u -> u.getActiveQuests().containsValue(reference)).findAny().orElse(null));
 						if (user != null)
-							LogUtils.log(LogType.QUEST_QUERY_PUSH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()), query.logToString(reference.toString()));
+							LogUtils.log(LogType.QUEST_QUERY_PUSH, reference, Bukkit.getOfflinePlayer(user.getUniqueId()),
+									query.logToString(reference.toString()));
 					}
 				}
 			}
+
 		};
 	}
 

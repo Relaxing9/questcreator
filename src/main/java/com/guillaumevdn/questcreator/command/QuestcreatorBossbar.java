@@ -18,13 +18,15 @@ public final class QuestcreatorBossbar extends AbstractUserManipulationCommand {
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorBossbar() {
-		super(PermissionQC.inst().questcreatorCommandBossbar, PermissionQC.inst().questcreatorCommandBossbarOthers, TextQC.commandDescriptionQuestcreatorBossbar, ConfigQC.commandsAliasesBossbar, false);
+		super(PermissionQC.inst().questcreatorCommandBossbar, PermissionQC.inst().questcreatorCommandBossbarOthers,
+				TextQC.commandDescriptionQuestcreatorBossbar, ConfigQC.commandsAliasesBossbar, false);
 	}
 
 	@Override
 	protected void perform(CommandCall call, OfflinePlayer target, UserQC user) {
 		ToggleSetting.BOSSBAR.toggle(user);
-		(user.isBossbarToggle() ? TextQC.messageCommandQuestcreatorBossbarToggleOn : TextQC.messageCommandQuestcreatorBossbarToggleOff).send(target, call.getSender(), parameterSilent.has(call));
+		(user.isBossbarToggle() ? TextQC.messageCommandQuestcreatorBossbarToggleOn : TextQC.messageCommandQuestcreatorBossbarToggleOff).send(target,
+				call.getSender(), parameterSilent.has(call));
 	}
 
 }

@@ -26,7 +26,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerTakeDamage extends QuestObjectTypeEventGoalCustom<EntityDamageEvent> {
 
 	public TypePlayerTakeDamage(String id) {
-		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_DAMAGE);
+		super(id, CommonMats.DIAMOND_SWORD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_DAMAGE);
 	}
 
 	// ----- elements
@@ -38,17 +39,20 @@ public class TypePlayerTakeDamage extends QuestObjectTypeEventGoalCustom<EntityD
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDamageEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDamageEvent event,
+			Player eventPlayer) {
 		List<DamageCause> causes = object.parseElementAsList("causes", DamageCause.class, call).orEmptyList();
 		if (!causes.isEmpty() && !causes.contains(event.getCause())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of damage causes " + causes + " but found " + event.getCause());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of damage causes " + causes + " but found " + event.getCause());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, EntityDamageEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			EntityDamageEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getFinalDamage());
 	}
 

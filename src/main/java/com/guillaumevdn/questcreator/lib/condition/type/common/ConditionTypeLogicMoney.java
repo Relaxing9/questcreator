@@ -59,9 +59,12 @@ public class ConditionTypeLogicMoney extends ConditionType {
 			LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{money}", () -> currency.get(player)), addToListIfMatch);
 			addToListIfMatch.forEach(triple -> {
 				if (triple.getC().canTake()) {
-					Double newValue = triple.getC().take(currency.get(player) /* don't take triple.getA() otherwise if multiple values it'll be the same fixed number */, triple.getB() == null ? 0d : triple.getB(), null);
+					Double newValue = triple.getC().take(
+							currency.get(player) /* don't take triple.getA() otherwise if multiple values it'll be the same fixed number */,
+							triple.getB() == null ? 0d : triple.getB(), null);
 					currency.set(player, newValue);
-					WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> left is " + triple.getA() + ", right is " + triple.getB()+ ", new value is " + newValue + " after take");
+					WorkerQC.inst().logSpam(fromQuest, null, player,
+							() -> ">>>> left is " + triple.getA() + ", right is " + triple.getB() + ", new value is " + newValue + " after take");
 				}
 			});
 		});

@@ -34,13 +34,17 @@ public class ElementPool extends ContainerElement implements SuperElement {
 	private ElementString displayName = addString("display_name", Need.optional(getId()), TextEditorQC.descriptionPoolDisplayName);
 	private ElementTimeFrameList timeFrames = add(new ElementTimeFrameList(this, "time_frames", Need.required(), TextEditorQC.descriptionPoolTimeFrames));
 
-	private ElementPoolOrder order = add(new ElementPoolOrder(this, "order", Need.optional(PoolOrder.IN_ORDER), TextEditorQC.descriptionPoolOrder), SlotPlacement.START_ROW);
+	private ElementPoolOrder order = add(new ElementPoolOrder(this, "order", Need.optional(PoolOrder.IN_ORDER), TextEditorQC.descriptionPoolOrder),
+			SlotPlacement.START_ROW);
 	private ElementInteger amount = addInteger("amount", Need.required(), TextEditorQC.descriptionPoolAmount);
-	private ElementPoolAmountTolerance amountTolerance = add(new ElementPoolAmountTolerance(this, "amount_tolerance", Need.optional(PoolAmountTolerance.DONT_COUNT_STARTED), TextEditorQC.descriptionPoolAmountTolerance));
+	private ElementPoolAmountTolerance amountTolerance = add(new ElementPoolAmountTolerance(this, "amount_tolerance",
+			Need.optional(PoolAmountTolerance.DONT_COUNT_STARTED), TextEditorQC.descriptionPoolAmountTolerance));
 	private ElementPoolQuestList quests = add(new ElementPoolQuestList(this, "quests", Need.optional(), TextEditorQC.descriptionPoolQuests));
-	private ElementPoolQuestGroupList questGroups = add(new ElementPoolQuestGroupList(this, "quest_groups", Need.optional(), TextEditorQC.descriptionPoolQuests));
+	private ElementPoolQuestGroupList questGroups = add(
+			new ElementPoolQuestGroupList(this, "quest_groups", Need.optional(), TextEditorQC.descriptionPoolQuests));
 
-	private ElementRewardObjectList rewards = add(new ElementRewardObjectList(this, "rewards", true, Need.optional(), TextEditorQC.descriptionPoolRewards), SlotPlacement.START_ROW);
+	private ElementRewardObjectList rewards = add(new ElementRewardObjectList(this, "rewards", true, Need.optional(), TextEditorQC.descriptionPoolRewards),
+			SlotPlacement.START_ROW);
 
 	public ElementPool(File file, String id) {
 		super(null, id, Need.optional(), null);
@@ -52,13 +56,43 @@ public class ElementPool extends ContainerElement implements SuperElement {
 	private List<String> loadErrors = new ArrayList<>();
 	private YMLConfiguration config = null;
 
-	@Override public GPlugin getPlugin() { return QuestCreator.inst(); }
-	@Override public File getOwnFile() { return file; }
-	@Override public List<String> getLoadErrors() { return Collections.unmodifiableList(loadErrors); }
-	@Override public YMLConfiguration getConfiguration() { if (config == null) { reloadConfiguration(); } return config; }
-	@Override public String getConfigurationPath() { return ""; }
-	@Override public void addLoadError(String error) { loadErrors.add(error); }
-	@Override public void reloadConfiguration() { this.config = new YMLConfiguration(getPlugin(), file); }
+	@Override
+	public GPlugin getPlugin() {
+		return QuestCreator.inst();
+	}
+
+	@Override
+	public File getOwnFile() {
+		return file;
+	}
+
+	@Override
+	public List<String> getLoadErrors() {
+		return Collections.unmodifiableList(loadErrors);
+	}
+
+	@Override
+	public YMLConfiguration getConfiguration() {
+		if (config == null) {
+			reloadConfiguration();
+		}
+		return config;
+	}
+
+	@Override
+	public String getConfigurationPath() {
+		return "";
+	}
+
+	@Override
+	public void addLoadError(String error) {
+		loadErrors.add(error);
+	}
+
+	@Override
+	public void reloadConfiguration() {
+		this.config = new YMLConfiguration(getPlugin(), file);
+	}
 
 	// ----- get
 	public ElementString getDisplayName() {

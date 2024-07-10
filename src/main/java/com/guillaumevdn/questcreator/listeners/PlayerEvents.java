@@ -60,7 +60,7 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
 	public void event(PlayerInteractAtEntityEvent event) {
-		if (event.getRightClicked().getType().equals(EntityType.ARMOR_STAND)) {  // armor stands apparently sometimes don't trigger this event
+		if (event.getRightClicked().getType().equals(EntityType.ARMOR_STAND)) { // armor stands apparently sometimes don't trigger this event
 			if (Version.ATLEAST_1_9) {
 				EventRegistry.inst().PLAYER_INTERACT_ENTITY.onEvent(new PlayerInteractEntityEvent(event.getPlayer(), event.getRightClicked(), event.getHand()));
 			} else {
@@ -71,7 +71,8 @@ public class PlayerEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
 	public void event(BlockMultiPlaceEvent event) {
-		EventRegistry.inst().BLOCK_PLACE.onEvent(new BlockPlaceEvent(event.getBlock(), event.getBlockReplacedState(), event.getBlockAgainst(), event.getItemInHand(), event.getPlayer(), event.canBuild()));
+		EventRegistry.inst().BLOCK_PLACE.onEvent(new BlockPlaceEvent(event.getBlock(), event.getBlockReplacedState(), event.getBlockAgainst(),
+				event.getItemInHand(), event.getPlayer(), event.canBuild()));
 	}
 
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -104,6 +105,7 @@ public class PlayerEvents implements Listener {
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
 	public void event(PlayerRespawnEvent event) {
 		new BukkitRunnable() {
+
 			@Override
 			public void run() {
 				// give respawn items
@@ -116,7 +118,8 @@ public class PlayerEvents implements Listener {
 				}
 				// restore checkpoints
 				UserQC.fetch(player, user -> {
-					user.getCachedActiveQuests().forEach(quest -> {  // copy cached active quests ; risk of deadlock if there's an error (and fast-fail) while restoring checkpoint
+					user.getCachedActiveQuests().forEach(quest -> { // copy cached active quests ; risk of deadlock if there's an error (and fast-fail) while
+																	// restoring checkpoint
 						if (quest.getCheckpoint() != null) {
 							CheckpointRestoreType restoreType = quest.getCheckpoint().getElement(quest).getRestoreOnRespawn().parse(quest).orNull();
 							if (restoreType != null) {
@@ -126,6 +129,7 @@ public class PlayerEvents implements Listener {
 					});
 				});
 			}
+
 		}.runTaskLater(QuestCreator.inst(), 10L);
 	}
 
@@ -136,7 +140,8 @@ public class PlayerEvents implements Listener {
 		if (event.isCommand()) {
 			UserQC.forCached(player, user -> {
 				String command = event.getMessage();
-				if (user.cachedActiveQuestsStreamResult(str -> str.anyMatch(quest -> !quest.getModel().getCommandRestriction().isAllowed(command, player, quest)))) {
+				if (user.cachedActiveQuestsStreamResult(
+						str -> str.anyMatch(quest -> !quest.getModel().getCommandRestriction().isAllowed(command, player, quest)))) {
 					event.setCancelled(true);
 				}
 			});
@@ -153,11 +158,13 @@ public class PlayerEvents implements Listener {
 						}
 					}
 				});
-			} catch (UnsupportedOperationException ignored) {}
+			} catch (UnsupportedOperationException ignored) {
+			}
 		}
 	}
 
 	private Map<Player, Long> lastInteractEvents = new HashMap<>();
+
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
 	public void event(PlayerInteractEvent event) {
 		// sometimes the event is thrown twice ; add a cooldown to prevent double checking
@@ -181,7 +188,8 @@ public class PlayerEvents implements Listener {
 				}
 				ActivatorTypePositionsInteract type = (ActivatorTypePositionsInteract) activator.getType();
 				if (type.match(activator, event.getClickedBlock().getLocation(), replacer)) {
-					type.onClick(activator, event.getAction().toString().contains("RIGHT") ? PhysicalClickType.RIGHT_CLICK : PhysicalClickType.LEFT_CLICK /* consider physical actions as left click */, player);
+					type.onClick(activator, event.getAction().toString().contains("RIGHT") ? PhysicalClickType.RIGHT_CLICK
+							: PhysicalClickType.LEFT_CLICK /* consider physical actions as left click */, player);
 					return;
 				}
 			}
@@ -195,15 +203,16 @@ public class PlayerEvents implements Listener {
 		}
 	}
 
-	/*  // this is now done directly in onEvent callback, because of PLAYER_BLOCKS_STRIP (which is a block place event) and other things
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(BlockPlaceEvent event) {
-		BoardLocalQC.inst().setPlacedByPlayer(event.getBlock());
-	}
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(BlockBreakEvent event) {
-		BoardLocalQC.inst().removePlacedByPlayer(event.getBlock());
-	}*/
+	/*
+	 * // this is now done directly in onEvent callback, because of PLAYER_BLOCKS_STRIP (which is a block place event) and
+	 * other things
+	 * 
+	 * @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true) public void event(BlockPlaceEvent event) {
+	 * BoardLocalQC.inst().setPlacedByPlayer(event.getBlock()); }
+	 * 
+	 * @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true) public void event(BlockBreakEvent event) {
+	 * BoardLocalQC.inst().removePlacedByPlayer(event.getBlock()); }
+	 */
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 	public void event(BlockPistonExtendEvent event) {
@@ -211,7 +220,7 @@ public class PlayerEvents implements Listener {
 		for (Block block : event.getBlocks()) {
 			if (BoardLocalPlayerBlocksQC.inst().wasPlacedByPlayer(block)) {
 				if (i == 0) {
-					BoardLocalPlayerBlocksQC.inst().removePlacedByPlayer(block);  // remove only first block ; other blocks will be shifted
+					BoardLocalPlayerBlocksQC.inst().removePlacedByPlayer(block); // remove only first block ; other blocks will be shifted
 				}
 				BoardLocalPlayerBlocksQC.inst().setPlacedByPlayer(block.getRelative(event.getDirection()));
 			}

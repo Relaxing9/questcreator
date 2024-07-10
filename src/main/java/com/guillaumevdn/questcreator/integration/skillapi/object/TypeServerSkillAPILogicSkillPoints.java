@@ -33,7 +33,8 @@ import com.sucy.skill.api.skills.Skill;
 public class TypeServerSkillAPILogicSkillPoints extends QuestObjectTypeTimerAction {
 
 	public TypeServerSkillAPILogicSkillPoints(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.FORBIDDEN, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -46,7 +47,8 @@ public class TypeServerSkillAPILogicSkillPoints extends QuestObjectTypeTimerActi
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("skill", "value_formula", replacer, (Skill skill, String formula) -> {
 			players.forEach(player -> {
 				PlayerSkill data = SkillAPI.getPlayerData(player).getSkill(skill.getName());
@@ -54,7 +56,8 @@ public class TypeServerSkillAPILogicSkillPoints extends QuestObjectTypeTimerActi
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					int newValue = (int) NumberUtils.calculateExpression(parsedFormula);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					if (newValue == 0) {
 						data.setPoints(0);
 					} else {

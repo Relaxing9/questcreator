@@ -48,7 +48,9 @@ public class IntegrationInstanceLegacyNPCs extends IntegrationInstanceQC {
 		EVENT_INTERACT = EventRegistry.inst().register(PlayerInteractedNPCEvent.class, "getPlayer");
 		EVENT_INTERACT.setPostProcessor((event, player, progressed) -> {
 			if (!progressed) {
-				PhysicalClickType click = event.getInteraction().equals(NPCInteraction.ATTACK) ? (player.isSneaking() ? PhysicalClickType.LEFT_CLICK_SNEAK : PhysicalClickType.LEFT_CLICK) : (player.isSneaking() ? PhysicalClickType.RIGHT_CLICK_SNEAK : PhysicalClickType.RIGHT_CLICK);
+				PhysicalClickType click = event.getInteraction().equals(NPCInteraction.ATTACK)
+						? (player.isSneaking() ? PhysicalClickType.LEFT_CLICK_SNEAK : PhysicalClickType.LEFT_CLICK)
+						: (player.isSneaking() ? PhysicalClickType.RIGHT_CLICK_SNEAK : PhysicalClickType.RIGHT_CLICK);
 				clickProgressActivators(event, click);
 			}
 		}, false);
@@ -72,7 +74,7 @@ public class IntegrationInstanceLegacyNPCs extends IntegrationInstanceQC {
 	private boolean clickProgressActivators(PlayerInteractedNPCEvent event, PhysicalClickType clickType) {
 		LowerCaseHashMap<ElementActivator> activators = ConfigQC.activatorsByType.get(ACTIVATOR);
 		if (activators == null) {
-			return false;  // not loaded yet
+			return false; // not loaded yet
 		}
 		for (ElementActivator activator : activators.values()) {
 			if (!activator.getLoadErrors().isEmpty()) {
@@ -98,7 +100,8 @@ public class IntegrationInstanceLegacyNPCs extends IntegrationInstanceQC {
 		}
 
 		// navigate object
-		TypeServerLegacyNPCNavigate typeNavigate = ObjectUtils.castOrNull(QuestObjectTypes.inst().safeValueOf("SERVER_GCORE_NPC_NAVIGATE"), TypeServerLegacyNPCNavigate.class);
+		TypeServerLegacyNPCNavigate typeNavigate = ObjectUtils.castOrNull(QuestObjectTypes.inst().safeValueOf("SERVER_GCORE_NPC_NAVIGATE"),
+				TypeServerLegacyNPCNavigate.class);
 		if (typeNavigate != null) {
 			typeNavigate.waitingForCompletion.forEach((progression, active) -> active.stopNavigator());
 			typeNavigate.waitingForCompletion.clear();

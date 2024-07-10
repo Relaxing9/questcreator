@@ -50,19 +50,24 @@ public class TypePlayerDreamFishFish extends QuestObjectTypeEvent<PlayerCatchFis
 		if (items.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
-			items.values().forEach(item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
+			items.values().forEach(
+					item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	protected RWWeakHashMap<PlayerCatchFishEvent, ElementDreamFishObjective> matchingFishes = new RWWeakHashMap<>(5, 1f); // kind of dirty, but this avoids the need of re-checking which items matches when performing effects
+	protected RWWeakHashMap<PlayerCatchFishEvent, ElementDreamFishObjective> matchingFishes = new RWWeakHashMap<>(5, 1f); // kind of dirty, but this avoids the
+																															// need of re-checking which items
+																															// matches when performing effects
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCatchFishEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCatchFishEvent event,
+			Player eventPlayer) {
 		// find matching fish
 		ElementDreamFishObjectiveList fishes = object.getElementAs("goals");
-		ElementDreamFishObjective match = fishes.values().stream().filter(fish -> CollectionUtils.containsIgnoreCase(fish.getFishes().parse(call).orEmptyList(), event.getFish())).findFirst().orElse(null);
+		ElementDreamFishObjective match = fishes.values().stream()
+				.filter(fish -> CollectionUtils.containsIgnoreCase(fish.getFishes().parse(call).orEmptyList(), event.getFish())).findFirst().orElse(null);
 		if (match == null) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching fish found for " + event.getFish());
 			return false;
@@ -73,7 +78,8 @@ public class TypePlayerDreamFishFish extends QuestObjectTypeEvent<PlayerCatchFis
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCatchFishEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerCatchFishEvent event, Player eventPlayer) {
 		ElementDreamFishObjective matching = matchingFishes.remove(event);
 		if (matching != null) {
 			progression.alterPart(matching.getId(), (double) 1d);
@@ -81,7 +87,8 @@ public class TypePlayerDreamFishFish extends QuestObjectTypeEvent<PlayerCatchFis
 				event.setCancelled(true);
 			}
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching fish for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching fish for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

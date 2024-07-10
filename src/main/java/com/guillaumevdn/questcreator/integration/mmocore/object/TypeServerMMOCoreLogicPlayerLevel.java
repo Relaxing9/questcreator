@@ -32,7 +32,8 @@ import net.Indyuce.mmocore.experience.EXPSource;
 public class TypeServerMMOCoreLogicPlayerLevel extends QuestObjectTypeTimerAction {
 
 	public TypeServerMMOCoreLogicPlayerLevel(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -44,7 +45,8 @@ public class TypeServerMMOCoreLogicPlayerLevel extends QuestObjectTypeTimerActio
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("value_formula", replacer, (String formula) -> {
 			players.forEach(player -> {
 				PlayerData data = PlayerData.get(player);
@@ -52,10 +54,11 @@ public class TypeServerMMOCoreLogicPlayerLevel extends QuestObjectTypeTimerActio
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					int newValue = (int) NumberUtils.calculateExpression(parsedFormula);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					try {
 						if (newValue != current) {
-							for (int i = 0; i < newValue - current; ++i) {  // loop for triggers to activate
+							for (int i = 0; i < newValue - current; ++i) { // loop for triggers to activate
 								data.giveLevels(1, EXPSource.QUEST);
 							}
 						}

@@ -37,16 +37,19 @@ public class ActivatorPhysicalStartConfirmGUI extends ActiveExtraElementGUI {
 		Party soloParty = new Party(player);
 
 		addItem(new ExtraElementGUIItemHolder(ConfigGCore.guiConfirm.getItemConfirm()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
 
 				List<String> controls = new ArrayList<>();
-				controls.addAll(TextQC.guiConfirmLoreStartQuestAfterActivatorDialog.replace(player).replace("{quest}", () -> model.getDisplayName().parse(soloParty)).parseLines());
+				controls.addAll(TextQC.guiConfirmLoreStartQuestAfterActivatorDialog.replace(player)
+						.replace("{quest}", () -> model.getDisplayName().parse(soloParty)).parseLines());
 				placeholders.addAll(StringUtils.getPlaceholders(TextQC.guiConfirmLoreStartQuestAfterActivatorDialog.getCurrentLines()));
 
 				if (QuestUtilsFlowStart.canStartSolo(player, model)) {
-					controls.addAll(TextQC.guiQuestControlsStart.replace(player).parseLines());;
+					controls.addAll(TextQC.guiQuestControlsStart.replace(player).parseLines());
+					;
 					placeholders.addAll(StringUtils.getPlaceholders(TextQC.guiQuestControlsStart.getCurrentLines()));
 				}
 
@@ -67,25 +70,30 @@ public class ActivatorPhysicalStartConfirmGUI extends ActiveExtraElementGUI {
 					}
 				});
 			}
+
 		});
 
 		addItem(new ExtraElementGUIItemHolder(ConfigGCore.guiConfirm.getItemCancel()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
 				itemIcon = getReplacer().parse(itemIcon);
 
 				callback.accept(itemIcon, placeholders, -1, call -> {
-					deactivate(true);  // this will trigger onDeactivate(), so cancel() too
+					deactivate(true); // this will trigger onDeactivate(), so cancel() too
 				});
 			}
+
 		});
 	}
 
 	// ----- static
 	public static void startOrConfirm(ElementModel model, ElementActivator activator, Player player) {
 		Party soloParty = new Party(player);
-		if (ConfigQC.guiConfirmStartQuestAfterActivatorDialog || (model.getMaxPlayers().parse(soloParty).orElse(1) != 1 && model.getMinPlayers().parse(soloParty).orElse(1) == 1)) {  // force GUI if it can be either solo or coop
+		if (ConfigQC.guiConfirmStartQuestAfterActivatorDialog
+				|| (model.getMaxPlayers().parse(soloParty).orElse(1) != 1 && model.getMinPlayers().parse(soloParty).orElse(1) == 1)) { // force GUI if it can be
+																																		// either solo or coop
 			new ActivatorPhysicalStartConfirmGUI(model, activator, player).openFor(player, null);
 		} else {
 			attemptStartOrNotifyErrors(model, activator, PartyUtils.getPartyOrSolo(player), model.getMaxPlayers().parse(soloParty).orElse(1) != 1);

@@ -33,7 +33,8 @@ public class ConditionTypeQuestCompleted extends ConditionType {
 	protected void doFillTypeSpecificElements(ElementCondition condition) {
 		super.doFillTypeSpecificElements(condition);
 		condition.add(new ElementModelReference(condition, "model", Need.optional(), TextEditorQC.descriptionConditionQuestCompletedModel));
-		condition.add(new ElementQuestEndTypeList(condition, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)), TextEditorQC.descriptionConditionQuestCompletedEndTypes));
+		condition.add(new ElementQuestEndTypeList(condition, "end_types", Need.optional(CollectionUtils.asList(QuestEndType.SUCCESS)),
+				TextEditorQC.descriptionConditionQuestCompletedEndTypes));
 		condition.addDuration("in_time", Need.optional(), null, null, TextEditorQC.descriptionConditionQuestCompletedInTime);
 		condition.addInteger("amount", Need.optional(1), 1, TextEditorQC.descriptionConditionQuestCompletedAmount);
 	}
@@ -51,7 +52,8 @@ public class ConditionTypeQuestCompleted extends ConditionType {
 			}
 			int userCount = user.getQuestHistory().countElements(model == null ? null : model.getId(), endTypes, underMillis);
 			if (userCount < amount) {
-				//WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expected " + amount + " for end types " + endTypes + " (model " + (model == null ? null : model.getId()) + ")" + " but found " + userCount);
+				// WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expected " + amount + " for end types " + endTypes + "
+				// (model " + (model == null ? null : model.getId()) + ")" + " but found " + userCount);
 				return false;
 			}
 			return true;

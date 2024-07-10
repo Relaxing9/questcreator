@@ -25,12 +25,15 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public abstract class QuestObjectTypeTimerAction extends QuestObjectTypeTimer {
 
-	public QuestObjectTypeTimerAction(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, ProgressionThread progressionThread) {
+	public QuestObjectTypeTimerAction(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, ProgressionThread progressionThread) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, AllowWaitAfterMatchFail.YES, progressionThread);
 	}
 
-	public QuestObjectTypeTimerAction(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, ProgressionThread progressionThread, long ticksModulo) {
-		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, AllowWaitAfterMatchFail.YES, progressionThread, ticksModulo);
+	public QuestObjectTypeTimerAction(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, ProgressionThread progressionThread, long ticksModulo) {
+		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, AllowWaitAfterMatchFail.YES, progressionThread,
+				ticksModulo);
 	}
 
 	// ----- goals
@@ -46,12 +49,14 @@ public abstract class QuestObjectTypeTimerAction extends QuestObjectTypeTimer {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		performInstantEffects(object, call.getQuest().getModel(), call.getQuest(), call, playersOnline);
 		progression.completeDefault();
 	}
 
 	@Override
-	public abstract void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players);
+	public abstract void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players);
 
 }

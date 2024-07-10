@@ -26,7 +26,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerItemsBrew extends AbstractTypePlayerItems<PlayerBrewPotionEvent> {
 
 	public TypePlayerItemsBrew(String id) {
-		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_BREW_POTIONS, false);
+		super(id, CommonMats.POTION, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.NO, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_BREW_POTIONS, false);
 	}
 
 	// ----- call
@@ -36,8 +37,9 @@ public class TypePlayerItemsBrew extends AbstractTypePlayerItems<PlayerBrewPotio
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerBrewPotionEvent event, Player eventPlayer) {
-		Map<ElementItemObjective, List<ItemStack>> matching = matchingItems.get(event);  // only one element since there's only one item per event
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerBrewPotionEvent event, Player eventPlayer) {
+		Map<ElementItemObjective, List<ItemStack>> matching = matchingItems.get(event); // only one element since there's only one item per event
 		if (matching != null) {
 			matching.forEach((matchingItem, eventItems) -> {
 				ItemStack eventItem = eventItems.get(0);
@@ -56,7 +58,8 @@ public class TypePlayerItemsBrew extends AbstractTypePlayerItems<PlayerBrewPotio
 				}
 			});
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

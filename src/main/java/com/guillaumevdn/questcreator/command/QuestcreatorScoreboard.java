@@ -18,13 +18,15 @@ public final class QuestcreatorScoreboard extends AbstractUserManipulationComman
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorScoreboard() {
-		super(PermissionQC.inst().questcreatorCommandScoreboard, PermissionQC.inst().questcreatorCommandScoreboardOthers, TextQC.commandDescriptionQuestcreatorScoreboard, ConfigQC.commandsAliasesScoreboard, false);
+		super(PermissionQC.inst().questcreatorCommandScoreboard, PermissionQC.inst().questcreatorCommandScoreboardOthers,
+				TextQC.commandDescriptionQuestcreatorScoreboard, ConfigQC.commandsAliasesScoreboard, false);
 	}
 
 	@Override
 	protected void perform(CommandCall call, OfflinePlayer target, UserQC user) {
 		ToggleSetting.SCOREBOARD.toggle(user);
-		(user.isScoreboardToggle() ? TextQC.messageCommandQuestcreatorScoreboardToggleOn : TextQC.messageCommandQuestcreatorScoreboardToggleOff).send(target, call.getSender(), parameterSilent.has(call));
+		(user.isScoreboardToggle() ? TextQC.messageCommandQuestcreatorScoreboardToggleOn : TextQC.messageCommandQuestcreatorScoreboardToggleOff).send(target,
+				call.getSender(), parameterSilent.has(call));
 	}
 
 }

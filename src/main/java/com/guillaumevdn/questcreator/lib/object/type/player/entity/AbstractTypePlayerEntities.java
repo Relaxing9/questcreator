@@ -46,9 +46,11 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestObjectTypeEvent<T> {
 
 	private final String getEntityMethod;
-	private final List<Class<?>> activatorClasses = CollectionUtils.asList(TypePlayerEntitiesBreed.class, TypePlayerEntitiesDamage.class, TypePlayerEntitiesInteract.class, TypePlayerEntitiesShear.class, TypePlayerEntitiesTame.class);
+	private final List<Class<?>> activatorClasses = CollectionUtils.asList(TypePlayerEntitiesBreed.class, TypePlayerEntitiesDamage.class,
+			TypePlayerEntitiesInteract.class, TypePlayerEntitiesShear.class, TypePlayerEntitiesTame.class);
 
-	public AbstractTypePlayerEntities(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> objectEvent, String getEntityMethod) {
+	public AbstractTypePlayerEntities(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> objectEvent, String getEntityMethod) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, objectEvent);
 		this.getEntityMethod = getEntityMethod;
 		getEvent().setPreProcessor((event, player) -> {
@@ -77,7 +79,9 @@ public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestO
 						}
 						ActivatorTypeEntities type = (ActivatorTypeEntities) activator.getType();
 						if (type.match(activator, entity, replacer)) {
-							PhysicalClickType click = ObjectUtils.instanceOfOne(getClass(), TypePlayerEntitiesDamage.class, TypePlayerEntitiesKill.class) ? PhysicalClickType.LEFT_CLICK : PhysicalClickType.RIGHT_CLICK;
+							PhysicalClickType click = ObjectUtils.instanceOfOne(getClass(), TypePlayerEntitiesDamage.class, TypePlayerEntitiesKill.class)
+									? PhysicalClickType.LEFT_CLICK
+									: PhysicalClickType.RIGHT_CLICK;
 							if (type.onClick(activator, click, player)) {
 								cancel(event);
 								return;
@@ -114,7 +118,8 @@ public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestO
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		object.add(new ElementEntityObjectiveList(object, "goals", true, Need.required(), TextEditorQC.descriptionObjectTypeGenericEntityObjectives));
 		object.addBoolean("allow_spawner_entities", Need.optional(true), TextEditorQC.descriptionObjectTypeGenericEntityAllowSpawnerEntities);
-		object.addText("allow_spawner_entities_error_message", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityAllowSpawnerEntitiesErrorMessage);
+		object.addText("allow_spawner_entities_error_message", Need.optional(),
+				TextEditorQC.descriptionObjectTypeGenericEntityAllowSpawnerEntitiesErrorMessage);
 	}
 
 	@Override
@@ -124,17 +129,19 @@ public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestO
 		if (entities.isEmpty()) {
 			progression.setDefault(1d, 1d); // skip object if no entities are configured
 		} else {
-			entities.values().forEach(entity -> progression.setPart(entity.getId(), entity.getInitialProgression().parse(quest).orElse(0d), entity.getGoal().parse(quest).orElse(0d)));
+			entities.values().forEach(entity -> progression.setPart(entity.getId(), entity.getInitialProgression().parse(quest).orElse(0d),
+					entity.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	private RWWeakHashMap<T, ElementEntityObjective> matchingEntities = new RWWeakHashMap<>(1, 1f);  // kind of dirty, but this avoids the need of re-checking which entity matches when performing effects
+	private RWWeakHashMap<T, ElementEntityObjective> matchingEntities = new RWWeakHashMap<>(1, 1f); // kind of dirty, but this avoids the need of re-checking
+																									// which entity matches when performing effects
 
 	@Override
 	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
-		// get entity	
+		// get entity
 		Entity eventEntity = getEntity(event);
 		if (eventEntity == null) {
 			return false;
@@ -143,7 +150,8 @@ public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestO
 		ElementEntityObjectiveList entities = object.getElementAs("goals");
 		ElementEntityObjective match = entities.values().stream().filter(ent -> ent.match(eventEntity, call)).findFirst().orElse(null);
 		if (match == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching entity found for " + eventEntity.getType() + " (" + eventEntity.getCustomName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> no matching entity found for " + eventEntity.getType() + " (" + eventEntity.getCustomName() + ")");
 			return false;
 		}
 		// spawner mob
@@ -159,21 +167,24 @@ public abstract class AbstractTypePlayerEntities<T extends Event> extends QuestO
 
 	@Override
 	protected Location findLocationToMatch(AbstractElementQuestObject object, QuestCallBranchProgress call, T event, Player eventPlayer) {
-		return getEntity(event).getLocation();  // entity can't be null, match() is called before this
+		return getEntity(event).getLocation(); // entity can't be null, match() is called before this
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event,
+			Player eventPlayer) {
 		progressMatchingEntity(object, call, progression, event, eventPlayer, 1d);
 	}
 
-	protected void progressMatchingEntity(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer, double progressAmount) {
+	protected void progressMatchingEntity(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event,
+			Player eventPlayer, double progressAmount) {
 		ElementEntityObjective matching = matchingEntities.remove(event);
 		if (matching != null) {
-			//Bukkit.getLogger().info("progressing " + matching.getId() + " with amount " + progressAmount);
+			// Bukkit.getLogger().info("progressing " + matching.getId() + " with amount " + progressAmount);
 			progression.alterPart(matching.getId(), progressAmount);
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching entity for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching entity for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

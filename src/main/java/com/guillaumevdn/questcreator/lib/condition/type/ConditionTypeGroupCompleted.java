@@ -43,11 +43,11 @@ public class ConditionTypeGroupCompleted extends ConditionType {
 				WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> user isn't loaded");
 				return false;
 			}
-			int userCount = (int) group.getQuests().parse(replacer).orEmptyList().stream()  // map group quests to their completion count, and find lowest
-					.mapToInt(q -> user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS)))
-					.distinct().min().orElse(0);
+			int userCount = (int) group.getQuests().parse(replacer).orEmptyList().stream() // map group quests to their completion count, and find lowest
+					.mapToInt(q -> user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS))).distinct().min().orElse(0);
 			if (userCount < amount) {
-				WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expected " + amount + " (group " + (group == null ? null : group.getId()) + ")" + " but found " + userCount);
+				WorkerQC.inst().logSpam(fromQuest, null, player,
+						() -> ">>>> expected " + amount + " (group " + (group == null ? null : group.getId()) + ")" + " but found " + userCount);
 				return false;
 			}
 			return true;

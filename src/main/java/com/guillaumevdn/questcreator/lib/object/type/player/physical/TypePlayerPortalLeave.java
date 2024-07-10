@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerPortalLeave extends QuestObjectTypeEventGoalCustom<EntityPortalExitEvent> {
 
 	public TypePlayerPortalLeave(String id) {
-		super(id, CommonMats.OBSIDIAN, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_PORTAL_EXIT);
+		super(id, CommonMats.OBSIDIAN, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_PORTAL_EXIT);
 	}
 
 	// ----- match

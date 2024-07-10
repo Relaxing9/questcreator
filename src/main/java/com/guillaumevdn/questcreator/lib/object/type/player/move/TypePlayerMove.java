@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerMove extends QuestObjectTypeEventGoalCustom<PlayerMoveEvent> {
 
 	public TypePlayerMove(String id) {
-		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_MOVE);
+		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_MOVE);
 	}
 
 	// ----- elements
@@ -30,7 +31,8 @@ public class TypePlayerMove extends QuestObjectTypeEventGoalCustom<PlayerMoveEve
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event,
+			Player eventPlayer) {
 		if (!event.getFrom().getWorld().equals(event.getTo().getWorld())) {
 			return false;
 		}
@@ -41,7 +43,8 @@ public class TypePlayerMove extends QuestObjectTypeEventGoalCustom<PlayerMoveEve
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerMoveEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerMoveEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getFrom().distance(event.getTo()));
 	}
 

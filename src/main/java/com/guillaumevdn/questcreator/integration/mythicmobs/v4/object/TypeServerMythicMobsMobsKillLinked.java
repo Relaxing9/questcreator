@@ -28,17 +28,20 @@ import io.lumine.xikage.mythicmobs.MythicMobs;
 public class TypeServerMythicMobsMobsKillLinked extends QuestObjectTypeTimerAction {
 
 	public TypeServerMythicMobsMobsKillLinked(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		kill(object.directParseOrNull("position", call), call.getQuest());
 		progression.completeDefault();
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		if (fromQuest != null) {
 			kill(object.directParseOrNull("position", replacer), fromQuest);
 		} else {
@@ -47,7 +50,9 @@ public class TypeServerMythicMobsMobsKillLinked extends QuestObjectTypeTimerActi
 	}
 
 	private void kill(Position position, AbstractQuest quest) {
-		quest.getLinkedMobs().stream().filter(ent -> position == null || position.match(ent.getLocation())).map(ent -> MythicMobs.inst().getMobManager().getActiveMob(ent.getUniqueId()).orElse(null)).filter(mob -> mob != null).forEach(mob -> mob.getEntity().remove());
+		quest.getLinkedMobs().stream().filter(ent -> position == null || position.match(ent.getLocation()))
+				.map(ent -> MythicMobs.inst().getMobManager().getActiveMob(ent.getUniqueId()).orElse(null)).filter(mob -> mob != null)
+				.forEach(mob -> mob.getEntity().remove());
 	}
 
 }

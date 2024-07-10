@@ -14,7 +14,7 @@ import com.guillaumevdn.questcreator.lib.element.container.ElementEntityObjectiv
 public class ElementEntityObjectiveList extends ListElement<ElementEntityObjective> {
 
 	private boolean allowInitialProgression;
-	
+
 	public ElementEntityObjectiveList(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(true, parent, id, need, editorDescription);
 		this.allowInitialProgression = allowInitialProgression;

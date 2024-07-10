@@ -34,8 +34,14 @@ public class ConditionTypeTokenEnchantLogic extends ConditionType {
 	@Override
 	public boolean match(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
 		return condition.directParseAndIfPresentMap("logic", replacer, (String logic) -> {
-			WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "', tokens are " + TokenEnchantAPI.getInstance().getTokensInString(player));
-			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{tokens}", () -> TokenEnchantAPI.getInstance().getTokens(player))); // placeholder containers uses the replacer's settings, so use replacer
+			WorkerQC.inst().logSpam(fromQuest, null, player,
+					() -> ">>>> expecting logic '" + logic + "', tokens are " + TokenEnchantAPI.getInstance().getTokensInString(player));
+			return LogicUtils.match(logic,
+					replacer.cloneReplacer().formatNumbers(false).with("{tokens}", () -> TokenEnchantAPI.getInstance().getTokens(player))); // placeholder
+																																			// containers uses
+																																			// the replacer's
+																																			// settings, so use
+																																			// replacer
 		}).orElse(false);
 	}
 

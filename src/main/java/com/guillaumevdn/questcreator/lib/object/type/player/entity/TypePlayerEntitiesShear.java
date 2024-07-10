@@ -15,7 +15,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerEntitiesShear extends AbstractTypePlayerEntities<PlayerShearEntityEvent> {
 
 	public TypePlayerEntitiesShear(String id) {
-		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_SHEAR_ENTITY, "getEntity");
+		super(id, CommonMats.WHITE_WOOL, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_SHEAR_ENTITY, "getEntity");
 	}
 
 }

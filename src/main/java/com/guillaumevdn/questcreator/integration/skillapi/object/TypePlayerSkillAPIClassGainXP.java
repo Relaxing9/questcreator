@@ -40,17 +40,20 @@ public class TypePlayerSkillAPIClassGainXP extends QuestObjectTypeEventGoalCusto
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event,
+			Player eventPlayer) {
 		RPGClass rpgClass = object.directParseOrNull("class", call);
 		if (rpgClass != null && !rpgClass.getName().equals(event.getPlayerClass().getData().getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected class " + rpgClass.getName() + " but found " + event.getPlayerClass().getData().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected class " + rpgClass.getName() + " but found " + event.getPlayerClass().getData().getName());
 			return false;
 		}
 		return true;
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExperienceGainEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerExperienceGainEvent event, Player eventPlayer) {
 		progression.alterDefault(event.getExp());
 	}
 

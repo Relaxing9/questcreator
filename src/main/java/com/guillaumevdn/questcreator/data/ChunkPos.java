@@ -46,9 +46,12 @@ public final class ChunkPos {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (obj == null) return false;
-		if (this == obj) return true;
-		if (!(obj instanceof ChunkPos)) return false;
+		if (obj == null)
+			return false;
+		if (this == obj)
+			return true;
+		if (!(obj instanceof ChunkPos))
+			return false;
 		ChunkPos other = (ChunkPos) obj;
 		return world.equals(other.world) && x == other.x && z == other.z;
 	}

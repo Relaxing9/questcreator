@@ -20,8 +20,10 @@ import com.guillaumevdn.questcreator.lib.object.element.ElementNotifyQC;
  */
 public class ElementPositionStay extends ContainerElement {
 
-	private ElementDuration warningDelay = addDuration("warning_delay", Need.optional(), null, null, TextEditorQC.descriptionQuestObjectPositionStayWarningDelay);
-	private ElementNotifyQC warningNotify = add(new ElementNotifyQC(this, "warning_notify", Need.optional(), TextEditorQC.descriptionQuestObjectPositionStayWarningNotify));
+	private ElementDuration warningDelay = addDuration("warning_delay", Need.optional(), null, null,
+			TextEditorQC.descriptionQuestObjectPositionStayWarningDelay);
+	private ElementNotifyQC warningNotify = add(
+			new ElementNotifyQC(this, "warning_notify", Need.optional(), TextEditorQC.descriptionQuestObjectPositionStayWarningNotify));
 	private ElementGoto failGoto = add(new ElementGoto(this, "fail_goto", Need.optional(), TextEditorQC.descriptionQuestObjectPositionStayFailGoto));
 
 	public ElementPositionStay(Element parent, String id, Need need, Text editorDescription) {
@@ -54,7 +56,8 @@ public class ElementPositionStay extends ContainerElement {
 		}
 		List<String> desc = new ArrayList<>();
 		warningDelay.parseGeneric().ifPresentDo(delay -> desc.add("warning delay : " + StringUtils.formatDurationMillis(delay)));
-		failGoto.parseGeneric().ifPresentDo(goto_ -> desc.add("fail goto : " + goto_.getType().name() + " " + StringUtils.toTextString(" ", goto_.getArguments())));
+		failGoto.parseGeneric()
+				.ifPresentDo(goto_ -> desc.add("fail goto : " + goto_.getType().name() + " " + StringUtils.toTextString(" ", goto_.getArguments())));
 		return desc;
 	}
 

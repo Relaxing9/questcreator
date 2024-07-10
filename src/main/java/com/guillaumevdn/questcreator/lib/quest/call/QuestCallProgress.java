@@ -18,7 +18,8 @@ public class QuestCallProgress extends QuestCall {
 	private final Long timerTicks;
 	private final Long elapsedTicks;
 
-	private QuestCallProgress(QuestCallType type, AbstractQuest quest, Event event, QuestObjectEvent objectEvent, Player eventPlayer, Long timerTicks, Long elapsedTicks) {
+	private QuestCallProgress(QuestCallType type, AbstractQuest quest, Event event, QuestObjectEvent objectEvent, Player eventPlayer, Long timerTicks,
+			Long elapsedTicks) {
 		super(type, quest);
 		this.event = event;
 		this.objectEvent = objectEvent;
@@ -58,7 +59,8 @@ public class QuestCallProgress extends QuestCall {
 
 	// ----- clone
 	public QuestCallBranchProgress cloneWithBranch(Branch branch) {
-		return getType().equals(QuestCallType.PROGRESS_EVENT) ? new QuestCallBranchProgress(getQuest(), branch, getEvent(), getObjectEvent(), getEventPlayer()) : new QuestCallBranchProgress(getQuest(), branch, getTimerTicks(), getElapsedTicks());
+		return getType().equals(QuestCallType.PROGRESS_EVENT) ? new QuestCallBranchProgress(getQuest(), branch, getEvent(), getObjectEvent(), getEventPlayer())
+				: new QuestCallBranchProgress(getQuest(), branch, getTimerTicks(), getElapsedTicks());
 	}
 
 }

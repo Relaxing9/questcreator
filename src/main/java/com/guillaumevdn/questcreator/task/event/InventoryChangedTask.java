@@ -40,7 +40,8 @@ public class InventoryChangedTask implements ThrowableRunnable {
 			List<ObjectProgression> progressions = new ArrayList<>();
 			Consumer<Branch> addBranchProgressions = branch -> {
 				for (AbstractElementQuestObject object : branch.getObjects(quest)) {
-					ObjectUtils.ifCanBeCasted(object.getType(), QuestObjectTypeEvent.class, __ -> progressions.add(branch.getObjectProgression(object.getId())));
+					ObjectUtils.ifCanBeCasted(object.getType(), QuestObjectTypeEvent.class,
+							__ -> progressions.add(branch.getObjectProgression(object.getId())));
 				}
 			};
 			quest.iterateBranches((__, branch) -> addBranchProgressions.accept(branch));
@@ -51,7 +52,7 @@ public class InventoryChangedTask implements ThrowableRunnable {
 			boolean forceQuest = false;
 			for (ObjectProgression prog : progressions) {
 				if (checkedAtLeastOnce.add(prog)) {
-					forceQuest = true;  // if not yet checked, force
+					forceQuest = true; // if not yet checked, force
 				}
 			}
 

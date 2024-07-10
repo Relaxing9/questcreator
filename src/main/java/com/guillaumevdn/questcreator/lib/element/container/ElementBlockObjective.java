@@ -34,9 +34,11 @@ public class ElementBlockObjective extends ContainerElement {
 		super(parent, id, need, editorDescription);
 		types = addMatList("types", Need.optional(), TextEditorQC.descriptionObjectTypeGenericBlockObjectiveTypes);
 		states = !allowStates ? null : addBlockStateList("states", Need.optional(), TextEditorQC.descriptionObjectTypeGenericBlockObjectiveStates);
-		statesRequiredCount = !allowStates ? null : addInteger("states_required_count", Need.optional(), TextEditorQC.descriptionObjectTypeGenericBlockObjectiveStatesRequiredCount);
+		statesRequiredCount = !allowStates ? null
+				: addInteger("states_required_count", Need.optional(), TextEditorQC.descriptionObjectTypeGenericBlockObjectiveStatesRequiredCount);
 		goal = addDouble("goal", Need.optional(1d), 1d, Double.MAX_VALUE, TextEditorQC.descriptionObjectTypeGenericBlockObjectiveGoal);
-		initialProgression = !allowInitialProgression ? null : addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
+		initialProgression = !allowInitialProgression ? null
+				: addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
 	}
 
 	// ----- get
@@ -55,7 +57,7 @@ public class ElementBlockObjective extends ContainerElement {
 	public ElementDouble getGoal() {
 		return goal;
 	}
-	
+
 	public ElementDouble getInitialProgression() {
 		return initialProgression;
 	}
@@ -64,13 +66,13 @@ public class ElementBlockObjective extends ContainerElement {
 	public boolean match(org.bukkit.block.BlockState block, Replacer replacer) {
 		List<Mat> types = getTypes().parse(replacer).orEmptyList();
 		if (!types.isEmpty() && !types.contains(Mat.fromBlock(block).orElse(null))) {
-			//Bukkit.getLogger().info("types " + types + ", matblock " + Mat.fromBlock(block).orElse(null));
+			// Bukkit.getLogger().info("types " + types + ", matblock " + Mat.fromBlock(block).orElse(null));
 			return false;
 		}
 		if (getStates() != null) {
 			List<BlockState> states = getStates().parse(replacer).orEmptyList();
 			if (!states.isEmpty()) {
-				//Bukkit.getLogger().info("has states " + states);
+				// Bukkit.getLogger().info("has states " + states);
 				Integer requiredCount = getStatesRequiredCount().directParseOrNull(replacer);
 				if (requiredCount == null || requiredCount >= states.size()) {
 					// require all states
@@ -96,7 +98,8 @@ public class ElementBlockObjective extends ContainerElement {
 
 	@Override
 	public List<String> editorCurrentValue() {
-		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + types.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("(any)"));
+		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x "
+				+ types.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("(any)"));
 	}
 
 }

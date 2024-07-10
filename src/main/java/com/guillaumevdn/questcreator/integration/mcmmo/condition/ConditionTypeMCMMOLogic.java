@@ -43,14 +43,20 @@ public class ConditionTypeMCMMOLogic extends ConditionType {
 				int skillXp = ExperienceAPI.getXP(player, skill.name() /* bruh */);
 				int skillLevel = ExperienceAPI.getLevel(player, skill.name() /* bruh */);
 
-				WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "'"
-						+ ", skill " + skill.name()
-						+ ", skillXp " + skillXp + ", skillLevel " + skillLevel);
+				WorkerQC.inst().logSpam(fromQuest, null, player,
+						() -> ">>>> expecting logic '" + logic + "'" + ", skill " + skill.name() + ", skillXp " + skillXp + ", skillLevel " + skillLevel);
 
-				return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false)
-						.with("{skill_xp}", () -> skillXp)
-						.with("{skill_level}", () -> skillLevel)
-						); // placeholder containers uses the replacer's settings, so use replacer because of quest variables
+				return LogicUtils.match(logic,
+						replacer.cloneReplacer().formatNumbers(false).with("{skill_xp}", () -> skillXp).with("{skill_level}", () -> skillLevel)); // placeholder
+																																					// containers
+																																					// uses the
+																																					// replacer's
+																																					// settings,
+																																					// so use
+																																					// replacer
+																																					// because
+																																					// of quest
+																																					// variables
 			}).orElse(false);
 		}).orElse(false);
 	}

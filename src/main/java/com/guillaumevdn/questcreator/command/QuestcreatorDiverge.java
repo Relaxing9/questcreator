@@ -43,7 +43,8 @@ public final class QuestcreatorDiverge extends Subcommand {
 			if (value.getA().equalsIgnoreCase(id)) {
 				iter.remove();
 				iter.stop();
-				// use a wrapper to avoid deadlocks - awaitingIds is being written to when the event is called, however we're not out the 'iterate' yet
+				// use a wrapper to avoid deadlocks - awaitingIds is being written to when the event is called, however we're not out
+				// the 'iterate' yet
 				foundProg.set(prog);
 				found.set(value);
 			}
@@ -58,8 +59,9 @@ public final class QuestcreatorDiverge extends Subcommand {
 				WorkerQC.inst().logSpam(value.getB(), null, call.getSenderPlayer(), () -> ">>>> confirmed diverge " + id + " but found invalid divergence");
 				foundProg.get().getDefault().setA(1d);
 			} else {
-				WorkerQC.inst().logSpam(value.getB(), null, call.getSenderPlayer(), () ->">>>> confirmed diverge " + id);
-				Bukkit.getPluginManager().callEvent(new PlayerDivergeQuestChatEvent(call.getSenderPlayer(), value.getB(), value.getC(), value.getD(), divergence));
+				WorkerQC.inst().logSpam(value.getB(), null, call.getSenderPlayer(), () -> ">>>> confirmed diverge " + id);
+				Bukkit.getPluginManager()
+						.callEvent(new PlayerDivergeQuestChatEvent(call.getSenderPlayer(), value.getB(), value.getC(), value.getD(), divergence));
 			}
 		}
 	}

@@ -37,13 +37,17 @@ public final class QuestcreatorCoop extends Subcommand {
 		// leave
 		if (argumentLeave.has(call)) {
 			UserQC.forCached(player, user -> {
-				ModelSelectGUI.openQuests(user.cachedActiveQuestsStreamResult(str -> str.filter(q -> !q.getLeader().equals(player.getUniqueId())).collect(Collectors.toList())), player, Replacer.justPlayer(player), quest -> {
-					if (QuestUtilsFlowStop.attemptLeave(quest, player.getUniqueId())) {
-						TextQC.messageCommandQuestcreatorCoopLeaveLeft.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull()).send(player);
-					} else {
-						TextQC.messageCommandQuestcreatorCoopLeaveCouldnt.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull()).send(player);
-					}
-				}, () -> TextQC.messageCommandQuestcreatorCoopLeaveEmpty.send(call));
+				ModelSelectGUI.openQuests(
+						user.cachedActiveQuestsStreamResult(str -> str.filter(q -> !q.getLeader().equals(player.getUniqueId())).collect(Collectors.toList())),
+						player, Replacer.justPlayer(player), quest -> {
+							if (QuestUtilsFlowStop.attemptLeave(quest, player.getUniqueId())) {
+								TextQC.messageCommandQuestcreatorCoopLeaveLeft.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull())
+										.send(player);
+							} else {
+								TextQC.messageCommandQuestcreatorCoopLeaveCouldnt
+										.replace("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orNull()).send(player);
+							}
+						}, () -> TextQC.messageCommandQuestcreatorCoopLeaveEmpty.send(call));
 			});
 		}
 		// not leave (yes)

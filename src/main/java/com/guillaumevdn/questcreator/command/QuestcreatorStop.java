@@ -30,7 +30,8 @@ public final class QuestcreatorStop extends AbstractUserManipulationCommand {
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorStop() {
-		super(PermissionQC.inst().questcreatorCommandStop, PermissionQC.inst().questcreatorCommandStopOthers, TextQC.commandDescriptionQuestcreatorStop, ConfigQC.commandsAliasesStop, true);
+		super(PermissionQC.inst().questcreatorCommandStop, PermissionQC.inst().questcreatorCommandStopOthers, TextQC.commandDescriptionQuestcreatorStop,
+				ConfigQC.commandsAliasesStop, true);
 		setIncompatible(argumentModel, parameterAll);
 	}
 
@@ -55,7 +56,8 @@ public final class QuestcreatorStop extends AbstractUserManipulationCommand {
 			if (model == null) {
 				List<Quest> cached = user.getCachedActiveQuests();
 				if (call.getSenderPlayer() != null && !cached.isEmpty() && target.isOnline() /* otherwise won't work, data will be unloaded */) {
-					ModelSelectGUI.openQuests(cached, call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()), q -> attemptStopAndNotify(q, target, call, silent), () -> TextQC.messageCommandQuestcreatorStopEmpty.send(call));
+					ModelSelectGUI.openQuests(cached, call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()),
+							q -> attemptStopAndNotify(q, target, call, silent), () -> TextQC.messageCommandQuestcreatorStopEmpty.send(call));
 				} else {
 					TextQC.messageCommandQuestcreatorStopEmpty.send(call);
 				}
@@ -77,9 +79,13 @@ public final class QuestcreatorStop extends AbstractUserManipulationCommand {
 		boolean force = sender == null || !sender.equals(target) || PermissionQC.inst().questcreatorAdmin.has(sender);
 
 		if (QuestUtilsFlowStop.attemptStopOrLeave(quest, target.getUniqueId(), QuestStopCause.COMMAND, force)) {
-			TextQC.messageCommandQuestcreatorStopped.replace("{quest}", () -> quest.getModel().getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorStopped
+					.replace("{quest}", () -> quest.getModel().getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+					.send(target, call.getSender(), silent);
 		} else {
-			TextQC.messageCommandQuestcreatorStopCouldnt.replace("{quest}", () -> quest.getModel().getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorStopCouldnt
+					.replace("{quest}", () -> quest.getModel().getDisplayName().parse(Replacer.justPlayer(target.getPlayer())).orNull())
+					.send(target, call.getSender(), silent);
 		}
 	}
 

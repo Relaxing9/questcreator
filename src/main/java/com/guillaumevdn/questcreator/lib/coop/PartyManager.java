@@ -10,6 +10,7 @@ import com.guillaumevdn.questcreator.lib.coop.PartyUtils.Type;
 public interface PartyManager {
 
 	Type getType();
+
 	Party retrieve(Player player);
 
 }

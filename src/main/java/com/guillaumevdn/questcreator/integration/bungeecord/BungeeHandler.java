@@ -42,7 +42,10 @@ import com.guillaumevdn.questcreator.lib.quest.QuestEndType;
 public class BungeeHandler implements PluginMessageListener {
 
 	private static BungeeHandler instance = null;
-	public static BungeeHandler inst() { return instance; }
+
+	public static BungeeHandler inst() {
+		return instance;
+	}
 
 	public static void ifPresentDo(Consumer<BungeeHandler> consumer) {
 		if (instance != null) {
@@ -141,7 +144,8 @@ public class BungeeHandler implements PluginMessageListener {
 					// log received
 					receivedLog.add(questUUID.toString());
 				}
-				// our request to load a coop quest got denied because there's another instance of the quest somewhere (either leader or another coop player)
+				// our request to load a coop quest got denied because there's another instance of the quest somewhere (either leader or
+				// another coop player)
 				else if (subchannel.equals(CHANNEL_DISALLOW_LOAD_COOP_QUEST)) {
 					UUID questUUID = new UUID(in.readLong(), in.readLong());
 					if (awaitCoopQuestConfirmation.remove(questUUID)) {
@@ -291,7 +295,7 @@ public class BungeeHandler implements PluginMessageListener {
 			try {
 				ByteArrayDataOutput output = ByteStreams.newDataOutput();
 				output.writeUTF("Forward");
-				output.writeUTF("ONLINE");  // send it to all online servers
+				output.writeUTF("ONLINE"); // send it to all online servers
 				output.writeUTF(subchannel);
 				ByteArrayOutputStream out = new ByteArrayOutputStream();
 				List<String> log = new ArrayList<>();

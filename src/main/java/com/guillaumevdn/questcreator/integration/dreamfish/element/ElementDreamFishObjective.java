@@ -27,7 +27,8 @@ public class ElementDreamFishObjective extends ContainerElement {
 
 	public ElementDreamFishObjective(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
-		initialProgression = !allowInitialProgression ? null : addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
+		initialProgression = !allowInitialProgression ? null
+				: addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
 	}
 
 	// ----- get
@@ -38,7 +39,7 @@ public class ElementDreamFishObjective extends ContainerElement {
 	public ElementDouble getGoal() {
 		return goal;
 	}
-	
+
 	public ElementDouble getInitialProgression() {
 		return initialProgression;
 	}
@@ -55,7 +56,8 @@ public class ElementDreamFishObjective extends ContainerElement {
 
 	@Override
 	public List<String> editorCurrentValue() {
-		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + fishes.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("(any)"));
+		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x "
+				+ fishes.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("(any)"));
 	}
 
 }

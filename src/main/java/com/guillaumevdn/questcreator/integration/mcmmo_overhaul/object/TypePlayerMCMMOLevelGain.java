@@ -39,7 +39,8 @@ public class TypePlayerMCMMOLevelGain extends QuestObjectTypeEventGoalCustom {
 	@Override
 	protected void doFillSettingsElements(AbstractElementQuestObject object) {
 		super.doFillSettingsElements(object);
-		object.add(new ElementDirectEnum(IntegrationInstanceMCMMOOverhaul.skillClass, object, "skill", Need.optional(), TextEditorQC.descriptionIntegrationMCMMOSkill));
+		object.add(new ElementDirectEnum(IntegrationInstanceMCMMOOverhaul.skillClass, object, "skill", Need.optional(),
+				TextEditorQC.descriptionIntegrationMCMMOSkill));
 	}
 
 	// ----- call
@@ -60,7 +61,8 @@ public class TypePlayerMCMMOLevelGain extends QuestObjectTypeEventGoalCustom {
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, Event event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			Event event, Player eventPlayer) {
 		try {
 			progression.alterDefault(((Integer) ReflectionObject.of(event).invokeMethod("getLevelsGained").get()).doubleValue());
 		} catch (Throwable exception) {

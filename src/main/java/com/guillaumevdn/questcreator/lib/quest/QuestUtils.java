@@ -18,7 +18,7 @@ import com.guillaumevdn.questcreator.lib.checkpoint.element.ElementCheckpoint;
  */
 public final class QuestUtils {
 
-	public static final String NBT_TAG_QUEST = "questcreator_quest";  // entities can't retain custom NBT tags, so this is only for items
+	public static final String NBT_TAG_QUEST = "questcreator_quest"; // entities can't retain custom NBT tags, so this is only for items
 
 	// ----- checkpoint
 	public static void saveCheckpoint(AbstractQuest quest, Branch branch, ElementCheckpoint checkpointElement) {
@@ -66,12 +66,12 @@ public final class QuestUtils {
 		if (questUUID == null) {
 			return true;
 		}
-		Quest quest = BoardQuests.inst().getCachedValue(questUUID);  // potentially null, might not be loaded
+		Quest quest = BoardQuests.inst().getCachedValue(questUUID); // potentially null, might not be loaded
 		return quest != null && quest.isPlayer(player);
 	}
 
 	public static ItemStack linkItemToQuest(AbstractQuest quest, ItemStack item) {
-		if (quest == null) {  // might happen
+		if (quest == null) { // might happen
 			return item;
 		}
 		try {

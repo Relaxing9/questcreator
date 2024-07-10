@@ -41,10 +41,12 @@ public class TypePlayerMMOCoreSkillCast extends QuestObjectTypeEventGoalCustom<P
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCastSkillEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerCastSkillEvent event,
+			Player eventPlayer) {
 		Skill skill = object.directParseOrNull("skill", call);
 		if (skill != null && !skill.getHandler().getId().equals(event.getCast().getHandler().getId())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected skill " + skill.getHandler().getId() + " but found " + event.getCast().getHandler().getId());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected skill " + skill.getHandler().getId() + " but found " + event.getCast().getHandler().getId());
 			return false;
 		}
 		return true;

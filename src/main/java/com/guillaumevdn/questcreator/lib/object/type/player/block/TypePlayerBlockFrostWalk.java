@@ -20,13 +20,15 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlockFrostWalk extends QuestObjectTypeEventGoalCustom<EntityBlockStateFormEvent> {
 
 	public TypePlayerBlockFrostWalk(String id) {
-		super(id, CommonMats.ICE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_BLOCK_FORM);
+		super(id, CommonMats.ICE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_BLOCK_FORM);
 	}
 
 	// ----- no need to match, if the entity is a player then it has to be a frost walk event
-	
+
 	@Override
-	protected Location findLocationToMatch(AbstractElementQuestObject object, QuestCallBranchProgress call, EntityBlockStateFormEvent event, Player eventPlayer) {
+	protected Location findLocationToMatch(AbstractElementQuestObject object, QuestCallBranchProgress call, EntityBlockStateFormEvent event,
+			Player eventPlayer) {
 		return event.getBlock().getLocation();
 	}
 

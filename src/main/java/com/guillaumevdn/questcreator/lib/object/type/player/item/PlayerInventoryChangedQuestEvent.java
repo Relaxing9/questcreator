@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * This will trigger once when the plugin is reload/when the player connects
+ * 
  * @author GuillaumeVDN
  */
 public class PlayerInventoryChangedQuestEvent extends Event {

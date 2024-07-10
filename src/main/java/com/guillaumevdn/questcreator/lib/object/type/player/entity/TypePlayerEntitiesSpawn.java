@@ -14,7 +14,8 @@ import com.guillaumevdn.questcreator.lib.object.EventRegistry;
 public class TypePlayerEntitiesSpawn extends AbstractTypePlayerEntities<PlayerSpawnedEntityEvent> {
 
 	public TypePlayerEntitiesSpawn(String id) {
-		super(id, CommonMats.GUNPOWDER, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_SPAWNED_ENTITY, "getEntity");
+		super(id, CommonMats.GUNPOWDER, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_SPAWNED_ENTITY, "getEntity");
 	}
 
 }

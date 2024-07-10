@@ -58,7 +58,7 @@ public final class BranchUtilsFlow {
 		// get objects + check hide chat for delegates
 		List<AbstractElementQuestObject> objects = branch.getObjects(quest);
 		if (objects == null) {
-			return;  // might happen
+			return; // might happen
 		}
 
 		// initialize progression for objects
@@ -74,7 +74,8 @@ public final class BranchUtilsFlow {
 		Long timeLimitMillis = !mainObject.getTimeLimit().readContains() ? null : mainObject.getTimeLimit().getDuration().parse(quest).orNull();
 		Integer timeLimitTicks = timeLimitMillis == null ? null : (int) (timeLimitMillis / 50L);
 		if (timeLimitTicks != null && timeLimitTicks > 0) {
-			branch.setTimeLimitTicks(timeLimitTicks);;
+			branch.setTimeLimitTicks(timeLimitTicks);
+			;
 			LogUtils.log(LogType.BRANCH_SET_TIME_LIMIT, quest, timeLimitTicks);
 		}
 
@@ -86,7 +87,7 @@ public final class BranchUtilsFlow {
 			LogUtils.log(LogType.BRANCH_SET_START_DELAY, quest, startDelayTicks);
 		}
 		// notify start if no waiting time
-		else  {
+		else {
 			notifyStart(quest, branch);
 		}
 	}

@@ -5,8 +5,6 @@ package com.guillaumevdn.questcreator.lib.model;
  */
 public enum ModelSaving {
 
-	ENABLED,
-	PLUGIN_ACTIVE,
-	PLAYER_ONLINE;
+	ENABLED, PLUGIN_ACTIVE, PLAYER_ONLINE;
 
 }

@@ -33,7 +33,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBurn extends QuestObjectTypeTimer implements ObjectTypeTime {
 
 	public TypePlayerBurn(String id) {
-		super(id, CommonMats.BLAZE_ROD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, 1L);
+		super(id, CommonMats.BLAZE_ROD, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC, 1L);
 	}
 
 	// ----- elements/goals
@@ -52,13 +53,15 @@ public class TypePlayerBurn extends QuestObjectTypeTimer implements ObjectTypeTi
 	}
 
 	@Override
-	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players, List<Player> playersOnline) {
+	public long getRemainingTimeTicks(Quest quest, Branch branch, ElementQuestObject object, RWDoublePair progression, List<UUID> players,
+			List<Player> playersOnline) {
 		return (long) (progression.getB() - progression.getA());
 	}
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players,
+			List<Player> playersOnline) {
 		// not everybody's here
 		if (players.size() != playersOnline.size()) {
 			return false;
@@ -72,11 +75,13 @@ public class TypePlayerBurn extends QuestObjectTypeTimer implements ObjectTypeTi
 		return true;
 	}
 
-	//private WeakHashMap<ObjectProgression, Long> lastTimerTicks = new WeakHashMap<>(1);
+	// private WeakHashMap<ObjectProgression, Long> lastTimerTicks = new WeakHashMap<>(1);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
-		//progression.alterDefault((double) (call.getElapsedTicks() - lastTimerTicks.computeIfAbsent(progression, __ -> call.getElapsedTicks())));
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
+		// progression.alterDefault((double) (call.getElapsedTicks() - lastTimerTicks.computeIfAbsent(progression, __ ->
+		// call.getElapsedTicks())));
 		progression.alterDefault((double) call.getElapsedTicks());
 	}
 

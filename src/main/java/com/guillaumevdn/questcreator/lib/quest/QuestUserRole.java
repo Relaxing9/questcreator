@@ -5,7 +5,6 @@ package com.guillaumevdn.questcreator.lib.quest;
  */
 public enum QuestUserRole {
 
-	LEADER,
-	COOP;
+	LEADER, COOP;
 
 }

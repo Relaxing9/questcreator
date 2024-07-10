@@ -22,7 +22,8 @@ public class IntegrationInstanceDungeonsXL extends IntegrationInstanceQC {
 	public IntegrationInstanceDungeonsXL(Integration integration) {
 		super(integration);
 		// serializer
-		registerSerializer(Dungeon.class, Dungeon::getName, string -> DungeonsXL.getInstance().getDungeonRegistry().getFirstIf(dungeon -> dungeon.getName().equalsIgnoreCase(string)));
+		registerSerializer(Dungeon.class, Dungeon::getName,
+				string -> DungeonsXL.getInstance().getDungeonRegistry().getFirstIf(dungeon -> dungeon.getName().equalsIgnoreCase(string)));
 		// objects
 		registerObjectType("PLAYER_DUNGEONSXL_DUNGEON_START", TypePlayerDungeonsXLDungeonStart.class);
 		registerObjectType("PLAYER_DUNGEONSXL_DUNGEON_COMPLETE", TypePlayerDungeonsXLDungeonComplete.class);
@@ -36,13 +37,14 @@ public class IntegrationInstanceDungeonsXL extends IntegrationInstanceQC {
 		if (!super.activate()) {
 			return false;
 		}
-		PlaceholderReplacer.register(new PlaceholderReplacer("{dungeonsxl_dungeon}", 1, true, CollectionUtils.asList("§7Current DungeonsXL name"), (placeholderContent, player) -> {
-			if (placeholderContent.equalsIgnoreCase("dungeonsxl_dungeon")) {
-				PlayerGroup group = DungeonsXL.getInstance().getPlayerGroup(player);
-				return group == null ? ConfigQC.unknownGlobalVariableResult : group.getDungeon().getName();
-			}
-			return null;
-		}));
+		PlaceholderReplacer.register(
+				new PlaceholderReplacer("{dungeonsxl_dungeon}", 1, true, CollectionUtils.asList("§7Current DungeonsXL name"), (placeholderContent, player) -> {
+					if (placeholderContent.equalsIgnoreCase("dungeonsxl_dungeon")) {
+						PlayerGroup group = DungeonsXL.getInstance().getPlayerGroup(player);
+						return group == null ? ConfigQC.unknownGlobalVariableResult : group.getDungeon().getName();
+					}
+					return null;
+				}));
 		return true;
 	}
 

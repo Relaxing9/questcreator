@@ -27,7 +27,8 @@ import com.guillaumevdn.questcreator.lib.queue.QueuedQuest;
  */
 public final class QuestcreatorQueue extends Subcommand {
 
-	private ArgumentPlayer argumentTarget = addArgumentPlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandQueueOthers, TextGeneric.commandParameterUsageTarget, true);
+	private ArgumentPlayer argumentTarget = addArgumentPlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandQueueOthers,
+			TextGeneric.commandParameterUsageTarget, true);
 	private ArgumentFixed paramQuit = addArgumentFixed(NeedType.OPTIONAL, true, PermissionQC.inst().questcreatorCommandQueueLeave, "leave", "quit", "stop");
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
@@ -54,11 +55,13 @@ public final class QuestcreatorQueue extends Subcommand {
 		// display
 		else {
 			Replacer replacer = Replacer.of("{quest}", () -> quest.getModel().getDisplayName().parse(quest).orElse(quest.getModelId()))
-					.with("{players}", () -> StringUtils.toTextString(", ", quest.getParty().getAllPlayers().stream().map(Player::getName).collect(Collectors.toList())))
+					.with("{players}",
+							() -> StringUtils.toTextString(", ", quest.getParty().getAllPlayers().stream().map(Player::getName).collect(Collectors.toList())))
 					.with("{position}", () -> WorkerQC.inst().getQueuedQuestPosition(quest))
 					.with("{max}", () -> WorkerQC.inst().getQueuedQuestSize(quest.getModel().getId()));
 			// can start quest
-			PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, quest.getModel(), quest.getParty());
+			PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, quest.getModel(),
+					quest.getParty());
 			if (result.getResult().equals(PreconditionsCheckResult.Result.VALID)) {
 				TextQC.messageCommandQuestcreatorQueueActive.replace(replacer).send(target, call.getSender(), silent);
 			}

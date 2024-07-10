@@ -28,6 +28,7 @@ public class CoopGUICoop extends ActiveExtraElementGUI {
 		this.coop = coop;
 
 		addItem(new ExtraElementGUIItemHolder(ConfigQC.guiCoopCoop.getItemLeave()) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				Set<String> placeholders = StringUtils.getPlaceholders(itemIcon);
@@ -37,6 +38,7 @@ public class CoopGUICoop extends ActiveExtraElementGUI {
 					CoopUtils.quitCoop(call.getClicker(), null);
 				});
 			}
+
 		});
 	}
 

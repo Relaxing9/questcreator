@@ -47,7 +47,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDivergeQuestGUIEvent> {
 
 	public TypeDivergeGUI(String id) {
-		super(id, CommonMats.ENDER_CHEST, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_DIVERGE_QUEST_GUI);
+		super(id, CommonMats.ENDER_CHEST, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_DIVERGE_QUEST_GUI);
 	}
 
 	// ----- elements
@@ -59,9 +60,11 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestGUIEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestGUIEvent event,
+			Player eventPlayer) {
 		if (ObjectUtils.instanceOf(call.getQuest(), FunctionalQuest.class)) {
-			QuestCreator.inst().getMainLogger().error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
+			QuestCreator.inst().getMainLogger()
+					.error("object of type " + getId() + " isn't allowed in functional quests but it's present in model " + call.getQuest().getModelId());
 			progression.completeDefault();
 			return false;
 		}
@@ -70,16 +73,18 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 		}
 		DivergenceState state = call.getBranch().getDivergeChoices().get(event.getDivergence().getId());
 		if (state == null) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of divergence choice " + call.getBranch().getDivergeChoices().copyKeys() + " but found " + event.getDivergence().getId());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of divergence choice "
+					+ call.getBranch().getDivergeChoices().copyKeys() + " but found " + event.getDivergence().getId());
 			return false;
 		}
-		/*if (state.equals(DivergenceState.GUI_UNAVAILABLE)) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> divergence state is " + state);
-			return false;
-		}*/
+		/*
+		 * if (state.equals(DivergenceState.GUI_UNAVAILABLE)) { WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, ()
+		 * -> ">>>> divergence state is " + state); return false; }
+		 */
 		ConditionsCheckResult result = event.getDivergence().getConditions().match(eventPlayer, call.getQuest(), call, true);
 		if (!result.isValid()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> conditions don't match : " + result.getAtFault() + ", " + result.getErrors());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> conditions don't match : " + result.getAtFault() + ", " + result.getErrors());
 			result.getErrors().forEach(text -> text.send(eventPlayer));
 			return false;
 		}
@@ -87,13 +92,15 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerDivergeQuestGUIEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerDivergeQuestGUIEvent event, Player eventPlayer) {
 		event.getDivergence().getConditions().takeIfNeededAndSupported(eventPlayer, call.getQuest(), call);
 		progression.completeDefault();
 		Pair<DivergeGUI, DivergeGUI> guis = guiCache.remove(progression);
 		if (guis != null) {
 			guis.getA().deactivate(true);
-			if (guis.getB() != null) guis.getB().deactivate(true);
+			if (guis.getB() != null)
+				guis.getB().deactivate(true);
 		}
 	}
 
@@ -126,9 +133,11 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 			List<Player> players = quest.getOnlinePlayers();
 			// build GUI(s)
 			DivergeGUI selectGUI = new DivergeGUI(quest);
-			DivergeGUI cantSelectGUI = players.stream().allMatch(player -> objectElement.actorMatch(player.getUniqueId(), quest)) ? null : new DivergeGUI(quest);
-			selectGUI.refill();  // fill GUI so extra contents are loaded
-			if (cantSelectGUI != null) cantSelectGUI.refill();  // fill GUI so extra contents are loaded
+			DivergeGUI cantSelectGUI = players.stream().allMatch(player -> objectElement.actorMatch(player.getUniqueId(), quest)) ? null
+					: new DivergeGUI(quest);
+			selectGUI.refill(); // fill GUI so extra contents are loaded
+			if (cantSelectGUI != null)
+				cantSelectGUI.refill(); // fill GUI so extra contents are loaded
 			branch.getDivergeChoices().forEach((divergenceId, state) -> {
 				ElementDivergenceGUI divergence = divergences.getElement(divergenceId).orNull();
 				if (divergence == null) {
@@ -158,7 +167,8 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 				}));
 				// add to can't select GUI
 				if (cantSelectGUI != null) {
-					cantSelectGUI.setRegularItem(new GUIItem("choice_" + divergenceId, slot, ItemUtils.addToLore(item.clone(), CollectionUtils.asList("§r", textCantSelect))));
+					cantSelectGUI.setRegularItem(
+							new GUIItem("choice_" + divergenceId, slot, ItemUtils.addToLore(item.clone(), CollectionUtils.asList("§r", textCantSelect))));
 				}
 			});
 			guiCache.put(progression, guis = Pair.of(selectGUI, cantSelectGUI));
@@ -171,8 +181,11 @@ public class TypeDivergeGUI extends QuestObjectTypeEventGoalDefault<PlayerDiverg
 	}
 
 	public int countCompletions(AbstractElementQuestObject objectElement, ElementDivergenceGUI divergence, Branch branch, Quest quest) {
-		return (int) (quest.getPath().getFollowedPath().streamResult(s -> s.filter(data -> data.getBranchId().equalsIgnoreCase(branch.getBranchId()) && data.getObjectId().equalsIgnoreCase(objectElement.getId()) && divergence.getId().equals(data.getExtraData())).count())
-				+ UserQC.cachedOrNull(quest.getLeader()).getQuestHistory().getElements(quest.getModelId(), null, -1L).stream().filter(element -> element.containsFollowedPath(branch.getBranchId(), objectElement.getId(), divergence.getId())).count());
+		return (int) (quest.getPath().getFollowedPath()
+				.streamResult(s -> s.filter(data -> data.getBranchId().equalsIgnoreCase(branch.getBranchId())
+						&& data.getObjectId().equalsIgnoreCase(objectElement.getId()) && divergence.getId().equals(data.getExtraData())).count())
+				+ UserQC.cachedOrNull(quest.getLeader()).getQuestHistory().getElements(quest.getModelId(), null, -1L).stream()
+						.filter(element -> element.containsFollowedPath(branch.getBranchId(), objectElement.getId(), divergence.getId())).count());
 	}
 
 	private transient WeakHashMap<Quest, Long> lastOpenedGUI = new WeakHashMap<>(1);

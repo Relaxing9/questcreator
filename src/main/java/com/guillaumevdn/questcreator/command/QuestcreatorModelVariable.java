@@ -28,12 +28,14 @@ public final class QuestcreatorModelVariable extends AbstractUserManipulationCom
 
 	private ArgumentModel argumentModel = addArgument(new ArgumentModel(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageModel));
 	private ArgumentString argumentVariable = addArgumentString(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageVariable);
-	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
+	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(
+			new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
 	private Parameter parameterNumber = addParameter(false, null, "number", "nb");
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorModelVariable() {
-		super(PermissionQC.inst().questcreatorCommandVariable, null, TextQC.commandDescriptionQuestcreatorVariable, ConfigQC.commandsAliasesModelVariable, false);
+		super(PermissionQC.inst().questcreatorCommandVariable, null, TextQC.commandDescriptionQuestcreatorVariable, ConfigQC.commandsAliasesModelVariable,
+				false);
 		setDependant(parameterNumber, argumentOperation);
 	}
 
@@ -59,12 +61,15 @@ public final class QuestcreatorModelVariable extends AbstractUserManipulationCom
 			if (operation != null) {
 				if (number && !operation.getA().equals(Operation.SET)) {
 					Double value = NumberUtils.doubleOrNull(quest.getModelVariable(variable));
-					Double param = NumberUtils.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> target.getPlayer()).parse(operation.getB())));
-					quest.setModelVariable(variable, NumberUtils.roundString(operation.getA().apply(value != null ? value : 0d, param != null ? param : 0d), 3));
+					Double param = NumberUtils
+							.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> target.getPlayer()).parse(operation.getB())));
+					quest.setModelVariable(variable,
+							NumberUtils.roundString(operation.getA().apply(value != null ? value : 0d, param != null ? param : 0d), 3));
 				} else {
 					quest.setModelVariable(variable, operation.getA().apply(quest.getModelVariable(variable), operation.getB()));
 				}
-				TextQC.messageCommandQuestcreatorVariableOperate.replace("{value}", () -> quest.getModelVariable(variable)).replace("{variable}", () -> variable).send(target, call.getSender(), silent);
+				TextQC.messageCommandQuestcreatorVariableOperate.replace("{value}", () -> quest.getModelVariable(variable))
+						.replace("{variable}", () -> variable).send(target, call.getSender(), silent);
 				// bungee ; update instances that might be cached on another server
 				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserVariable(target.getUniqueId(), variable, quest.getModelVariable(variable)));
 			}
@@ -81,7 +86,8 @@ public final class QuestcreatorModelVariable extends AbstractUserManipulationCom
 	}
 
 	private static void display(String variable, Quest quest, CommandCall call) {
-		TextQC.messageCommandQuestcreatorVariable.replace("{value}", () -> quest.getModelVariable(variable)).replace("{variable}", () -> variable).send(call.getSender());
+		TextQC.messageCommandQuestcreatorVariable.replace("{value}", () -> quest.getModelVariable(variable)).replace("{variable}", () -> variable)
+				.send(call.getSender());
 	}
 
 }

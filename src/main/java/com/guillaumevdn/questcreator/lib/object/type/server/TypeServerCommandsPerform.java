@@ -36,7 +36,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypeServerCommandsPerform extends QuestObjectTypeTimerAction {
 
 	public TypeServerCommandsPerform(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -49,7 +50,8 @@ public class TypeServerCommandsPerform extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		object.directParseAndIfPresentDo("as_player", "commands", call, (Boolean asPlayer, List<String> commands) -> {
 			perform(call.getQuest(), commands, asPlayer, call, players.stream().map(uuid -> Bukkit.getOfflinePlayer(uuid)).collect(Collectors.toList()));
 		});
@@ -57,7 +59,8 @@ public class TypeServerCommandsPerform extends QuestObjectTypeTimerAction {
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("as_player", "commands", replacer, (Boolean asPlayer, List<String> commands) -> {
 			perform(fromQuest, commands, asPlayer, replacer, players);
 		});
@@ -67,13 +70,15 @@ public class TypeServerCommandsPerform extends QuestObjectTypeTimerAction {
 		if (replacer == null) {
 			replacer = Replacer.empty();
 		}
-		String playerPlaceholder = replacer.parse("{player}");  // players might already have been parsed
-		WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : players.get(0).getPlayer(), () -> ">>>> playerPlaceholder '" + playerPlaceholder + "'");
+		String playerPlaceholder = replacer.parse("{player}"); // players might already have been parsed
+		WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : players.get(0).getPlayer(),
+				() -> ">>>> playerPlaceholder '" + playerPlaceholder + "'");
 		for (String rawCommand : commands) {
 			String command = replacer.parse(rawCommand);
 			if (command.contains(playerPlaceholder)) {
 				for (OfflinePlayer player : players) {
-					dispatch(fromQuest, asPlayer && player.isOnline() ? player.getPlayer() : Bukkit.getConsoleSender(), command.replace(playerPlaceholder, player.getName()));
+					dispatch(fromQuest, asPlayer && player.isOnline() ? player.getPlayer() : Bukkit.getConsoleSender(),
+							command.replace(playerPlaceholder, player.getName()));
 				}
 			} else if (asPlayer) {
 				for (OfflinePlayer player : players) {
@@ -97,7 +102,8 @@ public class TypeServerCommandsPerform extends QuestObjectTypeTimerAction {
 				return;
 			}
 		}
-		WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : (sender instanceof Player ? (Player) sender : null), () -> ">>>> -dispatching command '" + command + "' as " + sender);
+		WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : (sender instanceof Player ? (Player) sender : null),
+				() -> ">>>> -dispatching command '" + command + "' as " + sender);
 		try {
 			Bukkit.dispatchCommand(sender, command);
 		} catch (Throwable exception) {

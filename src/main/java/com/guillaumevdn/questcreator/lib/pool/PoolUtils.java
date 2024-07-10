@@ -1,5 +1,12 @@
 package com.guillaumevdn.questcreator.lib.pool;
 
+import java.time.ZonedDateTime;
+import java.util.Iterator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.bukkit.entity.Player;
+
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.element.struct.Element;
 import com.guillaumevdn.gcore.lib.element.struct.parsing.ParsingError;
@@ -19,18 +26,11 @@ import com.guillaumevdn.questcreator.lib.quest.Quest;
 import com.guillaumevdn.questcreator.lib.quest.QuestEndType;
 import com.guillaumevdn.questcreator.lib.quest.QuestStopCause;
 import com.guillaumevdn.questcreator.lib.quest.QuestUtilsFlowStop;
-import org.bukkit.entity.Player;
-
-import java.time.ZonedDateTime;
-import java.util.Iterator;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * @author GuillaumeVDN
  */
-public final class PoolUtils
-{
+public final class PoolUtils {
 
     public static void attemptProcessAll(Player player) {
         Replacer replacer = Replacer.justPlayer(player);
@@ -75,8 +75,7 @@ public final class PoolUtils
             }
         }
         if (!hasRemainingTokens) {
-            main:
-            for (ElementPoolQuestGroup poolGroup : pool.getQuestGroups().values()) {
+            main: for (ElementPoolQuestGroup poolGroup : pool.getQuestGroups().values()) {
                 ElementGroup group = ConfigQC.groups.getElement(poolGroup.getId()).orNull();
                 List<ElementModel> groupModels = group == null ? null : group.getQuests().parse(replacer).orEmptyList();
                 if (groupModels != null) {
@@ -95,20 +94,21 @@ public final class PoolUtils
         }
 
         // prereset tokens, prestop and prereset quests (single)
-        List<ElementPoolQuest> quests = pool.getQuests().values().stream().filter(q -> q.getProcessConditions().match(player, null, replacer, false).isValid()).collect(Collectors.toList());
+        List<ElementPoolQuest> quests = pool.getQuests().values().stream().filter(q -> q.getProcessConditions().match(player, null, replacer, false).isValid())
+                .collect(Collectors.toList());
         quests.forEach(quest -> {
-            resetAndStopQuest(user, quest.getId(), quest.getPreResetTokens().parse(replacer).orElse(true), quest.getPreStop().parse(replacer).orElse(true), quest.getPreResetHistory().parse(replacer).orElse(true));
+            resetAndStopQuest(user, quest.getId(), quest.getPreResetTokens().parse(replacer).orElse(true), quest.getPreStop().parse(replacer).orElse(true),
+                    quest.getPreResetHistory().parse(replacer).orElse(true));
         });
 
         // prereset tokens, prestop and prereset quests (groups)
         List<Pair<ElementPoolQuestGroup, List<ElementModel>>> groups = pool.getQuestGroups().values().stream()
-            .filter(g -> g.getProcessConditions().match(player, null, replacer, false).isValid())
-            .map(group -> {
-                ElementGroup elementGroup = ConfigQC.groups.getElement(group.getId()).orNull();
-                return elementGroup == null ? null : Pair.of(group, CollectionUtils.asList(elementGroup.getQuests().parse(replacer).orEmptyList()) /* create a copy, otherwise it'll be removed from iterator below */);
-            })
-            .filter(elem -> elem != null)
-            .collect(Collectors.toList());
+                .filter(g -> g.getProcessConditions().match(player, null, replacer, false).isValid()).map(group -> {
+                    ElementGroup elementGroup = ConfigQC.groups.getElement(group.getId()).orNull();
+                    return elementGroup == null ? null
+                            : Pair.of(group, CollectionUtils.asList(elementGroup.getQuests().parse(replacer)
+                                    .orEmptyList()) /* create a copy, otherwise it'll be removed from iterator below */);
+                }).filter(elem -> elem != null).collect(Collectors.toList());
         groups.forEach(group -> {
             boolean resetTokens = group.getA().getPreResetTokens().parse(replacer).orElse(true);
             boolean stop = group.getA().getPreStop().parse(replacer).orElse(true);
@@ -123,22 +123,21 @@ public final class PoolUtils
 
         // initialize amount
         int remainingAmount = pool.getAmount().parse(replacer).orElse(0);
-        //detailedLog += "\n- remainingAmount " + remainingAmount;
+        // detailedLog += "\n- remainingAmount " + remainingAmount;
         if (pool.getAmountTolerance().parse(replacer).orElse(PoolAmountTolerance.DONT_COUNT_STARTED).equals(PoolAmountTolerance.COUNT_STARTED)) {
             // remove active quests (single)
-            for (Iterator<ElementPoolQuest> iterator = quests.iterator(); iterator.hasNext(); ) {
+            for (Iterator<ElementPoolQuest> iterator = quests.iterator(); iterator.hasNext();) {
                 if (user.getActiveQuest(iterator.next().getId()) != null) {
                     iterator.remove();
                     --remainingAmount;
                 }
             }
-            //detailedLog += "\n- remainingAmount after removing active quests (single) " + remainingAmount;
+            // detailedLog += "\n- remainingAmount after removing active quests (single) " + remainingAmount;
             // remove active quests (group), if X of the quests groups are active ; also remove the quests that are already active
-            main:
-            for (Iterator<Pair<ElementPoolQuestGroup, List<ElementModel>>> iterator = groups.iterator(); iterator.hasNext(); ) {
+            main: for (Iterator<Pair<ElementPoolQuestGroup, List<ElementModel>>> iterator = groups.iterator(); iterator.hasNext();) {
                 Pair<ElementPoolQuestGroup, List<ElementModel>> next = iterator.next();
                 int amount = next.getA().getAmount().parse(replacer).orElse(1);
-                for (Iterator<ElementModel> modelIterator = next.getB().iterator(); modelIterator.hasNext(); ) {
+                for (Iterator<ElementModel> modelIterator = next.getB().iterator(); modelIterator.hasNext();) {
                     if (user.getActiveQuest(modelIterator.next().getId()) != null) {
                         modelIterator.remove();
                         --remainingAmount;
@@ -150,20 +149,22 @@ public final class PoolUtils
                     }
                 }
             }
-            //detailedLog += "\n- remainingAmount after removing active quests (groups) " + remainingAmount;
+            // detailedLog += "\n- remainingAmount after removing active quests (groups) " + remainingAmount;
         }
 
         // give tokens (single)
         detailedLog += "\nGiving tokens (single) :";
         PoolOrder order = pool.getOrder().parse(replacer).orElse(PoolOrder.IN_ORDER);
-        //detailedLog += "\n- order " + order;
-        //detailedLog += "\n\n>> GIVING TOKENS (single)";
+        // detailedLog += "\n- order " + order;
+        // detailedLog += "\n\n>> GIVING TOKENS (single)";
         while (remainingAmount > 0 && !quests.isEmpty()) {
             ElementPoolQuest quest = quests.remove(order.equals(PoolOrder.IN_ORDER) ? 0 : NumberUtils.random(0, quests.size() - 1));
-            //detailedLog += "\n-- lap, quest " + quest.getId() + ", remaining " + remainingAmount + ", quests : " + StringUtils.toTextString(", ", quests.stream().map(ElementPoolQuest::getId));
+            // detailedLog += "\n-- lap, quest " + quest.getId() + ", remaining " + remainingAmount + ", quests : " +
+            // StringUtils.toTextString(", ", quests.stream().map(ElementPoolQuest::getId));
             // reset tokens, stop and reset
-            resetAndStopQuest(user, quest.getId(), quest.getSelectedResetTokens().parse(replacer).orElse(false), quest.getSelectedStop().parse(replacer).orElse(false), quest.getSelectedResetHistory().parse(replacer).orElse(false));
-            //detailedLog += "\n--- state after stop/reset history + tokens :\n>>>" + logCurrentState(user);
+            resetAndStopQuest(user, quest.getId(), quest.getSelectedResetTokens().parse(replacer).orElse(false),
+                    quest.getSelectedStop().parse(replacer).orElse(false), quest.getSelectedResetHistory().parse(replacer).orElse(false));
+            // detailedLog += "\n--- state after stop/reset history + tokens :\n>>>" + logCurrentState(user);
             // give tokens
             int tokens = NumberUtils.random(quest.getMinTokens().parse(replacer).orElse(1), quest.getMaxTokens().parse(replacer).orElse(1));
             detailedLog += "\n- Gave " + tokens + " to " + quest.getId();
@@ -174,8 +175,10 @@ public final class PoolUtils
         // give tokens (groups)
         detailedLog += "\nGiving tokens (groups) :";
         while (remainingAmount > 0 && !groups.isEmpty()) {
-            Pair<ElementPoolQuestGroup, List<ElementModel>> group = groups.remove(order.equals(PoolOrder.IN_ORDER) ? 0 : NumberUtils.random(0, groups.size() - 1));
-            //detailedLog += "\n-- lap, group " + group.getA().getId() + ", remaining " + remainingAmount + ", quests : " + StringUtils.toTextString(", ", quests.stream().map(ElementPoolQuest::getId));
+            Pair<ElementPoolQuestGroup, List<ElementModel>> group = groups
+                    .remove(order.equals(PoolOrder.IN_ORDER) ? 0 : NumberUtils.random(0, groups.size() - 1));
+            // detailedLog += "\n-- lap, group " + group.getA().getId() + ", remaining " + remainingAmount + ", quests : " +
+            // StringUtils.toTextString(", ", quests.stream().map(ElementPoolQuest::getId));
             // reset tokens, stop and reset
             boolean resetTokens = group.getA().getSelectedResetTokens().parse(replacer).orElse(false);
             boolean stop = group.getA().getSelectedStop().parse(replacer).orElse(false);
@@ -185,15 +188,16 @@ public final class PoolUtils
                     resetAndStopQuest(user, quest.getId(), resetTokens, stop, resetHistory);
                 });
             }
-            //detailedLog += "\n--- state after stop/reset history + tokens :\n>>>>>>> " + logCurrentState(user);
+            // detailedLog += "\n--- state after stop/reset history + tokens :\n>>>>>>> " + logCurrentState(user);
             // give tokens
             int groupTokens = NumberUtils.random(group.getA().getMinTokens().parse(replacer).orElse(1), group.getA().getMaxTokens().parse(replacer).orElse(1));
             int remainingGroupAmount = group.getA().getAmount().parse(replacer).orElse(1);
-            //detailedLog += "\n--- groupTokens " + groupTokens + ", remainingGroupAmount " + remainingGroupAmount;
+            // detailedLog += "\n--- groupTokens " + groupTokens + ", remainingGroupAmount " + remainingGroupAmount;
             boolean oneInGroup = false;
             while (remainingGroupAmount > 0 && !group.getB().isEmpty()) {
                 ElementModel quest = group.getB().remove(order.equals(PoolOrder.IN_ORDER) ? 0 : NumberUtils.random(0, group.getB().size() - 1));
-                //detailedLog += "\n---- lap quest, quest " + quest.getId() + ", remaining " + remainingGroupAmount + ", quests : " + StringUtils.toTextString(", ", group.getB().stream().map(ElementModel::getId));
+                // detailedLog += "\n---- lap quest, quest " + quest.getId() + ", remaining " + remainingGroupAmount + ", quests : " +
+                // StringUtils.toTextString(", ", group.getB().stream().map(ElementModel::getId));
                 detailedLog += "\n- Gave " + groupTokens + " to " + quest.getId() + " (group " + group.getA().getId() + ")";
                 user.getQuestPools().alterActualTokens(user, quest.getId(), groupTokens);
                 --remainingGroupAmount;
@@ -202,7 +206,8 @@ public final class PoolUtils
             if (oneInGroup) {
                 --remainingAmount;
             }
-            //detailedLog += "\n--- oneInGroup " + oneInGroup + ", remainingGroupAmount " + remainingGroupAmount + ", remainingAmount " + remainingAmount + "\n";
+            // detailedLog += "\n--- oneInGroup " + oneInGroup + ", remainingGroupAmount " + remainingGroupAmount + ",
+            // remainingAmount " + remainingAmount + "\n";
         }
 
         // mark pool frame as processed
@@ -225,7 +230,7 @@ public final class PoolUtils
         if (resetHistory) {
             user.getQuestHistory().removeElements(user, modelId);
         }
-        if (resetTokens) {  // do that AFTER everything else, we never know!
+        if (resetTokens) { // do that AFTER everything else, we never know!
             user.getQuestPools().setActualTokens(user, modelId, 0);
         }
     }
@@ -238,7 +243,8 @@ public final class PoolUtils
             }
             for (ElementPoolQuestGroup poolGroup : pool.getQuestGroups().values()) {
                 ElementGroup group = ConfigQC.groups.getElement(poolGroup.getId()).orNull();
-                if (group != null && group.getQuests().parse(replacer).orEmptyList().contains(model) && poolGroup.getRefundTokensOnEndType().parse(replacer).orEmptyList().contains(endType)) {
+                if (group != null && group.getQuests().parse(replacer).orEmptyList().contains(model)
+                        && poolGroup.getRefundTokensOnEndType().parse(replacer).orEmptyList().contains(endType)) {
                     return true;
                 }
             }
@@ -279,13 +285,17 @@ public final class PoolUtils
         WrapperBoolean wroteOneToken = WrapperBoolean.of(false);
         user.getQuestPools().iterateTokens((modelId, count) -> {
             if (pool.containsQuest(modelId, replacer)) {
-                if (wroteOneToken.get()) log.append(", ");
-                else wroteOneToken.set(true);
+                if (wroteOneToken.get())
+                    log.append(", ");
+                else
+                    wroteOneToken.set(true);
                 log.append(modelId + "=" + count);
             }
         });
-        log.append("\n- Quests : " + StringUtils.toTextString(", ", (Iterable) user.cachedActiveQuestsStreamResult(str -> str.map(Quest::getModelId).filter(q -> pool.containsQuest(q, replacer)).collect(Collectors.toList()))));
-        log.append("\n- History : " + StringUtils.toTextString(", ", user.getQuestHistory().getModels().stream().map(Element::getId).filter(q -> pool.containsQuest(q, replacer)).collect(Collectors.toList())));
+        log.append("\n- Quests : " + StringUtils.toTextString(", ", (Iterable) user
+                .cachedActiveQuestsStreamResult(str -> str.map(Quest::getModelId).filter(q -> pool.containsQuest(q, replacer)).collect(Collectors.toList()))));
+        log.append("\n- History : " + StringUtils.toTextString(", ",
+                user.getQuestHistory().getModels().stream().map(Element::getId).filter(q -> pool.containsQuest(q, replacer)).collect(Collectors.toList())));
         return log.toString();
     }
 

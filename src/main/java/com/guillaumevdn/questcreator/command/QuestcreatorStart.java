@@ -35,7 +35,8 @@ public final class QuestcreatorStart extends AbstractUserManipulationCommand {
 	private Parameter parameterCoop = addParameter(false, PermissionQC.inst().questcreatorCommandStartCoop, "coop");
 
 	public QuestcreatorStart() {
-		super(PermissionQC.inst().questcreatorCommandStart, PermissionQC.inst().questcreatorCommandStartOthers, TextQC.commandDescriptionQuestcreatorStart, ConfigQC.commandsAliasesStart, true);
+		super(PermissionQC.inst().questcreatorCommandStart, PermissionQC.inst().questcreatorCommandStartOthers, TextQC.commandDescriptionQuestcreatorStart,
+				ConfigQC.commandsAliasesStart, true);
 	}
 
 	@Override
@@ -45,9 +46,11 @@ public final class QuestcreatorStart extends AbstractUserManipulationCommand {
 		boolean coop = parameterCoop.has(call);
 		// no model
 		if (model == null) {
-			List<ElementModel> models = call.getSenderPlayer() == null ? null : ConfigQC.models.values().stream().filter(m -> user.getActiveQuest(m.getId()) == null).collect(Collectors.toList());
+			List<ElementModel> models = call.getSenderPlayer() == null ? null
+					: ConfigQC.models.values().stream().filter(m -> user.getActiveQuest(m.getId()) == null).collect(Collectors.toList());
 			if (models != null && !models.isEmpty() && target.isOnline() /* otherwise it won't work, data will be unloaded */) {
-				ModelSelectGUI.open(models, call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()), m -> startQuest(user, m, target, call, silent, coop), () -> TextQC.messageCommandQuestcreatorResetEmpty.send(call));
+				ModelSelectGUI.open(models, call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()),
+						m -> startQuest(user, m, target, call, silent, coop), () -> TextQC.messageCommandQuestcreatorResetEmpty.send(call));
 			} else {
 				TextQC.messageCommandQuestcreatorStartEmpty.send(call);
 			}
@@ -71,21 +74,29 @@ public final class QuestcreatorStart extends AbstractUserManipulationCommand {
 		} else {
 			if (user.getActiveQuest(model.getId()) == null) {
 				QuestUtilsFlowStart.doStartQuest(model, target, QuestStartCause.COMMAND);
-				TextQC.messageCommandQuestcreatorStarted.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer())).orNull()).send(target, call.getSender(), silent);
+				TextQC.messageCommandQuestcreatorStarted
+						.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer())).orNull())
+						.send(target, call.getSender(), silent);
 			} else {
-				TextQC.messageCommandQuestcreatorStartCouldnt.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer())).orNull()).send(target, call.getSender(), silent);
+				TextQC.messageCommandQuestcreatorStartCouldnt
+						.replace("{quest}", () -> model.getDisplayName().parse(Replacer.justPlayer(call.getSenderPlayer())).orNull())
+						.send(target, call.getSender(), silent);
 			}
 		}
 	}
 
 	private void doStartOnline(UserQC user, ElementModel model, Player target, CommandCall call, boolean silent, boolean coop) {
 		Replacer replacer = Replacer.justPlayer(target);
-		final boolean started = coop && model.getMaxPlayers().parse(replacer).orElse(1) != 1 ? QuestUtilsFlowStart.attemptInitCoopOrNotifyErrors(model, PartyUtils.getPartyOrSolo(target), QuestStartCause.COMMAND)
-				: QuestUtilsFlowStart.attemptStartOrNotifyErrors(model, new Party(target), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, QuestStartCause.COMMAND);
+		final boolean started = coop && model.getMaxPlayers().parse(replacer).orElse(1) != 1
+				? QuestUtilsFlowStart.attemptInitCoopOrNotifyErrors(model, PartyUtils.getPartyOrSolo(target), QuestStartCause.COMMAND)
+				: QuestUtilsFlowStart.attemptStartOrNotifyErrors(model, new Party(target), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE,
+						QuestStartCause.COMMAND);
 		if (started) {
-			TextQC.messageCommandQuestcreatorStarted.replace("{quest}", () -> model.getDisplayName().parse(replacer).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorStarted.replace("{quest}", () -> model.getDisplayName().parse(replacer).orNull()).send(target, call.getSender(),
+					silent);
 		} else {
-			TextQC.messageCommandQuestcreatorStartCouldnt.replace("{quest}", () -> model.getDisplayName().parse(replacer).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorStartCouldnt.replace("{quest}", () -> model.getDisplayName().parse(replacer).orNull()).send(target,
+					call.getSender(), silent);
 		}
 	}
 

@@ -113,7 +113,7 @@ public class ActiveDialog {
 
 	public boolean isDistanceGood(List<Player> players) {
 		Location loc = getLocation();
-		if (loc == null) {  // might happen, if npc is not spawned or the player changed world for activators
+		if (loc == null) { // might happen, if npc is not spawned or the player changed world for activators
 			return true;
 		}
 		return resetDistance == null || players.stream().anyMatch(pl -> pl.getWorld().equals(loc.getWorld()) && pl.getLocation().distance(loc) < resetDistance);

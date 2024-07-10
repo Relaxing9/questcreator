@@ -24,12 +24,14 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlockFarm extends QuestObjectTypeEventGoalCustom<BlockStatePlaceEvent> {
 
 	public TypePlayerBlockFarm(String id) {
-		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE);
+		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_PLACE);
 	}
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event,
+			Player eventPlayer) {
 		if (!event.getBlock().getType().name().equals(Version.ATLEAST_1_13 ? "FARMLAND" : "SOIL")) {
 			return false;
 		}

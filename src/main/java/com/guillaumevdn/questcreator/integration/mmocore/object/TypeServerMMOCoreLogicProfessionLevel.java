@@ -33,7 +33,8 @@ import net.Indyuce.mmocore.experience.Profession;
 public class TypeServerMMOCoreLogicProfessionLevel extends QuestObjectTypeTimerAction {
 
 	public TypeServerMMOCoreLogicProfessionLevel(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -46,7 +47,8 @@ public class TypeServerMMOCoreLogicProfessionLevel extends QuestObjectTypeTimerA
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("profession", "value_formula", replacer, (Profession profession, String formula) -> {
 			players.forEach(player -> {
 				PlayerData data = PlayerData.get(player);
@@ -54,7 +56,8 @@ public class TypeServerMMOCoreLogicProfessionLevel extends QuestObjectTypeTimerA
 				String parsedFormula = replacer.cloneReplacer().with("{value}", () -> new BigDecimal(current).toPlainString()).parse(formula);
 				try {
 					int newValue = (int) NumberUtils.calculateExpression(parsedFormula);
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> parsed formula is '" + parsedFormula + "', current value is " + current + ", new value is " + newValue);
 					data.getCollectionSkills().setLevel(profession, newValue);
 				} catch (CalculationError exception) {
 					QuestCreator.inst().getMainLogger().error("Couldn't calculate expression '" + parsedFormula + "' in object " + getId());

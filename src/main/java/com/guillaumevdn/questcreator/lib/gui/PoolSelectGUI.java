@@ -30,15 +30,18 @@ public class PoolSelectGUI extends ActiveExtraElementGUI {
 
 		pools.forEach(pool -> {
 			addItem(new ExtraGUIItemHolder("pool_" + pool.getId()) {
+
 				@Override
 				protected void build(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
-					GUIItem item = new GUIItem("pool_" + pool.getId(), ItemUtils.createItem(pool.editorIconType(), "§a" + pool.getDisplayName().parse(getReplacer()).orNull(), null), call -> {
-						PoolSelectGUI.this.doCancel = null;
-						deactivate(true);
-						onSelect.accept(pool);
-					});
+					GUIItem item = new GUIItem("pool_" + pool.getId(),
+							ItemUtils.createItem(pool.editorIconType(), "§a" + pool.getDisplayName().parse(getReplacer()).orNull(), null), call -> {
+								PoolSelectGUI.this.doCancel = null;
+								deactivate(true);
+								onSelect.accept(pool);
+							});
 					callback.accept(CollectionUtils.asList(item), null, -1);
 				}
+
 			});
 		});
 	}
@@ -56,7 +59,8 @@ public class PoolSelectGUI extends ActiveExtraElementGUI {
 	private void cancel() {
 		if (doCancel != null) {
 			Runnable doCancel = this.doCancel;
-			this.doCancel = null;  // in the cancel runnable might be something like "reopen another GUI" -> and that will trigger "onClose", that will trigger cancel() again, ect ; so prevent that
+			this.doCancel = null; // in the cancel runnable might be something like "reopen another GUI" -> and that will trigger "onClose", that will
+									// trigger cancel() again, ect ; so prevent that
 			doCancel.run();
 		}
 	}

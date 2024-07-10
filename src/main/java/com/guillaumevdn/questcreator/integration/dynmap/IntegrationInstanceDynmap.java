@@ -67,10 +67,13 @@ public class IntegrationInstanceDynmap extends IntegrationInstanceQC {
 		}
 		// create markers
 		if (!modelsMarkers.isEmpty()) {
-			markerSet = dynmap.getMarkerAPI().createMarkerSet("questcreator.quests", TextQC.integrationDynmapMarkerSetName.parseLine(), dynmap.getMarkerAPI().getMarkerIcons(), false);
+			markerSet = dynmap.getMarkerAPI().createMarkerSet("questcreator.quests", TextQC.integrationDynmapMarkerSetName.parseLine(),
+					dynmap.getMarkerAPI().getMarkerIcons(), false);
 			modelsMarkers.forEach((model, pair) -> {
 				Location loc = pair.getA();
-				markers.add(markerSet.createMarker("model_" + model.getId(), pair.getB().replace("{quest}", () -> model.getDisplayName().parseGeneric().orElse(model.getId())).parseLine(), true, loc.getWorld().getName(), loc.getX(), loc.getY(), loc.getZ(), icon, false));
+				markers.add(markerSet.createMarker("model_" + model.getId(),
+						pair.getB().replace("{quest}", () -> model.getDisplayName().parseGeneric().orElse(model.getId())).parseLine(), true,
+						loc.getWorld().getName(), loc.getX(), loc.getY(), loc.getZ(), icon, false));
 				QuestCreator.inst().getMainLogger().info("Created dynmap marker for quest model " + model.getId());
 			});
 		}

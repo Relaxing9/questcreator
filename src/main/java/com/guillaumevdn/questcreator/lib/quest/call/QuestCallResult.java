@@ -6,15 +6,9 @@ package com.guillaumevdn.questcreator.lib.quest.call;
 public enum QuestCallResult {
 
 	// ----- values
-	NONE,
-	INVALID_WAITING_TIME_NOT_TIMER_CALL,
-	INVALID_WAITING_TIME,
-	TIME_LIMIT_REACHED(QuestCallResultType.FAIL),
-	PROGRESSED(QuestCallResultType.AFFECTED),
-	COMPLETED(QuestCallResultType.COMPLETE)
-	;
+	NONE, INVALID_WAITING_TIME_NOT_TIMER_CALL, INVALID_WAITING_TIME, TIME_LIMIT_REACHED(QuestCallResultType.FAIL), PROGRESSED(QuestCallResultType.AFFECTED),
+	COMPLETED(QuestCallResultType.COMPLETE);
 
-	
 	private QuestCallResultType type;
 
 	QuestCallResult() {

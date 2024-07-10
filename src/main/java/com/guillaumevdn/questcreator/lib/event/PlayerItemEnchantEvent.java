@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * This is basically EnchantItemEvent but it gives the result as well
+ * 
  * @author GuillaumeVDN
  */
 public class PlayerItemEnchantEvent extends Event implements Cancellable {

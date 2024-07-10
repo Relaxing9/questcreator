@@ -16,7 +16,8 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 public class TypePlayerConnect extends QuestObjectTypeEventGoalCustom<PlayerJoinEvent> {
 
 	public TypePlayerConnect(String id) {
-		super(id, CommonMats.IRON_DOOR, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_JOIN);
+		super(id, CommonMats.IRON_DOOR, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_JOIN);
 	}
 
 }

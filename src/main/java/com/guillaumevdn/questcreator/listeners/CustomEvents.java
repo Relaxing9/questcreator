@@ -130,41 +130,49 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = false, priority = EventPriority.HIGHEST)
 	public void eventCustom(PlayerInteractEvent event) {
-		if (event.isCancelled() && !event.getAction().toString().contains("AIR")) {  // only ignore isCancelled when RIGHT_CLICK_AIR or LEFT_CLICK_AIR
+		if (event.isCancelled() && !event.getAction().toString().contains("AIR")) { // only ignore isCancelled when RIGHT_CLICK_AIR or LEFT_CLICK_AIR
 			return;
 		}
 
 		EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStateInteractEvent(event));
-		if (Mat.fromBlock(event.getClickedBlock()).orAir().getData().getDataName().equals("PUMPKIN") && Mat.fromItem(event.getItem()).orAir().getData().getDataName().equals("SHEARS")) {
+		if (Mat.fromBlock(event.getClickedBlock()).orAir().getData().getDataName().equals("PUMPKIN")
+				&& Mat.fromItem(event.getItem()).orAir().getData().getDataName().equals("SHEARS")) {
 			final BlockState replacedState = event.getClickedBlock().getState();
 			QuestCreator.inst().operateAsync(() -> {
-				EventRegistry.inst().BLOCK_INTERACT.onEvent(new BlockStatePlaceEvent(event, event.getPlayer(), replacedState, event.getClickedBlock().getState(), event.getItem()));
+				EventRegistry.inst().BLOCK_INTERACT
+						.onEvent(new BlockStatePlaceEvent(event, event.getPlayer(), replacedState, event.getClickedBlock().getState(), event.getItem()));
 			});
 		}
 	}
 
 	// ----- items repairing / enchanting with an anvil (= craft object)
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)  // usage of an anvil or grindstone
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR) // usage of an anvil or grindstone
 	public void eventAnvil(InventoryClickEvent event) {
 
 		Player player = (Player) event.getWhoClicked();
 		final boolean grindstone = event.getView().getTopInventory().getType().name().equals("GRINDSTONE");
 		final boolean hasRepair = hasQuestWith(player, PlayerRepairItemEvent.class);
 		final boolean hasCraft = !grindstone && hasQuestWith(player, PlayerCraftedItemsEvent.class);
-		if (!hasRepair && !hasCraft) return;
+		if (!hasRepair && !hasCraft)
+			return;
 
 		// invalid event type
-		if (event instanceof CraftItemEvent) return;
-		if (event.getView().getTopInventory() == null) return;
+		if (event instanceof CraftItemEvent)
+			return;
+		if (event.getView().getTopInventory() == null)
+			return;
 
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.ANVIL) && !grindstone) return;
-		if (event.getRawSlot() != 2) return;
+		if (!event.getView().getTopInventory().getType().equals(InventoryType.ANVIL) && !grindstone)
+			return;
+		if (event.getRawSlot() != 2)
+			return;
 
 		// no result
 		ItemStack result = event.getCurrentItem();
 		OptionalMat matResult = Mat.fromItem(result);
-		if (result == null) return;
+		if (result == null)
+			return;
 
 		ItemStack cost1 = event.getView().getTopInventory().getContents()[0];
 		ItemStack cost2 = event.getView().getTopInventory().getContents()[1];
@@ -172,12 +180,18 @@ public final class CustomEvents implements Listener {
 		OptionalMat matCost2 = Mat.fromItem(cost2);
 
 		// not a reparation or enchantment (cost1 and result must be of same type)
-		if (!matCost1.equals(matResult)) return;
-		if (!matCost2.isPresent()) return;
+		if (!matCost1.equals(matResult))
+			return;
+		if (!matCost2.isPresent())
+			return;
 
 		// repairing : items must be damageable and have the same type (except durability)
-		if (hasRepair && matCost1.get().getData().isDamageable() && matCost1.equals(matResult) /* do not check cost2, because it might be a diamond for instance ; do not check actual item match, because of anvil NBT count */) {
-			final ItemStack rep = result.clone();  // otherwise, on shift clicks, the type of initial repaired changes to AIR
+		if (hasRepair && matCost1.get().getData().isDamageable()
+				&& matCost1.equals(matResult) /*
+												 * do not check cost2, because it might be a diamond for instance ; do not check actual item match, because of
+												 * anvil NBT count
+												 */) {
+			final ItemStack rep = result.clone(); // otherwise, on shift clicks, the type of initial repaired changes to AIR
 			ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 				if (!event.isCancelled()) {
 					Bukkit.getPluginManager().callEvent(new PlayerRepairItemEvent(event, cost1, cost2, rep));
@@ -188,7 +202,7 @@ public final class CustomEvents implements Listener {
 		// result has different enchantments
 		if (hasCraft && !ItemUtils.haveSameEnchants(cost1, result)) {
 			// progress quests with fake crafting event
-			final ItemStack rep = result.clone();  // clone, otherwise, on shift clicks, the type of initial repaired changes to AIR
+			final ItemStack rep = result.clone(); // clone, otherwise, on shift clicks, the type of initial repaired changes to AIR
 			ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 				if (!event.isCancelled()) {
 					Map<Integer, ItemStack> removed = CollectionUtils.asMap(0, cost1, 1, cost2);
@@ -219,11 +233,11 @@ public final class CustomEvents implements Listener {
 			for (ItemStack item : drops) {
 				result.put(DROPPED_SLOTS_DIFF - ++i, item);
 			}
-			drops.clear();  // don't remove the list, clear it ; there might be multiple crafting tasks running
+			drops.clear(); // don't remove the list, clear it ; there might be multiple crafting tasks running
 		}
 	}
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)  // lowest because of things like WildStacker
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST) // lowest because of things like WildStacker
 	public void eventDropCrafted(PlayerDropItemEvent event) {
 		List<ItemStack> drops = itemDrops.get(event.getPlayer());
 		if (drops != null) {
@@ -231,7 +245,7 @@ public final class CustomEvents implements Listener {
 		}
 	}
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)  // usage of a crafting matrix (inventory or crafting table)
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR) // usage of a crafting matrix (inventory or crafting table)
 	public void eventCraft(CraftItemEvent event) {
 		handleCraft(event, 1, false);
 	}
@@ -240,7 +254,8 @@ public final class CustomEvents implements Listener {
 		Player player = (Player) event.getWhoClicked();
 		final boolean hasRepair = hasQuestWith(player, PlayerRepairItemEvent.class);
 		final boolean hasCraft = hasQuestWith(player, PlayerCraftedItemsEvent.class);
-		if (!hasRepair && !hasCraft) return;
+		if (!hasRepair && !hasCraft)
+			return;
 
 		// build initial state
 		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 1, 2, 3, 4, 5, 6, 7, 8, 9);
@@ -260,18 +275,22 @@ public final class CustomEvents implements Listener {
 				if (!(removed.isEmpty() && added.isEmpty())) {
 
 					// should be a repair event ? (if any of the resulting item is damageable and has the same type
-					if (removed.size() == 2 && added.size() == 1) {  // always two costing items and one resulting
+					if (removed.size() == 2 && added.size() == 1) { // always two costing items and one resulting
 						Iterator<ItemStack> it = removed.values().iterator();
 						ItemStack cost1 = it.next();
 						ItemStack cost2 = it.next();
 						ItemStack result = added.values().iterator().next();
 						OptionalMat matCost1 = Mat.fromItem(cost1);
 
-						if (matCost1.get().getData().isDamageable() && matCost1.equals(Mat.fromItem(result)) /* do not check cost2, because it might be a diamond for instance ; do not check actual item match, because of anvil NBT count */) {
+						if (matCost1.get().getData().isDamageable()
+								&& matCost1.equals(Mat.fromItem(result)) /*
+																			 * do not check cost2, because it might be a diamond for instance ; do not check
+																			 * actual item match, because of anvil NBT count
+																			 */) {
 							if (hasRepair) {
 								Bukkit.getPluginManager().callEvent(new PlayerRepairItemEvent(event, cost1, cost2, result));
 							}
-							return;  // even if has no quest, return ; don't count repair as actual crafting for crafting quests
+							return; // even if has no quest, return ; don't count repair as actual crafting for crafting quests
 						}
 					}
 
@@ -282,18 +301,24 @@ public final class CustomEvents implements Listener {
 		}, null, delayTicks);
 	}
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)  // usage of a smithing table
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR) // usage of a smithing table
 	public void eventSmithingTable(InventoryClickEvent event) {
-		if (!Version.ATLEAST_1_16) return;
+		if (!Version.ATLEAST_1_16)
+			return;
 
 		Player player = (Player) event.getWhoClicked();
-		if (!hasQuestWith(player, PlayerCraftedItemsEvent.class)) return;
+		if (!hasQuestWith(player, PlayerCraftedItemsEvent.class))
+			return;
 
 		// ensure we're using the smithing table
-		if (event instanceof CraftItemEvent) return;
-		if (event.getView().getTopInventory() == null) return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.SMITHING)) return;
-		if (event.getRawSlot() != 2) return;
+		if (event instanceof CraftItemEvent)
+			return;
+		if (event.getView().getTopInventory() == null)
+			return;
+		if (!event.getView().getTopInventory().getType().equals(InventoryType.SMITHING))
+			return;
+		if (event.getRawSlot() != 2)
+			return;
 
 		// delay
 		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1, 2);
@@ -316,18 +341,24 @@ public final class CustomEvents implements Listener {
 		}, null, 1);
 	}
 
-	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)  // usage of a stone cutter
+	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR) // usage of a stone cutter
 	public void eventStoneCutter(InventoryClickEvent event) {
-		if (!Version.ATLEAST_1_16) return;
+		if (!Version.ATLEAST_1_16)
+			return;
 
 		Player player = (Player) event.getWhoClicked();
-		if (!hasQuestWith(player, PlayerCraftedItemsEvent.class)) return;
+		if (!hasQuestWith(player, PlayerCraftedItemsEvent.class))
+			return;
 
 		// ensure we're using the stonecutter
-		if (event instanceof CraftItemEvent) return;
-		if (event.getView().getTopInventory() == null) return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.STONECUTTER)) return;
-		if (event.getRawSlot() != 1) return;
+		if (event instanceof CraftItemEvent)
+			return;
+		if (event.getView().getTopInventory() == null)
+			return;
+		if (!event.getView().getTopInventory().getType().equals(InventoryType.STONECUTTER))
+			return;
+		if (event.getRawSlot() != 1)
+			return;
 
 		// delay
 		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1);
@@ -354,8 +385,9 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = false, priority = EventPriority.LOWEST)
 	public void eventItemInteract(PlayerInteractEvent event) {
-		if (!Mat.isVoid(event.getItem()) && hasQuestWith(event.getPlayer(), PlayerInteractItemEvent.class) ) {
-			PlayerInteractItemEvent evt = new PlayerInteractItemEvent(event, event.getItem(), PhysicalClickType.valueOf(event.getAction().toString().replace("_BLOCK", "").replace("_AIR", "")));
+		if (!Mat.isVoid(event.getItem()) && hasQuestWith(event.getPlayer(), PlayerInteractItemEvent.class)) {
+			PlayerInteractItemEvent evt = new PlayerInteractItemEvent(event, event.getItem(),
+					PhysicalClickType.valueOf(event.getAction().toString().replace("_BLOCK", "").replace("_AIR", "")));
 			Bukkit.getPluginManager().callEvent(evt);
 			if (!event.isCancelled() && evt.isCancelled()) {
 				event.setCancelled(true);
@@ -366,13 +398,15 @@ public final class CustomEvents implements Listener {
 	// ----- item fish
 
 	private WeakHashMap<Player, Object> bitten = new WeakHashMap<>();
-	// we use this to make sure the player was in BITE state (because he could just grab a random item on the ground, not in water, see #111)
+	// we use this to make sure the player was in BITE state (because he could just grab a random item on the ground, not in
+	// water, see #111)
 	// however in 1.8 there's no BITE state so don't check it
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
 	public void event(PlayerFishEvent event) {
 		Player player = event.getPlayer();
-		if (!hasQuestWith(player, PlayerItemFishEvent.class)) return;
+		if (!hasQuestWith(player, PlayerItemFishEvent.class))
+			return;
 
 		// caught fish
 		if (event.getState().equals(PlayerFishEvent.State.CAUGHT_FISH)) {
@@ -400,7 +434,8 @@ public final class CustomEvents implements Listener {
 
 	// ----- block break such as sugar canes etc
 
-	private final List<String> WITH_PHYSICS_UP = CollectionUtils.asList("SUGAR_CANE", "CACTUS", "BAMBOO", "TWISTING_VINES", "TWISTING_VINES_PLANT", "SEAGRASS", "KELP", "KELP_PLANT", "SEAGRASS", "TALL_SEAGRASS");
+	private final List<String> WITH_PHYSICS_UP = CollectionUtils.asList("SUGAR_CANE", "CACTUS", "BAMBOO", "TWISTING_VINES", "TWISTING_VINES_PLANT", "SEAGRASS",
+			"KELP", "KELP_PLANT", "SEAGRASS", "TALL_SEAGRASS");
 	private final List<String> WITH_PHYSICS_DOWN = CollectionUtils.asList("WEEPING_VINES", "WEEPING_VINES_PLANT", "VINES", "CAVE_VINES", "CAVE_VINES_PLANT");
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
@@ -427,7 +462,7 @@ public final class CustomEvents implements Listener {
 				}
 			}
 			ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
-				if (!event.isCancelled()) {  // physics will have been applied
+				if (!event.isCancelled()) { // physics will have been applied
 					EventRegistry.inst().BLOCK_BREAK.onEvent(new BlockStateBreakEvent(blocks, player));
 				}
 			}, null, 1);
@@ -438,13 +473,14 @@ public final class CustomEvents implements Listener {
 
 	private WeakHashMap<Player, Block> ignitedBlocks = new WeakHashMap<>();
 	private WeakHashMap<Player, Object> ignitedBlocksNotSide = new WeakHashMap<>();
-	private final List<String> CAN_IGNITE_FROM_SIDES = CollectionUtils.asList("WOOD", "LOG", "STAIRS", "SLAB");  // FIXME : temporary solution ; make it per-material with --IGNITABLE and --IGNITABLE_FROM_SIDES data in materials.yml
+	private final List<String> CAN_IGNITE_FROM_SIDES = CollectionUtils.asList("WOOD", "LOG", "STAIRS", "SLAB"); // FIXME : temporary solution ; make it
+																												// per-material with --IGNITABLE and
+																												// --IGNITABLE_FROM_SIDES data in materials.yml
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
 	public void eventIgnite(PlayerInteractEvent event) {
 		if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && !Mat.isVoid(event.getItem()) && event.getItem().getType().toString().equals("FLINT_AND_STEEL")
-				&& hasQuestWith(event.getPlayer(), PlayerBlockStateIgniteEvent.class)
-				) {
+				&& hasQuestWith(event.getPlayer(), PlayerBlockStateIgniteEvent.class)) {
 			if (event.getBlockFace().equals(BlockFace.UP)) {
 				ignitedBlocks.put(event.getPlayer(), event.getClickedBlock());
 			} else {
@@ -453,7 +489,7 @@ public final class CustomEvents implements Listener {
 					if (Mat.fromBlock(event.getClickedBlock().getRelative(event.getBlockFace()).getRelative(BlockFace.DOWN)).orAir().isAir()) {
 						ignitedBlocks.put(event.getPlayer(), event.getClickedBlock());
 					} else {
-						ignitedBlocksNotSide.put(event.getPlayer(), __VALUE);  // tried to ignite block from side but fire will go on the block below
+						ignitedBlocksNotSide.put(event.getPlayer(), __VALUE); // tried to ignite block from side but fire will go on the block below
 					}
 				} else {
 					ignitedBlocksNotSide.put(event.getPlayer(), __VALUE);
@@ -476,7 +512,8 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
 	public void event(EntityDamageByEntityEvent event) {
-		if (event.getDamager().getType().equals(EntityUtils.ENTITY_TYPE_FIREWORK_ROCKET) && !QuestObjectTypes.inst().SERVER_FIREWORKS_LAUNCH.damageFireworks.contains(event.getDamager())) {
+		if (event.getDamager().getType().equals(EntityUtils.ENTITY_TYPE_FIREWORK_ROCKET)
+				&& !QuestObjectTypes.inst().SERVER_FIREWORKS_LAUNCH.damageFireworks.contains(event.getDamager())) {
 			event.setCancelled(true);
 			event.setDamage(0d);
 		}
@@ -487,10 +524,12 @@ public final class CustomEvents implements Listener {
 		Player damagerPlayer = ObjectUtils.castOrNull(event.getDamager(), Player.class);
 		Player damagedPlayer = ObjectUtils.castOrNull(event.getEntity(), Player.class);
 		if (damagerPlayer != null && hasQuestWith(damagerPlayer, PlayerDamageEntityEvent.class)) {
-			Bukkit.getPluginManager().callEvent(new PlayerDamageEntityEvent(event, damagerPlayer, event.getEntity()));  // cancellable is backed up by original event
+			Bukkit.getPluginManager().callEvent(new PlayerDamageEntityEvent(event, damagerPlayer, event.getEntity())); // cancellable is backed up by original
+																														// event
 		}
 		if (damagedPlayer != null && hasQuestWith(damagedPlayer, EntityDamagePlayerEvent.class)) {
-			Bukkit.getPluginManager().callEvent(new EntityDamagePlayerEvent(event, event.getDamager(), damagedPlayer));  // cancellable is backed up by original event
+			Bukkit.getPluginManager().callEvent(new EntityDamagePlayerEvent(event, event.getDamager(), damagedPlayer)); // cancellable is backed up by original
+																														// event
 		}
 	}
 
@@ -514,7 +553,7 @@ public final class CustomEvents implements Listener {
 			if (WorkerQC.inst().hasQuestsToProcess(EntityDeathNearPlayerEvent.class, pl.getUniqueId())) {
 				double distance = pl.getLocation().distance(loc);
 				if (distance < 75d) {
-					Bukkit.getPluginManager().callEvent(new EntityDeathNearPlayerEvent(event, pl, distance));  // trigger death near player object
+					Bukkit.getPluginManager().callEvent(new EntityDeathNearPlayerEvent(event, pl, distance)); // trigger death near player object
 				}
 			}
 		}
@@ -528,7 +567,8 @@ public final class CustomEvents implements Listener {
 	public void event(PlayerInteractEntityEvent event) {
 		Entity entity = event.getRightClicked();
 		Player player = event.getPlayer();
-		if (entity.getType().name().equals("TURTLE") && !((Animals) entity).isLoveMode() && Mat.fromItem(player.getItemInHand()).orAir().getData().getDataName().equals("SEAGRASS")) {
+		if (entity.getType().name().equals("TURTLE") && !((Animals) entity).isLoveMode()
+				&& Mat.fromItem(player.getItemInHand()).orAir().getData().getDataName().equals("SEAGRASS")) {
 			if (!hasQuestWith(player, TurtlesBreedEvent.class)) {
 				return;
 			}
@@ -554,7 +594,8 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 	public void event(PlayerInteractEvent event) {
-		if (event.getClickedBlock() != null && event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && event.getItem() != null && hasQuestWith(event.getPlayer(), PlayerSpawnedEntityEvent.class)) {
+		if (event.getClickedBlock() != null && event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && event.getItem() != null
+				&& hasQuestWith(event.getPlayer(), PlayerSpawnedEntityEvent.class)) {
 			EntityType spawnedType = null;
 			Mat mat = Mat.fromItem(event.getItem()).orElse(null);
 			if (mat != null) {
@@ -569,7 +610,8 @@ public final class CustomEvents implements Listener {
 			if (spawnedType == null) {
 				try {
 					spawnedType = ((org.bukkit.inventory.meta.SpawnEggMeta) event.getItem().getItemMeta()).getSpawnedType();
-				} catch (Throwable ignored) {}
+				} catch (Throwable ignored) {
+				}
 			}
 			if (spawnedType != null) {
 				entitySpawnType.put(spawnedType, event.getPlayer());
@@ -607,13 +649,15 @@ public final class CustomEvents implements Listener {
 		if (clickEvent.getClickedInventory() == null || clickEvent.getView().getTopInventory() == null) {
 			return;
 		}
-		InventoryState initialState = new InventoryState(clickEvent.getView().getTopInventory(), 0, clickEvent.getView().getTopInventory().getContents().length - 1);
+		InventoryState initialState = new InventoryState(clickEvent.getView().getTopInventory(), 0,
+				clickEvent.getView().getTopInventory().getContents().length - 1);
 
 		// delay
 		ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 			if (!clickEvent.isCancelled()) {
 				// get new state and given/received
-				InventoryState newState = new InventoryState(clickEvent.getView().getTopInventory(), 0, clickEvent.getView().getTopInventory().getContents().length - 1);
+				InventoryState newState = new InventoryState(clickEvent.getView().getTopInventory(), 0,
+						clickEvent.getView().getTopInventory().getContents().length - 1);
 				Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = initialState.findChanges(newState);
 				Map<Integer, ItemStack> removed = changes.getA();
 				Map<Integer, ItemStack> added = changes.getB();
@@ -631,15 +675,21 @@ public final class CustomEvents implements Listener {
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void eventVillagers(InventoryClickEvent event) {
 		Player player = (Player) event.getWhoClicked();
-		if (!hasQuestWith(player, PlayerTradedVillagerEvent.class)) return;
+		if (!hasQuestWith(player, PlayerTradedVillagerEvent.class))
+			return;
 
 		// ensure we're trading
-		if (event instanceof CraftItemEvent) return;
-		if (event.getView().getTopInventory() == null) return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.MERCHANT)) return;
-		if (event.getRawSlot() != 2) return;
+		if (event instanceof CraftItemEvent)
+			return;
+		if (event.getView().getTopInventory() == null)
+			return;
+		if (!event.getView().getTopInventory().getType().equals(InventoryType.MERCHANT))
+			return;
+		if (event.getRawSlot() != 2)
+			return;
 		Villager villager = ObjectUtils.castOrNull(event.getView().getTopInventory().getHolder(), Villager.class);
-		if (villager == null) return;
+		if (villager == null)
+			return;
 
 		// build initial state
 		PlayerInventoryState initialState = new PlayerInventoryState(player, villager.getInventory(), 0, 1);
@@ -678,7 +728,9 @@ public final class CustomEvents implements Listener {
 	public void event(ExpBottleEvent og) {
 		Player player = ObjectUtils.castOrNull(og.getEntity().getShooter(), Player.class);
 		if (player != null && hasQuestWith(player, PlayerItemThrowEvent.class)) {
-			PlayerItemThrowEvent event = new PlayerItemThrowEvent(player, Version.ATLEAST_1_13 ? og.getEntity().getItem() : Mat.firstFromIdOrDataName("EXPERIENCE_BOTTLE").get().newStack(), og.getEntity().getLocation());
+			PlayerItemThrowEvent event = new PlayerItemThrowEvent(player,
+					Version.ATLEAST_1_13 ? og.getEntity().getItem() : Mat.firstFromIdOrDataName("EXPERIENCE_BOTTLE").get().newStack(),
+					og.getEntity().getLocation());
 			Bukkit.getPluginManager().callEvent(event);
 			if (event.isCancelled()) {
 				og.setExperience(0);
@@ -691,7 +743,8 @@ public final class CustomEvents implements Listener {
 	public void event(PlayerEggThrowEvent og) {
 		Player player = ObjectUtils.castOrNull(og.getEgg().getShooter(), Player.class);
 		if (player != null && hasQuestWith(player, PlayerItemThrowEvent.class)) {
-			PlayerItemThrowEvent event = new PlayerItemThrowEvent(player, Version.ATLEAST_1_13 ? og.getEgg().getItem() : Mat.firstFromIdOrDataName("EGG").get().newStack(), og.getEgg().getLocation());
+			PlayerItemThrowEvent event = new PlayerItemThrowEvent(player,
+					Version.ATLEAST_1_13 ? og.getEgg().getItem() : Mat.firstFromIdOrDataName("EGG").get().newStack(), og.getEgg().getLocation());
 			Bukkit.getPluginManager().callEvent(event);
 			if (event.isCancelled()) {
 				og.setHatching(false);
@@ -704,19 +757,23 @@ public final class CustomEvents implements Listener {
 		Snowball snowball = ObjectUtils.castOrNull(og.getEntity(), Snowball.class);
 		Player player = snowball == null ? null : ObjectUtils.castOrNull(snowball.getShooter(), Player.class);
 		if (player != null && hasQuestWith(player, PlayerItemThrowEvent.class)) {
-			Bukkit.getPluginManager().callEvent(new PlayerItemThrowEvent(player, Version.ATLEAST_1_13 ? snowball.getItem() : Mat.firstFromIdOrDataName("SNOWBALL").get().newStack(), snowball.getLocation()));
+			Bukkit.getPluginManager().callEvent(new PlayerItemThrowEvent(player,
+					Version.ATLEAST_1_13 ? snowball.getItem() : Mat.firstFromIdOrDataName("SNOWBALL").get().newStack(), snowball.getLocation()));
 		}
 	}
 
 	// ----- potion brewing
 
 	private static class BrewingStandData {
+
 		private UUID player;
 		private InventoryState currentState;
+
 		private BrewingStandData(UUID player, InventoryState currentState) {
 			this.player = player;
 			this.currentState = currentState;
 		}
+
 	}
 
 	private Map<Block, BrewingStandData> brewingStandInventories = new HashMap<>();
@@ -725,11 +782,12 @@ public final class CustomEvents implements Listener {
 	public void eventPotionBrewing(InventoryClickEvent event) {
 		if (event.getView().getTopInventory() != null && event.getView().getTopInventory().getType().equals(InventoryType.BREWING)) {
 			Player player = (Player) event.getWhoClicked();
-			if (!hasQuestWith(player, PlayerBrewPotionEvent.class)) return;
+			if (!hasQuestWith(player, PlayerBrewPotionEvent.class))
+				return;
 
 			// build initial state
 			BrewerInventory inv = (BrewerInventory) event.getView().getTopInventory();
-			QuestCreator.inst().operateSyncLater(() -> {  // we're accessing the tile, so is has to be synchronous
+			QuestCreator.inst().operateSyncLater(() -> { // we're accessing the tile, so is has to be synchronous
 				if (!event.isCancelled()) {
 					InventoryState newState = new InventoryState(inv, 0, 4);
 					brewingStandInventories.put(inv.getHolder().getBlock(), new BrewingStandData(player.getUniqueId(), newState));
@@ -740,7 +798,9 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void event(BrewEvent event) {
-		BrewingStand stand = event.getBlock().getState() != null && event.getBlock().getState() instanceof BrewingStand ? (BrewingStand) event.getBlock().getState() : null;
+		BrewingStand stand = event.getBlock().getState() != null && event.getBlock().getState() instanceof BrewingStand
+				? (BrewingStand) event.getBlock().getState()
+				: null;
 		BrewingStandData data = stand == null ? null : brewingStandInventories.remove(stand.getBlock());
 		if (data != null) {
 			// delay
@@ -769,13 +829,15 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void eventFurnaceBurning(InventoryClickEvent event) {
-		if (event.getView().getTopInventory() != null && FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> event.getView().getTopInventory().getType().toString().contains(type))) {
+		if (event.getView().getTopInventory() != null
+				&& FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> event.getView().getTopInventory().getType().toString().contains(type))) {
 			Player player = (Player) event.getWhoClicked();
-			if (!hasQuestWith(player, PlayerSmeltItemsEvent.class)) return;
+			if (!hasQuestWith(player, PlayerSmeltItemsEvent.class))
+				return;
 
 			// build initial state
 			FurnaceInventory inv = (FurnaceInventory) event.getView().getTopInventory();
-			Block block = inv.getHolder().getBlock();  // keep this here otherwise an async error might be thrown
+			Block block = inv.getHolder().getBlock(); // keep this here otherwise an async error might be thrown
 			ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 				if (!event.isCancelled()) {
 					InventoryState newState = new InventoryState(inv, 0, 2);
@@ -788,7 +850,8 @@ public final class CustomEvents implements Listener {
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void event(FurnaceSmeltEvent event) {
 		Furnace furnace = ObjectUtils.castOrNull(event.getBlock().getState(), Furnace.class);
-		if (furnace != null && !Mat.fromBlock(event.getBlock().getRelative(BlockFace.DOWN)).orAir().equals(CommonMats.HOPPER)) {  // hoppers are processed independantly
+		if (furnace != null && !Mat.fromBlock(event.getBlock().getRelative(BlockFace.DOWN)).orAir().equals(CommonMats.HOPPER)) { // hoppers are processed
+																																	// independantly
 			Point point = new Point(event.getBlock());
 			FurnaceData data = BoardLocalPlayerFurnacesQC.inst().getCachedValue(point);
 			if (data != null) {
@@ -802,10 +865,13 @@ public final class CustomEvents implements Listener {
 
 						// call smelt event
 						if (!(removed.isEmpty() && added.isEmpty())) {
-							EventRegistry.inst().PLAYER_MELT_ITEMS.onEvent(new PlayerSmeltItemsEvent(data.getPlayer(), furnace, data.getCurrentState(), newState, removed, added), () -> {
-								// update state ; we might have modified the inventory state (with the 'take' setting for instance), so we need to refetch latest
-								BoardLocalPlayerFurnacesQC.inst().putValue(point, new FurnaceData(data.getPlayer(), new InventoryState(furnace.getInventory(), 0, 2)));
-							});
+							EventRegistry.inst().PLAYER_MELT_ITEMS
+									.onEvent(new PlayerSmeltItemsEvent(data.getPlayer(), furnace, data.getCurrentState(), newState, removed, added), () -> {
+										// update state ; we might have modified the inventory state (with the 'take' setting for instance), so we need to
+										// refetch latest
+										BoardLocalPlayerFurnacesQC.inst().putValue(point,
+												new FurnaceData(data.getPlayer(), new InventoryState(furnace.getInventory(), 0, 2)));
+									});
 						}
 					}
 				}, 1);
@@ -815,36 +881,38 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void event(InventoryMoveItemEvent event) {
-		if (event.getDestination().getType().equals(InventoryType.HOPPER) && FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> event.getSource().getType().toString().contains(type))) {
-			BoardLocalPlayerFurnacesQC.inst().streamResult(str -> str
-					.filter(f -> event.getSource().equals(f.getValue().getCurrentState().getInventory()))
-					.findFirst())
-			.ifPresent(f -> {
-				Point point = f.getKey();
-				FurnaceData data = f.getValue();
-				Furnace furnace = ObjectUtils.castOrNull(point.toBlock().getState(), Furnace.class);
-				if (furnace != null) {
-					ItemStack item = event.getItem().clone();   // lunaire de devoir clone l'item (sinon c'est AIR après la task)
+		if (event.getDestination().getType().equals(InventoryType.HOPPER)
+				&& FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> event.getSource().getType().toString().contains(type))) {
+			BoardLocalPlayerFurnacesQC.inst()
+					.streamResult(str -> str.filter(f -> event.getSource().equals(f.getValue().getCurrentState().getInventory())).findFirst()).ifPresent(f -> {
+						Point point = f.getKey();
+						FurnaceData data = f.getValue();
+						Furnace furnace = ObjectUtils.castOrNull(point.toBlock().getState(), Furnace.class);
+						if (furnace != null) {
+							ItemStack item = event.getItem().clone(); // lunaire de devoir clone l'item (sinon c'est AIR après la task)
 
-					QuestCreator.inst().operateSyncLater(() -> {
-						if (!event.isCancelled()) {
-							InventoryState newState = new InventoryState(furnace.getInventory(), 0, 2);
-							Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = data.getCurrentState().findChanges(newState);
-							Map<Integer, ItemStack> removed = changes.getA();
-							Map<Integer, ItemStack> added = changes.getB();
-							added.put(2, item);
+							QuestCreator.inst().operateSyncLater(() -> {
+								if (!event.isCancelled()) {
+									InventoryState newState = new InventoryState(furnace.getInventory(), 0, 2);
+									Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = data.getCurrentState().findChanges(newState);
+									Map<Integer, ItemStack> removed = changes.getA();
+									Map<Integer, ItemStack> added = changes.getB();
+									added.put(2, item);
 
-							// call smelt event
-							if (!(removed.isEmpty() && added.isEmpty())) {
-								EventRegistry.inst().PLAYER_MELT_ITEMS.onEvent(new PlayerSmeltItemsEvent(data.getPlayer(), furnace, data.getCurrentState(), newState, removed, added), () -> {
-									// update state ; we might have modified the inventory state (with the 'take' setting for instance), so we need to refetch latest
-									BoardLocalPlayerFurnacesQC.inst().putValue(point, new FurnaceData(data.getPlayer(), new InventoryState(furnace.getInventory(), 0, 2)));
-								});
-							}
+									// call smelt event
+									if (!(removed.isEmpty() && added.isEmpty())) {
+										EventRegistry.inst().PLAYER_MELT_ITEMS.onEvent(
+												new PlayerSmeltItemsEvent(data.getPlayer(), furnace, data.getCurrentState(), newState, removed, added), () -> {
+													// update state ; we might have modified the inventory state (with the 'take' setting for instance), so we
+													// need to refetch latest
+													BoardLocalPlayerFurnacesQC.inst().putValue(point,
+															new FurnaceData(data.getPlayer(), new InventoryState(furnace.getInventory(), 0, 2)));
+												});
+									}
+								}
+							}, 1);
 						}
-					}, 1);
-				}
-			});
+					});
 		}
 	}
 

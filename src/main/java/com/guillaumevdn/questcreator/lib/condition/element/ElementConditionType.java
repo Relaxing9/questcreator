@@ -22,6 +22,7 @@ public final class ElementConditionType extends ElementTypableElementType<Condit
 	}
 
 	private static RWWeakHashMap<Object, List<ConditionType>> cache = new RWWeakHashMap<>(1, 1f);
+
 	@Override
 	protected List<ConditionType> cacheOrBuild() {
 		return cachedOrBuild(cache, () -> ConditionTypes.inst().values().stream().sorted(Comparator.comparing(e -> e.getId())));

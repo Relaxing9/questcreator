@@ -30,13 +30,14 @@ public class ConditionTypeItems extends ConditionType {
 	}
 
 	// ----- match
-	private RWWeakHashMap<Player, Object> refs = new RWWeakHashMap<>(5, 1f);  // tricky trick yes
+	private RWWeakHashMap<Player, Object> refs = new RWWeakHashMap<>(5, 1f); // tricky trick yes
 
 	@Override
 	public boolean match(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
 		Object ref = new Object();
 		refs.put(player, ref);
-		return condition.getElementAs("items", ElementItemsNeeded.class).match(ref, replacer, CollectionUtils.asList(player.getUniqueId()), CollectionUtils.asList(player), false);
+		return condition.getElementAs("items", ElementItemsNeeded.class).match(ref, replacer, CollectionUtils.asList(player.getUniqueId()),
+				CollectionUtils.asList(player), false);
 	}
 
 	// ----- take
@@ -44,7 +45,7 @@ public class ConditionTypeItems extends ConditionType {
 	public boolean supportsTake(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
 		return condition.getElementAs("items", ElementItemsNeeded.class).getCount().parse(replacer).orElse(999) > 0;
 	}
-	
+
 	@Override
 	protected void doTake(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
 		condition.getElementAs("items", ElementItemsNeeded.class).takeIfNeeded(refs.remove(player), replacer, CollectionUtils.asList(player));

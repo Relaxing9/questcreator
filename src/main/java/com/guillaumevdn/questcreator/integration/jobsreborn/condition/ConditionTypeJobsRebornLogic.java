@@ -33,7 +33,8 @@ public class ConditionTypeJobsRebornLogic extends ConditionType {
 	protected void doFillTypeSpecificElements(ElementCondition condition) {
 		super.doFillTypeSpecificElements(condition);
 		condition.add(new ElementJobsRebornJob(condition, "job", Need.optional(), TextEditorQC.descriptionIntegrationJobsRebornJob));
-		condition.add(new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{total_levels}", "{job_xp}", "{job_level}")));
+		condition.add(
+				new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{total_levels}", "{job_xp}", "{job_level}")));
 	}
 
 	// ----- match
@@ -48,15 +49,11 @@ public class ConditionTypeJobsRebornLogic extends ConditionType {
 			double jobXp = prog == null ? 0d : prog.getExperience();
 			int jobLevel = prog == null ? 0 : prog.getLevel();
 
-			WorkerQC.inst().logSpam(null, null, player, () -> ">>>> expecting logic '" + logic + "'"
-					+ ", job " + (job == null ? "null" : job.getName())
+			WorkerQC.inst().logSpam(null, null, player, () -> ">>>> expecting logic '" + logic + "'" + ", job " + (job == null ? "null" : job.getName())
 					+ ", totalLevels " + totalLevels + ", jobXp " + jobXp + ", jobLevel " + jobLevel);
 
-			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false)
-					.with("{total_levels}", () -> totalLevels)
-					.with("{job_xp}", () -> jobXp)
-					.with("{job_level}", () -> jobLevel)
-					); // placeholder containers uses the replacer's settings, so use replacer because of quest variables
+			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false).with("{total_levels}", () -> totalLevels).with("{job_xp}", () -> jobXp)
+					.with("{job_level}", () -> jobLevel)); // placeholder containers uses the replacer's settings, so use replacer because of quest variables
 		}).orElse(false);
 	}
 

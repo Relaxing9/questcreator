@@ -7,8 +7,7 @@ import com.guillaumevdn.gcore.lib.bukkit.BukkitThread;
  */
 public enum ProgressionThread {
 
-	SYNC,
-	ASYNC;
+	SYNC, ASYNC;
 
 	public BukkitThread toBukkitThread() {
 		return equals(SYNC) ? BukkitThread.SYNC : BukkitThread.ASYNC;

@@ -79,7 +79,8 @@ public final class QuestUtilsFlowStop {
 		if (quest.getLeader().equals(player)) {
 			throw new IllegalArgumentException("can't make the leader leave as coop");
 		}
-		if (PermissionQC.inst().questcreatorQuestLeave.has(player) && quest.getPlayers().size() > quest.getModel().getMinActivePlayers().parse(quest).orElse(quest.getPlayers().size())) {
+		if (PermissionQC.inst().questcreatorQuestLeave.has(player)
+				&& quest.getPlayers().size() > quest.getModel().getMinActivePlayers().parse(quest).orElse(quest.getPlayers().size())) {
 			leaveQuest(quest, player, true);
 			return true;
 		}
@@ -149,14 +150,18 @@ public final class QuestUtilsFlowStop {
 			List<Player> plList = quest.getOnlinePlayers();
 			model.getEndObjects().getElement(endType).ifPresentDo(objects -> {
 				hasPostObjects.set(!objects.isEmpty());
-				//Bukkit.getLogger().info("[QCDBG] object values : " + objects.values());
+				// Bukkit.getLogger().info("[QCDBG] object values : " + objects.values());
 				for (QuestObjectNode object : objects.values()) {
-					//Bukkit.getLogger().info("object : " + object);
-					//Bukkit.getLogger().info("object id is : " + object.getKey() + ", " + object.getId() + ", type " + object.getTypeName());
+					// Bukkit.getLogger().info("object : " + object);
+					// Bukkit.getLogger().info("object id is : " + object.getKey() + ", " + object.getId() + ", type " +
+					// object.getTypeName());
 					if (object.getActualValue() == null) {
-						QuestCreator.inst().getMainLogger().error("Invalid end object " + object.getId() + " in quest " + quest.getModelId() + " for end type " + endType);
+						QuestCreator.inst().getMainLogger()
+								.error("Invalid end object " + object.getId() + " in quest " + quest.getModelId() + " for end type " + endType);
 					} else {
-						WorkerQC.inst().logSpam(quest, null, null, () -> "> Performing end object " + object.getId() + " (" + object.getActualValue().getType().getId() + "), for end type " + endType + " and players " + plList.stream().map(Player::getName).collect(Collectors.toList()));
+						WorkerQC.inst().logSpam(quest, null, null,
+								() -> "> Performing end object " + object.getId() + " (" + object.getActualValue().getType().getId() + "), for end type "
+										+ endType + " and players " + plList.stream().map(Player::getName).collect(Collectors.toList()));
 						object.getActualValue().attemptToPerformInstantEffects(plList, quest, model, quest, null, endType, null);
 					}
 				}
@@ -167,7 +172,8 @@ public final class QuestUtilsFlowStop {
 		final QuestHistoryElement historyElement;
 		final ActorRestriction completionRestriction;
 		if (model != null) {
-			historyElement = new QuestHistoryElement(quest.getModelId(), CollectionUtils.asList(quest.getPlayers()), quest.getPath().getFollowedPath().copy(), quest.getStarted(), System.currentTimeMillis(), quest.getPauseTime(), quest.getStartCause(), stopCause, endType);
+			historyElement = new QuestHistoryElement(quest.getModelId(), CollectionUtils.asList(quest.getPlayers()), quest.getPath().getFollowedPath().copy(),
+					quest.getStarted(), System.currentTimeMillis(), quest.getPauseTime(), quest.getStartCause(), stopCause, endType);
 			completionRestriction = model.getCompletion().getApplyActorRestriction().parse(quest).orNull();
 			// notify players
 			List<Player> coopPlayers = quest.getOnlinePlayers(QuestUserRole.COOP);
@@ -197,12 +203,11 @@ public final class QuestUtilsFlowStop {
 			}
 		}
 
-		Wrapper<String> debugWarnD = Wrapper.of("group rewards processing debug |"
-				+ "\nmodel : " + model
-				+ "\ngroups : " + StringUtils.toTextString(", ", "=", groups)
-				+ "\nquest players : " + StringUtils.toTextString(", ", quest.getPlayers()));
+		Wrapper<String> debugWarnD = Wrapper.of("group rewards processing debug |" + "\nmodel : " + model + "\ngroups : "
+				+ StringUtils.toTextString(", ", "=", groups) + "\nquest players : " + StringUtils.toTextString(", ", quest.getPlayers()));
 
-		// remove quest from active quests + eventually add history element + eventually refund pool token + pool streaks/rewards + group rewards
+		// remove quest from active quests + eventually add history element + eventually refund pool token + pool
+		// streaks/rewards + group rewards
 		boolean refundPoolToken = model != null && !stopCause.equals(QuestStopCause.POOL) && PoolUtils.mustRefundOnEndType(model, endType, quest);
 		for (UUID player : quest.getPlayers()) {
 
@@ -215,25 +220,35 @@ public final class QuestUtilsFlowStop {
 
 				// remove quest from active quests
 				user.removeActiveQuest(quest.getModelId());
-				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserRemoveQuest(user.getUniqueId(), quest.getModelId())); // bungee ; update instances that might be cached on another server
+				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserRemoveQuest(user.getUniqueId(), quest.getModelId())); // bungee ; update
+																																		// instances that might
+																																		// be cached on another
+																																		// server
 
 				// mark end objects to be performed when the guy reconnects
 				if (model != null && hasPostObjects.get() && onlinePlayer == null && historyElement != null) {
 					user.addAwaitingEndObject(model.getId(), endType, historyElement.getEnded());
 					LogUtils.log(LogType.OBJECT_INSTANT_EFFECTS_AWAIT, quest, player);
-					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingEndObject(user.getUniqueId(), model.getId(), QuestEndType.COOP_LEAVE, historyElement.getEnded())); // bungee ; update instances that might be cached on antother server
+					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingEndObject(user.getUniqueId(), model.getId(),
+							QuestEndType.COOP_LEAVE, historyElement.getEnded())); // bungee ; update instances that might be cached on antother server
 				}
 
 				// history element
 				if (historyElement != null && (completionRestriction == null || completionRestriction.match(player, quest))) {
 					user.getQuestHistory().addElement(user, historyElement);
-					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddHistoryElement(user.getUniqueId(), historyElement)); // bungee ; update instances that might be cached on another server
+					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddHistoryElement(user.getUniqueId(), historyElement)); // bungee ; update
+																																			// instances that
+																																			// might be cached
+																																			// on another server
 				}
 
 				// pool token
 				if (refundPoolToken) {
 					user.getQuestPools().alterActualTokens(user, model.getId(), 1);
-					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolToken(user.getUniqueId(), model.getId())); // bungee ; update instances that might be cached on another server
+					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolToken(user.getUniqueId(), model.getId())); // bungee ; update
+																																		// instances that might
+																																		// be cached on another
+																																		// server
 				}
 
 				// pool finish : add streaks and give rewards !
@@ -241,15 +256,29 @@ public final class QuestUtilsFlowStop {
 					PoolUtils.getPoolsToAddStreakToAfterCompletion(model, user, quest).forEach(pool -> {
 						// add streak
 						user.getQuestPools().alterStreak(user, pool, 1);
-						BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolStreak(user.getUniqueId(), pool.getId())); // bungee ; update instances that might be cached on another server
+						BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolStreak(user.getUniqueId(), pool.getId())); // bungee ; update
+																																			// instances that
+																																			// might be cached
+																																			// on another server
 						int streak = user.getQuestPools().getStreak(pool);
 
 						// mark streak rewards to be given when the guy reconnects (if there are any)
 						if (onlinePlayer == null) {
-							if (pool.getRewards().values().stream().filter(reward -> streak >= reward.getMinStreak().parseGeneric().orElse(0) && streak <= reward.getMaxStreak().parseGeneric().orElse(Integer.MAX_VALUE)).count() != 0L) {
+							if (pool.getRewards().values().stream().filter(reward -> streak >= reward.getMinStreak().parseGeneric().orElse(0)
+									&& streak <= reward.getMaxStreak().parseGeneric().orElse(Integer.MAX_VALUE)).count() != 0L) {
 								user.addAwaitingPoolReward(pool, streak);
 								LogUtils.log(LogType.POOL_STREAK_AWAIT_REWARDS, player, pool, streak);
-								BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingPoolReward(user.getUniqueId(), pool.getId(), streak)); // bungee ; update instances that might be cached on antother server
+								BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingPoolReward(user.getUniqueId(), pool.getId(), streak)); // bungee
+																																									// ;
+																																									// update
+																																									// instances
+																																									// that
+																																									// might
+																																									// be
+																																									// cached
+																																									// on
+																																									// antother
+																																									// server
 							}
 						}
 						// if online, perform reward objects
@@ -263,7 +292,13 @@ public final class QuestUtilsFlowStop {
 					if (!refundPoolToken) {
 						PoolUtils.getPoolsToAddStreakToAfterCompletion(model, user, quest).forEach(pool -> {
 							user.getQuestPools().setStreak(user, pool, 0);
-							BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserResetPoolStreak(user.getUniqueId(), pool.getId())); // bungee ; update instances that might be cached on another server
+							BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserResetPoolStreak(user.getUniqueId(), pool.getId())); // bungee ;
+																																				// update
+																																				// instances
+																																				// that might be
+																																				// cached on
+																																				// another
+																																				// server
 						});
 					}
 				}
@@ -276,20 +311,29 @@ public final class QuestUtilsFlowStop {
 						debugWarnD.set(debugWarnD.get() + "\n---- group " + group.getId());
 
 						// no more quests active in the group
-						if (groupQuests.stream().filter(q -> user.getCachedActiveQuest(q.getId()) != null).count() == 0L) {			// FIXME ----- PROBLEM : NOT HERE -----
+						if (groupQuests.stream().filter(q -> user.getCachedActiveQuest(q.getId()) != null).count() == 0L) { // FIXME ----- PROBLEM : NOT HERE
+																															// -----
 							// either just finished last quest if in order...
-							boolean shouldGiveRewards = group.getExecutionOrder().parse(quest).orElse(true) ? groupQuests.indexOf(model) == groupQuests.size() - 1 : false;			// FIXME ----- PROBLEM : DONT THINK ITS HERE -----
+							boolean shouldGiveRewards = group.getExecutionOrder().parse(quest).orElse(true)
+									? groupQuests.indexOf(model) == groupQuests.size() - 1
+									: false; // FIXME ----- PROBLEM : DONT THINK ITS HERE -----
 							debugWarnD.set(debugWarnD.get() + "\n---- shouldGiveRewards : " + shouldGiveRewards);
 
 							// ... or finished all quests of the group (same completion count for each quest)
 							if (!shouldGiveRewards) {
-								int[] counts = groupQuests.stream().mapToInt(q -> user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS))).distinct().toArray();			// FIXME ----- PROBLEM : DONT THINK ITS HERE -----
+								int[] counts = groupQuests.stream()
+										.mapToInt(q -> user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS))).distinct()
+										.toArray(); // FIXME ----- PROBLEM : DONT THINK ITS HERE -----
 								debugWarnD.set(debugWarnD.get() + "\n---- counts : " + Arrays.toString(counts));
-								if (counts.length == 1 && counts[0] != 0) {  // if all completions equal to zero (because they haven't been granted the completion above and it's the first quest of the group), don't give rewards ; #1627
+								if (counts.length == 1 && counts[0] != 0) { // if all completions equal to zero (because they haven't been granted the
+																			// completion above and it's the first quest of the group), don't give rewards ;
+																			// #1627
 									shouldGiveRewards = true;
 								}
 								if (!shouldGiveRewards) {
-									debugWarnD.set(debugWarnD.get() + "\n---- history counts : " + StringUtils.toTextString(", ", groupQuests.stream().map(q -> q.getId() + "=" + user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS)))));
+									debugWarnD.set(debugWarnD.get() + "\n---- history counts : "
+											+ StringUtils.toTextString(", ", groupQuests.stream().map(q -> q.getId() + "="
+													+ user.getQuestHistory().countElements(q.getId(), CollectionUtils.asList(QuestEndType.SUCCESS)))));
 								}
 							}
 							if (shouldGiveRewards) {
@@ -300,13 +344,24 @@ public final class QuestUtilsFlowStop {
 										debugWarnD.set(debugWarnD.get() + "\n---- setting for later");
 										user.addAwaitingGroupReward(group);
 										LogUtils.log(LogType.GROUP_AWAIT_REWARDS, player, group);
-										BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingGroupReward(user.getUniqueId(), group.getId())); // bungee ; update instances that might be cached on antother server
+										BungeeHandler
+												.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingGroupReward(user.getUniqueId(), group.getId())); // bungee
+																																								// ;
+																																								// update
+																																								// instances
+																																								// that
+																																								// might
+																																								// be
+																																								// cached
+																																								// on
+																																								// antother
+																																								// server
 									}
 								}
 								// if online, perform reward objects
 								else {
 									debugWarnD.set(debugWarnD.get() + "\n---- online, giving rewards ; " + group.getRewards().keys());
-									LogUtils.log(LogType.GROUP_GIVE_REWARDS, player, group);			// FIXME ----- PROBLEM : NOT HERE -----
+									LogUtils.log(LogType.GROUP_GIVE_REWARDS, player, group); // FIXME ----- PROBLEM : NOT HERE -----
 									group.getRewards().give(onlinePlayer, quest);
 								}
 							}
@@ -340,7 +395,8 @@ public final class QuestUtilsFlowStop {
 		});
 
 		// update scoreboard
-		quest.getOnlinePlayers().forEach(pl -> WorkerQC.inst().getScoreboardManager().update(pl)); // no need to stop it, just update it, since it'll show a "no content" scoreboard if no quests are remaining
+		quest.getOnlinePlayers().forEach(pl -> WorkerQC.inst().getScoreboardManager().update(pl)); // no need to stop it, just update it, since it'll show a "no
+																									// content" scoreboard if no quests are remaining
 
 		// log/event
 		LogUtils.log(LogType.QUEST_STOPPED, quest, stopCause);
@@ -391,8 +447,10 @@ public final class QuestUtilsFlowStop {
 		quest.removeIndividualBranches(player);
 		quest.getPreCameraModeData().remove(player);
 		Checkpoint checkpoint = quest.getCheckpoint();
-		if (checkpoint != null && checkpoint.getSavedIndividualBranches() != null) checkpoint.getSavedIndividualBranches().remove(player);
-		if (checkpoint != null && checkpoint.getSavedUserVariables() != null) checkpoint.getSavedUserVariables().remove(player);
+		if (checkpoint != null && checkpoint.getSavedIndividualBranches() != null)
+			checkpoint.getSavedIndividualBranches().remove(player);
+		if (checkpoint != null && checkpoint.getSavedUserVariables() != null)
+			checkpoint.getSavedUserVariables().remove(player);
 
 		// update camera mode for the the remaining players
 		QuestUtilsFlow.updateCameraMode(quest);
@@ -418,9 +476,12 @@ public final class QuestUtilsFlowStop {
 				List<Player> plList = CollectionUtils.asList(playerOnline);
 				for (QuestObjectNode object : objects.values()) {
 					if (object.getActualValue() == null) {
-						QuestCreator.inst().getMainLogger().error("Invalid end object " + object.getId() + " in quest " + quest.getModelId() + " for end type " + QuestEndType.COOP_LEAVE);
+						QuestCreator.inst().getMainLogger()
+								.error("Invalid end object " + object.getId() + " in quest " + quest.getModelId() + " for end type " + QuestEndType.COOP_LEAVE);
 					} else {
-						WorkerQC.inst().logSpam(quest, null, null, () -> "> Performing end object " + object.getId() + " (" + object.getActualValue().getType().getId() + "), for end type " + QuestEndType.COOP_LEAVE + " and players " + plList.stream().map(Player::getName).collect(Collectors.toList()));
+						WorkerQC.inst().logSpam(quest, null, null,
+								() -> "> Performing end object " + object.getId() + " (" + object.getActualValue().getType().getId() + "), for end type "
+										+ QuestEndType.COOP_LEAVE + " and players " + plList.stream().map(Player::getName).collect(Collectors.toList()));
 						object.getActualValue().attemptToPerformInstantEffects(plList, quest, model, quest, null, QuestEndType.COOP_LEAVE, null);
 					}
 				}
@@ -432,8 +493,11 @@ public final class QuestUtilsFlowStop {
 		if (model != null) {
 			ActorRestriction completionRestriction = model.getCompletion().getApplyActorRestriction().parse(quest).orNull();
 			if (completionRestriction == null || completionRestriction.match(player, quest)) {
-				historyElement = new QuestHistoryElement(quest.getModelId(), CollectionUtils.asList(quest.getPlayers()), quest.getPath().getFollowedPath().copy(), quest.getStarted(), System.currentTimeMillis(), quest.getPauseTime(), quest.getStartCause(), QuestStopCause.COOP_LEAVE, QuestEndType.COOP_LEAVE);
-			} else historyElement = null;
+				historyElement = new QuestHistoryElement(quest.getModelId(), CollectionUtils.asList(quest.getPlayers()),
+						quest.getPath().getFollowedPath().copy(), quest.getStarted(), System.currentTimeMillis(), quest.getPauseTime(), quest.getStartCause(),
+						QuestStopCause.COOP_LEAVE, QuestEndType.COOP_LEAVE);
+			} else
+				historyElement = null;
 			// notify players
 			model.getNotifyCoopPlayerLeave().sendAll(quest.getOnlinePlayers(), quest);
 		} else {
@@ -445,28 +509,39 @@ public final class QuestUtilsFlowStop {
 		UserQC.process(player, user -> {
 			// remove quest from active quests
 			user.removeActiveQuest(quest.getModelId());
-			BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserRemoveQuest(user.getUniqueId(), quest.getModelId())); // bungee ; update instances that might be cached on another server
+			BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserRemoveQuest(user.getUniqueId(), quest.getModelId())); // bungee ; update instances
+																																	// that might be cached on
+																																	// another server
 			// mark end objects to be performed when the guy reconnects
 			if (model != null && playerOnline == null && hasPostObjects.get() && historyElement != null) {
 				user.addAwaitingEndObject(model.getId(), QuestEndType.COOP_LEAVE, historyElement.getEnded());
 				LogUtils.log(LogType.OBJECT_INSTANT_EFFECTS_AWAIT, quest, player);
-				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingEndObject(user.getUniqueId(), model.getId(), QuestEndType.COOP_LEAVE, historyElement.getEnded())); // bungee ; update instances that might be cached on another server
+				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddAwaitingEndObject(user.getUniqueId(), model.getId(), QuestEndType.COOP_LEAVE,
+						historyElement.getEnded())); // bungee ; update instances that might be cached on another server
 			}
 			// history element
 			if (historyElement != null) {
 				user.getQuestHistory().addElement(user, historyElement);
-				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddHistoryElement(user.getUniqueId(), historyElement)); // bungee ; update instances that might be cached on another server
+				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddHistoryElement(user.getUniqueId(), historyElement)); // bungee ; update
+																																		// instances that might
+																																		// be cached on another
+																																		// server
 			}
 			// pool token
 			if (refundPoolToken) {
 				user.getQuestPools().alterActualTokens(user, model.getId(), 1);
-				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolToken(user.getUniqueId(), model.getId())); // bungee ; update instances that might be cached on another server
+				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserAddPoolToken(user.getUniqueId(), model.getId())); // bungee ; update instances
+																																	// that might be cached on
+																																	// another server
 			}
 			// reset pool streak if token isn't refunded ! otherwise we'll have no way to know if he actually deserves the reward.
 			else {
 				PoolUtils.getPoolsToAddStreakToAfterCompletion(model, user, quest).forEach(pool -> {
 					user.getQuestPools().setStreak(user, pool, 0);
-					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserResetPoolStreak(user.getUniqueId(), pool.getId())); // bungee ; update instances that might be cached on another server
+					BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserResetPoolStreak(user.getUniqueId(), pool.getId())); // bungee ; update
+																																		// instances that might
+																																		// be cached on another
+																																		// server
 				});
 			}
 		});
@@ -494,7 +569,8 @@ public final class QuestUtilsFlowStop {
 
 		// update scoreboard
 		if (playerOnline != null) {
-			WorkerQC.inst().getScoreboardManager().update(playerOnline); // no need to stop it, just update it, since it'll show a "no content" scoreboard if no quests are remaining
+			WorkerQC.inst().getScoreboardManager().update(playerOnline); // no need to stop it, just update it, since it'll show a "no content" scoreboard if no
+																			// quests are remaining
 		}
 
 		// auto start quests
@@ -509,7 +585,7 @@ public final class QuestUtilsFlowStop {
 	public static void stopQuest(FunctionalQuest quest, boolean alterCompletions) {
 		quest.setStopped(true);
 		WorkerQC.inst().removeFunctionalQuest(quest);
-		WorkerQC.inst().refreshQuestToProcess(quest);  // this will remove the quest from toProcess cache
+		WorkerQC.inst().refreshQuestToProcess(quest); // this will remove the quest from toProcess cache
 		if (alterCompletions) {
 			UserQC.forCached(quest.getOnlineLeader(), user -> user.alterFunctionalQuestCompletions(quest.getModelId(), 1));
 		}

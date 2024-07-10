@@ -33,18 +33,23 @@ public class ModelSelectGUI extends ActiveExtraElementGUI {
 
 		models.forEach(model -> {
 			addItem(new ExtraGUIItemHolder("model_" + model.getId()) {
+
 				@Override
 				protected void build(TriConsumer<Collection<? extends GUIItem>, Set<String>, Integer> callback) throws ParsingError {
 
-					List<String> desc = model.getDescription().parse(getReplacer()).orEmptyText().parseLines().stream().map(line -> "§7" + line).collect(Collectors.toList());
-					GUIItem item = new GUIItem(getId(), ItemUtils.createItem(model.editorIconType(), "§a" + model.getDisplayName().parse(getReplacer()).orElse(model.getId()), desc == null ? null : desc.isEmpty() ? null : desc), call -> {
-						ModelSelectGUI.this.doCancel = null;
-						deactivate(true);
-						onSelect.accept(model);
-					});
+					List<String> desc = model.getDescription().parse(getReplacer()).orEmptyText().parseLines().stream().map(line -> "§7" + line)
+							.collect(Collectors.toList());
+					GUIItem item = new GUIItem(getId(), ItemUtils.createItem(model.editorIconType(),
+							"§a" + model.getDisplayName().parse(getReplacer()).orElse(model.getId()), desc == null ? null : desc.isEmpty() ? null : desc),
+							call -> {
+								ModelSelectGUI.this.doCancel = null;
+								deactivate(true);
+								onSelect.accept(model);
+							});
 
 					callback.accept(CollectionUtils.asList(item), null, -1);
 				}
+
 			});
 		});
 	}
@@ -62,7 +67,8 @@ public class ModelSelectGUI extends ActiveExtraElementGUI {
 	private void cancel() {
 		if (doCancel != null) {
 			Runnable doCancel = this.doCancel;
-			this.doCancel = null;  // in the cancel runnable might be something like "reopen another GUI" -> and that will trigger "onClose", that will trigger cancel() again, ect ; so prevent that
+			this.doCancel = null; // in the cancel runnable might be something like "reopen another GUI" -> and that will trigger "onClose", that will
+									// trigger cancel() again, ect ; so prevent that
 			doCancel.run();
 		}
 	}

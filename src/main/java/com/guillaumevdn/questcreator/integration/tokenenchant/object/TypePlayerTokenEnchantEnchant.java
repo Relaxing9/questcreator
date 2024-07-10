@@ -39,13 +39,15 @@ public class TypePlayerTokenEnchantEnchant extends QuestObjectTypeEventGoalCusto
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TEEnchantEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, TEEnchantEvent event,
+			Player eventPlayer) {
 		if (event.getNewLevel() <= event.getOldLevel()) {
 			return false;
 		}
 		String enchant = object.directParseOrNull("enchant", call);
 		if (enchant != null && !enchant.equals(event.getCEHandler().getName())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected enchant " + enchant + " but found " + event.getCEHandler().getName());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected enchant " + enchant + " but found " + event.getCEHandler().getName());
 			return false;
 		}
 		Integer level = object.directParseOrNull("level", call);

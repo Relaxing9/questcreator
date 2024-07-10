@@ -22,7 +22,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerGainXP extends QuestObjectTypeEventGoalCustom<PlayerExpChangeEvent> {
 
 	public TypePlayerGainXP(String id) {
-		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_EXP_CHANGE);
+		super(id, CommonMats.EXPERIENCE_BOTTLE, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_EXP_CHANGE);
 	}
 
 	// ----- elements
@@ -34,7 +35,8 @@ public class TypePlayerGainXP extends QuestObjectTypeEventGoalCustom<PlayerExpCh
 
 	// ----- call
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, PlayerExpChangeEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			PlayerExpChangeEvent event, Player eventPlayer) {
 		if (object.directParseOrElse("final_xp", call, false)) {
 			if (eventPlayer.getTotalExperience() >= progression.getDefault().getB()) {
 				progression.completeDefault();

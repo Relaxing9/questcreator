@@ -24,7 +24,8 @@ import com.guillaumevdn.questcreator.integration.bungeecord.BungeeHandler;
 public final class QuestcreatorVariable extends AbstractUserManipulationCommand {
 
 	private ArgumentString argumentVariable = addArgumentString(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsageVariable);
-	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
+	private ArgumentPairEnumInfinite<Operation> argumentOperation = addArgument(
+			new ArgumentPairEnumInfinite<>(NeedType.OPTIONAL, false, null, TextGeneric.commandParameterUsageOperation, Operation.class));
 	private Parameter parameterNumber = addParameter(false, null, "number", "nb");
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
@@ -45,12 +46,14 @@ public final class QuestcreatorVariable extends AbstractUserManipulationCommand 
 			if (operation != null) {
 				if (number && !operation.getA().equals(Operation.SET)) {
 					Double value = NumberUtils.doubleOrNull(user.getVariable(variable));
-					Double param = NumberUtils.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> target.getPlayer()).parse(operation.getB())));
+					Double param = NumberUtils
+							.doubleOrNull(NumberUtils.calculateExpression(Replacer.ofPlayer(() -> target.getPlayer()).parse(operation.getB())));
 					user.setVariable(variable, NumberUtils.roundString(operation.getA().apply(value != null ? value : 0d, param != null ? param : 0d), 3));
 				} else {
 					user.setVariable(variable, operation.getA().apply(user.getVariable(variable), operation.getB()));
 				}
-				TextQC.messageCommandQuestcreatorVariableOperate.replace("{value}", () -> user.getVariable(variable)).replace("{variable}", () -> variable).send(target, call.getSender(), silent);
+				TextQC.messageCommandQuestcreatorVariableOperate.replace("{value}", () -> user.getVariable(variable)).replace("{variable}", () -> variable)
+						.send(target, call.getSender(), silent);
 				// bungee ; update instances that might be cached on another server
 				BungeeHandler.ifPresentDo(bungee -> bungee.sendUpdateCachedUserVariable(target.getUniqueId(), variable, user.getVariable(variable)));
 			}
@@ -67,7 +70,8 @@ public final class QuestcreatorVariable extends AbstractUserManipulationCommand 
 	}
 
 	private static void display(String variable, UserQC user, CommandCall call) {
-		TextQC.messageCommandQuestcreatorVariable.replace("{value}", () -> user.getVariable(variable)).replace("{variable}", () -> variable).send(call.getSender());
+		TextQC.messageCommandQuestcreatorVariable.replace("{value}", () -> user.getVariable(variable)).replace("{variable}", () -> variable)
+				.send(call.getSender());
 	}
 
 }

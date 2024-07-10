@@ -20,39 +20,33 @@ public final class MigrationV6Activators {
 		if (type.equals("AUTO") || type.equals("FIRST_CONNECT")) {
 			target.write("type", "AUTO");
 			target.write("delay", "15 SECOND");
-		}
-		else if (type.equals("WORLDGUARD_REGION")) {
+		} else if (type.equals("WORLDGUARD_REGION")) {
 			target.write("type", "POSITION");
 			target.write("delay", "15 SECOND");
 			target.write("positions.a.type", "WORLDGUARD_REGION_INSIDE");
 			target.write("positions.a.world", src.readString(o + ".world", null));
 			target.write("positions.a.region", src.readString(o + ".region", null));
-		}
-		else if (type.equals("BLOCK")) {
+		} else if (type.equals("BLOCK")) {
 			target.write("type", "POSITIONS_INTERACT");
 			target.write("positions.a.type", "SINGLE");
 			target.write("positions.a.location", src.readString(o + ".block", null));
 			target.write("positions.a.point_tolerance", "COORDS");
 			migrateSettingsPhysicalActivator(src, o, target);
-		}
-		else if (type.equals("ENTITY")) {
+		} else if (type.equals("ENTITY")) {
 			target.write("type", "ENTITIES");
 			target.write("entity_names", src.readStringList(o + ".name", null));
 			migrateSettingsPhysicalActivator(src, o, target);
-		}
-		else if (type.equals("CITIZENS_NPC")) {
+		} else if (type.equals("CITIZENS_NPC")) {
 			target.write("type", "CITIZENS_NPCS");
 			target.write("npcs", src.readStringList(o + ".id", null));
 			migrateSettingsPhysicalActivator(src, o, target);
-		}
-		else if (type.equals("NPC")) {
+		} else if (type.equals("NPC")) {
 			target.write("type", "GCORE_NPCS");
 			target.write("npcs", src.readStringList(o + ".id", null));
 			migrateSettingsPhysicalActivator(src, o, target);
-		}
-		else {
+		} else {
 			migration.error(">> Activator type " + type + " don't exist anymore, skipping");
-			return;  // don't save if unknown type
+			return; // don't save if unknown type
 		}
 		migration.countMod();
 	}

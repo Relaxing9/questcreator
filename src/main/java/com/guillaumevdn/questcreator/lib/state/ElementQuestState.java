@@ -18,8 +18,10 @@ public class ElementQuestState extends ContainerElement {
 	private ElementStringMap branches = addStringMap("branches", Need.optional(), TextEditorQC.descriptionQuestStateBranches);
 	private ElementStringMap individualBranches = addStringMap("individual_branches", Need.optional(), TextEditorQC.descriptionQuestStateIndividualBranches);
 	private ElementStringMap modelVariables = addStringMap("model_variables", Need.optional(), TextEditorQC.descriptionQuestStateModelVariables);
-	private ElementQuestObjectList preStateObjects = add(new ElementQuestObjectList(true, this, "pre_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePreStateObjects));
-	private ElementQuestObjectList postStateObjects = add(new ElementQuestObjectList(true, this, "post_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePostStateObjects));
+	private ElementQuestObjectList preStateObjects = add(
+			new ElementQuestObjectList(true, this, "pre_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePreStateObjects));
+	private ElementQuestObjectList postStateObjects = add(
+			new ElementQuestObjectList(true, this, "post_state_objects", Need.optional(), TextEditorQC.descriptionQuestStatePostStateObjects));
 
 	public ElementQuestState(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);

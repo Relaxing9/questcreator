@@ -21,7 +21,7 @@ public final class ProgressLock {
 		if (Bukkit.isPrimaryThread()) {
 			mainThreadWaiting = true;
 			if (locked) {
-				wait(ConfigQC.progressLockMaxWaitMainThreadMillis);  // wait for maximum x% of a tick
+				wait(ConfigQC.progressLockMaxWaitMainThreadMillis); // wait for maximum x% of a tick
 				if (locked) {
 					// the lock is held, we'll wait for the holding thread to finish its work and try again on next timer call
 					// here, mainThreadWaiting is still true, so that new async threads have to wait before processing their things

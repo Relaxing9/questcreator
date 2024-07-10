@@ -43,15 +43,18 @@ public class TypePlayerMagicSpellAdd extends QuestObjectTypeEventGoalCustom<AddS
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, AddSpellEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, AddSpellEvent event,
+			Player eventPlayer) {
 		SpellTemplate spell = object.directParseOrNull("spell", call);
 		if (spell != null && !spell.getKey().equals(event.getSpell().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected spell " + spell.getKey() + " but found " + event.getSpell().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected spell " + spell.getKey() + " but found " + event.getSpell().getKey());
 			return false;
 		}
 		WandTemplate wand = object.directParseOrNull("wand", call);
 		if (wand != null && !wand.getKey().equals(event.getWand().getTemplate().getKey())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected wand " + wand.getKey() + " but found " + event.getWand().getTemplate().getKey());
 			return false;
 		}
 		return true;

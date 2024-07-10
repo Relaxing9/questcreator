@@ -42,7 +42,9 @@ public class NavigatingCitizensNPC {
 	}
 
 	private boolean playersAreGood(List<Player> players) {
-		return waitForPlayerRadius == null || waitForPlayerRadius <= 0d || players.stream().allMatch(player -> player.getWorld().equals(npc.getEntity().getWorld()) && player.getLocation().distance(npc.getEntity().getLocation()) <= waitForPlayerRadius);
+		return waitForPlayerRadius == null || waitForPlayerRadius <= 0d
+				|| players.stream().allMatch(player -> player.getWorld().equals(npc.getEntity().getWorld())
+						&& player.getLocation().distance(npc.getEntity().getLocation()) <= waitForPlayerRadius);
 	}
 
 	public MoveToGoal getCurrentGoal() {
@@ -89,14 +91,15 @@ public class NavigatingCitizensNPC {
 		if (currentGoal != null) {
 			BehaviorStatus status = currentGoal.run();
 			if (status.equals(BehaviorStatus.SUCCESS)) {
-				stopGoal();  // still force goal to actually stop, otherwise NPC is stuck there
+				stopGoal(); // still force goal to actually stop, otherwise NPC is stuck there
 				return true;
 			} else if (!status.equals(BehaviorStatus.RUNNING)) {
-				stopGoal();  // still force goal to actually stop, otherwise NPC is stuck there
+				stopGoal(); // still force goal to actually stop, otherwise NPC is stuck there
 				npc.teleport(target.findRandom(), TeleportCause.PLUGIN);
 				return true;
-			} else if (target.match(npc.getEntity().getLocation())) {  // citizens pathfinding seems to be very precise (too much) so we're just gonna check manually if he reached the goal
-				stopGoal();  // still force goal to actually stop, otherwise NPC is stuck there
+			} else if (target.match(npc.getEntity().getLocation())) { // citizens pathfinding seems to be very precise (too much) so we're just gonna check
+																		// manually if he reached the goal
+				stopGoal(); // still force goal to actually stop, otherwise NPC is stuck there
 				return true;
 			}
 			// just walking ; maybe stop if players aren't nearby anymore
@@ -114,7 +117,8 @@ public class NavigatingCitizensNPC {
 			startGoal();
 		}
 		// can't start because players aren't good ; maybe notify again if there's a delay
-		else if (waitForPlayersNotify != null && waitForPlayersNotifyDelay != null && System.currentTimeMillis() - lastWaitNotify >= waitForPlayersNotifyDelay) {
+		else if (waitForPlayersNotify != null && waitForPlayersNotifyDelay != null
+				&& System.currentTimeMillis() - lastWaitNotify >= waitForPlayersNotifyDelay) {
 			waitForPlayersNotify.sendAll(players, replacer);
 			lastWaitNotify = System.currentTimeMillis();
 		}

@@ -40,15 +40,19 @@ public class ElementEntityObjective extends ContainerElement {
 	private ElementEntityTypeList types = addEntityTypeList("types", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectiveTypes);
 	private ElementStringList names = addStringList("names", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectiveNames);
 	private ElementDyeColorList colors = addDyeColorList("colors", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectiveColors);
-	private ElementHorseColorList horseColors = addHorseColorList("horse_colors", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectiveHorseColors);
-	private ElementHorseStyleList horseStyles = addHorseStyleList("horse_styles", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectiveHorseStyles);
-	private ElementPermission playerPermission = addPermission("player_permission", Need.optional(), TextEditorQC.descriptionObjectTypeGenericEntityObjectivePlayerPermission);
+	private ElementHorseColorList horseColors = addHorseColorList("horse_colors", Need.optional(),
+			TextEditorQC.descriptionObjectTypeGenericEntityObjectiveHorseColors);
+	private ElementHorseStyleList horseStyles = addHorseStyleList("horse_styles", Need.optional(),
+			TextEditorQC.descriptionObjectTypeGenericEntityObjectiveHorseStyles);
+	private ElementPermission playerPermission = addPermission("player_permission", Need.optional(),
+			TextEditorQC.descriptionObjectTypeGenericEntityObjectivePlayerPermission);
 	private ElementDouble goal = addDouble("goal", Need.optional(1d), 1d, Double.MAX_VALUE, TextEditorQC.descriptionObjectTypeGenericEntityObjectiveGoal);
 	private ElementDouble initialProgression;
 
 	public ElementEntityObjective(Element parent, String id, boolean allowInitialProgression, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);
-		initialProgression = !allowInitialProgression ? null : addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
+		initialProgression = !allowInitialProgression ? null
+				: addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
 	}
 
 	// ----- get
@@ -178,7 +182,8 @@ public class ElementEntityObjective extends ContainerElement {
 
 	@Override
 	public List<String> editorCurrentValue() {
-		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + types.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("/"));
+		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x "
+				+ types.parseGeneric().ifPresentMap(value -> StringUtils.toTextString("/", value)).orElse("/"));
 	}
 
 }

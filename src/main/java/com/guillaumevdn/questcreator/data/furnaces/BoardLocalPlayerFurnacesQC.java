@@ -29,7 +29,10 @@ import com.guillaumevdn.questcreator.QuestCreator;
 public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceData> {
 
 	private static BoardLocalPlayerFurnacesQC instance = null;
-	public static BoardLocalPlayerFurnacesQC inst() { return instance; }
+
+	public static BoardLocalPlayerFurnacesQC inst() {
+		return instance;
+	}
 
 	public BoardLocalPlayerFurnacesQC() {
 		super(QuestCreator.inst(), "questcreator_local_player_furnaces", FurnaceData.class, 20 * 60);
@@ -37,12 +40,13 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 	}
 
 	// ----------------------------------------------------------------------------------------------------
-	// 		 connectors
+	// connectors
 	// ----------------------------------------------------------------------------------------------------
 
 	@Override
 	protected ConnectorKeyed<Point, FurnaceData> createConnectorJson() {
 		return new ConnectorKeyedJson<Point, FurnaceData>(this) {
+
 			@Override
 			public File getRoot() {
 				return QuestCreator.inst().getDataFile("data_v6/local_player_furnaces/");
@@ -57,11 +61,13 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 			public Point getKey(File file) {
 				return Point.fromString(FileUtils.getSimpleName(file));
 			}
+
 		};
 	}
 
 	private ConnectorKeyed<Point, FurnaceData> createConnectorSQL(SQLHandler handler) {
 		return new ConnectorKeyed<Point, FurnaceData>(this) {
+
 			public String tableName() {
 				return board.getId();
 			}
@@ -75,28 +81,14 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 			public void remoteInit() throws Throwable {
 				if (handler instanceof SQLiteHandler) {
 					handler.performUpdateQuery(board.getPlugin(), board.getLogger(),
-							"CREATE TABLE IF NOT EXISTS " + tableName() + " ("
-									+ "world VARCHAR(75) NOT NULL,"
-									+ "x INTEGER NOT NULL,"
-									+ "y INTEGER NOT NULL,"
-									+ "z INTEGER NOT NULL,"
-									+ "player CHAR(36) NOT NULL,"
-									+ "currentState BIGINT NOT NULL,"
-									+ "PRIMARY KEY(world, x, y, z)"
-									+ ");"
-							);
+							"CREATE TABLE IF NOT EXISTS " + tableName() + " (" + "world VARCHAR(75) NOT NULL," + "x INTEGER NOT NULL," + "y INTEGER NOT NULL,"
+									+ "z INTEGER NOT NULL," + "player CHAR(36) NOT NULL," + "currentState BIGINT NOT NULL," + "PRIMARY KEY(world, x, y, z)"
+									+ ");");
 				} else {
 					handler.performUpdateQuery(board.getPlugin(), board.getLogger(),
-							"CREATE TABLE IF NOT EXISTS " + tableName() + " ("
-									+ "world VARCHAR(75) NOT NULL,"
-									+ "x INTEGER NOT NULL,"
-									+ "y INTEGER NOT NULL,"
-									+ "z INTEGER NOT NULL,"
-									+ "player CHAR(36) NOT NULL,"
-									+ "currentState BIGINT NOT NULL,"
-									+ "PRIMARY KEY(world, x, y, z)"
-									+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"
-							);
+							"CREATE TABLE IF NOT EXISTS " + tableName() + " (" + "world VARCHAR(75) NOT NULL," + "x INTEGER NOT NULL," + "y INTEGER NOT NULL,"
+									+ "z INTEGER NOT NULL," + "player CHAR(36) NOT NULL," + "currentState BIGINT NOT NULL," + "PRIMARY KEY(world, x, y, z)"
+									+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';");
 				}
 			}
 
@@ -107,11 +99,13 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 
 			@Override
 			public void remotePullElements(Set<Point> references) throws Throwable {
-				if (references.isEmpty()) return;
+				if (references.isEmpty())
+					return;
 				String query = "SELECT * FROM " + tableName() + " ";
 				int i = -1;
 				for (Point ref : references) {
-					query += (++i == 0 ? "WHERE" : "OR") + " (world = " + Query.escapeValue(ref.getWorldName()) + " AND x = " + ref.getX() + " AND y = " + ref.getY() + " AND z = " + ref.getZ() + ")";
+					query += (++i == 0 ? "WHERE" : "OR") + " (world = " + Query.escapeValue(ref.getWorldName()) + " AND x = " + ref.getX() + " AND y = "
+							+ ref.getY() + " AND z = " + ref.getZ() + ")";
 				}
 				query += ";";
 				remotePull(new Query(query), () -> board.removeElementsFromCache(references));
@@ -152,8 +146,10 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 
 			@Override
 			public void remotePushElements(Set<Point> refs) throws Throwable {
-				if (refs.isEmpty()) return;
-				for (Collection<? extends Point> references : CollectionUtils.splitCollection(refs, 999)) {  // multiple VALUES are limited to 1000 elements ; https://stackoverflow.com/questions/452859/inserting-multiple-rows-in-a-single-sql-query#comment22032805_452934
+				if (refs.isEmpty())
+					return;
+				for (Collection<? extends Point> references : CollectionUtils.splitCollection(refs, 999)) { // multiple VALUES are limited to 1000 elements ;
+																											// https://stackoverflow.com/questions/452859/inserting-multiple-rows-in-a-single-sql-query#comment22032805_452934
 
 					// insert query
 					Query insertQuery = new Query();
@@ -164,26 +160,20 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 						FurnaceData value = getCachedValue(key);
 						if (value != null) {
 							String q = ++i != 0 ? "," : "";
-							q += "(" + Query.escapeValue(key.getWorldName()) + "," + key.getX() + "," + key.getY() + "," + key.getZ() + "," + Query.escapeValue(value.getPlayer().toString()) + "," + Query.escapeValue(QuestCreator.inst().getGson().toJson(value.getCurrentState())) + ")";
+							q += "(" + Query.escapeValue(key.getWorldName()) + "," + key.getX() + "," + key.getY() + "," + key.getZ() + ","
+									+ Query.escapeValue(value.getPlayer().toString()) + ","
+									+ Query.escapeValue(QuestCreator.inst().getGson().toJson(value.getCurrentState())) + ")";
 							insertQuery.add(q);
 						}
 					}
 
 					if (handler instanceof SQLiteHandler) {
-						insertQuery.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET "
-								+ "player = excluded.player, "
-								+ "currentState = excluded.currentState"
-								+ ";");
+						insertQuery
+								.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET " + "player = excluded.player, " + "currentState = excluded.currentState" + ";");
 					} else if (ConfigGCore.mySQLPre8019) {
-						insertQuery.add(" ON DUPLICATE KEY UPDATE "
-								+ "player = VALUES(player), "
-								+ "currentState = VALUES(currentState), "
-								+ ";");
+						insertQuery.add(" ON DUPLICATE KEY UPDATE " + "player = VALUES(player), " + "currentState = VALUES(currentState), " + ";");
 					} else {
-						insertQuery.add(" AS new ON DUPLICATE KEY UPDATE "
-								+ "player = new.player, "
-								+ "currentState = new.currentState"
-								+ ";");
+						insertQuery.add(" AS new ON DUPLICATE KEY UPDATE " + "player = new.player, " + "currentState = new.currentState" + ";");
 					}
 
 					handler.performUpdateQuery(board.getPlugin(), board.getLogger(), insertQuery);
@@ -192,7 +182,8 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 
 			@Override
 			public void remoteDeleteElements(Set<Point> references) throws Throwable {
-				if (references.isEmpty()) return;  // let's avoid deleting the whole table just because there's no WHERE clause
+				if (references.isEmpty())
+					return; // let's avoid deleting the whole table just because there's no WHERE clause
 				String deleteQuery = "DELETE FROM " + tableName() + " WHERE (world,x,y,z) IN ( VALUES ";
 				int i = -1;
 				for (Point key : references) {

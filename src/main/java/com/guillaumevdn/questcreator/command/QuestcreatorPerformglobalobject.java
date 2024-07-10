@@ -24,7 +24,8 @@ public final class QuestcreatorPerformglobalobject extends Subcommand {
 	private ArgumentString argumentObject = addArgumentString(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageObject);
 
 	public QuestcreatorPerformglobalobject() {
-		super(false, PermissionQC.inst().questcreatorCommandPerformglobalobject, TextQC.commandDescriptionQuestcreatorPerformglobalobject, ConfigQC.commandsAliasesPerformglobalobject);
+		super(false, PermissionQC.inst().questcreatorCommandPerformglobalobject, TextQC.commandDescriptionQuestcreatorPerformglobalobject,
+				ConfigQC.commandsAliasesPerformglobalobject);
 	}
 
 	@Override

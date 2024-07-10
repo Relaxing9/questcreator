@@ -26,7 +26,8 @@ public final class QuestcreatorPerformglobalbranch extends Subcommand {
 	private ArgumentString argumentBranch = addArgumentString(NeedType.REQUIRED, false, null, TextQC.commandParameterUsageObject);
 
 	public QuestcreatorPerformglobalbranch() {
-		super(false, PermissionQC.inst().questcreatorCommandPerformglobalbranch, TextQC.commandDescriptionQuestcreatorPerformglobalbranch, ConfigQC.commandsAliasesPerformglobalbranch);
+		super(false, PermissionQC.inst().questcreatorCommandPerformglobalbranch, TextQC.commandDescriptionQuestcreatorPerformglobalbranch,
+				ConfigQC.commandsAliasesPerformglobalbranch);
 	}
 
 	@Override
@@ -38,7 +39,8 @@ public final class QuestcreatorPerformglobalbranch extends Subcommand {
 			return;
 		}
 		List<Player> plList = CollectionUtils.asList(CollectionUtils.asList(target));
-		branch.getObjects().values().forEach(object -> object.getActualValue().attemptToPerformInstantEffects(plList, Replacer.justPlayer(target), null, null, null, null, null));
+		branch.getObjects().values()
+				.forEach(object -> object.getActualValue().attemptToPerformInstantEffects(plList, Replacer.justPlayer(target), null, null, null, null, null));
 	}
 
 }

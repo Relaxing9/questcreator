@@ -28,7 +28,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypeServerCitizensNPCHide extends QuestObjectTypeTimerAction {
 
 	public TypeServerCitizensNPCHide(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -40,7 +41,8 @@ public class TypeServerCitizensNPCHide extends QuestObjectTypeTimerAction {
 
 	// ----- call
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("npc", replacer, (NPC npc) -> {
 			if (npc.isSpawned()) {
 				npc.despawn(DespawnReason.PLUGIN);

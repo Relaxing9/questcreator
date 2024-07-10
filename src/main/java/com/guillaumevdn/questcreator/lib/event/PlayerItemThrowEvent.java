@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Potion, exp bottles, ...
+ * 
  * @author GuillaumeVDN
  */
 public class PlayerItemThrowEvent extends Event implements Cancellable {
@@ -29,7 +30,7 @@ public class PlayerItemThrowEvent extends Event implements Cancellable {
 	public Player getPlayer() {
 		return player;
 	}
-	
+
 	public ItemStack getItem() {
 		return item;
 	}

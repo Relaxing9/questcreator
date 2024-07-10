@@ -34,11 +34,13 @@ public final class Checkpoint {
 	private final RWHashMap<UUID, Location> savedLocations;
 	private final Location savedSpecificLocation;
 	private final RWLowerCaseHashMap<Branch> savedBranches;
-	private final RWHashMap<UUID, RWLowerCaseHashMap<Branch>> savedIndividualBranches;  // this one might be modified when a player leaves the quest
+	private final RWHashMap<UUID, RWLowerCaseHashMap<Branch>> savedIndividualBranches; // this one might be modified when a player leaves the quest
 	private final RWLowerCaseHashMap<String> savedModelVariables;
-	private final RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables;  // this one might be modified when a player leaves the quest
+	private final RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables; // this one might be modified when a player leaves the quest
 
-	public Checkpoint(String checkpointBranchId, String checkpointObjectId, RWHashMap<UUID, Location> savedLocations, Location savedSpecificLocation, RWLowerCaseHashMap<Branch> savedBranches, RWHashMap<UUID, RWLowerCaseHashMap<Branch>> savedIndividualBranches, RWLowerCaseHashMap<String> savedModelVariables, RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables) {
+	public Checkpoint(String checkpointBranchId, String checkpointObjectId, RWHashMap<UUID, Location> savedLocations, Location savedSpecificLocation,
+			RWLowerCaseHashMap<Branch> savedBranches, RWHashMap<UUID, RWLowerCaseHashMap<Branch>> savedIndividualBranches,
+			RWLowerCaseHashMap<String> savedModelVariables, RWHashMap<UUID, RWLowerCaseHashMap<String>> savedUserVariables) {
 		this.checkpointBranchId = checkpointBranchId;
 		this.checkpointObjectId = checkpointObjectId;
 		this.savedLocations = savedLocations;
@@ -180,7 +182,8 @@ public final class Checkpoint {
 	}
 
 	public void restoreIndividual(Quest quest, UUID individual) {
-		WorkerQC.inst().logSpam(quest, null, Bukkit.getPlayer(individual), () -> "Restoring individual checkpoint " + checkpointBranchId + "/" + checkpointObjectId);
+		WorkerQC.inst().logSpam(quest, null, Bukkit.getPlayer(individual),
+				() -> "Restoring individual checkpoint " + checkpointBranchId + "/" + checkpointObjectId);
 
 		ElementCheckpoint checkpoint = getElement(quest);
 		boolean notifyBranches = checkpoint != null && checkpoint.getRestoreNotify().parse(quest).orElse(false);

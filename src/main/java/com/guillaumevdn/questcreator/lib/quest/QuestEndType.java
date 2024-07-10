@@ -11,11 +11,7 @@ import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
  */
 public enum QuestEndType {
 
-	SUCCESS(CommonMats.GREEN_WOOL),
-	FAIL(CommonMats.RED_WOOL),
-	CANCEL(CommonMats.BLACK_WOOL),
-	COOP_LEAVE(CommonMats.BLACK_WOOL)
-	;
+	SUCCESS(CommonMats.GREEN_WOOL), FAIL(CommonMats.RED_WOOL), CANCEL(CommonMats.BLACK_WOOL), COOP_LEAVE(CommonMats.BLACK_WOOL);
 
 	private Mat icon;
 

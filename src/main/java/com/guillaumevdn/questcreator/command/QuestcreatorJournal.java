@@ -31,8 +31,10 @@ import com.guillaumevdn.questcreator.lib.journal.JournalBuilder;
  */
 public final class QuestcreatorJournal extends Subcommand {
 
-	private ArgumentFixed argumentOpen = !Version.ATLEAST_1_9 ? null : addArgumentFixed(NeedType.OPTIONAL, false, PermissionQC.inst().questcreatorCommandJournalOpen, "open", "view");
-	private ArgumentOfflinePlayer argumentTarget = addArgumentOfflinePlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandJournalOthers, TextGeneric.commandParameterUsageTarget, true);
+	private ArgumentFixed argumentOpen = !Version.ATLEAST_1_9 ? null
+			: addArgumentFixed(NeedType.OPTIONAL, false, PermissionQC.inst().questcreatorCommandJournalOpen, "open", "view");
+	private ArgumentOfflinePlayer argumentTarget = addArgumentOfflinePlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandJournalOthers,
+			TextGeneric.commandParameterUsageTarget, true);
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorJournal() {
@@ -54,9 +56,11 @@ public final class QuestcreatorJournal extends Subcommand {
 						ItemStack journal = onlineTarget.getInventory().getItem(ConfigQC.hotbarJournalSlot);
 						if (JournalBuilder.ITEM_TYPE.equals(Mat.fromItem(journal).orElse(null))) {
 							int heldSlot = onlineTarget.getInventory().getHeldItemSlot();
-							if (heldSlot != ConfigQC.hotbarJournalSlot) onlineTarget.getInventory().setHeldItemSlot(ConfigQC.hotbarJournalSlot);
+							if (heldSlot != ConfigQC.hotbarJournalSlot)
+								onlineTarget.getInventory().setHeldItemSlot(ConfigQC.hotbarJournalSlot);
 							sendOpenPacket(onlineTarget, true);
-							if (heldSlot != ConfigQC.hotbarJournalSlot) onlineTarget.getInventory().setHeldItemSlot(heldSlot);
+							if (heldSlot != ConfigQC.hotbarJournalSlot)
+								onlineTarget.getInventory().setHeldItemSlot(heldSlot);
 						}
 					}
 					// not in inventory
@@ -82,11 +86,13 @@ public final class QuestcreatorJournal extends Subcommand {
 			Runnable perform = () -> {
 				UserQC.process(target.getUniqueId(), user -> {
 					ToggleSetting.JOURNAL.toggle(user);
-					(user.isJournalToggle() ? TextQC.messageCommandQuestcreatorJournalToggleOn : TextQC.messageCommandQuestcreatorJournalToggleOff).send(target, call.getSender(), silent);
+					(user.isJournalToggle() ? TextQC.messageCommandQuestcreatorJournalToggleOn : TextQC.messageCommandQuestcreatorJournalToggleOff).send(target,
+							call.getSender(), silent);
 				});
 			};
 			if (BungeeHandler.inst() != null && !target.isOnline()) {
-				BungeeHandler.inst().makeSurePlayerIsOffline(target.getName(), perform, () -> TextQC.messageCommandQuestcreatorBungeePlayerIsntOffline.send(call.getSender()));
+				BungeeHandler.inst().makeSurePlayerIsOffline(target.getName(), perform,
+						() -> TextQC.messageCommandQuestcreatorBungeePlayerIsntOffline.send(call.getSender()));
 			} else {
 				perform.run();
 			}
@@ -95,11 +101,10 @@ public final class QuestcreatorJournal extends Subcommand {
 
 	private void sendOpenPacket(Player player, boolean mainHand) {
 		try {
-			ReflectionObject packet = Reflection.newNmsInstance(
-					(Version.REMAPPED ? "network.protocol.game." : "") + "PacketPlayOutOpenBook",
+			ReflectionObject packet = Reflection.newNmsInstance((Version.REMAPPED ? "network.protocol.game." : "") + "PacketPlayOutOpenBook",
 					Reflection.getNmsEnum((Version.REMAPPED ? "world." : "") + "EnumHand").valueOf(mainHand ? "MAIN_HAND" : "OFF_HAND").justGet());
 			Reflection.sendNmsPacket(player, packet.justGet());
-		} catch (Throwable exception) {	
+		} catch (Throwable exception) {
 			QuestCreator.inst().getMainLogger().error("Couldn't send book open packet for " + player.getName() + ", in main hand " + mainHand, exception);
 		}
 	}

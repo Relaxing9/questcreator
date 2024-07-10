@@ -41,7 +41,9 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 
 	private final List<String> getItemMethods;
 
-	public AbstractTypePlayerItems(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression, AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> objectEvent, boolean postProcessorCheckQuestLinkedItems, String... getItemMethods) {
+	public AbstractTypePlayerItems(String id, Mat icon, PositionNeed positionNeed, AllowDynamicProgression allowDynamicProgression,
+			AllowItemsNeeded allowItemsNeeded, AllowProgressConditions allowProgressConditions, QuestObjectEvent<T> objectEvent,
+			boolean postProcessorCheckQuestLinkedItems, String... getItemMethods) {
 		super(id, icon, positionNeed, allowDynamicProgression, allowItemsNeeded, allowProgressConditions, objectEvent);
 		this.getItemMethods = CollectionUtils.asList(getItemMethods);
 		if (postProcessorCheckQuestLinkedItems) {
@@ -67,7 +69,8 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 			for (String method : getItemMethods) {
 				obj = obj.invokeMethod(method);
 			}
-			if (obj.get() == null) throw new Error();
+			if (obj.get() == null)
+				throw new Error();
 			return ObjectUtils.castOrNull(obj.get(), ItemStack.class);
 		} catch (Throwable exception) {
 			return null;
@@ -85,15 +88,18 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 		ObjectProgression progression = new ObjectProgression(new HashMap<>());
 		ElementItemObjectiveList items = object.getElementAs("goals");
 		if (items.isEmpty()) {
-			progression.setDefault(1d, 1d);  // skip object if no items are configured
+			progression.setDefault(1d, 1d); // skip object if no items are configured
 		} else {
-			items.values().forEach(item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
+			items.values().forEach(
+					item -> progression.setPart(item.getId(), item.getInitialProgression().parse(quest).orElse(0d), item.getGoal().parse(quest).orElse(0d)));
 		}
 		return progression;
 	}
 
 	// ----- call
-	protected RWWeakHashMap<T, Map<ElementItemObjective, List<ItemStack>>> matchingItems = new RWWeakHashMap<>(5, 1f);  // kind of dirty, but this avoids the need of re-checking which items matches when performing effects
+	protected RWWeakHashMap<T, Map<ElementItemObjective, List<ItemStack>>> matchingItems = new RWWeakHashMap<>(5, 1f); // kind of dirty, but this avoids the
+																														// need of re-checking which items
+																														// matches when performing effects
 
 	protected List<ItemStack> findItemsToMatch(T event) {
 		ItemStack item = getItem(event);
@@ -113,11 +119,34 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 		for (ItemStack eventItem : eventItems) {
 			ElementItemObjective match = items.values().stream().filter(it -> it.match(eventItem, call)).findFirst().orElse(null);
 			if (match != null) {
-				matching.computeIfAbsent(match, __ -> new ArrayList<>()).add(match.getTake().parse(call).orElse(false) ? eventItem.clone() : eventItem);  // #2203, clone the item if must take ; our algorithm below will get confused when taking, since it's the same item object apparently...
+				matching.computeIfAbsent(match, __ -> new ArrayList<>()).add(match.getTake().parse(call).orElse(false) ? eventItem.clone() : eventItem); // #2203,
+																																							// clone
+																																							// the
+																																							// item
+																																							// if
+																																							// must
+																																							// take
+																																							// ;
+																																							// our
+																																							// algorithm
+																																							// below
+																																							// will
+																																							// get
+																																							// confused
+																																							// when
+																																							// taking,
+																																							// since
+																																							// it's
+																																							// the
+																																							// same
+																																							// item
+																																							// object
+																																							// apparently...
 			}
 		}
 		if (matching.isEmpty()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> no matching item found for " + StringUtils.toTextString(", ", eventItems.stream().map(item -> Mat.fromItem(item).orAir())));
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> no matching item found for " + StringUtils.toTextString(", ", eventItems.stream().map(item -> Mat.fromItem(item).orAir())));
 			return false;
 		}
 		// done
@@ -129,7 +158,8 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 	}
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, T event,
+			Player eventPlayer) {
 		Map<ElementItemObjective, List<ItemStack>> matching = matchingItems.remove(event);
 		if (matching != null) {
 			matching.forEach((matchingItem, eventItems) -> {
@@ -146,7 +176,8 @@ public abstract class AbstractTypePlayerItems<T extends Event> extends QuestObje
 				}
 			});
 		} else {
-			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object " + call.getBranch().getBranchId() + "/" + object.getId(), new Error());
+			QuestCreator.inst().getMainLogger().error("Found null matching items for quest " + call.getQuest().getModelId() + " at object "
+					+ call.getBranch().getBranchId() + "/" + object.getId(), new Error());
 		}
 	}
 

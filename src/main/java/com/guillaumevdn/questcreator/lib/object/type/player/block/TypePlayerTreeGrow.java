@@ -25,7 +25,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerTreeGrow extends QuestObjectTypeEventGoalCustom<StructureGrowEvent> {
 
 	public TypePlayerTreeGrow(String id) {
-		super(id, CommonMats.OAK_LOG, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().STRUCTURE_GROW);
+		super(id, CommonMats.OAK_LOG, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().STRUCTURE_GROW);
 	}
 
 	// ----- elements
@@ -37,13 +38,15 @@ public class TypePlayerTreeGrow extends QuestObjectTypeEventGoalCustom<Structure
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, StructureGrowEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, StructureGrowEvent event,
+			Player eventPlayer) {
 		TreeType treeType = object.directParseOrNull("tree_type", call);
 		if (treeType != null && !treeType.equals(event.getSpecies())) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expecting tree type " + treeType + " but found " + event.getSpecies());
 			return false;
 		}
-		if (event.getBlocks().stream().anyMatch(b -> b.getType().name().contains("SAPLING"))) {  // only a sapling, this means the tree couldn't grow (cancelled by block or something ; yes, the event does still trigger...)
+		if (event.getBlocks().stream().anyMatch(b -> b.getType().name().contains("SAPLING"))) { // only a sapling, this means the tree couldn't grow (cancelled
+																								// by block or something ; yes, the event does still trigger...)
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found a sapling in event blocks, where's my tree ?");
 			return false;
 		}

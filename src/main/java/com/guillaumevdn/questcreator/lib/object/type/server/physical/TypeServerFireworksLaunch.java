@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
@@ -33,7 +32,8 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
 public class TypeServerFireworksLaunch extends QuestObjectTypeTimerAction {
 
 	public TypeServerFireworksLaunch(String id) {
-		super(id, CommonMats.NETHER_STAR, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, ProgressionThread.SYNC);
+		super(id, CommonMats.NETHER_STAR, PositionNeed.REQUIRED, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				ProgressionThread.SYNC);
 	}
 
 	// ----- elements
@@ -49,7 +49,8 @@ public class TypeServerFireworksLaunch extends QuestObjectTypeTimerAction {
 	public final RWArrayList<Firework> damageFireworks = new RWArrayList<>(2);
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> players) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> players) {
 		object.directParseAndIfPresentDo("position", replacer, (Position position) -> {
 			if (position.canFindRandom()) {
 				object.directParseAndIfPresentDo("effects", "count", "damage", replacer, (List<FireworkEffect> effects, Integer count, Boolean damage) -> {

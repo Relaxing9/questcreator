@@ -45,10 +45,13 @@ public class ElementMythicMobsObjective extends ContainerElement {
 		super(parent, id, need, editorDescription);
 		mobs = add(new ElementMythicMobsMobList(this, "mobs", Need.optional(), TextEditorQC.descriptionIntegrationMythicMobsObjectiveMobs));
 		factions = add(new ElementMythicMobsFactionList(this, "factions", Need.optional(), TextEditorQC.descriptionIntegrationMythicMobsObjectiveFactions));
-		minLevel = /*!IntegrationInstanceMythicMobsV5.isVersion5() ? null :*/ addDouble("level_min", Need.optional(0d), 0d, TextEditorQC.descriptionIntegrationMythicMobsObjectiveLevelMin);
-		maxLevel = /*!IntegrationInstanceMythicMobsV5.isVersion5() ? null :*/ addDouble("level_max", Need.optional(Double.MAX_VALUE), 0d, TextEditorQC.descriptionIntegrationMythicMobsObjectiveLevelMax);
+		minLevel = /* !IntegrationInstanceMythicMobsV5.isVersion5() ? null : */ addDouble("level_min", Need.optional(0d), 0d,
+				TextEditorQC.descriptionIntegrationMythicMobsObjectiveLevelMin);
+		maxLevel = /* !IntegrationInstanceMythicMobsV5.isVersion5() ? null : */ addDouble("level_max", Need.optional(Double.MAX_VALUE), 0d,
+				TextEditorQC.descriptionIntegrationMythicMobsObjectiveLevelMax);
 		goal = addDouble("goal", Need.optional(1d), 1d, Double.MAX_VALUE, TextEditorQC.descriptionIntegrationMythicMobsObjectiveGoal);
-		initialProgression = !allowInitialProgression ? null : addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
+		initialProgression = !allowInitialProgression ? null
+				: addDouble("initial_progression", Need.optional(0d), TextEditorQC.descriptionQuestObjectInitialProgression);
 	}
 
 	// ----- get
@@ -88,13 +91,13 @@ public class ElementMythicMobsObjective extends ContainerElement {
 		if (!factions.isEmpty() && !CollectionUtils.containsIgnoreCase(factions, activeMob.getFaction())) {
 			return false;
 		}
-		//if (IntegrationInstanceMythicMobsV5.isVersion5()) {
+		// if (IntegrationInstanceMythicMobsV5.isVersion5()) {
 		double minLevel = getMinLevel().directParseOrElse(replacer, 0d);
 		double maxLevel = getMaxLevel().directParseOrElse(replacer, Double.MAX_VALUE);
 		if (activeMob.getLevel() < minLevel || activeMob.getLevel() > maxLevel) {
 			return false;
 		}
-		//}
+		// }
 		return true;
 	}
 
@@ -102,24 +105,30 @@ public class ElementMythicMobsObjective extends ContainerElement {
 	public List<Entity> spawn(Location location, Replacer replacer) {
 		List<Entity> result = new ArrayList<>();
 		List<MythicMob> mobs = getMobs().parse(replacer).orEmptyList();
-		getFactions().parse(replacer).ifPresentDo(factions -> MythicProvider.get().getMobManager().getMobTypes().stream().filter(mob -> CollectionUtils.containsIgnoreCase(factions, mob.getFaction())).filter(mob -> !mobs.contains(mob)).forEach(mob -> mobs.add(mob)));
+		getFactions().parse(replacer)
+				.ifPresentDo(factions -> MythicProvider.get().getMobManager().getMobTypes().stream()
+						.filter(mob -> CollectionUtils.containsIgnoreCase(factions, mob.getFaction())).filter(mob -> !mobs.contains(mob))
+						.forEach(mob -> mobs.add(mob)));
 		if (!mobs.isEmpty()) {
 			double minLevel = getMinLevel() == null ? 1d : getMinLevel().directParseOrElse(replacer, 0d);
 			double maxLevel = getMaxLevel() == null ? 1d : getMaxLevel().directParseOrElse(replacer, Double.MAX_VALUE);
-			if (minLevel < 1d) minLevel = 1d;
-			if (maxLevel == Double.MAX_VALUE) maxLevel = 1d;
+			if (minLevel < 1d)
+				minLevel = 1d;
+			if (maxLevel == Double.MAX_VALUE)
+				maxLevel = 1d;
 
 			BukkitAPIHelper helper = ((MythicBukkit) MythicProvider.get()).getAPIHelper();
 
 			int count = goal.parse(replacer).orElse(1d).intValue();
 			for (int i = 0; i < count; ++i) {
 				try {
-					Entity mob = /*getMinLevel() != null && getMaxLevel() != null ?*/
+					Entity mob = /* getMinLevel() != null && getMaxLevel() != null ? */
 							helper.spawnMythicMob(CollectionUtils.random(mobs), location, NumberUtils.random((int) minLevel, (int) maxLevel))
-							//:µ: helper.spawnMythicMob(CollectionUtils.random(mobs).getInternalName(), location)
-							;
+					// :µ: helper.spawnMythicMob(CollectionUtils.random(mobs).getInternalName(), location)
+					;
 					result.add(mob);
-				} catch (InvalidMobTypeException exception) {}  // type isn't null so this never happens
+				} catch (InvalidMobTypeException exception) {
+				} // type isn't null so this never happens
 			}
 		}
 		return result;
@@ -136,7 +145,8 @@ public class ElementMythicMobsObjective extends ContainerElement {
 		List<String> matching = new ArrayList<>();
 		mobs.parseGeneric().ifPresentDo(p -> p.stream().map(m -> m.getDisplayName().get()).forEach(m -> matching.add(m)));
 		factions.parseGeneric().ifPresentDo(p -> matching.addAll(p));
-		return CollectionUtils.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + (matching.isEmpty() ? "any" : StringUtils.toTextString(", ", matching)));
+		return CollectionUtils
+				.asList(NumberUtils.round(goal.parseGeneric().orElse(1d), 0) + "x " + (matching.isEmpty() ? "any" : StringUtils.toTextString(", ", matching)));
 	}
 
 }

@@ -25,9 +25,13 @@ import com.guillaumevdn.questcreator.lib.quest.QuestUserRole;
 public class ElementQuestCompletion extends ContainerElement {
 
 	private ElementInteger maxCompletions = addInteger("max_completions", Need.optional(1), -1, TextEditorQC.descriptionQuestCompletionMaxCompletions);
-	private ElementActorRestriction applyActorRestriction = add(new ElementActorRestriction(this, "apply_actor_restriction", Need.optional(new ActorRestriction(ActorRestrictionType.ROLE, CollectionUtils.asList(QuestUserRole.LEADER.name()))), TextEditorQC.descriptionQuestCompletionApplyActorRestriction));
-	private ElementQuestEndTypeNotifyMap notify = add(new ElementQuestEndTypeNotifyMap(this, "notify", Need.optional(), TextEditorQC.descriptionQuestCompletionNotify));
-	private ElementQuestEndTypeNotifyMap notifyCoop = add(new ElementQuestEndTypeNotifyMap(this, "notify_coop", Need.optional(), TextEditorQC.descriptionQuestCompletionNotifyCoop));
+	private ElementActorRestriction applyActorRestriction = add(new ElementActorRestriction(this, "apply_actor_restriction",
+			Need.optional(new ActorRestriction(ActorRestrictionType.ROLE, CollectionUtils.asList(QuestUserRole.LEADER.name()))),
+			TextEditorQC.descriptionQuestCompletionApplyActorRestriction));
+	private ElementQuestEndTypeNotifyMap notify = add(
+			new ElementQuestEndTypeNotifyMap(this, "notify", Need.optional(), TextEditorQC.descriptionQuestCompletionNotify));
+	private ElementQuestEndTypeNotifyMap notifyCoop = add(
+			new ElementQuestEndTypeNotifyMap(this, "notify_coop", Need.optional(), TextEditorQC.descriptionQuestCompletionNotifyCoop));
 
 	public ElementQuestCompletion(Element parent, String id, Need need, Text editorDescription) {
 		super(parent, id, need, editorDescription);

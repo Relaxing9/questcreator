@@ -46,9 +46,11 @@ public final class AdapterUserQC extends DataAdapter<UserQC> {
 		if (NumberUtils.isInRange(version, 1, 4)) {
 			UUID uuid = reader.readSerialized("uuid", UUID.class);
 			// quests
-			RWLowerCaseHashMap<UUID> activeQuests = reader.readSimpleMap("activeQuests", String.class, new RWLowerCaseHashMap<>(5, 1f), (modelId, __, mapReader) -> mapReader.readUUID(modelId));
+			RWLowerCaseHashMap<UUID> activeQuests = reader.readSimpleMap("activeQuests", String.class, new RWLowerCaseHashMap<>(5, 1f),
+					(modelId, __, mapReader) -> mapReader.readUUID(modelId));
 			RWArrayList<UUID> lastProgressedQuests = reader.readSerializedList("lastProgressedQuests", UUID.class, new RWArrayList<>(5));
-			RWLowerCaseHashMap<Integer> awaitingPoolRewards = reader.readSimpleMap("awaitingPoolRewards", String.class, new RWLowerCaseHashMap<>(5, 1f), (poolId, __, mapReader) -> mapReader.readInteger(poolId));
+			RWLowerCaseHashMap<Integer> awaitingPoolRewards = reader.readSimpleMap("awaitingPoolRewards", String.class, new RWLowerCaseHashMap<>(5, 1f),
+					(poolId, __, mapReader) -> mapReader.readInteger(poolId));
 			RWLowerCaseArrayList awaitingGroupRewards = reader.readSerializedList("awaitingGroupRewards", String.class, new RWLowerCaseArrayList(0));
 			// quest history
 			QuestHistory questHistory = reader.readObjectOrElse("questHistory", hr -> {
@@ -59,7 +61,8 @@ public final class AdapterUserQC extends DataAdapter<UserQC> {
 					if (players == null) {
 						if (version >= 3) {
 							players = Stream.of(playersRaw.split(",")).map(Serializer.UUID::deserialize).collect(Collectors.toList());
-						} else {  // serialization before version 3 uses - instead of , which is problematic since serialized uuids contains - ; attempt to recover them
+						} else { // serialization before version 3 uses - instead of , which is problematic since serialized uuids contains - ; attempt
+									// to recover them
 							players = new ArrayList<>();
 							int start = 0, end = 36;
 							while (start < playersRaw.length()) {
@@ -83,36 +86,39 @@ public final class AdapterUserQC extends DataAdapter<UserQC> {
 							}
 						}
 					}
-					return new QuestHistoryElement(split[0], players, followedPath, Long.parseLong(split[2]), Long.parseLong(split[3]), Long.parseLong(split[4]), QuestStartCause.valueOf(split[5]), QuestStopCause.valueOf(split[6]), QuestEndType.valueOf(split[7]));
+					return new QuestHistoryElement(split[0], players, followedPath, Long.parseLong(split[2]), Long.parseLong(split[3]),
+							Long.parseLong(split[4]), QuestStartCause.valueOf(split[5]), QuestStopCause.valueOf(split[6]), QuestEndType.valueOf(split[7]));
 				});
 				return elements.isEmpty() ? null : new QuestHistory(elements);
 			}, new QuestHistory());
 			// awaiting end objects
-			RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects = reader.readSimpleMap("awaitingEndObjects", String.class, new RWLowerCaseHashMap<>(5, 1f), (modelId, __, mapReader) -> {
-				if (version >= 4) {
-					return mapReader.readPair(modelId, str -> QuestEndType.valueOf(str), str -> Long.parseLong(str));
-				} else {
-					// find matching value in history
-					QuestEndType endType = mapReader.readEnum(modelId, QuestEndType.class);
-					QuestHistoryElement elem = questHistory.getLatestElement(modelId, CollectionUtils.asList(endType));
-					return elem == null ? null : Pair.of(endType, elem.getEnded());
-				}
-			});
+			RWLowerCaseHashMap<Pair<QuestEndType, Long>> awaitingEndObjects = reader.readSimpleMap("awaitingEndObjects", String.class,
+					new RWLowerCaseHashMap<>(5, 1f), (modelId, __, mapReader) -> {
+						if (version >= 4) {
+							return mapReader.readPair(modelId, str -> QuestEndType.valueOf(str), str -> Long.parseLong(str));
+						} else {
+							// find matching value in history
+							QuestEndType endType = mapReader.readEnum(modelId, QuestEndType.class);
+							QuestHistoryElement elem = questHistory.getLatestElement(modelId, CollectionUtils.asList(endType));
+							return elem == null ? null : Pair.of(endType, elem.getEnded());
+						}
+					});
 			// quest pools
 			QuestPools questPools = reader.readObjectOrElse("questPools", poolsReader -> {
-				RWLowerCaseHashMap<PoolData> poolsData = poolsReader.readObjectMap("pools", String.class, new RWLowerCaseHashMap<>(5, 1f), (poolId, __, subReader) -> {
-					Integer streak = subReader.readInteger("streak");
-					String raw = subReader.readString("lastFrames");
-					if (raw != null && !raw.isEmpty()) {
-						RWLowerCaseHashMap<Long> lastFrames = new RWLowerCaseHashMap<>(5, 1f);
-						for (String elem : raw.split("-")) {
-							String[] spl = elem.split(",");
-							lastFrames.put(spl[0], Long.parseLong(spl[1]));
-						}
-						return new PoolData(lastFrames, streak == null ? 0 : streak);
-					}
-					return streak != null && streak != 0 ? new PoolData(new RWLowerCaseHashMap<>(5, 1f), streak) : null;
-				});
+				RWLowerCaseHashMap<PoolData> poolsData = poolsReader.readObjectMap("pools", String.class, new RWLowerCaseHashMap<>(5, 1f),
+						(poolId, __, subReader) -> {
+							Integer streak = subReader.readInteger("streak");
+							String raw = subReader.readString("lastFrames");
+							if (raw != null && !raw.isEmpty()) {
+								RWLowerCaseHashMap<Long> lastFrames = new RWLowerCaseHashMap<>(5, 1f);
+								for (String elem : raw.split("-")) {
+									String[] spl = elem.split(",");
+									lastFrames.put(spl[0], Long.parseLong(spl[1]));
+								}
+								return new PoolData(lastFrames, streak == null ? 0 : streak);
+							}
+							return streak != null && streak != 0 ? new PoolData(new RWLowerCaseHashMap<>(5, 1f), streak) : null;
+						});
 				String rawTokens = poolsReader.readString("tokens");
 				RWLowerCaseHashMap<Integer> tokens = rawTokens == null ? null : new RWLowerCaseHashMap<>(5, 1f);
 				if (rawTokens != null && !rawTokens.isEmpty()) {
@@ -124,12 +130,17 @@ public final class AdapterUserQC extends DataAdapter<UserQC> {
 						}
 					}
 				}
-				return poolsData != null || tokens != null ? new QuestPools(poolsData != null ? poolsData : new RWLowerCaseHashMap<>(5, 1f), tokens != null ? tokens : new RWLowerCaseHashMap<>(5, 1f)) : null;
+				return poolsData != null || tokens != null
+						? new QuestPools(poolsData != null ? poolsData : new RWLowerCaseHashMap<>(5, 1f),
+								tokens != null ? tokens : new RWLowerCaseHashMap<>(5, 1f))
+						: null;
 			}, new QuestPools());
 			// variables
-			RWLowerCaseHashMap<String> variables = reader.readSimpleMap("variables", String.class, new RWLowerCaseHashMap<>(5, 1f), (variable, __, mapReader) -> mapReader.readString(variable));
+			RWLowerCaseHashMap<String> variables = reader.readSimpleMap("variables", String.class, new RWLowerCaseHashMap<>(5, 1f),
+					(variable, __, mapReader) -> mapReader.readString(variable));
 			// functional quests completions
-			RWLowerCaseHashMap<Integer> functionalQuestsCompletions = reader.readSimpleMap("functionalQuestsCompletions", String.class, new RWLowerCaseHashMap<>(5, 1f), (modelId, __, mapReader) -> mapReader.readInteger(modelId));
+			RWLowerCaseHashMap<Integer> functionalQuestsCompletions = reader.readSimpleMap("functionalQuestsCompletions", String.class,
+					new RWLowerCaseHashMap<>(5, 1f), (modelId, __, mapReader) -> mapReader.readInteger(modelId));
 			// toggles
 			Boolean journalToggle = reader.readBoolean("journalToggle");
 			Boolean gpsToggle = reader.readBoolean("gpsToggle");
@@ -138,7 +149,10 @@ public final class AdapterUserQC extends DataAdapter<UserQC> {
 			Boolean scoreboardToggle = reader.readBoolean("scoreboardToggle");
 			Boolean titleToggle = reader.readBoolean("titleToggle");
 			// done
-			return new UserQC(uuid, activeQuests, lastProgressedQuests, awaitingEndObjects, awaitingPoolRewards, awaitingGroupRewards, questHistory, questPools, variables, functionalQuestsCompletions, journalToggle != null && journalToggle, gpsToggle != null && gpsToggle, actionbarToggle != null && actionbarToggle, bossbarToggle != null && bossbarToggle, scoreboardToggle != null && scoreboardToggle, titleToggle != null && titleToggle);
+			return new UserQC(uuid, activeQuests, lastProgressedQuests, awaitingEndObjects, awaitingPoolRewards, awaitingGroupRewards, questHistory, questPools,
+					variables, functionalQuestsCompletions, journalToggle != null && journalToggle, gpsToggle != null && gpsToggle,
+					actionbarToggle != null && actionbarToggle, bossbarToggle != null && bossbarToggle, scoreboardToggle != null && scoreboardToggle,
+					titleToggle != null && titleToggle);
 		}
 		throw new IllegalArgumentException("unknown adapter version " + version);
 	}

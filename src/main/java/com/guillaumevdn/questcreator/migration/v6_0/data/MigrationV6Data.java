@@ -70,7 +70,7 @@ public final class MigrationV6Data extends Migration {
 
 	@Override
 	public boolean mustMigrate() {
-		return true;  // if not done already
+		return true; // if not done already
 	}
 
 	private static final List<Quest> EMPTY_QUESTS = CollectionUtils.asUnmodifiableList();
@@ -98,7 +98,8 @@ public final class MigrationV6Data extends Migration {
 						List<ItemStack> converted = new ArrayList<>();
 						try {
 							items.forEach(item -> converted.add(migrateItemStack(item)));
-						} catch (Throwable ignored) {}
+						} catch (Throwable ignored) {
+						}
 						if (!converted.isEmpty()) {
 							local.respawnGive.put(player, converted);
 						}
@@ -125,18 +126,11 @@ public final class MigrationV6Data extends Migration {
 
 			// create tables
 			attemptOperation("creating SQLConnector tables", BackupBehavior.NONE, () -> {
-				mysql.performUpdateQuery(getPlugin(), new Query("DROP TABLE IF EXISTS questcreator_quests_v6;"
-						+ "CREATE TABLE questcreator_quests_v6("
-						+ "quest_uuid CHAR(36) NOT NULL,"
-						+ "data LONGTEXT NOT NULL,"
-						+ "PRIMARY KEY(quest_uuid)"
-						+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"));
-				mysql.performUpdateQuery(getPlugin(), new Query("DROP TABLE IF EXISTS questcreator_users_v6;"
-						+ "CREATE TABLE questcreator_users_v6("
-						+ "user_uuid CHAR(36) NOT NULL,"
-						+ "data LONGTEXT NOT NULL,"
-						+ "PRIMARY KEY(user_uuid)"
-						+ ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"));
+				mysql.performUpdateQuery(getPlugin(),
+						new Query("DROP TABLE IF EXISTS questcreator_quests_v6;" + "CREATE TABLE questcreator_quests_v6(" + "quest_uuid CHAR(36) NOT NULL,"
+								+ "data LONGTEXT NOT NULL," + "PRIMARY KEY(quest_uuid)" + ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"));
+				mysql.performUpdateQuery(getPlugin(), new Query("DROP TABLE IF EXISTS questcreator_users_v6;" + "CREATE TABLE questcreator_users_v6("
+						+ "user_uuid CHAR(36) NOT NULL," + "data LONGTEXT NOT NULL," + "PRIMARY KEY(user_uuid)" + ") ENGINE=InnoDB DEFAULT CHARSET = 'utf8';"));
 			});
 
 			// quests
@@ -149,7 +143,8 @@ public final class MigrationV6Data extends Migration {
 						uuid = UUID.fromString(set.getString("id"));
 						Quest quest = migrateQuestData(set.getString("data"), null);
 						// write
-						mysql.performUpdateQuery(getPlugin(), new Query("INSERT INTO questcreator_quests_v6 (quest_uuid,data) VALUES (" + Query.escapeValue(uuid.toString()) + ", " + Query.escapeValue(gson.toJson(quest)) + ");"));
+						mysql.performUpdateQuery(getPlugin(), new Query("INSERT INTO questcreator_quests_v6 (quest_uuid,data) VALUES ("
+								+ Query.escapeValue(uuid.toString()) + ", " + Query.escapeValue(gson.toJson(quest)) + ");"));
 						// then if successful, save to user quests
 						quest.getPlayers().forEach(pl -> userQuests.computeIfAbsent(pl, __ -> CollectionUtils.asList(quest)));
 						countMod();
@@ -170,7 +165,8 @@ public final class MigrationV6Data extends Migration {
 						uuid = migrateUserInfo(set.getString("id"));
 						UserQC user = migrateUserData(uuid, set.getString("data"), null, userQuests);
 						// write
-						mysql.performUpdateQuery(getPlugin(), new Query("INSERT INTO questcreator_users_v6 (user_uuid,data) VALUES (" + Query.escapeValue(uuid.toString()) + ", " + Query.escapeValue(gson.toJson(user)) + ");"));
+						mysql.performUpdateQuery(getPlugin(), new Query("INSERT INTO questcreator_users_v6 (user_uuid,data) VALUES ("
+								+ Query.escapeValue(uuid.toString()) + ", " + Query.escapeValue(gson.toJson(user)) + ");"));
 						countMod();
 					} catch (Throwable exception) {
 						error("Couldn't convert saved user " + uuid + ", skipping", exception);
@@ -244,7 +240,8 @@ public final class MigrationV6Data extends Migration {
 		if (v5.followedPath != null) {
 			v5.followedPath.forEach(data -> {
 				String[] split = data.split(",");
-				path.getFollowedPath().add(new QuestPathObject(split[0], split[1], split[2].equalsIgnoreCase("null") ? null : split[2], Long.parseLong(split[3])));
+				path.getFollowedPath()
+						.add(new QuestPathObject(split[0], split[1], split[2].equalsIgnoreCase("null") ? null : split[2], Long.parseLong(split[3])));
 			});
 		}
 
@@ -293,12 +290,14 @@ public final class MigrationV6Data extends Migration {
 				}
 			}
 
-			checkpoint = new Checkpoint(v5.savedCheckpoint.checkpointBranchId, v5.savedCheckpoint.checkpointObjectId, savedLocations, v5.savedCheckpoint.savedSpecificLocation, savedBranches, savedIndividualBranches, new RWLowerCaseHashMap<>(5, 1f), new RWHashMap<>(10, 1f));
+			checkpoint = new Checkpoint(v5.savedCheckpoint.checkpointBranchId, v5.savedCheckpoint.checkpointObjectId, savedLocations,
+					v5.savedCheckpoint.savedSpecificLocation, savedBranches, savedIndividualBranches, new RWLowerCaseHashMap<>(5, 1f), new RWHashMap<>(10, 1f));
 		}
 
 		// done
-		return new Quest(true, v5.uuid, v5.modelId, v5.started, v5.startCause.getMapping(), players, v5.state, v5.pauseTime, v5.lastUpdate, path, currentBranches,
-				currentIndividualBranches, new RWLowerCaseHashMap<>(5, 1f), checkpoint, v5.cameraMode, new RWHashMap<>(10, 1f), new RWHashSet<>(5), true);
+		return new Quest(true, v5.uuid, v5.modelId, v5.started, v5.startCause.getMapping(), players, v5.state, v5.pauseTime, v5.lastUpdate, path,
+				currentBranches, currentIndividualBranches, new RWLowerCaseHashMap<>(5, 1f), checkpoint, v5.cameraMode, new RWHashMap<>(10, 1f),
+				new RWHashSet<>(5), true);
 	}
 
 	private Branch migrateBranch(String branchId, V5ActiveBranch branch) {
@@ -318,8 +317,9 @@ public final class MigrationV6Data extends Migration {
 		}
 
 		// done
-		return new Branch(branchId, branch.activeObject.objectId, migrateUserInfo(branch.individual), branch.activeObject.hideChat, branch.activeObject.waitingTime, branch.activeObject.timeLimit,
-				0L, new RWLowerCaseLinkedHashMap<>(5, 1f) /* will be recalculated on resume */, progression, randomPlayerCache);
+		return new Branch(branchId, branch.activeObject.objectId, migrateUserInfo(branch.individual), branch.activeObject.hideChat,
+				branch.activeObject.waitingTime, branch.activeObject.timeLimit, 0L, new RWLowerCaseLinkedHashMap<>(5, 1f) /* will be recalculated on resume */,
+				progression, randomPlayerCache);
 	}
 
 	private UserQC migrateUserData(UUID player, String fromString, FileReader fromFile, Map<UUID, List<Quest>> userQuests) throws Throwable {
@@ -348,10 +348,12 @@ public final class MigrationV6Data extends Migration {
 							String[] path = split[7].split("-");
 							for (String raw : path) {
 								String[] pathSplit = raw.split(",");
-								followedPath.add(new QuestPathObject(pathSplit[0], pathSplit[1], pathSplit[2].equalsIgnoreCase("null") ? null : pathSplit[2], Long.parseLong(pathSplit[3])));
+								followedPath.add(new QuestPathObject(pathSplit[0], pathSplit[1], pathSplit[2].equalsIgnoreCase("null") ? null : pathSplit[2],
+										Long.parseLong(pathSplit[3])));
 							}
 						}
-						history.add(0, new QuestHistoryElement(modelId, CollectionUtils.asList(player), followedPath, started, ended, 0L, startCause.getMapping(), stopCause.getMapping(), endType));
+						history.add(0, new QuestHistoryElement(modelId, CollectionUtils.asList(player), followedPath, started, ended, 0L,
+								startCause.getMapping(), stopCause.getMapping(), endType));
 					}
 				} catch (Throwable exception) {
 					error("Couldn't convert history element '" + serializedElement + "' for player " + player + ", skipping", exception);
@@ -384,8 +386,9 @@ public final class MigrationV6Data extends Migration {
 		if (v5.variables != null) {
 			variables.putAll(v5.variables);
 		}
-		return new UserQC(player, activeQuests, new RWArrayList(0), new RWLowerCaseHashMap<>(5, 1f), new RWLowerCaseHashMap<>(5, 1f), new RWLowerCaseArrayList(0), new QuestHistory(history), new QuestPools(pools, tokens), variables,
-				new RWLowerCaseHashMap<>(5, 1f), v5.journalToggle, true, v5.actionbarToggle, v5.bossbarToggle, v5.scoreboardToggle, true);
+		return new UserQC(player, activeQuests, new RWArrayList(0), new RWLowerCaseHashMap<>(5, 1f), new RWLowerCaseHashMap<>(5, 1f),
+				new RWLowerCaseArrayList(0), new QuestHistory(history), new QuestPools(pools, tokens), variables, new RWLowerCaseHashMap<>(5, 1f),
+				v5.journalToggle, true, v5.actionbarToggle, v5.bossbarToggle, v5.scoreboardToggle, true);
 	}
 
 	private UUID migrateUserInfo(String userInfo) {
@@ -414,7 +417,8 @@ public final class MigrationV6Data extends Migration {
 			} else if (itemAttribute[0].equals("d") && item != null && !Version.ATLEAST_1_13) {
 				try {
 					item.setData(new MaterialData(item.getType(), Byte.valueOf(itemAttribute[1])));
-				} catch (Throwable exception) {}
+				} catch (Throwable exception) {
+				}
 			} else if (itemAttribute[0].equals("a") && item != null) {
 				item.setAmount(Integer.valueOf(itemAttribute[1]));
 			} else if (itemAttribute[0].equals("e") && item != null) {
@@ -425,7 +429,9 @@ public final class MigrationV6Data extends Migration {
 				item.setItemMeta(meta);
 			} else if (itemAttribute[0].equals("eff") && item != null) {
 				ItemMeta meta = item.getItemMeta();
-				((PotionMeta) meta).addCustomEffect(new PotionEffect(PotionEffectType.getByName(itemAttribute[1]), Integer.parseInt(itemAttribute[2]), Integer.parseInt(itemAttribute[3])), true);
+				((PotionMeta) meta).addCustomEffect(
+						new PotionEffect(PotionEffectType.getByName(itemAttribute[1]), Integer.parseInt(itemAttribute[2]), Integer.parseInt(itemAttribute[3])),
+						true);
 				item.setItemMeta(meta);
 			} else if (itemAttribute[0].equals("n") && item != null) {
 				ItemMeta meta = item.getItemMeta();
@@ -442,7 +448,10 @@ public final class MigrationV6Data extends Migration {
 			} else if (itemAttribute[0].equals("nbt") && item != null) {
 				String nbtString = itemAttribute[1];
 				try {
-					NBTItem nbtItem = new NBTItem(item, new NBTCompound(null, "root", 0, (nbtString.toLowerCase().startsWith("custom:") ? MigrationV8Config.PARSE_MOJANGSON : MigrationV8Config.UNSERIALIZE_NBT).process(nbtString)).getTag());
+					NBTItem nbtItem = new NBTItem(item,
+							new NBTCompound(null, "root", 0,
+									(nbtString.toLowerCase().startsWith("custom:") ? MigrationV8Config.PARSE_MOJANGSON : MigrationV8Config.UNSERIALIZE_NBT)
+											.process(nbtString)).getTag());
 					item = nbtItem.getModifiedItem();
 				} catch (Throwable exception) {
 					error("Couldn't migrate item nbt '" + nbtString + "'", exception);

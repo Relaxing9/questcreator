@@ -27,9 +27,12 @@ import com.guillaumevdn.questcreator.lib.statistic.StatisticsQC;
  */
 public final class QuestcreatorPoints extends Subcommand {
 
-	private ArgumentOfflinePlayer argumentTarget = addArgumentOfflinePlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandPointsOthers, TextGeneric.commandParameterUsageTarget, true);
-	private ArgumentPointsCategory argumentCategory = addArgument(new ArgumentPointsCategory(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsagePointsCategory));
-	private ArgumentPairEnumDouble<Operation> argumentOperation = addArgument(new ArgumentPairEnumDouble<>(NeedType.OPTIONAL, false, PermissionQC.inst().questcreatorCommandPointsModify, TextGeneric.commandParameterUsageOperation, Operation.class));
+	private ArgumentOfflinePlayer argumentTarget = addArgumentOfflinePlayer(NeedType.REQUIRED, false, PermissionQC.inst().questcreatorCommandPointsOthers,
+			TextGeneric.commandParameterUsageTarget, true);
+	private ArgumentPointsCategory argumentCategory = addArgument(
+			new ArgumentPointsCategory(NeedType.OPTIONAL, false, null, TextQC.commandParameterUsagePointsCategory));
+	private ArgumentPairEnumDouble<Operation> argumentOperation = addArgument(new ArgumentPairEnumDouble<>(NeedType.OPTIONAL, false,
+			PermissionQC.inst().questcreatorCommandPointsModify, TextGeneric.commandParameterUsageOperation, Operation.class));
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorPoints() {
@@ -48,12 +51,15 @@ public final class QuestcreatorPoints extends Subcommand {
 			Statistic statistic = StatisticsQC.points(category);
 			// operate
 			if (operation != null) {
-				QuestCreator.inst().operateAsync(() -> {  // operate async, so stat lock will be effective since we'll already be in an async thread so everything will be done instantly
+				QuestCreator.inst().operateAsync(() -> { // operate async, so stat lock will be effective since we'll already be in an async thread so
+															// everything will be done instantly
 					statistic.lock(target.getUniqueId(), () -> {
 						BoardStatistics.inst().fetchValue(statistic, target.getUniqueId(), value -> {
 							double result = operation.getA().apply(value, operation.getB());
 							BoardStatistics.inst().putValue(statistic, target.getUniqueId(), result, null, target.isOnline());
-							TextQC.messageCommandQuestcreatorPointsOperate.replace("{points}", () -> result).replace("{amount}", () -> result).replace("{plural}", () -> StringUtils.pluralize((int) result)).replace("{category}", () -> category.getName()).send(target, call.getSender(), silent);
+							TextQC.messageCommandQuestcreatorPointsOperate.replace("{points}", () -> result).replace("{amount}", () -> result)
+									.replace("{plural}", () -> StringUtils.pluralize((int) result)).replace("{category}", () -> category.getName())
+									.send(target, call.getSender(), silent);
 						}, () -> 0d, false, true);
 					});
 				});
@@ -72,7 +78,8 @@ public final class QuestcreatorPoints extends Subcommand {
 
 	private static void display(PointsCategory category, Statistic statistic, OfflinePlayer target, CommandCall call) {
 		BoardStatistics.inst().fetchValue(statistic, target.getUniqueId(), value -> {
-			TextQC.messageCommandQuestcreatorPoints.replace("{points}", () -> value).replace("{plural}", () -> StringUtils.pluralize(value.intValue())).replace("{category}", () -> category.getName()).send(call.getSender());
+			TextQC.messageCommandQuestcreatorPoints.replace("{points}", () -> value).replace("{plural}", () -> StringUtils.pluralize(value.intValue()))
+					.replace("{category}", () -> category.getName()).send(call.getSender());
 		}, () -> 0d, false, true);
 	}
 

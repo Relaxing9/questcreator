@@ -26,10 +26,11 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
  */
 public class TypePlayerMakePaths extends AbstractTypePlayerBlocks<BlockStatePlaceEvent> {
 
-	private static final Mat MAT_DIRTH_PATH = Mat.firstFromIdOrDataName("DIRT_PATH").orElse(null);  // 1.9+ so can't be in common mats
+	private static final Mat MAT_DIRTH_PATH = Mat.firstFromIdOrDataName("DIRT_PATH").orElse(null); // 1.9+ so can't be in common mats
 
 	public TypePlayerMakePaths(String id) {
-		super(id, MAT_DIRTH_PATH, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_PLACE, "getBlock");
+		super(id, MAT_DIRTH_PATH, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_PLACE, "getBlock");
 	}
 
 	@Override
@@ -42,7 +43,8 @@ public class TypePlayerMakePaths extends AbstractTypePlayerBlocks<BlockStatePlac
 	private static final List<String> ACCEPTED_CONTAINS = CollectionUtils.asList("GRASS_BLOCK", "CORSE_DIRT", "PODZOL", "ROOTED_DIRT", "DIRT", "MYCELIUM");
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStatePlaceEvent event,
+			Player eventPlayer) {
 
 		final Mat newMat = Mat.fromBlock(event.getBlock()).orAir();
 		if (!newMat.equals(MAT_DIRTH_PATH)) {

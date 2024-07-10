@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.QuestStatus;
 /**
  * @author GuillaumeVDN
  */
-public class ElementQuestStatusParticleScriptCollection extends ElementAbstractEnumMap<QuestStatus, ElementParticleScript> implements ParseableMapElement<QuestStatus, ParticleScript, ElementParticleScript> {
+public class ElementQuestStatusParticleScriptCollection extends ElementAbstractEnumMap<QuestStatus, ElementParticleScript>
+		implements ParseableMapElement<QuestStatus, ParticleScript, ElementParticleScript> {
 
 	public ElementQuestStatusParticleScriptCollection(Element parent, String id, Need need, Text editorDescription) {
 		super(QuestStatus.class, parent, id, need, editorDescription, CollectionUtils.asList(QuestStatus.values()));
@@ -29,7 +30,10 @@ public class ElementQuestStatusParticleScriptCollection extends ElementAbstractE
 	// ----- add
 	@Override
 	public ElementParticleScript createElement(String elementId) {
-		return new ElementParticleScript(this, elementId, Need.optional(ConfigQC.defaultActivatorParticleScript == null ? null : ConfigGCore.particleScripts.get(ConfigQC.defaultActivatorParticleScript)), null);
+		return new ElementParticleScript(this, elementId,
+				Need.optional(
+						ConfigQC.defaultActivatorParticleScript == null ? null : ConfigGCore.particleScripts.get(ConfigQC.defaultActivatorParticleScript)),
+				null);
 	}
 
 	// ----- parsing

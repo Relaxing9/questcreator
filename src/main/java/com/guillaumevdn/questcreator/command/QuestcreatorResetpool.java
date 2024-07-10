@@ -28,7 +28,8 @@ public final class QuestcreatorResetpool extends AbstractUserManipulationCommand
 	private Parameter parameterSilent = addParameter(false, PermissionQC.inst().questcreatorCommandSilent, "silent", "s");
 
 	public QuestcreatorResetpool() {
-		super(PermissionQC.inst().questcreatorCommandResetpool, PermissionQC.inst().questcreatorCommandResetpoolOthers, TextQC.commandDescriptionQuestcreatorResetpool, ConfigQC.commandsAliasesResetpool, false);
+		super(PermissionQC.inst().questcreatorCommandResetpool, PermissionQC.inst().questcreatorCommandResetpoolOthers,
+				TextQC.commandDescriptionQuestcreatorResetpool, ConfigQC.commandsAliasesResetpool, false);
 		setIncompatible(argumentPool, parameterAll);
 	}
 
@@ -44,12 +45,15 @@ public final class QuestcreatorResetpool extends AbstractUserManipulationCommand
 			if (user.getQuestPools().getPools().isEmpty() && online == null) {
 				TextQC.messageCommandQuestcreatorResetpoolEmpty.send(call);
 			} else {
-				user.getQuestPools().getPools().forEach(p -> TextQC.messageCommandQuestcreatorResetpool.replace("{pool}", () -> p.getId()).send(target, call.getSender(), silent));
+				user.getQuestPools().getPools()
+						.forEach(p -> TextQC.messageCommandQuestcreatorResetpool.replace("{pool}", () -> p.getId()).send(target, call.getSender(), silent));
 				user.getQuestPools().clear(user);
 
 				if (online != null) {
 					PoolUtils.attemptProcessAll(online);
-					TextQC.messageCommandQuestcreatorResetpoolReprocessed.replace("{pools}", () -> StringUtils.toTextString(", ", ConfigQC.pools.values().stream().map(ElementPool::getId))).send(target, call.getSender(), silent);
+					TextQC.messageCommandQuestcreatorResetpoolReprocessed
+							.replace("{pools}", () -> StringUtils.toTextString(", ", ConfigQC.pools.values().stream().map(ElementPool::getId)))
+							.send(target, call.getSender(), silent);
 				}
 			}
 		}
@@ -58,7 +62,8 @@ public final class QuestcreatorResetpool extends AbstractUserManipulationCommand
 			// no pool
 			if (pool == null) {
 				if (call.getSenderPlayer() != null && target.isOnline() /* otherwise it won't work, data will be unloaded */) {
-					PoolSelectGUI.open(ConfigQC.pools.values(), call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()), p -> attemptReset(user, p, target, call, silent), () -> TextQC.messageCommandQuestcreatorResetpoolEmpty.send(call));
+					PoolSelectGUI.open(ConfigQC.pools.values(), call.getSenderPlayer(), Replacer.justPlayer(call.getSenderPlayer()),
+							p -> attemptReset(user, p, target, call, silent), () -> TextQC.messageCommandQuestcreatorResetpoolEmpty.send(call));
 				} else {
 					TextQC.messageCommandQuestcreatorResetpoolEmpty.send(call);
 				}
@@ -75,7 +80,8 @@ public final class QuestcreatorResetpool extends AbstractUserManipulationCommand
 		Player online = PlayerUtils.getOnline(target);
 		if (user.getQuestPools().removeElement(user, pool) || online == null) {
 			PoolUtils.attemptProcess(pool, online, Replacer.justPlayer(online));
-			TextQC.messageCommandQuestcreatorResetpool.replace("{pool}", () -> pool.getDisplayName().parse(Replacer.of(target.getPlayer())).orNull()).send(target, call.getSender(), silent);
+			TextQC.messageCommandQuestcreatorResetpool.replace("{pool}", () -> pool.getDisplayName().parse(Replacer.of(target.getPlayer())).orNull())
+					.send(target, call.getSender(), silent);
 		} else {
 			TextQC.messageCommandQuestcreatorResetpoolEmpty.send(call);
 		}

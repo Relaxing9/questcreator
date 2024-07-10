@@ -42,7 +42,8 @@ public class ConditionTypeMMOCoreLogic extends ConditionType {
 		condition.add(new ElementMMOCoreSkill(condition, "skill", Need.optional(), TextEditorQC.descriptionIntegrationMMOCoreSkill));
 		condition.add(new ElementMMOCoreProfession(condition, "profession", Need.optional(), TextEditorQC.descriptionIntegrationMMOCoreProfession));
 		condition.add(new ElementMMOCorePlayerAttribute(condition, "attribute", Need.optional(), TextEditorQC.descriptionIntegrationMMOCorePlayerAttribute));
-		condition.add(new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{class_id}", "{class_xp}", "{class_level}", "{class_skill_points}", "{skill_level}", "{profession_xp}", "{profession_level}", "{attribute_value}")));
+		condition.add(new ElementString(condition, "logic", Need.required(), ConditionTypeLogic.buildLogicDescription("{class_id}", "{class_xp}",
+				"{class_level}", "{class_skill_points}", "{skill_level}", "{profession_xp}", "{profession_level}", "{attribute_value}")));
 	}
 
 	// ----- match
@@ -56,7 +57,7 @@ public class ConditionTypeMMOCoreLogic extends ConditionType {
 			PlayerAttribute attribute = condition.directParseOrNull("attribute", replacer);
 
 			PlayerData data = PlayerData.get(player);
-			SavedClassInformation classInfo = clazz != null ? data.getClassInfo(clazz) : null;  // if null, use main data
+			SavedClassInformation classInfo = clazz != null ? data.getClassInfo(clazz) : null; // if null, use main data
 
 			String playerClassId = data.getProfess() == null ? "null" : data.getProfess().getId();
 			double classXP = classInfo == null ? data.getExperience() : classInfo.getExperience();
@@ -65,7 +66,8 @@ public class ConditionTypeMMOCoreLogic extends ConditionType {
 			int skillLevel = skill == null ? 0 : (classInfo == null ? data.getSkillLevel(skill) : classInfo.getSkillLevel(skill));
 			double professionXP = profession == null ? 0d : data.getCollectionSkills().getExperience(profession);
 			int professionLevel = profession == null ? 0 : data.getCollectionSkills().getLevel(profession);
-			int attributeValue = attribute == null ? 0 : (classInfo != null ? classInfo.getAttributeLevel(attribute) : data.getAttributes().getAttribute(attribute));
+			int attributeValue = attribute == null ? 0
+					: (classInfo != null ? classInfo.getAttributeLevel(attribute) : data.getAttributes().getAttribute(attribute));
 
 			String savedClasses = "/";
 			for (String key : data.getSavedClasses()) {
@@ -74,20 +76,21 @@ public class ConditionTypeMMOCoreLogic extends ConditionType {
 			}
 
 			final String savedClassesF = savedClasses;
-			WorkerQC.inst().logSpam(fromQuest, null, player, () -> ">>>> expecting logic '" + logic + "'"
-					+ ", playerClassId " + playerClassId + ", class " + (clazz == null ? "null" : clazz.getId()) + ", classInfo " + classInfo + ", saved classes " + savedClassesF + ", skill " + (skill == null ? "null" : skill.getHandler().getId())
-					+ ", classXp " + classXP + ", classLevel " + classLevel + ", classSkillPoints " + classSkillPoints + ", skillLevel " + skillLevel + ", professionXP " + professionXP + ", professionLevel " + professionLevel + ", attributeValue " + attributeValue);
+			WorkerQC.inst().logSpam(fromQuest, null, player,
+					() -> ">>>> expecting logic '" + logic + "'" + ", playerClassId " + playerClassId + ", class " + (clazz == null ? "null" : clazz.getId())
+							+ ", classInfo " + classInfo + ", saved classes " + savedClassesF + ", skill "
+							+ (skill == null ? "null" : skill.getHandler().getId()) + ", classXp " + classXP + ", classLevel " + classLevel
+							+ ", classSkillPoints " + classSkillPoints + ", skillLevel " + skillLevel + ", professionXP " + professionXP + ", professionLevel "
+							+ professionLevel + ", attributeValue " + attributeValue);
 
-			return LogicUtils.match(logic, replacer.cloneReplacer().formatNumbers(false)
-					.with("{class_id}", () -> playerClassId)
-					.with("{class_xp}", () -> classXP)
-					.with("{class_level}", () -> classLevel)
-					.with("{class_skill_points}", () -> classSkillPoints)
-					.with("{skill_level}", () -> skillLevel)
-					.with("{profession_xp}", () -> professionXP)
-					.with("{profession_level}", () -> professionLevel)
-					.with("{attribute_value}", () -> attributeValue)
-					);  // placeholder containers uses the replacer's settings, so use replacer because of quest variables
+			return LogicUtils.match(logic,
+					replacer.cloneReplacer().formatNumbers(false).with("{class_id}", () -> playerClassId).with("{class_xp}", () -> classXP)
+							.with("{class_level}", () -> classLevel).with("{class_skill_points}", () -> classSkillPoints)
+							.with("{skill_level}", () -> skillLevel).with("{profession_xp}", () -> professionXP)
+							.with("{profession_level}", () -> professionLevel).with("{attribute_value}", () -> attributeValue)); // placeholder containers uses
+																																	// the replacer's settings,
+																																	// so use replacer because
+																																	// of quest variables
 		}).orElse(false);
 	}
 

@@ -27,15 +27,13 @@ public final class ScoreboardManagerOneQuest extends ScoreboardManager {
 		return builder -> {
 			Quest quest = UserQC.forCached(player, user -> user.getDisplaySortedCachedActiveQuestForScoreboard(player), null);
 			// title
-			builder.title(TextQC.textScoreboarOneQuestTitle
-					.replace(player)
-					.replace("{quest}", () -> quest == null ? ConfigGCore.unknownPlaceholderResult : quest.getModel().getDisplayName().parse(Replacer.justPlayer(player)))
+			builder.title(TextQC.textScoreboarOneQuestTitle.replace(player)
+					.replace("{quest}",
+							() -> quest == null ? ConfigGCore.unknownPlaceholderResult : quest.getModel().getDisplayName().parse(Replacer.justPlayer(player)))
 					.parseLine());
 			// content
 			if (quest != null) {
-				builder.addAll(TextQC.textScoreboardOneQuestContent
-						.replace(quest)
-						.replace(player)
+				builder.addAll(TextQC.textScoreboardOneQuestContent.replace(quest).replace(player)
 						.replace("{detailed_progression}", () -> QuestUtilsText.buildBranchesProgression(DetailedProgressionMode.SCOREBOARD, false, quest))
 						.parseLines());
 			}

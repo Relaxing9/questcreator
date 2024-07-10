@@ -16,7 +16,8 @@ import com.guillaumevdn.questcreator.lib.object.type.QuestObjectTypeEventGoalCus
 public class TypePlayerToggleSneak extends QuestObjectTypeEventGoalCustom<PlayerToggleSneakEvent> {
 
 	public TypePlayerToggleSneak(String id) {
-		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().PLAYER_TOGGLE_SNEAK);
+		super(id, CommonMats.DIAMOND_BOOTS, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().PLAYER_TOGGLE_SNEAK);
 	}
 
 }

@@ -40,7 +40,8 @@ import net.citizensnpcs.api.npc.NPC;
 public class TypePlayerCitizensNPCDialog extends QuestObjectTypeEventGoalCustom<NPCBothClickEvent> {
 
 	public TypePlayerCitizensNPCDialog(String id) {
-		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, IntegrationInstanceCitizens.EVENT_CLICK);
+		super(id, CommonMats.PLAYER_HEAD, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				IntegrationInstanceCitizens.EVENT_CLICK);
 	}
 
 	// ----- elements
@@ -51,19 +52,26 @@ public class TypePlayerCitizensNPCDialog extends QuestObjectTypeEventGoalCustom<
 		object.addStringList("messages", Need.required(), TextEditorQC.descriptionIntegrationCitizensDialogMessages);
 		object.add(new ElementDialogReset(object, "reset", Need.optional(), true, TextEditorQC.descriptionIntegrationCitizensDialogReset));
 		object.addBoolean("complete_journal_entry_messages", Need.optional(false), TextEditorQC.descriptionObjectTypeCitizensDialogCompleteJournalEntryMessage);
-		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)), TextEditorQC.descriptionIntegrationCitizensClickTypes);
+		object.addPhysicalClickTypeList("click_types", Need.optional(CollectionUtils.asList(PhysicalClickType.RIGHT_CLICK)),
+				TextEditorQC.descriptionIntegrationCitizensClickTypes);
 	}
 
 	// ----- call
 	@Override
 	public ObjectProgression buildGoals(AbstractElementQuestObject object, AbstractQuest quest) {
-		ObjectProgression progression = new ObjectProgression(object.parseElementAsList("messages", String.class, quest).orEmptyList().size()); // not + 1 here because the last message is sent and then we goto next object
+		ObjectProgression progression = new ObjectProgression(object.parseElementAsList("messages", String.class, quest).orEmptyList().size()); // not + 1 here
+																																				// because the
+																																				// last message
+																																				// is sent and
+																																				// then we goto
+																																				// next object
 		progression.getDefault().setA(-1d); // start at index -1 so we can do ++index
 		return progression;
 	}
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event,
+			Player eventPlayer) {
 		// npc match
 		NPC npc = object.directParseOrNull("npc", call);
 		if (npc == null) {
@@ -71,13 +79,15 @@ public class TypePlayerCitizensNPCDialog extends QuestObjectTypeEventGoalCustom<
 			return false;
 		}
 		if (npc != null && event.getNPC().getId() != npc.getId()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found " + event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected npc " + npc.getId() + " (" + npc.getName() + ") but found "
+					+ event.getNPC().getId() + " (" + event.getNPC().getName() + ")");
 			return false;
 		}
 		// click match
 		List<PhysicalClickType> clicks = object.directParseOrNull("click_types", call);
 		if (clicks != null && !clicks.isEmpty() && !clicks.contains(event.getClick())) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected one of clicks " + clicks + " for NPC but found '" + event.getClick() + "'");
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected one of clicks " + clicks + " for NPC but found '" + event.getClick() + "'");
 			return false;
 		}
 		return true;
@@ -86,7 +96,8 @@ public class TypePlayerCitizensNPCDialog extends QuestObjectTypeEventGoalCustom<
 	public RWWeakHashMap<ObjectProgression, ActiveDialog> current = new RWWeakHashMap<>(5, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, NPCBothClickEvent event, Player eventPlayer) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			NPCBothClickEvent event, Player eventPlayer) {
 		// no more messages for some reason
 		List<String> messages = object.parseElementAsList("messages", String.class, call).orEmptyList();
 		if (progression.getDefault().getA() + 1d >= messages.size()) {
@@ -109,7 +120,8 @@ public class TypePlayerCitizensNPCDialog extends QuestObjectTypeEventGoalCustom<
 		progression.alterDefault(1d);
 		String message = call.getQuest().parse(messages.get(progression.getDefault().getA().intValue()));
 		PlayerUtils.sendMessage(object.getMatchingActorsOnline(call.getQuest(), call.getBranch()), message);
-		// if we're done, remove from current dialog ! otherwise, if there's something like reset_goto or reset_distance, the dialog will reset even though we're done with this object
+		// if we're done, remove from current dialog ! otherwise, if there's something like reset_goto or reset_distance, the
+		// dialog will reset even though we're done with this object
 		if (progression.isComplete()) {
 			current.remove(progression);
 		}

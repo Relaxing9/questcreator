@@ -41,6 +41,7 @@ public class TypeQuestQueue extends GUIItemType {
 	@Override
 	public ActiveItemHolder newActive(ActiveGUI instance, ItemHolder holder, ElementGUIItem element) {
 		return new ActiveItemHolderElementGUIItemCommon(instance, holder, element) {
+
 			@Override
 			protected void build(ItemStack itemIcon, QuadriConsumer<ItemStack, Set<String>, Integer, Consumer<ClickCall>> callback) throws ParsingError {
 				ItemStack icon = ConfigQC.queueItemNone;
@@ -53,16 +54,17 @@ public class TypeQuestQueue extends GUIItemType {
 
 				if (quest != null) {
 					// build replacer
-					replacer.with("{quest}", () -> quest.getModel().getDisplayName().parse(replacer).orElse(quest.getModelId()))
-					.with("{players}", () -> StringUtils.toTextString(", ", quest.getParty().getAllPlayers().stream().map(Player::getName).collect(Collectors.toList())))
-					.with("{position}", () -> WorkerQC.inst().getQueuedQuestPosition(quest))
-					.with("{max}", () -> WorkerQC.inst().getQueuedQuestSize(quest.getModel().getId()));
+					replacer.with("{quest}", () -> quest.getModel().getDisplayName().parse(replacer).orElse(quest.getModelId())).with("{players}",
+							() -> StringUtils.toTextString(", ", quest.getParty().getAllPlayers().stream().map(Player::getName).collect(Collectors.toList())))
+							.with("{position}", () -> WorkerQC.inst().getQueuedQuestPosition(quest))
+							.with("{max}", () -> WorkerQC.inst().getQueuedQuestSize(quest.getModel().getId()));
 
 					// can start quest
-					PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, quest.getModel(), quest.getParty());
+					PreconditionsCheckResult result = QuestUtilsPreconditions.check(PreconditionsContext.CHECK_IF_CAN_START_FROM_QUEUE, quest.getModel(),
+							quest.getParty());
 					if (result.getResult().equals(PreconditionsCheckResult.Result.VALID)) {
 						icon = ConfigQC.queueItemActive;
-					} else {  // can't start quest, add extra error
+					} else { // can't start quest, add extra error
 						replacer.with("{error}", () -> StringUtils.splitLongText(result.buildErrors(), 50));
 						icon = ConfigQC.queueItemActiveError;
 					}
@@ -80,6 +82,7 @@ public class TypeQuestQueue extends GUIItemType {
 
 				callback.accept(icon, placeholders, 20, performer);
 			}
+
 		};
 	}
 

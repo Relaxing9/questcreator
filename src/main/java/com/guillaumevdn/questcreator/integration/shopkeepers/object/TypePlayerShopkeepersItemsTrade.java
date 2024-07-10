@@ -49,11 +49,13 @@ public class TypePlayerShopkeepersItemsTrade extends AbstractTypePlayerItems<Sho
 
 	// ----- call
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ShopkeeperTradeEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, ShopkeeperTradeEvent event,
+			Player eventPlayer) {
 		// invalid npc
 		Shopkeeper shopkeeper = object.directParseOrNull("shopkeeper", call);
 		if (shopkeeper != null && event.getShopkeeper().getId() != shopkeeper.getId()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> expected shopkeeper " + shopkeeper.getId() + " but found " + event.getShopkeeper().getId());
+			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer,
+					() -> ">>>> expected shopkeeper " + shopkeeper.getId() + " but found " + event.getShopkeeper().getId());
 			return false;
 		}
 		// return super for items matching

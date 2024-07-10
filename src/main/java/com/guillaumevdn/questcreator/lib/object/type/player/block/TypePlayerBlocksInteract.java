@@ -31,7 +31,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlocksInteract extends AbstractTypePlayerBlocks<BlockStateInteractEvent> {
 
 	public TypePlayerBlocksInteract(String id) {
-		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_INTERACT, "getBlock");
+		super(id, CommonMats.DIRT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_INTERACT, "getBlock");
 	}
 
 	// ----- elements
@@ -40,7 +41,8 @@ public class TypePlayerBlocksInteract extends AbstractTypePlayerBlocks<BlockStat
 		super.doFillSettingsElements(object);
 		object.addPhysicalClickType("click_type", Need.optional(), TextEditorQC.descriptionObjectTypePlayerBlocksInteractClickType);
 		object.addBoolean("allow_player_blocks", Need.optional(true), TextEditorQC.descriptionObjectTypePlayerBlocksInteractAllowPlayerBlocks);
-		object.addText("allow_player_blocks_error_message", Need.optional(), TextEditorQC.descriptionObjectTypePlayerBlocksInteractAllowPlayerBlocksErrorMessage);
+		object.addText("allow_player_blocks_error_message", Need.optional(),
+				TextEditorQC.descriptionObjectTypePlayerBlocksInteractAllowPlayerBlocksErrorMessage);
 		object.addBoolean("allow_same_blocks", Need.optional(true), TextEditorQC.descriptionObjectTypePlayerBlocksInteractAllowSameBlocks);
 		object.addText("allow_same_blocks_error_message", Need.optional(), TextEditorQC.descriptionObjectTypePlayerBlocksInteractAllowSameBlocksErrorMessage);
 	}
@@ -49,9 +51,11 @@ public class TypePlayerBlocksInteract extends AbstractTypePlayerBlocks<BlockStat
 	private WeakHashMap<ObjectProgression, Set<String>> sameBlocks = new WeakHashMap<>(1);
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStateInteractEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStateInteractEvent event,
+			Player eventPlayer) {
 		// only count left hand (events are fired twice, once for each hand)
-		if (Version.ATLEAST_1_9 && event.getEvent().getHand() != null /* if null, physical interaction */ && !event.getEvent().getHand().toString().equals("HAND")) {
+		if (Version.ATLEAST_1_9 && event.getEvent().getHand() != null /* if null, physical interaction */
+				&& !event.getEvent().getHand().toString().equals("HAND")) {
 			return false;
 		}
 		// super match (blocks)
@@ -63,7 +67,8 @@ public class TypePlayerBlocksInteract extends AbstractTypePlayerBlocks<BlockStat
 		if (clickType != null && !event.getEvent().getAction().toString().contains(clickType.toString())) {
 			return false;
 		}
-		if (!object.directParseOrElse("allow_same_blocks", call, true) && !sameBlocks.computeIfAbsent(progression, __ -> new HashSet<>()).add(Serializer.LOCATION.serialize(event.getBlock().getLocation()))) {
+		if (!object.directParseOrElse("allow_same_blocks", call, true)
+				&& !sameBlocks.computeIfAbsent(progression, __ -> new HashSet<>()).add(Serializer.LOCATION.serialize(event.getBlock().getLocation()))) {
 			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> block already progressed");
 			object.directParseAndIfPresentDo("allow_same_blocks_error_message", call, (Text text) -> text.send(eventPlayer));
 			return false;

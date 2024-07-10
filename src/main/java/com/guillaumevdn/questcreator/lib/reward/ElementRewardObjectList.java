@@ -34,7 +34,9 @@ public class ElementRewardObjectList extends ListElement<ElementRewardObject> {
 	}
 
 	public List<ElementRewardObject> valuesForStreak(int streak, Replacer replacer) {
-		return !allowStreak ? values() : values().stream().filter(reward -> streak >= reward.getMinStreak().parse(replacer).orElse(0) && streak <= reward.getMaxStreak().parse(replacer).orElse(Integer.MAX_VALUE)).collect(Collectors.toList());
+		return !allowStreak ? values()
+				: values().stream().filter(reward -> streak >= reward.getMinStreak().parse(replacer).orElse(0)
+						&& streak <= reward.getMaxStreak().parse(replacer).orElse(Integer.MAX_VALUE)).collect(Collectors.toList());
 	}
 
 	// ----- do

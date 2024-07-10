@@ -5,12 +5,9 @@ package com.guillaumevdn.questcreator.lib.quest;
  */
 public enum QuestStartCause {
 
-	ACTIVATOR_AUTO,
-	ACTIVATOR_PHYSICAL,
+	ACTIVATOR_AUTO, ACTIVATOR_PHYSICAL,
 
-	GUI,
-	GOTO,
-	COMMAND,
+	GUI, GOTO, COMMAND,
 
 	PLUGIN;
 

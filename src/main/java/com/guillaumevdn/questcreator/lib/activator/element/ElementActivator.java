@@ -45,13 +45,43 @@ public class ElementActivator extends TypableContainerElement<ActivatorType> imp
 	private List<String> loadErrors = new ArrayList<>();
 	private YMLConfiguration config = null;
 
-	@Override public GPlugin getPlugin() { return QuestCreator.inst(); }
-	@Override public File getOwnFile() { return file; }
-	@Override public List<String> getLoadErrors() { return Collections.unmodifiableList(loadErrors); }
-	@Override public YMLConfiguration getConfiguration() { if (config == null) { reloadConfiguration(); } return config; }
-	@Override public String getConfigurationPath() { return ""; }
-	@Override public void addLoadError(String error) { loadErrors.add(error); }
-	@Override public void reloadConfiguration() { this.config = new YMLConfiguration(getPlugin(), file); }
+	@Override
+	public GPlugin getPlugin() {
+		return QuestCreator.inst();
+	}
+
+	@Override
+	public File getOwnFile() {
+		return file;
+	}
+
+	@Override
+	public List<String> getLoadErrors() {
+		return Collections.unmodifiableList(loadErrors);
+	}
+
+	@Override
+	public YMLConfiguration getConfiguration() {
+		if (config == null) {
+			reloadConfiguration();
+		}
+		return config;
+	}
+
+	@Override
+	public String getConfigurationPath() {
+		return "";
+	}
+
+	@Override
+	public void addLoadError(String error) {
+		loadErrors.add(error);
+	}
+
+	@Override
+	public void reloadConfiguration() {
+		this.config = new YMLConfiguration(getPlugin(), file);
+	}
 
 	// ----- on change type : update map
 	@Override
@@ -69,7 +99,7 @@ public class ElementActivator extends TypableContainerElement<ActivatorType> imp
 	public ActivatorStatus buildStatus(Player player) {
 		UserQC user = UserQC.cachedOrNull(player);
 		ActivatorStatus status = new ActivatorStatus();
-		if (user != null && player.isOnline()) {  // null on connect or disconnect
+		if (user != null && player.isOnline()) { // null on connect or disconnect
 			Replacer replacer = Replacer.justPlayer(player);
 			ConfigQC.models.values().stream().filter(mod -> mod.getActivators().parse(replacer).orEmptyList().contains(this)).forEach(model -> {
 				QuestStatus modelStatus = user.getQuestStatus(model, player, replacer);

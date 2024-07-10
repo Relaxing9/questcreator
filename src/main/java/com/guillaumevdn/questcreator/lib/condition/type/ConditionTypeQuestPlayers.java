@@ -29,7 +29,8 @@ public class ConditionTypeQuestPlayers extends ConditionType {
 	// ----- match
 	@Override
 	public boolean match(ElementCondition condition, Player player, AbstractQuest fromQuest, Replacer replacer) {
-		return condition.directParseAndIfPresentMap("amount", replacer, (Integer amount) -> fromQuest != null && fromQuest.getPlayers().size() >= amount).orElse(false);
+		return condition.directParseAndIfPresentMap("amount", replacer, (Integer amount) -> fromQuest != null && fromQuest.getPlayers().size() >= amount)
+				.orElse(false);
 	}
 
 	// ----- take

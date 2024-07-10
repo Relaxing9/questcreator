@@ -32,9 +32,7 @@ public final class ScoreboardManagerMultipleQuests extends ScoreboardManager {
 			List<String> questsText = new ArrayList<>();
 			if (quests != null && !quests.isEmpty()) {
 				for (Quest quest : quests) {
-					questsText.addAll(TextQC.textScoreboardMultipleQuestContentQuest
-							.replace(quest)
-							.replace(player)
+					questsText.addAll(TextQC.textScoreboardMultipleQuestContentQuest.replace(quest).replace(player)
 							.replace("{detailed_progression}", () -> QuestUtilsText.buildBranchesProgression(DetailedProgressionMode.SCOREBOARD, false, quest))
 							.parseLines());
 					if (questsText.size() >= 16) {

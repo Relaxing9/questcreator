@@ -8,9 +8,7 @@ import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
  */
 public enum QuestState {
 
-	RUNNING(CommonMats.GREEN_WOOL),
-	PAUSED(CommonMats.ORANGE_WOOL),
-	ENDED(CommonMats.RED_WOOL);
+	RUNNING(CommonMats.GREEN_WOOL), PAUSED(CommonMats.ORANGE_WOOL), ENDED(CommonMats.RED_WOOL);
 
 	private Mat icon;
 

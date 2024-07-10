@@ -33,7 +33,10 @@ import com.guillaumevdn.questcreator.QuestCreator;
 public class BoardLocalQC extends SingletonBoard {
 
 	private static BoardLocalQC instance = null;
-	public static BoardLocalQC inst() { return instance; }
+
+	public static BoardLocalQC inst() {
+		return instance;
+	}
 
 	public BoardLocalQC() {
 		super(QuestCreator.inst(), "questcreator_local", BoardType.LOCAL, 20 * 60);
@@ -55,7 +58,7 @@ public class BoardLocalQC extends SingletonBoard {
 
 	// ----- not shared (main thread only)
 	private Map<UUID, List<ItemStack>> respawnGive = new HashMap<>();
-	private Map<UUID, UUID> linkedQuestEntities = new HashMap<>();  // entities can't retain custom NBT tags, so we store their UUIDs
+	private Map<UUID, UUID> linkedQuestEntities = new HashMap<>(); // entities can't retain custom NBT tags, so we store their UUIDs
 	private Set<UUID> spawnerSpawnedEntities = new HashSet<>();
 
 	// ----- shared
@@ -204,10 +207,12 @@ public class BoardLocalQC extends SingletonBoard {
 	// ----------------------------------------------------------------------------------------------------
 
 	public static class Wrapper {
+
 		private Map<UUID, List<ItemStack>> respawnGive;
 		private Set<UUID> spawnerSpawnedEntities;
-		private Map<UUID, UUID> linkedQuestEntitiesMap;  // just 'spawnerSpawnedEntities' was the set version, which we will not convert
+		private Map<UUID, UUID> linkedQuestEntitiesMap; // just 'spawnerSpawnedEntities' was the set version, which we will not convert
 		private Map<String, String> serverVariables;
+
 	}
 
 	@Override
@@ -223,16 +228,21 @@ public class BoardLocalQC extends SingletonBoard {
 			protected void wrapJsonData(Wrapper wrapper) {
 				wrapper.respawnGive = BoardLocalQC.this.respawnGive;
 				wrapper.linkedQuestEntitiesMap = BoardLocalQC.this.linkedQuestEntities;
-				wrapper.serverVariables = BoardLocalQC.this.serverVariables.copy();  // avoid UnsupportedOperationException
+				wrapper.serverVariables = BoardLocalQC.this.serverVariables.copy(); // avoid UnsupportedOperationException
 			}
 
 			@Override
 			protected void unwrapJsonData(Wrapper wrapper) {
-				if (wrapper.respawnGive != null) BoardLocalQC.this.respawnGive.putAll(wrapper.respawnGive);
-				if (wrapper.linkedQuestEntitiesMap != null) BoardLocalQC.this.linkedQuestEntities.putAll(wrapper.linkedQuestEntitiesMap);
-				if (wrapper.spawnerSpawnedEntities != null) BoardLocalQC.this.spawnerSpawnedEntities.addAll(wrapper.spawnerSpawnedEntities);
-				if (wrapper.serverVariables != null) BoardLocalQC.this.serverVariables.putAll(wrapper.serverVariables);
+				if (wrapper.respawnGive != null)
+					BoardLocalQC.this.respawnGive.putAll(wrapper.respawnGive);
+				if (wrapper.linkedQuestEntitiesMap != null)
+					BoardLocalQC.this.linkedQuestEntities.putAll(wrapper.linkedQuestEntitiesMap);
+				if (wrapper.spawnerSpawnedEntities != null)
+					BoardLocalQC.this.spawnerSpawnedEntities.addAll(wrapper.spawnerSpawnedEntities);
+				if (wrapper.serverVariables != null)
+					BoardLocalQC.this.serverVariables.putAll(wrapper.serverVariables);
 			}
+
 		};
 	}
 

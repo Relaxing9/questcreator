@@ -31,10 +31,12 @@ import com.guillaumevdn.questcreator.lib.quest.AbstractQuest;
  */
 public class ElementConditions extends ContainerElement {
 
-	protected ElementConditionList conditions = add(new ElementConditionList(this, "conditions", Need.required(), TextEditorQC.descriptionConditionsConditions));
+	protected ElementConditionList conditions = add(
+			new ElementConditionList(this, "conditions", Need.required(), TextEditorQC.descriptionConditionsConditions));
 	protected ElementInteger matchAmount = addInteger("match_amount", Need.optional(999), TextEditorQC.descriptionConditionsMatchAmount);
 	protected ElementInteger noMatchAmount = addInteger("no_match_amount", Need.optional(0), TextEditorQC.descriptionConditionsNoMatchAmount);
-	protected ElementBoolean allPlayersMustMatchSame = addBoolean("all_players_must_match_same", Need.optional(true), TextEditorQC.descriptionConditionsAllPlayersMustMatchSame);
+	protected ElementBoolean allPlayersMustMatchSame = addBoolean("all_players_must_match_same", Need.optional(true),
+			TextEditorQC.descriptionConditionsAllPlayersMustMatchSame);
 	protected ElementText errorMessage = addText("error_message", Need.optional(), TextEditorQC.descriptionConditionsErrorMessage);
 
 	public ElementConditions(Element parent, String id, Need need, Text editorDescription) {
@@ -118,10 +120,13 @@ public class ElementConditions extends ContainerElement {
 			}
 		}
 
-		return matchResult(fromQuest, players.stream().findFirst().orElse(null), match, noMatch, matchAmount, noMatchAmount, allPlayersMustMatchSame, getErrorMessage, replacer);
+		return matchResult(fromQuest, players.stream().findFirst().orElse(null), match, noMatch, matchAmount, noMatchAmount, allPlayersMustMatchSame,
+				getErrorMessage, replacer);
 	}
 
-	private ConditionsCheckResult matchResult(AbstractQuest fromQuest, Player logspamPlayer, Map<Player, List<ElementCondition>> match, Map<Player, List<ElementCondition>> noMatch, int matchAmount, int noMatchAmount, boolean allPlayersMustMatchSame, boolean getErrorMessage, Replacer replacer) {
+	private ConditionsCheckResult matchResult(AbstractQuest fromQuest, Player logspamPlayer, Map<Player, List<ElementCondition>> match,
+			Map<Player, List<ElementCondition>> noMatch, int matchAmount, int noMatchAmount, boolean allPlayersMustMatchSame, boolean getErrorMessage,
+			Replacer replacer) {
 		if (matchAmount > conditions.size()) {
 			matchAmount = conditions.size();
 		}
@@ -133,8 +138,12 @@ public class ElementConditions extends ContainerElement {
 
 		Supplier<String> logMatching = () -> {
 			String log = "requiring match " + matchAmountF + ", requiring no match " + noMatchAmountF;
-			log += " | matching : " + match.entrySet().stream().map(pair -> pair.getKey().getName() + " = " + pair.getValue().stream().map(ElementCondition::getId).collect(Collectors.toList())).collect(Collectors.toList());
-			log += " | not matching : " + noMatch.entrySet().stream().map(pair -> pair.getKey().getName() + "=" + pair.getValue().stream().map(ElementCondition::getId).collect(Collectors.toList())).collect(Collectors.toList());
+			log += " | matching : " + match.entrySet().stream()
+					.map(pair -> pair.getKey().getName() + " = " + pair.getValue().stream().map(ElementCondition::getId).collect(Collectors.toList()))
+					.collect(Collectors.toList());
+			log += " | not matching : " + noMatch.entrySet().stream()
+					.map(pair -> pair.getKey().getName() + "=" + pair.getValue().stream().map(ElementCondition::getId).collect(Collectors.toList()))
+					.collect(Collectors.toList());
 			return log;
 		};
 
@@ -172,7 +181,8 @@ public class ElementConditions extends ContainerElement {
 					if (check == null) {
 						check = match.get(player);
 					} else if (!check.equals(match.get(player))) {
-						WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer, () -> "All players don't match the same conditions | " + player.getName() + " differs for match | " + logMatching.get());
+						WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer,
+								() -> "All players don't match the same conditions | " + player.getName() + " differs for match | " + logMatching.get());
 						return new ConditionsCheckResult(player, buildErrors.get());
 					}
 				}
@@ -183,7 +193,8 @@ public class ElementConditions extends ContainerElement {
 					if (check == null) {
 						check = noMatch.get(player);
 					} else if (!check.equals(noMatch.get(player))) {
-						WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer, () -> "All players don't match the same conditions | " + player.getName() + " differs for noMatch | " + logMatching.get());
+						WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer,
+								() -> "All players don't match the same conditions | " + player.getName() + " differs for noMatch | " + logMatching.get());
 						return new ConditionsCheckResult(player, buildErrors.get());
 					}
 				}
@@ -194,14 +205,16 @@ public class ElementConditions extends ContainerElement {
 		for (Player player : match.keySet()) {
 			int size = match.get(player).size();
 			if (size < matchAmountF) {
-				WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer, () -> "All players don't match the same conditions | " + player.getName() + " has " + size + " for match | " + logMatching.get());
+				WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer,
+						() -> "All players don't match the same conditions | " + player.getName() + " has " + size + " for match | " + logMatching.get());
 				return new ConditionsCheckResult(player, buildErrors.get());
 			}
 		}
 		for (Player player : noMatch.keySet()) {
 			int size = noMatch.get(player).size();
 			if (size < noMatchAmountF) {
-				WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer, () -> "All players don't match the same conditions | " + player.getName() + " has " + size + " for noMatch | " + logMatching.get());
+				WorkerQC.inst().logSpam(fromQuest, null, fromQuest != null ? null : logspamPlayer,
+						() -> "All players don't match the same conditions | " + player.getName() + " has " + size + " for noMatch | " + logMatching.get());
 				return new ConditionsCheckResult(player, buildErrors.get());
 			}
 		}

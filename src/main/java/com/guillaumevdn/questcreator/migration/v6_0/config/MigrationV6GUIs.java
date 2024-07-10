@@ -20,7 +20,8 @@ public final class MigrationV6GUIs {
 		// name/type
 		target.write("name", src.readString("name", null));
 		int size = src.readInteger("size", 54);
-		if (size < 9 || size > 54 || size % 9 != 0) size = 54;
+		if (size < 9 || size > 54 || size % 9 != 0)
+			size = 54;
 		target.write("type", "CHEST_" + ((int) (size / 9)) + "_ROW");
 
 		// show status
@@ -48,8 +49,7 @@ public final class MigrationV6GUIs {
 			String rawType = src.readString(o + ".type", null);
 			if (rawType == null || rawType.equalsIgnoreCase("NONE")) {
 				iconSlotAndCommands(migration, src, o, target, n, size);
-			}
-			else {
+			} else {
 				String[] split = rawType.split(" ");
 				String type = split[0].toUpperCase();
 				if (type.equals("QUEST")) {
@@ -58,33 +58,28 @@ public final class MigrationV6GUIs {
 						target.write(n + ".quests", CollectionUtils.asList(split[1]));
 						iconSlotAndCommands(migration, src, o, target, n, size);
 					}
-				}
-				else if (type.equals("MULTIPLE_QUESTS")) {
+				} else if (type.equals("MULTIPLE_QUESTS")) {
 					if (split.length >= 2) {
 						target.write(n + ".type", "QC_QUESTS");
 						target.write(n + ".quests", CollectionUtils.asList(split[1].split(",")));
 						iconSlotAndCommands(migration, src, o, target, n, size);
 					}
-				}
-				else if (type.equals("GUI")) {
+				} else if (type.equals("GUI")) {
 					if (split.length >= 2) {
 						target.write(n + ".type", "QC_GUI");
 						target.write(n + ".gui", split[1].replace("main_gui", "main"));
 						iconSlotAndCommands(migration, src, o, target, n, size);
 					}
-				}
-				else if (type.equals("GUI_ACTIVE_QUESTS")) {
+				} else if (type.equals("GUI_ACTIVE_QUESTS")) {
 					target.write(n + ".type", "QC_GUI_ACTIVE_QUESTS");
 					iconSlotAndCommands(migration, src, o, target, n, size);
-				}
-				else if (type.equals("GUI_QUEST_POINTS_RANKING")) {
+				} else if (type.equals("GUI_QUEST_POINTS_RANKING")) {
 					if (split.length >= 2) {
 						target.write(n + ".type", "QC_GUI_POINTS_RANKING");
 						target.write(n + ".category", split[1]);
 						iconSlotAndCommands(migration, src, o, target, n, size);
 					}
-				}
-				else {
+				} else {
 					migration.error("Item type " + type + " doesn't exist anymore, skipping");
 				}
 			}

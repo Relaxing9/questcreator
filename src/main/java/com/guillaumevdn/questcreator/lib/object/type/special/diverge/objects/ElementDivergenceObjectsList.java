@@ -11,7 +11,7 @@ import com.guillaumevdn.gcore.lib.string.Text;
  * @author GuillaumeVDN
  */
 public class ElementDivergenceObjectsList extends ListElement<ElementDivergenceObjects> {
-	
+
 	public ElementDivergenceObjectsList(Element parent, String id, Need need, Text editorDescription) {
 		super(true, parent, id, need, editorDescription);
 	}

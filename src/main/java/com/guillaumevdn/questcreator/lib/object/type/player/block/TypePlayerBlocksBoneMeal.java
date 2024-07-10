@@ -30,7 +30,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerBlocksBoneMeal extends AbstractTypePlayerBlocks<BlockStateInteractEvent> {
 
 	public TypePlayerBlocksBoneMeal(String id) {
-		super(id, CommonMats.WHEAT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().BLOCK_INTERACT, "getBlock");
+		super(id, CommonMats.WHEAT, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().BLOCK_INTERACT, "getBlock");
 	}
 
 	@Override
@@ -40,10 +41,12 @@ public class TypePlayerBlocksBoneMeal extends AbstractTypePlayerBlocks<BlockStat
 		object.addText("allow_player_blocks_error_message", Need.optional(), TextEditorQC.descriptionObjectTypePlayerBlocksStripAllowPlayerBlocksErrorMessage);
 	}
 
-	private static final List<String> ACCEPTED_CONTAINS = CollectionUtils.asList("POTATOES", "CARROTS", "WHEAT", "BEETROOTS", "PUMPKIN_STEM", "MELON_STEM", "COCOA", "SWEET_BERRY_BUSH"/*, "GRASS_BLOCK" if someone asks I'll have to store previous state of block above in event*/);
+	private static final List<String> ACCEPTED_CONTAINS = CollectionUtils.asList("POTATOES", "CARROTS", "WHEAT", "BEETROOTS", "PUMPKIN_STEM", "MELON_STEM",
+			"COCOA", "SWEET_BERRY_BUSH"/* , "GRASS_BLOCK" if someone asks I'll have to store previous state of block above in event */);
 
 	@Override
-	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStateInteractEvent event, Player eventPlayer) {
+	protected boolean match(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, BlockStateInteractEvent event,
+			Player eventPlayer) {
 
 		final Mat itemMat = Mat.fromItem(event.getItemInHand()).orElse(null);
 		if (itemMat == null || !itemMat.getData().getDataName().toUpperCase().equals("BONE_MEAL")) {
@@ -65,10 +68,12 @@ public class TypePlayerBlocksBoneMeal extends AbstractTypePlayerBlocks<BlockStat
 				WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found block " + blockMat + " is of maximum age " + ageable.getAge());
 				return false;
 			}
-		} /*else if (matStr.equals("GRASS_BLOCK") && !Mat.fromBlock(event.getBlock().getBlock().getRelative(BlockFace.UP)).orAir().isAir()) {
-			WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found block " + blockMat + " above grass isn't air");
-			return false;
-		}*/
+		} /*
+			 * else if (matStr.equals("GRASS_BLOCK") &&
+			 * !Mat.fromBlock(event.getBlock().getBlock().getRelative(BlockFace.UP)).orAir().isAir()) {
+			 * WorkerQC.inst().logSpam(call.getQuest(), event, eventPlayer, () -> ">>>> found block " + blockMat +
+			 * " above grass isn't air"); return false; }
+			 */
 
 		if (!super.match(object, call, progression, event, eventPlayer)) {
 			return false;

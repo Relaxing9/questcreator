@@ -79,7 +79,8 @@ import com.guillaumevdn.questcreator.task.display.ParticlesUpdateTask;
 public class TypeServerActions extends QuestObjectTypeTimer {
 
 	public TypeServerActions(String id) {
-		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES, AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC);
+		super(id, CommonMats.COMMAND_BLOCK, PositionNeed.OPTIONAL, AllowDynamicProgression.NO, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				AllowWaitAfterMatchFail.YES, ProgressionThread.ASYNC);
 	}
 
 	// ----- elements/goals
@@ -92,7 +93,11 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 
 	@Override
 	public ObjectProgression buildGoals(AbstractElementQuestObject object, AbstractQuest quest) {
-		return new ObjectProgression(-1d, (double) object.parseElementAsList("actions", ServerAction.class, quest).orEmptyList().size() + 1);  // + 1 so all the completion logic is done manually below
+		return new ObjectProgression(-1d, (double) object.parseElementAsList("actions", ServerAction.class, quest).orEmptyList().size() + 1); // + 1 so all the
+																																				// completion
+																																				// logic is done
+																																				// manually
+																																				// below
 	}
 
 	@Override
@@ -110,7 +115,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 	public RWWeakHashMap<Navigator, Object> legacyNPCsNotWaiting = new RWWeakHashMap<>(1, 1f);
 
 	@Override
-	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression, List<UUID> players, List<Player> playersOnline) {
+	protected void performEffectsAndAlterProgression(AbstractElementQuestObject object, QuestCallBranchProgress call, ObjectProgression progression,
+			List<UUID> players, List<Player> playersOnline) {
 		// must wait for something
 		if (System.currentTimeMillis() < waitingEnd.getOrDefault(progression, 0L)) {
 			return;
@@ -147,7 +153,7 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			action = actions.get(progression.getDefault().getA().intValue());
 			Quest regularQuest = ObjectUtils.castOrNull(call.getQuest(), Quest.class);
 			FunctionalQuest functionalQuest = ObjectUtils.castOrNull(call.getQuest(), FunctionalQuest.class);
-			final ServerAction actionF = action;  // pepega
+			final ServerAction actionF = action; // pepega
 
 			// WAIT_TICKS <ticks>
 			if (action.getType().equals(ServerActionType.WAIT_TICKS)) {
@@ -164,7 +170,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 
 				// notify
 				JsonMessage message = new JsonMessage();
-				message.append(StringUtils.format(action.getValidArguments())).setHover(TextQC.textServerActionPromptNext.parseLine()).setCommand("/qc prompt " + id).build();
+				message.append(StringUtils.format(action.getValidArguments())).setHover(TextQC.textServerActionPromptNext.parseLine())
+						.setCommand("/qc prompt " + id).build();
 				message.send(playersOnline);
 				return;
 			}
@@ -199,7 +206,9 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 				Branch br;
 				if (regularQuest != null) {
 					ElementBranch branch = regularQuest.getModel().getBranches().getActualValue(action.getValidArgument(0)).orNull();
-					br = branch == null ? null : (call.getBranch().getIndividual() != null ? regularQuest.getIndividualBranch(call.getBranch().getIndividual(), branch.getId()) : regularQuest.getBranch(branch.getId()));
+					br = branch == null ? null
+							: (call.getBranch().getIndividual() != null ? regularQuest.getIndividualBranch(call.getBranch().getIndividual(), branch.getId())
+									: regularQuest.getBranch(branch.getId()));
 				} else {
 					ElementFunctionalBranch branch = functionalQuest.getModel().getBranches().getValue(action.getValidArgument(0)).orNull();
 					br = functionalQuest.getBranch(branch.getId());
@@ -213,57 +222,57 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			else if (action.getType().equals(ServerActionType.START_INDIVIDUAL_BRANCH)) {
 				if (regularQuest != null) {
 					ElementBranch branch = regularQuest.getModel().getBranches().getActualValue(action.getValidArgument(0)).orNull();
-					WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', starting individual branch " + branch.getId());
-					ActorRestriction actorRestriction = action.getArguments().size() == 1 ? null : SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
-					(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object)).forEach(player -> QuestUtilsFlowStart.startBranch(regularQuest, branch, player));
+					WorkerQC.inst().logSpam(call.getQuest(), null, null,
+							() -> ">>>> server action '" + actionF + "', starting individual branch " + branch.getId());
+					ActorRestriction actorRestriction = action.getArguments().size() == 1 ? null
+							: SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
+					(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object))
+							.forEach(player -> QuestUtilsFlowStart.startBranch(regularQuest, branch, player));
 				}
 			}
 			// START_QUEST <quest> [actor restriction]
 			else if (action.getType().equals(ServerActionType.START_QUEST)) {
 				ElementModel model = ConfigQC.models.getElement(action.getValidArgument(0)).orNull();
 				WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', starting quest " + model.getId());
-				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null : SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
-				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object))
-				.stream().map(uuid -> Bukkit.getPlayer(uuid)).filter(elem -> elem != null)
-				.forEach(player -> QuestUtilsFlowStart.attemptStartOrNotifyErrors(model, new Party(player), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, QuestStartCause.GOTO));
+				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null
+						: SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
+				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object)).stream()
+						.map(uuid -> Bukkit.getPlayer(uuid)).filter(elem -> elem != null).forEach(player -> QuestUtilsFlowStart
+								.attemptStartOrNotifyErrors(model, new Party(player), PreconditionsContext.CHECK_IF_CAN_START_OR_QUEUE, QuestStartCause.GOTO));
 			}
 			// STOP_QUEST <quest> <end type> [actor restriction]
 			else if (action.getType().equals(ServerActionType.STOP_QUEST)) {
 				ElementModel model = ConfigQC.models.getElement(action.getValidArgument(0)).orNull();
 				WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', stopping quest " + model.getId());
 				QuestEndType endType = action.getValidEnumTypeArgument(QuestEndType.class, 1);
-				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null : SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(2));
-				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object))
-				.stream()
-				.map(uuid -> UserQC.cachedOrNull(uuid))
-				.filter(elem -> elem != null)
-				.map(user -> user.getCachedActiveQuest(model.getId()))
-				.filter(elem -> elem != null)
-				.forEach(quest -> QuestUtilsFlowStop.stopQuest(quest, QuestStopCause.GOTO, endType, null));
+				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null
+						: SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(2));
+				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object)).stream()
+						.map(uuid -> UserQC.cachedOrNull(uuid)).filter(elem -> elem != null).map(user -> user.getCachedActiveQuest(model.getId()))
+						.filter(elem -> elem != null).forEach(quest -> QuestUtilsFlowStop.stopQuest(quest, QuestStopCause.GOTO, endType, null));
 			}
 			// START_FUNCTIONAL_QUEST <quest> [actor restriction]
 			else if (action.getType().equals(ServerActionType.START_QUEST)) {
 				ElementFunctionalModel model = ConfigQC.functionalModels.getElement(action.getValidArgument(0)).orNull();
 				WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', starting functional quest " + model.getId());
-				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null : SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
-				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object))
-				.stream().map(uuid -> Bukkit.getPlayer(uuid)).filter(elem -> elem != null)
-				.forEach(player -> QuestUtilsFlowStart.doStartQuest(player, model));
+				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null
+						: SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
+				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object)).stream()
+						.map(uuid -> Bukkit.getPlayer(uuid)).filter(elem -> elem != null).forEach(player -> QuestUtilsFlowStart.doStartQuest(player, model));
 			}
 			// STOP_FUNCTIONAL_QUEST <quest> [actor restriction]
 			else if (action.getType().equals(ServerActionType.STOP_QUEST)) {
 				ElementFunctionalModel model = ConfigQC.functionalModels.getElement(action.getValidArgument(0)).orNull();
 				WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', stopping functional quest " + model.getId());
-				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null : SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
-				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object))
-				.stream()
-				.map(uuid -> Bukkit.getPlayer(uuid))
-				.filter(elem -> elem != null)
-				.map(player -> WorkerQC.inst().getFunctionalQuest(player, model.getId()).orNull())
-				.filter(elem -> elem != null)
-				.forEach(quest -> QuestUtilsFlowStop.stopQuest(quest, true));
+				ActorRestriction actorRestriction = regularQuest == null || action.getArguments().size() == 1 ? null
+						: SerializerQC.ACTOR_RESTRICTION.deserialize(action.getValidArguments(1));
+				(actorRestriction == null ? players : actorRestriction.getMatching(regularQuest, call.getBranch(), (ElementQuestObject) object)).stream()
+						.map(uuid -> Bukkit.getPlayer(uuid)).filter(elem -> elem != null)
+						.map(player -> WorkerQC.inst().getFunctionalQuest(player, model.getId()).orNull()).filter(elem -> elem != null)
+						.forEach(quest -> QuestUtilsFlowStop.stopQuest(quest, true));
 			}
-			// CITIZENS_NPC_NAVIGATE <npc id> [custom location instead of position setting] [wait for completion] [wait for players radius]
+			// CITIZENS_NPC_NAVIGATE <npc id> [custom location instead of position setting] [wait for completion] [wait for players
+			// radius]
 			else if (action.getType().equals(ServerActionType.CITIZENS_NPC_NAVIGATE)) {
 				if (QuestCreator.inst().getIntegration("Citizens").isActivated()) {
 					boolean hasQuickTarget = false;
@@ -281,13 +290,16 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 						int npcId = action.getValidIntArgument(0);
 						net.citizensnpcs.api.npc.NPC npc = net.citizensnpcs.api.CitizensAPI.getNPCRegistry().getById(action.getValidIntArgument(0));
 						if (npc != null) {
-							boolean waitForCompletion = action.getArguments().size() < (hasQuickTarget ? 3 : 2) ? true : action.getValidBooleanArgument(hasQuickTarget ? 2 : 1);
-							double waitForPlayersRadius = action.getArguments().size() < (hasQuickTarget ? 4 : 3) ? 0d : action.getValidDoubleArgument(hasQuickTarget ? 3 : 2);
+							boolean waitForCompletion = action.getArguments().size() < (hasQuickTarget ? 3 : 2) ? true
+									: action.getValidBooleanArgument(hasQuickTarget ? 2 : 1);
+							double waitForPlayersRadius = action.getArguments().size() < (hasQuickTarget ? 4 : 3) ? 0d
+									: action.getValidDoubleArgument(hasQuickTarget ? 3 : 2);
 							// attempt start
 							// attempt start
 							activeCitizensNPC = new NavigatingCitizensNPC(npc, target, waitForPlayersRadius, null, null);
 							if (activeCitizensNPC.attemptStart(playersOnline, call.getQuest())) {
-								WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', started navigation for npc " + npc.getId());
+								WorkerQC.inst().logSpam(call.getQuest(), null, null,
+										() -> ">>>> server action '" + actionF + "', started navigation for npc " + npc.getId());
 								// maybe wait for completion
 								if (waitForCompletion) {
 									citizensNPCsWaitingForCompletion.put(progression, activeCitizensNPC);
@@ -295,7 +307,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 									citizensNPCsNotWaiting.put(activeCitizensNPC.getCurrentGoal(), new Object());
 								}
 							} else {
-								WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', couldn't start navigation, teleporting npc " + npc.getId());
+								WorkerQC.inst().logSpam(call.getQuest(), null, null,
+										() -> ">>>> server action '" + actionF + "', couldn't start navigation, teleporting npc " + npc.getId());
 								npc.teleport(activeCitizensNPC.getTarget().findRandom(), TeleportCause.PLUGIN); // couldn't start, at least teleport
 							}
 
@@ -305,7 +318,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 					}
 				}
 			}
-			// GCORE_NPC_NAVIGATE <npc id> [custom location instead of position setting] [wait for completion] [wait for players radius]
+			// GCORE_NPC_NAVIGATE <npc id> [custom location instead of position setting] [wait for completion] [wait for players
+			// radius]
 			else if (action.getType().equals(ServerActionType.GCORE_NPC_NAVIGATE)) {
 				if (NPCManager.inst() != null) {
 					boolean hasQuickTarget = false;
@@ -323,12 +337,15 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 						int npcId = action.getValidIntArgument(0);
 						ElementNPC npcConfig = NPCManager.inst().getNpcConfig(npcId);
 						if (npcConfig != null) {
-							boolean waitForCompletion = action.getArguments().size() < (hasQuickTarget ? 3 : 2) ? true : action.getValidBooleanArgument(hasQuickTarget ? 2 : 1);
-							double waitForPlayersRadius = action.getArguments().size() < (hasQuickTarget ? 4 : 3) ? 0d : action.getValidDoubleArgument(hasQuickTarget ? 3 : 2);
+							boolean waitForCompletion = action.getArguments().size() < (hasQuickTarget ? 3 : 2) ? true
+									: action.getValidBooleanArgument(hasQuickTarget ? 2 : 1);
+							double waitForPlayersRadius = action.getArguments().size() < (hasQuickTarget ? 4 : 3) ? 0d
+									: action.getValidDoubleArgument(hasQuickTarget ? 3 : 2);
 							// attempt start
 							activeLegacyNPC = new NavigatingLegacyNPC(npcId, npcConfig, target.findRandom(), waitForPlayersRadius, null, null);
 							activeLegacyNPC.attemptStart(playersOnline, call.getQuest());
-							WorkerQC.inst().logSpam(call.getQuest(), null, null, () -> ">>>> server action '" + actionF + "', started navigation for npc " + npcId);
+							WorkerQC.inst().logSpam(call.getQuest(), null, null,
+									() -> ">>>> server action '" + actionF + "', started navigation for npc " + npcId);
 							// maybe wait for completion
 							if (waitForCompletion) {
 								legacyNPCsWaitingForCompletion.put(progression, activeLegacyNPC);
@@ -349,15 +366,18 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			performEffectsAndAlterProgression(object, call, progression, players, playersOnline);
 		} catch (Throwable exception) {
 			if (exception instanceof IllegalArgumentException && action != null) {
-				LogUtils.log(LogType.OBJECT_SERVER_ACTIONS_INVALID_PARAM, call.getQuest(), call.getBranch(), call.getBranch().getObject(call.getQuest()), action.toString(), exception.getMessage());
+				LogUtils.log(LogType.OBJECT_SERVER_ACTIONS_INVALID_PARAM, call.getQuest(), call.getBranch(), call.getBranch().getObject(call.getQuest()),
+						action.toString(), exception.getMessage());
 			} else {
-				LogUtils.log(LogType.OBJECT_SERVER_ACTIONS_EXCEPTION, call.getQuest(), call.getBranch(), call.getBranch().getObject(call.getQuest()), exception);
+				LogUtils.log(LogType.OBJECT_SERVER_ACTIONS_EXCEPTION, call.getQuest(), call.getBranch(), call.getBranch().getObject(call.getQuest()),
+						exception);
 			}
 		}
 	}
 
 	@Override
-	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> playersOnline) {
+	public void performInstantEffects(AbstractElementQuestObject object, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer,
+			List<Player> playersOnline) {
 		object.parseElementAsList("actions", ServerAction.class, replacer).orEmptyList().forEach(action -> {
 			// CITIZENS_NPC_NAVIGATE <npc id> [custom location instead of position setting]
 			if (action.getType().equals(ServerActionType.CITIZENS_NPC_NAVIGATE)) {
@@ -422,14 +442,16 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 		if (position == null) {
 			WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(), () -> ">>>> server action '" + action + "', invalid position");
 		} else if (!position.canFindRandom()) {
-			WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(), () -> ">>>> server action '" + action + "', invalid position, can't find random");
+			WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(),
+					() -> ">>>> server action '" + action + "', invalid position, can't find random");
 		} else {
 			return position;
 		}
 		return null;
 	}
 
-	private void maybePerformInstantEffects(AbstractElementQuestObject object, ServerAction action, AbstractElementModel model, AbstractQuest fromQuest, Replacer replacer, List<Player> playersOnline) {
+	private void maybePerformInstantEffects(AbstractElementQuestObject object, ServerAction action, AbstractElementModel model, AbstractQuest fromQuest,
+			Replacer replacer, List<Player> playersOnline) {
 		// SEND_MESSAGE <message>
 		if (action.getType().equals(ServerActionType.SEND_MESSAGE)) {
 			String message = StringUtils.format(replacer == null ? action.getValidArguments() : replacer.parse(action.getValidArguments()));
@@ -480,7 +502,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			QuestCreator.inst().operateSync(() -> {
 				playersOnline.forEach(player -> player.addPotionEffect(new PotionEffect(effect, ticks, amplifier)));
 			});
-			WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> server action '" + action + "', giving effect " + effect + " amplifier " + amplifier + " for " + ticks + " tick(s)");
+			WorkerQC.inst().logSpam(fromQuest, null, null,
+					() -> ">>>> server action '" + action + "', giving effect " + effect + " amplifier " + amplifier + " for " + ticks + " tick(s)");
 		}
 		// PERFORM_COMMAND [AS_PLAYER] <command>
 		else if (action.getType().equals(ServerActionType.PERFORM_COMMAND)) {
@@ -522,7 +545,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			QuestObjectTypeTimer timer = obj == null ? null : ObjectUtils.castOrNull(obj.getType(), QuestObjectTypeTimer.class);
 			if (timer != null) {
 				try {
-					WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> server action '" + action + "', performing instant effects of object " + obj.getId());
+					WorkerQC.inst().logSpam(fromQuest, null, null,
+							() -> ">>>> server action '" + action + "', performing instant effects of object " + obj.getId());
 					timer.performInstantEffects(obj, model, fromQuest, replacer, playersOnline);
 				} catch (Throwable exception) {
 					LogUtils.log(LogType.OBJECT_SERVER_ACTIONS_EXCEPTION, model, object, exception);
@@ -535,7 +559,8 @@ public class TypeServerActions extends QuestObjectTypeTimer {
 			if (position == null) {
 				WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(), () -> ">>>> server action '" + action + "', invalid position");
 			} else if (!position.canFindRandom()) {
-				WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(), () -> ">>>> server action '" + action + "', invalid position, can't find random");
+				WorkerQC.inst().logSpam(null, null, replacer.getReplacerData().getPlayer(),
+						() -> ">>>> server action '" + action + "', invalid position, can't find random");
 			} else {
 				ParticleScript script = action.getValidParticleScriptArgument(0);
 				WorkerQC.inst().logSpam(fromQuest, null, null, () -> ">>>> server action '" + action + "', performing particle script " + script.getId());

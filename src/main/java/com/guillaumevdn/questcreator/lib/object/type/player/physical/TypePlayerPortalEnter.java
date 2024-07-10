@@ -20,7 +20,8 @@ import com.guillaumevdn.questcreator.lib.quest.call.QuestCallBranchProgress;
 public class TypePlayerPortalEnter extends QuestObjectTypeEventGoalCustom<EntityPortalEnterEvent> {
 
 	public TypePlayerPortalEnter(String id) {
-		super(id, CommonMats.OBSIDIAN, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES, EventRegistry.inst().ENTITY_PORTAL_ENTER);
+		super(id, CommonMats.OBSIDIAN, PositionNeed.OPTIONAL, AllowDynamicProgression.YES, AllowItemsNeeded.YES, AllowProgressConditions.YES,
+				EventRegistry.inst().ENTITY_PORTAL_ENTER);
 	}
 
 	// ----- match

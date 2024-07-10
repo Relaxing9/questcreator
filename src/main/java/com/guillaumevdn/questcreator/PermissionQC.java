@@ -9,7 +9,10 @@ import com.guillaumevdn.gcore.lib.permission.PermissionContainer;
 public class PermissionQC extends PermissionContainer {
 
 	private static PermissionQC instance = null;
-	public static PermissionQC inst() { return instance; }
+
+	public static PermissionQC inst() {
+		return instance;
+	}
 
 	public PermissionQC() {
 		super(QuestCreator.inst());

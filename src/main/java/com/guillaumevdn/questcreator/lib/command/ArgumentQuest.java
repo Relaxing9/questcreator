@@ -34,7 +34,8 @@ public class ArgumentQuest extends Argument<Quest> {
 				if (quest != null) {
 					return quest;
 				}
-			} catch (Throwable ignored) {}
+			} catch (Throwable ignored) {
+			}
 		}
 		return null;
 	}

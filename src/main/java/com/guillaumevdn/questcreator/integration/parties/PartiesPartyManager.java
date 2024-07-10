@@ -26,7 +26,8 @@ public class PartiesPartyManager implements PartyManager {
 		PartyPlayer pl = Parties.getApi().getPartyPlayer(player.getUniqueId());
 		com.alessiodp.parties.api.interfaces.Party party = pl == null || pl.getPartyName() == null ? null : Parties.getApi().getParty(pl.getPartyName());
 		Player leader = party == null ? null : Bukkit.getPlayer(party.getLeader());
-		return leader == null ? null : new Party(leader, party.getMembers().stream().map(uuid -> Bukkit.getPlayer(uuid)).filter(p -> p != null).collect(Collectors.toList()));
+		return leader == null ? null
+				: new Party(leader, party.getMembers().stream().map(uuid -> Bukkit.getPlayer(uuid)).filter(p -> p != null).collect(Collectors.toList()));
 	}
 
 }
