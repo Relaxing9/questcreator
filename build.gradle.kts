@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.guillaumevdn"
-version = "6.50.0"
+version = "6.50.1"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -23,9 +23,9 @@ repositories {
 
 dependencies {
     compileOnly(project(":gcore"))
-    compileOnly("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.21.1-R0.1-SNAPSHOT")
     compileOnly("net.citizensnpcs:citizens-main:2.0.30-SNAPSHOT") { exclude(group = "*", module = "*") }
-    compileOnly("me.clip:placeholderapi:2.11.3")
+    compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly(files("lib/NexEngine.jar"))
     compileOnly(files("lib/AdvancedMobArena-7.5.10.jar"))
     compileOnly(files("lib/AutoSell-1.9.0.jar"))
