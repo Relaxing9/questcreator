@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.guillaumevdn"
-version = "6.50.1"
+version = "6.50.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     compileOnly(project(":gcore"))
-    compileOnly("org.spigotmc:spigot-api:1.21.1-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.21.3-R0.1-SNAPSHOT")
     compileOnly("net.citizensnpcs:citizens-main:2.0.30-SNAPSHOT") { exclude(group = "*", module = "*") }
     compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly(files("lib/NexEngine.jar"))
