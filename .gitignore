@@ -1,2 +1,6 @@
 build/
 bin/
+/.gradle
+/.vscode
+/gcore
+settings.gradle

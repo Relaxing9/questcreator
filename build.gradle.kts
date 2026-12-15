@@ -2,11 +2,11 @@
 
 plugins {
     java
-    id("com.github.johnrengelman.shadow") version "7.1.2"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.guillaumevdn"
-version = "6.50.2"
+version = "6.50.3"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
