@@ -57,6 +57,7 @@ import org.bukkit.inventory.ItemStack;
 import com.guillaumevdn.gcore.ConfigGCore;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
 import com.guillaumevdn.gcore.lib.compatibility.Version;
+import com.guillaumevdn.gcore.lib.compatibility.Compat;
 import com.guillaumevdn.gcore.lib.compatibility.material.CommonMats;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat;
 import com.guillaumevdn.gcore.lib.compatibility.material.Mat.OptionalMat;
@@ -151,7 +152,7 @@ public final class CustomEvents implements Listener {
 	public void eventAnvil(InventoryClickEvent event) {
 
 		Player player = (Player) event.getWhoClicked();
-		final boolean grindstone = event.getView().getTopInventory().getType().name().equals("GRINDSTONE");
+		final boolean grindstone = Compat.getTopInventory(event).getType().name().equals("GRINDSTONE");
 		final boolean hasRepair = hasQuestWith(player, PlayerRepairItemEvent.class);
 		final boolean hasCraft = !grindstone && hasQuestWith(player, PlayerCraftedItemsEvent.class);
 		if (!hasRepair && !hasCraft)
@@ -160,10 +161,10 @@ public final class CustomEvents implements Listener {
 		// invalid event type
 		if (event instanceof CraftItemEvent)
 			return;
-		if (event.getView().getTopInventory() == null)
+		if (Compat.getTopInventory(event) == null)
 			return;
 
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.ANVIL) && !grindstone)
+		if (!Compat.getTopInventory(event).getType().equals(InventoryType.ANVIL) && !grindstone)
 			return;
 		if (event.getRawSlot() != 2)
 			return;
@@ -174,8 +175,8 @@ public final class CustomEvents implements Listener {
 		if (result == null)
 			return;
 
-		ItemStack cost1 = event.getView().getTopInventory().getContents()[0];
-		ItemStack cost2 = event.getView().getTopInventory().getContents()[1];
+		ItemStack cost1 = Compat.getTopInventory(event).getContents()[0];
+		ItemStack cost2 = Compat.getTopInventory(event).getContents()[1];
 		OptionalMat matCost1 = Mat.fromItem(cost1);
 		OptionalMat matCost2 = Mat.fromItem(cost2);
 
@@ -258,14 +259,14 @@ public final class CustomEvents implements Listener {
 			return;
 
 		// build initial state
-		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 1, 2, 3, 4, 5, 6, 7, 8, 9);
+		PlayerInventoryState initialState = new PlayerInventoryState(player, Compat.getTopInventory(event), 1, 2, 3, 4, 5, 6, 7, 8, 9);
 		itemDrops.computeIfAbsent(player, __ -> new ArrayList<>());
 
 		// delay
 		ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 			if (event.isCancelled() == expectedCancellationState) {
 				// get new state and given/received
-				PlayerInventoryState newState = new PlayerInventoryState(player, event.getView().getTopInventory(), 1, 2, 3, 4, 5, 6, 7, 8, 9);
+				PlayerInventoryState newState = new PlayerInventoryState(player, Compat.getTopInventory(event), 1, 2, 3, 4, 5, 6, 7, 8, 9);
 				Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = initialState.findChanges(newState);
 				Map<Integer, ItemStack> removed = changes.getA();
 				Map<Integer, ItemStack> added = changes.getB();
@@ -313,21 +314,21 @@ public final class CustomEvents implements Listener {
 		// ensure we're using the smithing table
 		if (event instanceof CraftItemEvent)
 			return;
-		if (event.getView().getTopInventory() == null)
+		if (Compat.getTopInventory(event) == null)
 			return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.SMITHING))
+		if (!Compat.getTopInventory(event).getType().equals(InventoryType.SMITHING))
 			return;
 		if (event.getRawSlot() != 2)
 			return;
 
 		// delay
-		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1, 2);
+		PlayerInventoryState initialState = new PlayerInventoryState(player, Compat.getTopInventory(event), 0, 1, 2);
 		itemDrops.computeIfAbsent(player, __ -> new ArrayList<>());
 
 		ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 			if (!event.isCancelled()) {
 				// get new state and given/received
-				PlayerInventoryState newState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1, 2);
+				PlayerInventoryState newState = new PlayerInventoryState(player, Compat.getTopInventory(event), 0, 1, 2);
 				Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = initialState.findChanges(newState);
 				Map<Integer, ItemStack> removed = changes.getA();
 				Map<Integer, ItemStack> added = changes.getB();
@@ -353,21 +354,21 @@ public final class CustomEvents implements Listener {
 		// ensure we're using the stonecutter
 		if (event instanceof CraftItemEvent)
 			return;
-		if (event.getView().getTopInventory() == null)
+		if (Compat.getTopInventory(event) == null)
 			return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.STONECUTTER))
+		if (!Compat.getTopInventory(event).getType().equals(InventoryType.STONECUTTER))
 			return;
 		if (event.getRawSlot() != 1)
 			return;
 
 		// delay
-		PlayerInventoryState initialState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1);
+		PlayerInventoryState initialState = new PlayerInventoryState(player, Compat.getTopInventory(event), 0, 1);
 		itemDrops.computeIfAbsent(player, __ -> new ArrayList<>());
 
 		ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 			if (!event.isCancelled()) {
 				// get new state and given/received
-				PlayerInventoryState newState = new PlayerInventoryState(player, event.getView().getTopInventory(), 0, 1);
+				PlayerInventoryState newState = new PlayerInventoryState(player, Compat.getTopInventory(event), 0, 1);
 				Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = initialState.findChanges(newState);
 				Map<Integer, ItemStack> removed = changes.getA();
 				Map<Integer, ItemStack> added = changes.getB();
@@ -646,18 +647,18 @@ public final class CustomEvents implements Listener {
 		}
 
 		// build initial state
-		if (clickEvent.getClickedInventory() == null || clickEvent.getView().getTopInventory() == null) {
+		if (clickEvent.getClickedInventory() == null || Compat.getTopInventory(clickEvent) == null) {
 			return;
 		}
-		InventoryState initialState = new InventoryState(clickEvent.getView().getTopInventory(), 0,
-				clickEvent.getView().getTopInventory().getContents().length - 1);
+		InventoryState initialState = new InventoryState(Compat.getTopInventory(clickEvent), 0,
+				Compat.getTopInventory(clickEvent).getContents().length - 1);
 
 		// delay
 		ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 			if (!clickEvent.isCancelled()) {
 				// get new state and given/received
-				InventoryState newState = new InventoryState(clickEvent.getView().getTopInventory(), 0,
-						clickEvent.getView().getTopInventory().getContents().length - 1);
+				InventoryState newState = new InventoryState(Compat.getTopInventory(clickEvent), 0,
+						Compat.getTopInventory(clickEvent).getContents().length - 1);
 				Pair<Map<Integer, ItemStack>, Map<Integer, ItemStack>> changes = initialState.findChanges(newState);
 				Map<Integer, ItemStack> removed = changes.getA();
 				Map<Integer, ItemStack> added = changes.getB();
@@ -681,13 +682,13 @@ public final class CustomEvents implements Listener {
 		// ensure we're trading
 		if (event instanceof CraftItemEvent)
 			return;
-		if (event.getView().getTopInventory() == null)
+		if (Compat.getTopInventory(event) == null)
 			return;
-		if (!event.getView().getTopInventory().getType().equals(InventoryType.MERCHANT))
+		if (!Compat.getTopInventory(event).getType().equals(InventoryType.MERCHANT))
 			return;
 		if (event.getRawSlot() != 2)
 			return;
-		Villager villager = ObjectUtils.castOrNull(event.getView().getTopInventory().getHolder(), Villager.class);
+		Villager villager = ObjectUtils.castOrNull(Compat.getTopInventory(event).getHolder(), Villager.class);
 		if (villager == null)
 			return;
 
@@ -780,13 +781,13 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void eventPotionBrewing(InventoryClickEvent event) {
-		if (event.getView().getTopInventory() != null && event.getView().getTopInventory().getType().equals(InventoryType.BREWING)) {
+		if (Compat.getTopInventory(event) != null && Compat.getTopInventory(event).getType().equals(InventoryType.BREWING)) {
 			Player player = (Player) event.getWhoClicked();
 			if (!hasQuestWith(player, PlayerBrewPotionEvent.class))
 				return;
 
 			// build initial state
-			BrewerInventory inv = (BrewerInventory) event.getView().getTopInventory();
+			BrewerInventory inv = (BrewerInventory) Compat.getTopInventory(event);
 			QuestCreator.inst().operateSyncLater(() -> { // we're accessing the tile, so is has to be synchronous
 				if (!event.isCancelled()) {
 					InventoryState newState = new InventoryState(inv, 0, 4);
@@ -829,14 +830,14 @@ public final class CustomEvents implements Listener {
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
 	public void eventFurnaceBurning(InventoryClickEvent event) {
-		if (event.getView().getTopInventory() != null
-				&& FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> event.getView().getTopInventory().getType().toString().contains(type))) {
+		if (Compat.getTopInventory(event) != null
+				&& FURNACE_INVENTORIES_CONTAINS.stream().anyMatch(type -> Compat.getTopInventory(event).getType().toString().contains(type))) {
 			Player player = (Player) event.getWhoClicked();
 			if (!hasQuestWith(player, PlayerSmeltItemsEvent.class))
 				return;
 
 			// build initial state
-			FurnaceInventory inv = (FurnaceInventory) event.getView().getTopInventory();
+			FurnaceInventory inv = (FurnaceInventory) Compat.getTopInventory(event);
 			Block block = inv.getHolder().getBlock(); // keep this here otherwise an async error might be thrown
 			ConfigGCore.customEventsThread.operateLater(QuestCreator.inst(), () -> {
 				if (!event.isCancelled()) {
