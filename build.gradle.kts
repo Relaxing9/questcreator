@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.guillaumevdn"
-version = "6.50.3"
+version = "6.51.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
