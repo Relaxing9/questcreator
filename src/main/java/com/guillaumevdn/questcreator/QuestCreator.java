@@ -131,6 +131,7 @@ import com.guillaumevdn.questcreator.listeners.CustomEvents19;
 import com.guillaumevdn.questcreator.listeners.EntityEvents;
 import com.guillaumevdn.questcreator.listeners.ItemEvents;
 import com.guillaumevdn.questcreator.listeners.PlayerEvents;
+import com.guillaumevdn.questcreator.listeners.PlayerEvents18;
 import com.guillaumevdn.questcreator.migration.v6_0.config.MigrationV6Config;
 import com.guillaumevdn.questcreator.migration.v6_0.data.MigrationV6Data;
 import com.guillaumevdn.questcreator.migration.v6_11.MigrationV6_11;
@@ -550,6 +551,9 @@ public final class QuestCreator extends GPlugin<ConfigQC, PermissionQC> {
             registerListener("entity", new EntityEvents());
             registerListener("item", new ItemEvents());
             registerListener("player", new PlayerEvents());
+            if (Version.ATLEAST_1_8) {
+                registerListener("player_1.8+", new PlayerEvents18());
+            }
             registerListener("custom_events", new CustomEvents());
             registerListener("custom_events_1.9+", new CustomEvents19());
             registerListener("chunk", new ChunkEvents());

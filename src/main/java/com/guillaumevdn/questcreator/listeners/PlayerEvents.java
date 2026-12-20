@@ -5,21 +5,17 @@ import java.util.List;
 import java.util.Map;
 
 import org.bukkit.block.Block;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBurnEvent;
-import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockMultiPlaceEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -30,7 +26,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.gcore.lib.chat.PlayerChatEvent;
 import com.guillaumevdn.gcore.lib.collection.CollectionUtils;
-import com.guillaumevdn.gcore.lib.compatibility.Version;
 import com.guillaumevdn.gcore.lib.item.ItemUtils;
 import com.guillaumevdn.gcore.lib.object.ObjectUtils;
 import com.guillaumevdn.gcore.lib.player.PhysicalClickType;
@@ -57,17 +52,6 @@ import com.guillaumevdn.questcreator.lib.quest.QuestUtils;
  * @author GuillaumeVDN
  */
 public class PlayerEvents implements Listener {
-
-	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
-	public void event(PlayerInteractAtEntityEvent event) {
-		if (event.getRightClicked().getType().equals(EntityType.ARMOR_STAND)) { // armor stands apparently sometimes don't trigger this event
-			if (Version.ATLEAST_1_9) {
-				EventRegistry.inst().PLAYER_INTERACT_ENTITY.onEvent(new PlayerInteractEntityEvent(event.getPlayer(), event.getRightClicked(), event.getHand()));
-			} else {
-				EventRegistry.inst().PLAYER_INTERACT_ENTITY.onEvent(new PlayerInteractEntityEvent(event.getPlayer(), event.getRightClicked()));
-			}
-		}
-	}
 
 	@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
 	public void event(BlockMultiPlaceEvent event) {
@@ -236,12 +220,6 @@ public class PlayerEvents implements Listener {
 				BoardLocalPlayerBlocksQC.inst().setPlacedByPlayer(block.getRelative(event.getDirection()));
 			}
 		}
-	}
-
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	public void event(BlockExplodeEvent event) {
-		BoardLocalPlayerBlocksQC.inst().removePlacedByPlayer(event.getBlock());
-		event.blockList().forEach(block -> BoardLocalPlayerBlocksQC.inst().removePlacedByPlayer(block));
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
