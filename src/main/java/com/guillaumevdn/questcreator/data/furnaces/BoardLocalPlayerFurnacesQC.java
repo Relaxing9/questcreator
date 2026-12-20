@@ -152,8 +152,10 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 																											// https://stackoverflow.com/questions/452859/inserting-multiple-rows-in-a-single-sql-query#comment22032805_452934
 
 					// insert query
+					boolean sqlite = handler instanceof SQLiteHandler;
 					Query insertQuery = new Query();
-					insertQuery.add("INSERT INTO " + tableName() + " (world,x,y,z,player,currentState) VALUES ");
+					// Use INSERT OR REPLACE for SQLite so older SQLite versions (< 3.24, e.g. MC 1.7 - 1.12) that lack ON CONFLICT syntax work cleanly
+					insertQuery.add((sqlite ? "INSERT OR REPLACE INTO " : "INSERT INTO ") + tableName() + " (world,x,y,z,player,currentState) VALUES ");
 
 					int i = -1;
 					for (Point key : references) {
@@ -167,9 +169,8 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 						}
 					}
 
-					if (handler instanceof SQLiteHandler) {
-						insertQuery
-								.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET " + "player = excluded.player, " + "currentState = excluded.currentState" + ";");
+					if (sqlite) {
+						insertQuery.add(";");
 					} else if (ConfigGCore.mySQLPre8019) {
 						insertQuery.add(" ON DUPLICATE KEY UPDATE " + "player = VALUES(player), " + "currentState = VALUES(currentState), " + ";");
 					} else {
@@ -184,14 +185,15 @@ public class BoardLocalPlayerFurnacesQC extends KeyedBoardLocal<Point, FurnaceDa
 			public void remoteDeleteElements(Set<Point> references) throws Throwable {
 				if (references.isEmpty())
 					return; // let's avoid deleting the whole table just because there's no WHERE clause
-				String deleteQuery = "DELETE FROM " + tableName() + " WHERE (world,x,y,z) IN ( VALUES ";
+				// Use standard OR predicates instead of WHERE (world,x,y,z) IN (VALUES ...) so older SQLite (< 3.15, e.g. MC 1.7.10) works cleanly
+				String deleteQuery = "DELETE FROM " + tableName() + " WHERE ";
 				int i = -1;
 				for (Point key : references) {
-					String q = ++i != 0 ? "," : "";
-					q += "(" + Query.escapeValue(key.getWorldName()) + "," + key.getX() + "," + key.getZ() + ")";
+					String q = ++i != 0 ? " OR " : "";
+					q += "(world=" + Query.escapeValue(key.getWorldName()) + " AND x=" + key.getX() + " AND y=" + key.getY() + " AND z=" + key.getZ() + ")";
 					deleteQuery += q;
 				}
-				deleteQuery += " );";
+				deleteQuery += ";";
 				handler.performUpdateQuery(board.getPlugin(), board.getLogger(), new Query(deleteQuery));
 			}
 

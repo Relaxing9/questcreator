@@ -281,7 +281,8 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 
 					// delete query
 					Query query = new Query();
-					String deleteQuery = "DELETE FROM " + tableName() + " WHERE (world,x,y,z) IN ( VALUES ";
+					// Use standard OR predicates instead of WHERE (world,x,y,z) IN (VALUES ...) so older SQLite (< 3.15, e.g. MC 1.7.10) works cleanly
+					String deleteQuery = "DELETE FROM " + tableName() + " WHERE ";
 					boolean delOne = false;
 					for (ChunkPos key : references) {
 						PlayerPlacedBlocksChunk value = getCachedValue(key);
@@ -289,16 +290,16 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 							HashSet<Triple<Integer, Integer, Integer>> toRemove = value.mustRemoveFromDB.consume();
 							for (Triple<Integer, Integer, Integer> block : toRemove) {
 								if (delOne) {
-									deleteQuery += ",";
+									deleteQuery += " OR ";
 								} else {
 									delOne = true;
 								}
-								deleteQuery += "(" + Query.escapeValue(key.getWorld()) + "," + block.getA() + "," + block.getB() + "," + block.getC() + ")";
+								deleteQuery += "(world=" + Query.escapeValue(key.getWorld()) + " AND x=" + block.getA() + " AND y=" + block.getB() + " AND z=" + block.getC() + ")";
 							}
 						}
 					}
 					if (delOne) {
-						deleteQuery += " );";
+						deleteQuery += ";";
 						query.add(deleteQuery);
 
 						if (handler instanceof SQLiteHandler) { // one query at once in SQLite, no semicolons
@@ -308,8 +309,10 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 					}
 
 					// insert query
+					boolean sqlite = handler instanceof SQLiteHandler;
 					Query insertQuery = new Query();
-					insertQuery.add("INSERT INTO " + tableName() + " (world,x,y,z,chunkX,chunkZ,mat,placed) VALUES ");
+					// Use INSERT OR REPLACE for SQLite so older SQLite versions (< 3.24, e.g. MC 1.7 - 1.12) that lack ON CONFLICT syntax work cleanly
+					insertQuery.add((sqlite ? "INSERT OR REPLACE INTO " : "INSERT INTO ") + tableName() + " (world,x,y,z,chunkX,chunkZ,mat,placed) VALUES ");
 
 					WrapperInteger i = WrapperInteger.of(-1);
 					for (ChunkPos key : references) {
@@ -325,8 +328,8 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 					}
 
 					if (i.get() != -1) {
-						if (handler instanceof SQLiteHandler) {
-							insertQuery.add(" ON CONFLICT(world,x,y,z) DO UPDATE SET " + "mat = excluded.mat, " + "placed = excluded.placed" + ";");
+						if (sqlite) {
+							insertQuery.add(";");
 						} else if (ConfigGCore.mySQLPre8019) {
 							insertQuery.add(" ON DUPLICATE KEY UPDATE " + "mat = VALUES(mat), " + "placed = VALUES(placed)" + ";");
 						} else {
@@ -343,14 +346,15 @@ public class BoardLocalPlayerBlocksQC extends KeyedBoardLocal<ChunkPos, PlayerPl
 			public void remoteDeleteElements(Set<ChunkPos> references) throws Throwable {
 				if (references.isEmpty())
 					return; // let's avoid deleting the whole table just because there's no WHERE clause
-				String deleteQuery = "DELETE FROM " + tableName() + " WHERE (world,x,z) IN ( VALUES ";
+				// Use standard OR predicates instead of WHERE (world,x,z) IN (VALUES ...) so older SQLite (< 3.15, e.g. MC 1.7.10) works cleanly
+				String deleteQuery = "DELETE FROM " + tableName() + " WHERE ";
 				int i = -1;
 				for (ChunkPos key : references) {
-					String q = ++i != 0 ? "," : "";
-					q += "(" + Query.escapeValue(key.getWorld()) + "," + key.getX() + "," + key.getZ() + ")";
+					String q = ++i != 0 ? " OR " : "";
+					q += "(world=" + Query.escapeValue(key.getWorld()) + " AND x=" + key.getX() + " AND z=" + key.getZ() + ")";
 					deleteQuery += q;
 				}
-				deleteQuery += " );";
+				deleteQuery += ";";
 				handler.performUpdateQuery(board.getPlugin(), board.getLogger(), new Query(deleteQuery));
 			}
 
